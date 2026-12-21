@@ -1,6 +1,15 @@
 # Africa CDC Digital Literacy Learning Platform
 
-An open-source, self-hosted, multi-tenant learning platform for the African public health workforce, built from the Africa CDC / PHAS Terms of Reference (V2.0 Draft). It ships **ready to use**: a complete starter curriculum of **21 modules (30 CEU) in English and French**, a 150-question quiz bank, a 40-question certification exam, QR-verifiable certificates, a CEU ledger, authoring and review workflow, and continental/Member-State dashboards.
+An open-source, self-hosted, multi-tenant learning platform for the African public health workforce, built from the Africa CDC / PHAS Terms of Reference (V2.0 Draft). It ships **ready to use**:
+
+- a core digital literacy curriculum of **21 modules (30 CEU)** with a 40-question certification exam;
+- **five training tracks from basic to advanced**: Digital literacy, **DHIS2**, **EMR/EHR**, **eCHIS** (community health information systems) and **OpenSRP 2** — 26 modules, 104 step-by-step lessons, 208 quiz items and 5 offline **practice labs**;
+- a **training programme** for the Mauritania · Central African Republic · Burundi cohort, with role-based paths, 5-day workshop agendas and country notes;
+- QR-verifiable certificates, a CEU ledger, an authoring and review workflow, and continental and Member-State dashboards.
+
+Everything is in **English and French**.
+
+**Live demo:** https://adisman.github.io/africacdc-digital-literacy-platform/ (synthetic data, stored only in your browser).
 
 - **Licence:** Apache-2.0 — no per-user fees, no lock-in, full open-format export.
 - **Zero runtime dependencies:** Node.js ≥ 22.5 only (uses built-in SQLite). No `npm install` needed.
@@ -30,14 +39,17 @@ Add `DEMO_DATA=1` to preload synthetic Member States and learners for a staging/
 
 | Area | Details |
 |---|---|
-| **Starter curriculum** | 4 levels, 21 modules, 65+ lessons, activities, job aids, 150 quiz items — EN + FR. See [docs/CURRICULUM.md](docs/CURRICULUM.md) |
+| **Core curriculum** | 4 levels, 21 modules, 65+ lessons, activities, job aids, 150 quiz items, final exam — EN + FR. See [docs/CURRICULUM.md](docs/CURRICULUM.md) |
+| **Training tracks** | Digital literacy (5 modules) · DHIS2 (6) · EMR/EHR (5) · eCHIS (5) · OpenSRP 2 (5): basic → intermediate → advanced, 4 detailed lessons per module with numbered step-by-step guides, activity, 8-item quiz with explanations, job aid; **track certificate** when all modules are passed; official sandboxes and resources plus a 5-day workshop agenda per track |
+| **Practice labs** | Offline simulators with a source document, entry form, DHIS2-style validation rules and answer check: DHIS2 monthly report, EMR search-before-create, eCHIS sick-child visit, FHIR Patient reading, spreadsheet coverage and completeness |
+| **Programme** | Cohort page for Mauritania, CAR and Burundi: six phases (enrol → self-paced → workshop → practicum → certify → mentor), six role-based learning paths, country notes, and a benchmark of gaps in existing global training. See [docs/TRAINING_PLAN.md](docs/TRAINING_PLAN.md) and [docs/LANDSCAPE_ASSESSMENT.md](docs/LANDSCAPE_ASSESSMENT.md) |
 | **Multi-tenant** | 55 Member State spaces + the Africa CDC space, strictly isolated; pilots flagged (Mauritania, CAR, Burundi) |
 | **Roles** | Africa CDC super admin · Member State admin · facility admin · trainer/author · learner |
 | **Assessment** | Per-module quiz (pass 70%, 3 attempts then trainer unlock), 40-question final exam (60 min), server-side marking, answer keys never sent to the browser |
 | **Certificates** | `ACDC-XXXX-XXXX-XXXX` codes, HMAC-signed, QR to a public verification page, accredited vs Member-State-issued, 2-year validity, masked holder name |
 | **CEU ledger** | Automatic awards, external-learning claims with approval, renewal target 6 CEU / 2 years |
 | **Authoring** | Bilingual editor → Draft → Review (four-eyes, 4-point checklist) → Publish → private / share with named partners / submit to Africa CDC library; SCORM 1.2 export; xAPI statements |
-| **Dashboards** | Member-State ranking (enrolment + utilization), coverage map (continental tile map + facility GPS map), demographics by sex / age / facility type / profession with small-cell suppression |
+| **Dashboards** | Member-State ranking (enrolment + utilization), coverage map (continental tile map + facility GPS map), demographics by sex / age / facility type / profession with small-cell suppression, per-track funnel (started / completed) |
 | **Offline / mobile** | Mobile-first UI, installable PWA, offline course download, outbox sync with idempotent replay |
 | **Security** | scrypt password hashing, TOTP MFA + recovery codes, rate-limiting/lockout, AES-256-GCM encryption of personal fields, hash-chained audit log, CSP without inline scripts, CSRF header + Origin checks |
 | **Languages** | EN, FR now; add PT/AR by dropping a JSON file ([docs/ADDING_A_LANGUAGE.md](docs/ADDING_A_LANGUAGE.md)); RTL supported |
@@ -45,16 +57,28 @@ Add `DEMO_DATA=1` to preload synthetic Member States and learners for a staging/
 ## Documentation
 
 - [Compliance matrix vs the ToR](docs/COMPLIANCE_MATRIX.md) — requirement-by-requirement status, **including honest gaps**
-- [Deployment guide](docs/DEPLOYMENT.md) · [Security notes](docs/SECURITY.md) · [Adding a language](docs/ADDING_A_LANGUAGE.md) · [Curriculum](docs/CURRICULUM.md)
+- [Landscape assessment of global capacity-building platforms](docs/LANDSCAPE_ASSESSMENT.md) — what DHIS2 Academy, OpenMRS, CHT, OpenSRP, WHO Academy and OpenWHO offer, the gaps, and how this platform responds
+- [Training plan for the Mauritania · CAR · Burundi cohort](docs/TRAINING_PLAN.md)
+- [Deployment guide](docs/DEPLOYMENT.md) · [Security notes](docs/SECURITY.md) · [Adding a language](docs/ADDING_A_LANGUAGE.md) · [Curriculum and tracks](docs/CURRICULUM.md)
 
 ## Develop and test
 
 ```bash
-npm test                 # 23 backend/unit/integration tests (node:test)
+npm test                 # 27 backend/unit/integration tests (node:test), incl. tracks and track certificates
 npm run check:i18n       # locale key coverage (EN/FR)
 npm run ui:test          # Playwright UI flows (needs Playwright + a static server on :8099 for flows.mjs)
 ```
 
 ## Honest status
 
-This is a complete, tested, working platform — **not** an independently audited production system. Before go-live with real learners, Africa CDC should commission: a penetration test, load testing at expected scale, a data-protection impact assessment, subject-matter expert review of curriculum content (especially clinical-adjacent and DHIS2/REDCap modules), and native-speaker review of the French text. See the gaps listed in the compliance matrix.
+This is a complete, tested, working platform — **not** an independently audited production system. The track content was written from official documentation current in December 2026 and must be reviewed by subject-matter experts (HISP, OpenMRS, CHT/OpenSRP, clinicians) and native French speakers before the first cohort, and checked against the system versions and protocols each country actually uses. Before go-live with real learners, Africa CDC should commission: a penetration test, load testing at expected scale, a data-protection impact assessment, subject-matter expert review of curriculum content (especially clinical-adjacent and DHIS2/REDCap modules), and native-speaker review of the French text. See the gaps listed in the compliance matrix.
+
+## Publishing on capacitybuilding.github.io
+
+GitHub gives the address `<name>.github.io` only to the account or organisation called `<name>`. To serve this platform at **https://capacitybuilding.github.io/**:
+
+1. Create a GitHub organisation (or account) named `capacitybuilding`, if the name is still free.
+2. In it, create an empty public repository named exactly `capacitybuilding.github.io`.
+3. Push this repository's `main` branch there, then in *Settings → Pages* choose **Source: GitHub Actions**. The included `pages.yml` workflow builds and publishes the site.
+
+If the name is taken, use another organisation name (for example `africacdc-capacitybuilding.github.io`) or a custom domain such as `capacitybuilding.<your-domain>` (*Settings → Pages → Custom domain*).

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { makeWorld } from './helpers.js';
 import { verifyAudit, verifyCert, analytics, buildScorm, validateCourse } from '../public/js/core.js';
 
-test('curriculum: 21 modules, CEUs sum to 30.0 incl. 3.5 exam; EN+FR complete', () => {
-  const w = makeWorld(); const m = Object.values(w.starter.modules);
+test('curriculum: 21 core modules, CEUs sum to 30.0 incl. 3.5 exam; EN+FR complete', () => {
+  const w = makeWorld(); const m = w.starter.cur.modules.map((x) => w.starter.modules[x.id]);
   assert.equal(m.length, 21); const sum = m.reduce((a, x) => a + x.ceu, 0) + w.starter.cur.exam.ceu; assert.equal(Math.round(sum * 100) / 100, 30);
   assert.equal(w.starter.cur.levels.length, 4); assert.ok(w.starter.pool.length >= 147);
   for (const x of m) { assert.ok(x.lessons.length >= 3 && x.quiz.length >= 7, x.id); for (const l of x.lessons) assert.ok(l.title.fr && l.body.fr, x.id); }
@@ -21,7 +21,7 @@ test('learner never receives quiz answers; quiz needs lessons first', () => {
 
 test('pass → completion, CEU ledger (idempotent), level & full certificates, QR-verifiable', () => {
   const w = makeWorld(); const { l1 } = w.users;
-  const ids = Object.keys(w.starter.modules); let res;
+  const ids = w.starter.cur.modules.map((x) => x.id); let res;
   for (const id of ids) { res = w.pass(l1, id); assert.equal(res.body.passed, true, id); assert.equal(res.body.score, 100); }
   const ceu = w.call(l1, 'GET', '/api/me/ceu').body; assert.equal(ceu.total, 26.5);
   const me = w.call(l1, 'GET', '/api/me').body.summary; assert.equal(me.completed, 21); assert.equal(me.examEligible, true);
@@ -160,9 +160,59 @@ test('bulk import validates rows, reports errors, forbids duplicates', () => {
 
 test('exam attempt expires after the time limit (60 min + 5 grace) and does not count as a failure', () => {
   const w = makeWorld(); const { l2 } = w.users;
-  for (const m of Object.values(w.starter.modules)) w.db.put('enrol', { id: `${l2.id}:${m.id}`, user: l2.id, tenant: 'MR', course: m.id, lessons: [0, 1, 2], status: 'completed', best: 90, fails: 0, startedAt: 1, lastAt: 1, completedAt: 1 });
+  for (const m of w.starter.cur.modules) w.db.put('enrol', { id: `${l2.id}:${m.id}`, user: l2.id, tenant: 'MR', course: m.id, lessons: [0, 1, 2], status: 'completed', best: 90, fails: 0, startedAt: 1, lastAt: 1, completedAt: 1 });
   const ex = w.call(l2, 'GET', '/api/exam/start'); assert.equal(ex.status, 200); assert.equal(ex.body.minutes, 60);
   w.tick(66 * 60000); const r = w.call(l2, 'POST', '/api/quiz/submit', { attemptId: ex.body.attemptId, answers: [] }); assert.equal(r.status, 410);
   assert.equal(w.call(l2, 'GET', '/api/me').body.summary.examFails, 0);
   assert.equal(w.call(l2, 'GET', '/api/exam/start').status, 200, 'a fresh attempt can start');
+});
+
+// ───────── training tracks (basic → advanced) ─────────
+test('tracks: 5 bilingual tracks, 26 modules outside the core exam pool, tiers ordered basic → advanced', () => {
+  const w = makeWorld(), cur = w.starter.cur, core = new Set(cur.modules.map((m) => m.id));
+  assert.deepEqual(cur.tracks.map((t) => t.id), ['literacy', 'dhis2', 'emr', 'echis', 'opensrp']);
+  assert.equal(cur.trackModules.length, 26); assert.equal(cur.modules.length, 21, 'core curriculum unchanged');
+  const order = ['basic', 'intermediate', 'advanced'];
+  for (const tr of cur.tracks) {
+    assert.ok(tr.modules.length >= 5 && tr.resources.length >= 4 && tr.agenda.length === 5, tr.id); assert.ok(tr.title.fr && tr.cert.fr, tr.id);
+    tr.modules.forEach((id, i) => { const m = w.starter.modules[id]; assert.ok(m && !core.has(id), id); assert.equal(m.track, tr.id); assert.ok(m.lessons.length >= 4 && m.quiz.length >= 8, id);
+      for (const l of m.lessons) { assert.ok(l.body.en.split(/\s+/).length > 150 && l.body.fr.length > 600, `${id} lesson depth`); }
+      if (i) assert.ok(order.indexOf(m.tier) >= order.indexOf(w.starter.modules[tr.modules[i - 1]].tier), `${id} tier order`); });
+    assert.equal(w.starter.modules[tr.modules[0]].tier, 'basic'); assert.equal(w.starter.modules[tr.modules.at(-1)].tier, 'advanced');
+  }
+  assert.ok(w.starter.pool.every((q) => core.has(q.m)), 'exam pool only draws from core modules');
+  assert.ok(cur.trackModules.filter((m) => m.lab).length >= 5, 'practice labs present');
+  for (const p of cur.paths) for (const id of p.modules) assert.ok(w.starter.modules[id], `path ${p.id} → ${id}`);
+  assert.deepEqual(cur.programme.countries.map((c) => c.code), ['MR', 'CF', 'BI']);
+});
+
+test('tracks: catalogue lists track modules; quiz answers stay server-side (practice-lab keys are formative and ship with the lesson for offline use)', () => {
+  const w = makeWorld(); const { l1 } = w.users;
+  const r = w.call(l1, 'GET', '/api/courses').body; assert.equal(r.tracks.length, 26); assert.equal(r.starter.length, 21);
+  assert.ok(r.tracks.every((m) => m.status === 'new' && m.track && m.tier));
+  const c = w.call(l1, 'GET', '/api/courses/d2').body.course; assert.equal(c.quiz, undefined); assert.equal(c.quizCount, 8); assert.ok(c.lab && c.lab.fields.length === 5 && c.lab.rules.length === 3);
+});
+
+test('tracks: completing every module of a track issues one QR-verifiable track certificate; core level certificates and exam gating are unaffected', () => {
+  const w = makeWorld(); const { l1 } = w.users; const tr = w.starter.cur.tracks.find((t) => t.id === 'dhis2');
+  let last; for (const id of tr.modules) { last = w.pass(l1, id); assert.equal(last.body.passed, true, id); }
+  assert.equal(last.body.certificates.length, 1, 'certificate issued with the last module');
+  const me = w.call(l1, 'GET', '/api/me').body.summary;
+  const t = me.tracks.find((x) => x.id === 'dhis2'); assert.deepEqual([t.done, t.total, t.next], [6, 6, null]);
+  assert.equal(me.completed, 0, 'track modules do not count towards the 21-module core path'); assert.equal(me.examEligible, false);
+  const certs = me.certs.filter((c) => c.scope === 'track-dhis2'); assert.equal(certs.length, 1); assert.equal(certs[0].type, 'member_state');
+  assert.equal(me.certs.filter((c) => /^level-/.test(c.scope)).length, 0);
+  assert.equal(w.call(l1, 'GET', '/api/me/ceu').body.total, tr.ceu, 'CEUs of the six modules');
+  const v = w.call(null, 'GET', '/api/verify/' + certs[0].id).body; assert.equal(v.status, 'valid'); assert.equal(v.title.en, tr.cert.en);
+  // re-passing a module does not duplicate the certificate
+  w.db.put('enrol', { ...w.db.get('enrol', l1.id + ':d1'), status: 'in_progress' }); w.tick(); w.take(l1, w.call(l1, 'POST', '/api/quiz/start', { course: 'd1' }));
+  assert.equal(w.call(l1, 'GET', '/api/me').body.summary.certs.filter((c) => c.scope === 'track-dhis2').length, 1);
+});
+
+test('tracks: Member State analytics include a per-track funnel scoped to the tenant', () => {
+  const w = makeWorld(); const { l1, lCF, msMR } = w.users;
+  for (const id of ['g1', 'g2', 'g3', 'g4', 'g5']) w.pass(l1, id); w.pass(lCF, 'g1');
+  const a = analytics(w.ctxFor(msMR)); const lit = a.tracks.find((t) => t.id === 'literacy');
+  assert.equal(lit.started, 1); assert.equal(lit.completed, 1, 'only MR learners counted for the MR admin'); assert.equal(lit.modules.length, 5);
+  assert.equal(a.modules.length, 21, 'core funnel unchanged');
 });

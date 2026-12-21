@@ -78,7 +78,11 @@ function awardCompletion(ctx, user, course, score) {
   const lid = `${user.id}:${course.id}`;
   if (!db.get('ceu', lid)) { const ceu = course.ceu || 0; db.put('ceu', { id: lid, user: user.id, tenant: user.tenant, ref: course.id, kind: course.source === 'starter' ? 'module' : 'course', title: course.title, ceu, at: env.now(), status: 'approved' }); out.ceu = ceu; }
   xapi(ctx, user, 'completed', course, { result: { completion: true, success: true, score: { scaled: score / 100 } } });
-  if (course.source === 'starter') {
+  if (course.source === 'starter' && course.track) {
+    // training track: certificate when every module of the track is completed (core level certificates are unaffected)
+    const tr = (ctx.starter.cur.tracks || []).find(x => x.id === course.track);
+    if (tr && tr.modules.every(id => (db.get('enrol', eid(user.id, id)) || {}).status === 'completed')) { const c = issueCert(ctx, user, { scope: `track-${tr.id}`, type: 'member_state', title: tr.cert, ceu: Math.round(tr.modules.reduce((a, id) => a + ((ctx.starter.modules[id] || {}).ceu || 0), 0) * 100) / 100 }); if (c) out.certs.push(c.id); }
+  } else if (course.source === 'starter') {
     const level = course.level, ids = ctx.starter.cur.modules.filter(m => m.level === level).map(m => m.id);
     if (ids.every(id => (db.get('enrol', eid(user.id, id)) || {}).status === 'completed')) { const c = issueCert(ctx, user, { scope: `level-${level}`, type: 'member_state', title: { en: `Digital Literacy — ${ctx.starter.cur.levels[level - 1].title.en}`, fr: `Littératie numérique — ${ctx.starter.cur.levels[level - 1].title.fr}` }, ceu: ids.reduce((a, id) => a + ctx.starter.modules[id].ceu, 0) }); if (c) out.certs.push(c.id); }
   } else { const c = issueCert(ctx, user, { scope: `course:${course.id}`, type: 'member_state', title: course.title, ceu: course.ceu || 0 }); if (c) out.certs.push(c.id); }
@@ -184,11 +188,16 @@ export function analytics(ctx, tenantFilter) {
   const regions = {}; fac.forEach(f => { const key = f.tenant + '|' + (f.region || '—'); const r = regions[key] = regions[key] || { tenant: f.tenant, region: f.region || '—', facilities: 0, covered: 0, lat: 0, lon: 0 }; r.facilities++; r.lat += f.lat || 0; r.lon += f.lon || 0; });
   const covF = new Set(users.filter(x => (byUserEn[x.id] || []).length && x.facility).map(x => x.facility)); fac.forEach(f => { if (covF.has(f.id)) regions[f.tenant + '|' + (f.region || '—')].covered++; });
   const modules = ctx.starter.cur.modules.map(m => ({ id: m.id, n: m.n, title: m.title, started: modEnrol.filter(e => e.course === m.id).length, completed: modEnrol.filter(e => e.course === m.id && e.status === 'completed').length }));
+  // training tracks: learners who started any module of a track, and learners who completed all of it
+  const tracks = (ctx.starter.cur.tracks || []).map(tr => { const ids = new Set(tr.modules), ens = modEnrol.filter(e => ids.has(e.course));
+    const doneBy = {}; ens.forEach(e => { if (e.status === 'completed') doneBy[e.user] = (doneBy[e.user] || 0) + 1; });
+    return { id: tr.id, icon: tr.icon, title: tr.title, started: new Set(ens.map(e => e.user)).size, completed: Object.values(doneBy).filter(n => n === ids.size).length,
+      modules: tr.modules.map(id => ({ id, started: ens.filter(e => e.course === id).length, completed: ens.filter(e => e.course === id && e.status === 'completed').length })) }; });
   const months = []; for (let i = 11; i >= 0; i--) { const d = new Date(now); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - i); months.push(d.toISOString().slice(0, 7)); }
   const monthly = months.map(m => ({ m, enrolments: modEnrol.filter(e => new Date(e.startedAt).toISOString().slice(0, 7) === m).length, completions: modEnrol.filter(e => e.completedAt && new Date(e.completedAt).toISOString().slice(0, 7) === m).length }));
   const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
   const facilities = tenants.length === 1 ? fac.map(f => { const fu = users.filter(x => x.facility === f.id); const en = fu.filter(x => (byUserEn[x.id] || []).length); return { id: f.id, name: f.name, type: f.type, region: f.region, lat: f.lat, lon: f.lon, learners: fu.length, enrolled: en.length, completed: fu.filter(x => (byUserEn[x.id] || []).some(e => e.status === 'completed')).length, covered: en.length > 0 }; }) : undefined;
-  return { facilities, scope: u.role === 'super_admin' ? (tenantFilter || 'continental') : u.tenant, generatedAt: now, totals: { tenants: tenants.length, activeTenants: tenants.filter(t => t.status === 'live' || t.status === 'pilot').length, facilities: fac.length, learners: users.length, enrolled: sum('enrolled'), active30: sum('active30'), completedAny: sum('completedAny'), certified: certs.length, ceu: Math.round(ceuRows.reduce((a, c) => a + c.ceu, 0) * 10) / 10, completions: modEnrol.filter(e => e.status === 'completed').length }, tenants: rows, modules, monthly, demographics: demo, regions: Object.values(regions).map(r => ({ ...r, lat: r.facilities ? r.lat / r.facilities : 0, lon: r.facilities ? r.lon / r.facilities : 0 })) };
+  return { facilities, scope: u.role === 'super_admin' ? (tenantFilter || 'continental') : u.tenant, generatedAt: now, totals: { tenants: tenants.length, activeTenants: tenants.filter(t => t.status === 'live' || t.status === 'pilot').length, facilities: fac.length, learners: users.length, enrolled: sum('enrolled'), active30: sum('active30'), completedAny: sum('completedAny'), certified: certs.length, ceu: Math.round(ceuRows.reduce((a, c) => a + c.ceu, 0) * 10) / 10, completions: modEnrol.filter(e => e.status === 'completed').length }, tenants: rows, modules, tracks, monthly, demographics: demo, regions: Object.values(regions).map(r => ({ ...r, lat: r.facilities ? r.lat / r.facilities : 0, lon: r.facilities ? r.lon / r.facilities : 0 })) };
 }
 
 // ───────────────────────── authoring ─────────────────────────
@@ -212,7 +221,9 @@ const COURSE_STATES = ['draft', 'in_review', 'approved', 'published'];
 // ───────────────────────── SCORM 1.2 export ─────────────────────────
 export function buildScorm(course) {
   const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').split(/\n\n+/).map(p => /^- /.test(p) ? '<ul>' + p.split('\n').map(l => `<li>${l.replace(/^- /, '')}</li>`).join('') + '</ul>' : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  const il = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+  const md = (s) => String(s || '').split(/\n\n+/).map(blk => { const runs = []; for (const l of blk.split('\n')) { const k = /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : 'p', last = runs[runs.length - 1]; if (last && last.k === k) last.lines.push(l); else runs.push({ k, lines: [l] }); }
+    return runs.map(({ k, lines }) => k === 'ul' ? '<ul>' + lines.map(l => `<li>${il(l.slice(2))}</li>`).join('') + '</ul>' : k === 'ol' ? '<ol>' + lines.map(l => `<li>${il(l.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>' : `<p>${lines.map(il).join('<br>')}</p>`).join(''); }).join('');
   const page = (lang) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(course.title[lang] || course.title.en)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px/1.5 Arial,sans-serif;max-width:760px;margin:0 auto;padding:16px;color:#1a1a1a}h1,h2{color:#0F4D26}.q{border:1px solid #D6E4D9;border-radius:10px;padding:10px;margin:10px 0}button{background:#1B7A3D;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700}#res{font-weight:700;margin-top:10px}</style></head><body>
 <h1>${esc(course.title[lang] || course.title.en)}</h1>${course.lessons.map(l => `<h2>${esc(l.title[lang] || l.title.en)}</h2>${md(l.body[lang] || l.body.en)}`).join('')}
 <h2>${lang === 'fr' ? 'Quiz' : 'Quiz'}</h2><form id="f">${course.quiz.map((q, i) => { const o = [q.c, ...q.w].map((x, j) => ({ t: x[lang] || x.en, ok: j === 0 })).sort((a, b) => (a.t > b.t ? 1 : -1)); return `<div class="q"><b>${i + 1}. ${esc(q.q[lang] || q.q.en)}</b>${o.map(x => `<label style="display:block"><input type="radio" name="q${i}" value="${x.ok ? 1 : 0}"> ${esc(x.t)}</label>`).join('')}</div>`; }).join('')}<button type="button" onclick="grade()">${lang === 'fr' ? 'Valider' : 'Submit'}</button><div id="res" role="status"></div></form>
@@ -260,7 +271,9 @@ function summary(ctx, u) {
   const done = modules.filter(m => m.status === 'completed').length, ex = by.final;
   const ceu = db.all('ceu').filter(x => x.user === u.id && x.status === 'approved'), total = Math.round(ceu.reduce((a, x) => a + x.ceu, 0) * 100) / 100;
   const window = env.now() - 2 * 365 * DAY, recent = Math.round(ceu.filter(x => x.at >= window).reduce((a, x) => a + x.ceu, 0) * 100) / 100;
-  return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, certs: db.all('certs').filter(x => x.user === u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
+  // training tracks: progress per track (core exam eligibility above counts the 21 core modules only)
+  const tracks = (starter.cur.tracks || []).map(tr => { const st = tr.modules.map(id => (by[id] ? by[id].status : 'new')); return { id: tr.id, total: tr.modules.length, done: st.filter(s => s === 'completed').length, started: st.filter(s => s !== 'new').length, next: tr.modules.find((id, i) => st[i] !== 'completed') || null }; });
+  return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, tracks, certs: db.all('certs').filter(x => x.user === u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
 }
 R('GET', '/api/me', (c) => { needRole(c); const t = c.db.get('tenants', c.user.tenant), f = c.user.facility ? c.db.get('facilities', c.user.facility) : null; return ok({ user: pubUser(c.user), tenant: t, facility: f, summary: summary(c, c.user) }); });
 R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en', 'fr', 'pt', 'ar'].includes(r.body.lang)) u.lang = r.body.lang; if (r.body.name) u.name = clean(r.body.name, 80) || u.name; c.db.put('users', u); return ok({ user: pubUser(u) }); });
@@ -269,8 +282,9 @@ R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en
 R('GET', '/api/courses', (c) => {
   needRole(c); const en = Object.fromEntries(c.db.all('enrol').filter(e => e.user === c.user.id).map(e => [e.course, e]));
   const starter = c.starter.cur.modules.map(m => ({ ...m, source: 'starter', status: en[m.id] ? en[m.id].status : 'new' }));
+  const tracks = (c.starter.cur.trackModules || []).map(m => ({ ...m, source: 'starter', status: en[m.id] ? en[m.id].status : 'new' }));
   const lib = c.db.all('courses').filter(x => x.status === 'published' && visibleTo({ ...x, source: 'authored' }, c.user)).map(x => ({ id: x.id, title: x.title, summary: x.summary, minutes: x.minutes, ceu: x.ceu, level: x.level, source: 'authored', visibility: x.visibility, tenant: x.tenant, owner: c.db.get('tenants', x.tenant)?.name, status: en[x.id] ? en[x.id].status : 'new' }));
-  return ok({ starter, library: lib });
+  return ok({ starter, tracks, library: lib });
 });
 R('GET', '/api/courses/:id', (c, r) => { needRole(c); const k = getCourse(c, r.params.id); if (!k || !visibleTo(k, c.user)) fail(404, 'not_found'); const e = c.db.get('enrol', eid(c.user.id, k.id)); return ok({ course: learnerView(k), enrol: e || null }); });
 R('POST', '/api/progress', (c, r) => {

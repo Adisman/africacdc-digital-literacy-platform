@@ -26,3 +26,13 @@ Legend: ✅ delivered and tested · 🟡 partly delivered / needs deployment act
 - 23 automated tests (core logic and secured HTTP server): isolation, scoring, lockout, exam expiry, certificate signing and tamper detection, CEU idempotency, authoring workflow, audit-chain tamper detection, offline sync replay, MFA, session expiry.
 - Browser flows (Playwright): learner completes a module and passes the quiz; trainer→admin authoring and sharing across Member States; FR switch; mobile layout; offline mode; public certificate verification; real-server login with MFA enrolment and forced password change.
 - i18n key coverage check (`npm run check:i18n`).
+
+## Extensions beyond the ToR (December 2026 release)
+
+| Item | Status | Notes |
+|---|---|---|
+| Role-specific training tracks for DHIS2, EMR/EHR, eCHIS, OpenSRP and practical digital literacy (basic → advanced) | ✅ | 26 bilingual modules, track certificates, CEUs; tested in `core.test.js` (tracks) and `test/ui/flows.mjs` (section 5) |
+| Offline practice labs (simulators) | ✅ | 5 labs; answer keys are formative and ship with the lesson so they work offline; they do not affect certification, which uses server-graded quizzes |
+| Cohort programme for Mauritania, CAR and Burundi | 🟡 | Programme page, role paths and training plan delivered; country notes are from public sources and **must be validated with MoH focal points** |
+| Landscape assessment of global platforms | ✅ | `docs/LANDSCAPE_ASSESSMENT.md` (desk review; no user research yet) |
+| Arabic content for Mauritania | ❌ | Interface supports RTL; content translation not done |

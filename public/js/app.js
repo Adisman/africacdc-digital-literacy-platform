@@ -10,11 +10,11 @@ import * as author from './author.js';
 
 const errText = (c) => (t('err.' + c) !== 'err.' + c ? t('err.' + c) : t('err.generic'));
 const NAV = {
-  learner: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['exam', '/exam', '🎓'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
-  trainer: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['author', '/author', '✍️'], ['cohorts', '/cohorts', '👥'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
-  facility_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['cohorts', '/cohorts', '👥'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['ceu', '/ceu', '⭐']],
-  ms_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['cohorts', '/cohorts', '👥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['ceu', '/ceu', '⭐']],
-  super_admin: [['dash', '/dash', '📊'], ['tenants', '/tenants', '🌍'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚']],
+  learner: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['exam', '/exam', '🎓'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
+  trainer: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['author', '/author', '✍️'], ['cohorts', '/cohorts', '👥'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
+  facility_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['cohorts', '/cohorts', '👥'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['ceu', '/ceu', '⭐']],
+  ms_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['cohorts', '/cohorts', '👥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['ceu', '/ceu', '⭐']],
+  super_admin: [['dash', '/dash', '📊'], ['tenants', '/tenants', '🌍'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍']],
 };
 const homeFor = (r) => (['learner', 'trainer'].includes(r) ? '/home' : '/dash');
 const L0 = { phase: 'boot', login: { step: 'creds' } };
@@ -22,7 +22,7 @@ const $app = () => $('#app');
 
 // ───────── routing ─────────
 const ROUTES = [
-  [/^\/home$/, () => learner.home(), 'learner'], [/^\/learn$/, () => learner.learn(S.tab || 'starter')], [/^\/course\/([^/]+)$/, (m) => learner.course(m[1])],
+  [/^\/home$/, () => learner.home(), 'learner'], [/^\/learn$/, () => learner.learn(S.tab || 'tracks')], [/^\/course\/([^/]+)$/, (m) => learner.course(m[1])], [/^\/track\/([^/]+)$/, (m) => learner.track(m[1])], [/^\/programme$/, () => learner.programme()],
   [/^\/exam$/, () => learner.exam()], [/^\/ceu$/, () => learner.ceu()], [/^\/certs$/, () => learner.certs()], [/^\/cert\/([^/]+)$/, (m) => learner.cert(m[1])], [/^\/offline$/, () => learner.offline()],
   [/^\/dash$/, () => admin.dash()], [/^\/users$/, () => admin.users()], [/^\/facilities$/, () => admin.facilities()], [/^\/cohorts$/, () => admin.cohorts()], [/^\/tenants$/, () => admin.tenants()],
   [/^\/audit$/, () => admin.audit()], [/^\/exports$/, () => admin.exports()], [/^\/author$/, () => author.list()], [/^\/author\/([^/]+)$/, (m) => author.detail(m[1])],

@@ -44,6 +44,34 @@ const hash = async (p, r) => { await p.evaluate((r) => { location.hash = '#' + r
 
 // 4 ── public verification page needs no login
 { const { ctx, p } = await mk(); await p.goto(base + '#/verify/ACDC-ZZZZ-ZZZZ-ZZZZ'); await p.waitForFunction(() => window.__ready); await p.waitForSelector('.sbadge, .card'); await p.waitForTimeout(400); ok(/Unknown code/.test(await p.$eval('#main', (m) => m.textContent)), 'verify page works logged-out and rejects unknown codes'); await ctx.close(); }
+// 5 ── training tracks: catalogue → track page → module → practice lab (validation + answer check) → programme → MS dashboard
+{ const { ctx, p } = await mk(); await as(p, 'learner'); await hash(p, '/learn');
+  ok((await p.$$('.card.trk')).length === 5, 'learn page lists the 5 training tracks by default');
+  await hash(p, '/track/dhis2'); const th = await p.$eval('h1', (h) => h.textContent); ok(/DHIS2/.test(th), 'DHIS2 track page opens');
+  ok((await p.$$('.reslist a[target="_blank"][rel~="noopener"]')).length >= 4, 'track lists official resources/sandboxes in new tabs');
+  ok((await p.$$eval('#main ol li', (l) => l.length)) >= 5, 'track shows the 5-day workshop agenda');
+  ok(/Basic[\s\S]*Intermediate[\s\S]*Advanced/.test(await p.$eval('#main', (m) => m.textContent)), 'modules grouped basic → intermediate → advanced');
+  await hash(p, '/course/d2');
+  for (let i = 0; i < 16 && !(await p.$('[data-act="lab-check"]')); i++) { if (await p.$('[data-act="act-check"]')) { await p.click('[data-act="act-check"]'); await p.waitForTimeout(150); } const nx = (await p.$('[data-act="lesson-next"]')) || (await p.$('[data-act="next"]:not([disabled])')); if (nx) await nx.click(); await p.waitForTimeout(150); }
+  ok(!!(await p.$('[data-act="lab-check"]')), 'module d2 reaches the DHIS2 data-entry practice lab');
+  const put = async (id, v) => { await p.fill(`[data-id="${id}"]`, String(v)); };
+  await put('p1', 39); await put('p3', 41); await p.click('[data-act="lab-validate"]'); await p.waitForTimeout(200);
+  ok(/Penta 3 doses cannot exceed Penta 1/.test(await p.$eval('#main', (m) => m.textContent)), 'lab validation rule catches Penta 3 > Penta 1 (February/March mix-up)');
+  for (const [k, v] of [['bcg', 52], ['p1', 48], ['p3', 41], ['mr1', 39], ['fic', 36]]) await put(k, v);
+  await p.click('[data-act="lab-validate"]'); await p.waitForTimeout(200); ok(!!(await p.$('.fb.ok')), 'validation passes with the March values');
+  await p.click('[data-act="lab-check"]'); await p.waitForTimeout(200); ok(/All answers are correct/.test(await p.$eval('#main', (m) => m.textContent)), 'lab answer check confirms the correct entry');
+  ok(!!(await p.$('[data-act="next"]:not([disabled])')), 'learner can continue to the quiz after the lab');
+  await hash(p, '/programme'); const pt = await p.$eval('#main', (m) => m.textContent);
+  ok(/Mauritania/.test(pt) && /Central African Republic/.test(pt) && /Burundi/.test(pt), 'programme page shows the three cohort countries');
+  ok((await p.$$('#main table tbody tr')).length >= 5, 'programme page shows the benchmark of gaps addressed');
+  await p.selectOption('select[data-chg="lang"]', 'fr'); await p.waitForTimeout(400); await hash(p, '/track/echis');
+  ok(/Fondamental/.test(await p.$eval('#main', (m) => m.textContent)), 'track page in French'); await p.selectOption('select[data-chg="lang"]', 'en'); await ctx.close(); }
+{ const { ctx, p } = await mk(390, 800); await as(p, 'learner');
+  for (const r of ['/track/opensrp', '/programme', '/course/c2']) { await hash(p, r); const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(w <= 1, `no horizontal scroll on mobile ${r} (${w}px)`); }
+  await ctx.close(); }
+{ const { ctx, p } = await mk(); await as(p, 'admin.mr'); await hash(p, '/dash'); await p.click('[data-tab="learn"]'); await p.waitForTimeout(400);
+  ok(/Training tracks/.test(await p.$eval('#main', (m) => m.textContent)), 'Member State dashboard shows the training-track funnel'); await ctx.close(); }
+
 console.log(errs.length ? 'PAGE ERRORS:\n' + errs.join('\n') : 'no page errors'); await b.close(); process.exit(fails || errs.length ? 1 : 0);
 
 async function solveActivity(p) { // try every dropdown option / reorder until "Check" turns green, using the module JSON when possible

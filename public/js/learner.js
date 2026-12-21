@@ -11,6 +11,15 @@ export const levelOf = (n) => S.cur.levels[n - 1];
 const statusChip = (s) => ({ completed: html`<span class="chip green">${t('status.completed')}</span>`, in_progress: html`<span class="chip gold">${t('status.in_progress')}</span>`, new: html`<span class="chip grey">${t('status.new')}</span>` })[s] || '';
 const shuffle = (a, seed) => { let x = seed; const r = () => (x = (x * 1664525 + 1013904223) % 4294967296) / 4294967296; const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const hash = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const trackOf = (id) => (S.cur.tracks || []).find((x) => x.id === id);
+const allMods = () => [...S.cur.modules, ...(S.cur.trackModules || [])];
+const modCode = (m) => (m.track ? m.id.toUpperCase() : String(m.n));
+export function trackCard(tr, p = { done: 0, total: tr.modules.length, next: tr.modules[0] }) {
+  const pc = p.total ? (p.done / p.total) * 100 : 0, label = t('track.progress', { d: p.done, n: p.total });
+  return html`<div class="card mod trk ${p.done === p.total ? 'done' : ''}"><div class="row" style="flex-wrap:nowrap"><div class="ticon" aria-hidden="true">${tr.icon}</div><div><b>${L(tr.title)}</b><div class="small muted">${t('track.modules', { n: tr.modules.length })} · ${t('track.hours', { h: Math.round(tr.minutes / 60) })} · ${tr.ceu} CEU</div></div></div>
+  <p class="small">${L(tr.blurb)}</p><div class="bar" role="img" aria-label="${label}"><i style="width:${pc}%"></i></div>
+  <div class="row between" style="margin-top:8px"><span class="small muted">${label}</span><a class="btn sm" href="#/track/${tr.id}">${t('track.open')}</a></div></div>`;
+}
 
 // ───────── home ─────────
 export async function home() {
@@ -30,6 +39,7 @@ export async function home() {
       <div><h3>${t('home.ceu_title')}</h3><p class="small muted">${t('home.renewal', { n: s.renewalTarget })}</p><div class="bar gold" aria-label="${t('home.renewal_progress')}"><i style="width:${Math.min(100, (s.ceuRecent / s.renewalTarget) * 100)}%"></i></div><p class="small">${s.ceuRecent} / ${s.renewalTarget} CEU (24 ${t('common.months')})</p></div></div>
       ${ob ? html`<p class="banner" style="margin:10px 0 0">⏳ ${t('offline.pending', { n: ob })}</p>` : ''}</div>
   </section>
+  ${(cur.tracks || []).length ? html`<div class="row between" style="margin-top:24px"><h2 style="margin:0">${t('home.tracks')}</h2><a class="small" href="#/programme">🌍 ${t('prog.title')} →</a></div><div class="grid g3" style="margin-top:10px">${cur.tracks.map((tr) => trackCard(tr, (s.tracks || []).find((x) => x.id === tr.id)))}</div>` : ''}
   <h2 style="margin-top:24px">${t('home.path')}</h2>
   ${lv.map((z) => html`<div class="zone ${z.all ? 'done' : ''}"><div class="row between"><b>${L(levelOf(z.n).title)}</b><span class="chip ${z.all ? 'gold' : ''}">${z.done}/${z.ms.length}</span></div>
     <div class="nodes">${z.ms.map((m, i) => html`${i ? html`<span class="link ${m.status === 'completed' ? 'done' : ''}"></span>` : ''}<a class="node ${m.status === 'completed' ? 'done' : m.id === (next && next.id) ? 'next' : ''}" style="display:grid;place-items:center;text-decoration:none" href="#/course/${m.id}" title="${L(cur.modules.find((x) => x.id === m.id).title)}" aria-label="${m.n}. ${L(cur.modules.find((x) => x.id === m.id).title)} — ${t('status.' + m.status)}">${m.n}</a>`)}</div></div>`)}
@@ -38,19 +48,21 @@ export async function home() {
 }
 
 // ───────── catalogue ─────────
-export async function learn(tab = 'starter') {
-  const r = await api.call('GET', '/api/courses'); const { starter, library } = r.body, cur = S.cur;
+export async function learn(tab = 'tracks') {
+  const r = await api.call('GET', '/api/courses'); const { starter, library } = r.body, cur = S.cur, prog = (S.summary && S.summary.tracks) || [];
   S.catalog = r.body;
+  const tabs = [['tracks', `🧭 ${t('learn.tracks')}`], ['starter', t('learn.starter')], ['library', `${t('learn.library')} (${library.length})`]];
   return html`<h1>${t('nav.learn')}</h1>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab === 'starter'}" data-act="tab" data-tab="starter">${t('learn.starter')}</button><button role="tab" aria-selected="${tab === 'library'}" data-act="tab" data-tab="library">${t('learn.library')} (${library.length})</button></div>
-  ${tab === 'starter' ? [1, 2, 3, 4].map((n) => html`<h2>${L(levelOf(n).title)}</h2><p class="muted small">${L(levelOf(n).blurb)}</p><div class="grid g3">${starter.filter((m) => m.level === n).map((m) => html`<div class="card mod ${m.status === 'completed' ? 'done' : ''}"><div class="row"><div class="num">${m.n}</div><div><b>${L(m.title)}</b><div class="small muted">${m.minutes} min · ${m.ceu} CEU</div></div></div><p class="small">${L(m.summary)}</p><div class="row between">${statusChip(m.status)}<a class="btn sm" href="#/course/${m.id}">${m.status === 'completed' ? t('learn.review') : m.status === 'in_progress' ? t('home.continue') : t('home.start')}</a></div></div>`)}</div>`)
+  <div class="tabs" role="tablist">${tabs.map(([k, l]) => html`<button role="tab" aria-selected="${tab === k}" data-act="tab" data-tab="${k}">${l}</button>`)}</div>
+  ${tab === 'tracks' ? html`<p class="muted">${t('learn.tracks_intro')} <a href="#/programme">${t('prog.title')} →</a></p><div class="grid g3">${(cur.tracks || []).map((tr) => trackCard(tr, prog.find((x) => x.id === tr.id)))}</div>`
+    : tab === 'starter' ? [1, 2, 3, 4].map((n) => html`<h2>${L(levelOf(n).title)}</h2><p class="muted small">${L(levelOf(n).blurb)}</p><div class="grid g3">${starter.filter((m) => m.level === n).map((m) => html`<div class="card mod ${m.status === 'completed' ? 'done' : ''}"><div class="row"><div class="num">${m.n}</div><div><b>${L(m.title)}</b><div class="small muted">${m.minutes} min · ${m.ceu} CEU</div></div></div><p class="small">${L(m.summary)}</p><div class="row between">${statusChip(m.status)}<a class="btn sm" href="#/course/${m.id}">${m.status === 'completed' ? t('learn.review') : m.status === 'in_progress' ? t('home.continue') : t('home.start')}</a></div></div>`)}</div>`)
     : html`${library.length ? html`<div class="grid g3">${library.map((c) => html`<div class="card mod"><b>${L(c.title)}</b><div class="small muted">${c.minutes} min · ${c.ceu} CEU</div><p class="small">${L(c.summary)}</p><div class="row between"><span class="chip ${c.visibility === 'continental' ? 'gold' : ''}">${c.visibility === 'continental' ? '🌍 ' + t('learn.continental') : c.owner}</span><a class="btn sm" href="#/course/${c.id}">${c.status === 'completed' ? t('learn.review') : t('home.start')}</a></div></div>`)}</div>` : html`<div class="card"><p>${t('learn.library_empty')}</p></div>`}`}`;
 }
 ACT.tab = (el) => { S.tab = el.dataset.tab; hooks.render(); };
 
 // ───────── course player ─────────
 const P = { id: null, course: null, enrol: null, step: 0, quiz: null, result: null, act: null, preview: false };
-const stepsOf = (c) => ['intro', ...c.lessons.map((_, i) => 'l' + i), ...(c.activity ? ['activity'] : []), 'quiz', 'done'];
+const stepsOf = (c) => ['intro', ...c.lessons.map((_, i) => 'l' + i), ...(c.activity ? ['activity'] : []), ...(c.lab ? ['lab'] : []), 'quiz', 'done'];
 export async function course(id, previewCourse) {
   if (P.id !== id || previewCourse) {
     let c, e = null;
@@ -60,17 +72,18 @@ export async function course(id, previewCourse) {
       if (api.offline && pk) c = pk.course;
       else { const r = await api.call('GET', '/api/courses/' + id); if (r.status === 200) { c = r.body.course; e = r.body.enrol; } else if (pk) c = pk.course; else return html`<div class="card"><h2>${t('err.not_found')}</h2><a class="btn" href="#/learn">${t('nav.learn')}</a></div>`; }
     }
-    Object.assign(P, { id, course: c, enrol: e, step: 0, quiz: null, result: null, act: null, preview: !!previewCourse });
+    Object.assign(P, { id, course: c, enrol: e, step: 0, quiz: null, result: null, act: null, lab: null, preview: !!previewCourse });
     const st = stepsOf(c); if (e && e.lessons.length) P.step = Math.min(e.lessons.length, c.lessons.length) < c.lessons.length ? 1 + e.lessons.length : st.indexOf('quiz') >= 0 ? st.indexOf(e.status === 'completed' ? 'done' : 'quiz') : 0;
   }
   const c = P.course, steps = stepsOf(c), cur = steps[P.step] || 'intro', read = (i) => (P.enrol ? P.enrol.lessons : []).includes(i);
   const nav = html`<div class="stepper" role="list">${steps.map((s, i) => html`<button role="listitem" class="${i < P.step ? 'done' : i === P.step ? 'cur' : ''}" data-act="step" data-i="${i}" aria-label="${i + 1}/${steps.length}" ${i > P.step && !P.preview ? 'disabled' : ''}></button>`)}</div>`;
   let body;
-  if (cur === 'intro') body = html`<h1>${L(c.title)}</h1><p class="muted">${c.minutes} min · ${c.ceu} CEU${c.level ? ' · ' + L(levelOf(c.level).title) : ''}</p><p>${L(c.summary)}</p>
+  if (cur === 'intro') body = html`${c.track && trackOf(c.track) ? html`<p class="row" style="gap:6px"><a class="chip" href="#/track/${c.track}">${trackOf(c.track).icon} ${L(trackOf(c.track).title)}</a><span class="chip gold">${t('tier.' + c.tier)}</span>${c.lab ? html`<span class="chip green">🧪 ${t('lab.badge')}</span>` : ''}</p>` : ''}<h1>${L(c.title)}</h1><p class="muted">${c.minutes} min · ${c.ceu} CEU${c.level ? ' · ' + L(levelOf(c.level).title) : ''}</p><p>${L(c.summary)}</p>
     ${(c.outcomes || []).length ? html`<h3>${t('course.outcomes')}</h3><ul>${c.outcomes.map((o) => html`<li>${L(o)}</li>`)}</ul>` : ''}
     <p class="small muted">${t('course.flow', { n: c.lessons.length })}</p><button class="btn" data-act="next">${t('home.start')} →</button>`;
-  else if (cur[0] === 'l') { const i = +cur.slice(1), l = c.lessons[i]; body = html`<div class="small muted">${t('course.lesson', { i: i + 1, n: c.lessons.length })}</div><h2>${L(l.title)}</h2><div class="lesson lessonbody">${md(L(l.body))}</div>${(l.key || []).length ? html`<div class="key"><b>💡 ${t('course.key')}</b><ul>${l.key.map((k) => html`<li>${L(k)}</li>`)}</ul></div>` : ''}<div class="row between" style="margin-top:16px"><button class="btn ghost" data-act="prev">← ${t('common.back')}</button><button class="btn" data-act="lesson-next" data-i="${i}">${read(i) || P.preview ? t('common.next') : t('course.mark_read')} →</button></div>`; }
+  else if (/^l\d+$/.test(cur)) { const i = +cur.slice(1), l = c.lessons[i]; body = html`<div class="small muted">${t('course.lesson', { i: i + 1, n: c.lessons.length })}</div><h2>${L(l.title)}</h2><div class="lesson lessonbody">${md(L(l.body))}</div>${(l.key || []).length ? html`<div class="key"><b>💡 ${t('course.key')}</b><ul>${l.key.map((k) => html`<li>${L(k)}</li>`)}</ul></div>` : ''}<div class="row between" style="margin-top:16px"><button class="btn ghost" data-act="prev">← ${t('common.back')}</button><button class="btn" data-act="lesson-next" data-i="${i}">${read(i) || P.preview ? t('common.next') : t('course.mark_read')} →</button></div>`; }
   else if (cur === 'activity') body = activityView(c.activity);
+  else if (cur === 'lab') body = labView(c.lab);
   else if (cur === 'quiz') body = quizView();
   else body = doneView();
   const off = api.offline ? html`<p class="banner">📴 ${t('offline.banner')}</p>` : '';
@@ -149,7 +162,7 @@ function doneView() {
   const c = P.course, r = P.result;
   if (P.preview) return html`<h2>${t('course.jobaid')}</h2>${jobAid(c)}`;
   return html`${r ? resultView(r, P.quiz, { ns: 'quiz' }) : P.enrol && P.enrol.status === 'completed' ? html`<div class="fb ok">✅ ${t('status.completed')} · ${P.enrol.best}%</div>` : html`<p>${t('course.finish_first')}</p>`}
-  ${c.job ? html`<h3 style="margin-top:18px">${t('course.jobaid')}</h3>${jobAid(c)}` : ''}<div class="row" style="margin-top:14px"><a class="btn" href="#/learn">${t('nav.learn')}</a><button class="btn ghost" data-act="scorm" data-id="${c.id}">⬇ SCORM 1.2</button></div>`;
+  ${c.job ? html`<h3 style="margin-top:18px">${t('course.jobaid')}</h3>${jobAid(c)}` : ''}<div class="row" style="margin-top:14px">${trackNav(c)}<button class="btn ghost" data-act="scorm" data-id="${c.id}">⬇ SCORM 1.2</button></div>`;
 }
 const jobAid = (c) => c.job ? html`<div class="key"><b>${L(c.job.title)}</b><ol>${c.job.steps.map((s) => html`<li>${L(s)}</li>`)}</ol><button class="btn sm ghost noprint" data-act="print">🖨 ${t('common.print')}</button></div>` : '';
 ACT['quiz-retry'] = () => { P.quiz = null; P.result = null; P.step = stepsOf(P.course).indexOf('quiz'); hooks.render(); };
@@ -197,10 +210,10 @@ export async function cert(code) {
 // ───────── offline ─────────
 export async function offline() {
   const pk = api.packages(), ob = api.outbox(), cat = S.catalog || (await api.call('GET', '/api/courses')).body; S.catalog = cat;
-  const all = [...cat.starter, ...cat.library];
+  const all = [...cat.starter, ...(cat.tracks || []), ...cat.library];
   return html`<h1>${t('nav.offline')}</h1><p class="muted">${t('offline.intro')}</p>
   <div class="card"><h3>${t('offline.sync_status')}</h3><p>${api.offline ? '📴 ' + t('offline.state_off') : '🟢 ' + t('offline.state_on')} · ${t('offline.pending', { n: ob.length })}</p><button class="btn" data-act="sync" ${api.offline || !ob.length ? 'disabled' : ''}>🔄 ${t('offline.sync_now')}</button></div>
-  <div class="card" style="margin-top:14px"><h3>${t('offline.download')}</h3><form data-form="offline-dl"><div class="grid g3">${all.map((c) => html`<label class="row" style="font-weight:600;margin:4px 0"><input type="checkbox" name="c" value="${c.id}" style="width:20px;height:20px" ${pk[c.id] ? 'checked' : ''}> ${c.n ? c.n + '. ' : ''}${L(c.title)} ${pk[c.id] ? html`<span class="chip green">✓</span>` : ''}</label>`)}</div><div class="row" style="margin-top:10px"><button class="btn" ${api.offline ? 'disabled' : ''}>⬇ ${t('offline.download_btn')}</button><button class="btn ghost" type="button" data-act="offline-clear">${t('offline.clear')}</button></div></form><p class="hint">${t('offline.note')}</p></div>`;
+  <div class="card" style="margin-top:14px"><h3>${t('offline.download')}</h3><form data-form="offline-dl"><div class="grid g3">${all.map((c) => html`<label class="row" style="font-weight:600;margin:4px 0"><input type="checkbox" name="c" value="${c.id}" style="width:20px;height:20px" ${pk[c.id] ? 'checked' : ''}> ${c.track ? c.id.toUpperCase() + ' · ' : c.n ? c.n + '. ' : ''}${L(c.title)} ${pk[c.id] ? html`<span class="chip green">✓</span>` : ''}</label>`)}</div><div class="row" style="margin-top:10px"><button class="btn" ${api.offline ? 'disabled' : ''}>⬇ ${t('offline.download_btn')}</button><button class="btn ghost" type="button" data-act="offline-clear">${t('offline.clear')}</button></div></form><p class="hint">${t('offline.note')}</p></div>`;
 }
 FORM['offline-dl'] = async (f, d) => { const ids = d.getAll('c'); if (!ids.length) return toast(t('offline.pick'), 'bad'); const r = await api.downloadPackages(ids); if (r.status !== 200) return toast(errText(r.body.error), 'bad'); toast(t('offline.downloaded', { n: ids.length })); hooks.render(); };
 ACT['offline-clear'] = () => { Object.keys(api.packages()).forEach((id) => api.removePackage(id)); toast(t('offline.cleared')); hooks.render(); };
@@ -214,3 +227,76 @@ export async function verify(code) {
   <p class="hint">${t('verify.privacy')}</p><p><a href="#/">← ${t('nav.home')}</a></p></div></div>`;
 }
 FORM.verify = (f, d) => go('/verify/' + encodeURIComponent(String(d.get('code') || '').trim()));
+
+// ───────── training tracks ─────────
+function trackNav(c) {
+  const tr = c.track && trackOf(c.track); if (!tr) return html`<a class="btn" href="#/learn">${t('nav.learn')}</a>`;
+  const nx = tr.modules[tr.modules.indexOf(c.id) + 1];
+  return html`${nx ? html`<a class="btn" href="#/course/${nx}">${t('track.next')}: ${nx.toUpperCase()} →</a>` : ''}<a class="btn ${nx ? 'ghost' : ''}" href="#/track/${tr.id}">${tr.icon} ${t('track.back')}</a>`;
+}
+const TIERS = ['basic', 'intermediate', 'advanced'];
+const RES_ICON = { academy: '🎓', docs: '📘', sandbox: '🧪', guidance: '🧭', code: '💾' };
+export async function track(id) {
+  const tr = trackOf(id); if (!tr) return html`<div class="card"><h2>${t('err.not_found')}</h2><a class="btn" href="#/learn">${t('nav.learn')}</a></div>`;
+  const r = await api.call('GET', '/api/courses'); S.catalog = r.body;
+  const ms = tr.modules.map((mid) => (r.body.tracks || []).find((m) => m.id === mid)).filter(Boolean);
+  const done = ms.filter((m) => m.status === 'completed').length, cert = ((S.summary && S.summary.certs) || []).find((c) => c.scope === 'track-' + id && !c.revoked);
+  const paths = (S.cur.paths || []).filter((p) => p.modules.some((x) => tr.modules.includes(x)));
+  const card = (m) => html`<div class="card mod ${m.status === 'completed' ? 'done' : ''}"><div class="row" style="flex-wrap:nowrap"><div class="num" style="font-size:.85rem">${modCode(m)}</div><div><b>${L(m.title)}</b><div class="small muted">${m.minutes} min · ${m.ceu} CEU${m.lab ? html` · 🧪 ${t('lab.badge')}` : ''}</div></div></div><p class="small">${L(m.summary)}</p><div class="row between">${statusChip(m.status)}<a class="btn sm" href="#/course/${m.id}">${m.status === 'completed' ? t('learn.review') : m.status === 'in_progress' ? t('home.continue') : t('home.start')}</a></div></div>`;
+  return html`<p class="small"><a href="#/learn">← ${t('nav.learn')}</a></p>
+  <div class="card dark"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="ticon big" aria-hidden="true">${tr.icon}</div><div><h1 style="color:#fff;margin:0 0 6px">${L(tr.title)}</h1><p>${L(tr.blurb)}</p><p class="small">${t('track.audience')}: ${L(tr.audience)}</p></div></div>
+    <div class="row" style="gap:6px"><span class="chip gold">${t('track.modules', { n: tr.modules.length })}</span><span class="chip">${t('track.hours', { h: Math.round(tr.minutes / 60) })}</span><span class="chip">${tr.ceu} CEU</span></div>
+    <div class="bar gold" style="margin-top:12px" role="img" aria-label="${t('track.progress', { d: done, n: ms.length })}"><i style="width:${ms.length ? (done / ms.length) * 100 : 0}%"></i></div><p class="small">${t('track.progress', { d: done, n: ms.length })}</p>
+    ${cert ? html`<a class="btn gold" href="#/cert/${cert.id}">🎓 ${t('track.cert_earned')}</a>` : html`<p class="small">🎓 ${t('track.cert_hint', { n: ms.length, ceu: tr.ceu })}</p>`}</div>
+  ${TIERS.map((tier) => { const list = ms.filter((m) => m.tier === tier); return list.length ? html`<h2 style="margin-top:20px">${t('tier.' + tier)}</h2><div class="grid g3">${list.map(card)}</div>` : ''; })}
+  <div class="grid g2" style="margin-top:20px"><div class="card"><h3>${t('track.resources')}</h3><p class="small muted">${t('track.res_note')}</p><ul class="reslist">${tr.resources.map((x) => html`<li><span aria-hidden="true">${RES_ICON[x.kind] || '🔗'}</span> <a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.title} ↗</a><br><span class="small muted">${L(x.note)}</span></li>`)}</ul></div>
+  <div class="card"><h3>🗓 ${t('track.agenda')}</h3><ol class="small">${tr.agenda.map((d) => html`<li>${L(d)}</li>`)}</ol><p class="small muted">${t('track.agenda_note')}</p></div></div>
+  ${paths.length ? html`<div class="card" style="margin-top:16px"><h3>${t('track.paths')}</h3><div class="row" style="gap:6px">${paths.map((p) => html`<a class="chip" href="#/programme">${p.icon} ${L(p.title)}</a>`)}</div></div>` : ''}`;
+}
+
+export async function programme() {
+  const cur = S.cur, P0 = cur.programme; if (!P0) return html`<div class="card"><h2>${t('err.not_found')}</h2></div>`;
+  const byId = Object.fromEntries(allMods().map((m) => [m.id, m])), prog = (S.summary && S.summary.tracks) || [];
+  return html`<h1>🌍 ${t('prog.title')}</h1>
+  <div class="card dark"><h2 style="color:var(--gold);margin-top:0">${L(P0.title)}</h2><p>${L(P0.intro)}</p></div>
+  <h2 style="margin-top:22px">${t('learn.tracks')}</h2><div class="grid g3">${(cur.tracks || []).map((tr) => trackCard(tr, prog.find((x) => x.id === tr.id)))}</div>
+  <h2 style="margin-top:22px">${t('prog.phases')}</h2><div class="grid g3">${P0.phases.map((p) => html`<div class="card"><h3>${L(p.title)}</h3><p class="small">${L(p.text)}</p></div>`)}</div>
+  <h2 style="margin-top:22px">${t('prog.countries')}</h2><div class="grid g3">${P0.countries.map((c) => html`<div class="card"><h3>${c.flag} ${L(c.name)}</h3><p class="small"><b>${t('prog.languages')}:</b> ${L(c.languages)}</p><p class="small">${L(c.context)}</p><p class="small"><b>${t('prog.focus')}:</b></p><div class="row" style="gap:6px">${c.focus.map((f) => { const tr = trackOf(f); return tr ? html`<a class="chip" href="#/track/${f}">${tr.icon} ${L(tr.title)}</a>` : ''; })}</div></div>`)}</div>
+  <p class="small muted">${L(P0.note)}</p>
+  <h2 style="margin-top:22px">${t('prog.paths')}</h2><div class="grid g2">${(cur.paths || []).map((p) => html`<div class="card"><h3>${p.icon} ${L(p.title)}</h3><ol class="small">${p.modules.map((id) => byId[id] ? html`<li><a href="#/course/${id}">${L(byId[id].title)}</a> <span class="muted">(${modCode(byId[id])})</span></li>` : '')}</ol></div>`)}</div>
+  <h2 style="margin-top:22px">${t('prog.benchmark')}</h2><p class="small muted">${t('prog.benchmark_note')}</p><div class="card tw"><table><thead><tr><th>${t('prog.gap')}</th><th>${t('prog.answer')}</th></tr></thead><tbody>${P0.benchmark.map((b) => html`<tr><td>${L(b.gap)}</td><td>${L(b.answer)}</td></tr>`)}</tbody></table></div>`;
+}
+
+// ───────── practice labs (offline simulators) ─────────
+const num = (v) => (v === undefined || v === null || String(v).trim() === '' ? NaN : Number(String(v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')));
+const OPS = { '<=': (a, b) => a <= b, '>=': (a, b) => a >= b, '<': (a, b) => a < b, '>': (a, b) => a > b, '==': (a, b) => a === b, '!=': (a, b) => a !== b };
+const labCell = (x) => (x && typeof x === 'object' ? L(x) : String(x));
+function labView(lb) {
+  const B = P.lab || (P.lab = { vals: {}, msgs: null, checked: false, ok: null, res: {} });
+  const field = (f) => { const v = B.vals[f.id], st = B.checked ? (B.res[f.id] ? 'ok' : 'bad') : '';
+    return html`<div class="labf ${st}"><label for="lab-${f.id}">${L(f.label)}${f.unit ? ` (${f.unit})` : ''}</label>${f.type === 'select'
+      ? html`<select class="f" id="lab-${f.id}" data-chg="lab-val" data-id="${f.id}"><option value="">— ${t('act.choose')} —</option>${f.options.map((o, k) => html`<option value="${k}" ${v === String(k) ? 'selected' : ''}>${L(o)}</option>`)}</select>`
+      : html`<input class="f" id="lab-${f.id}" type="text" inputmode="decimal" autocomplete="off" data-in="lab-val" data-id="${f.id}" value="${v === undefined ? '' : v}">`}${st ? html`<span class="small ${st === 'ok' ? '' : 'err'}">${st === 'ok' ? '✔' : '✘'}</span>` : ''}</div>`; };
+  return html`<p class="row" style="gap:6px"><span class="chip green">🧪 ${t('lab.badge')}</span><span class="small muted">${t('lab.offline')}</span></p><h2>${L(lb.title)}</h2><div class="lessonbody">${md(L(lb.scenario))}</div>
+  <div class="labgrid"><div class="card soft"><h3>📄 ${t('lab.source')}</h3><p class="small">${L(lb.source)}</p>${lb.table ? html`<div class="tw"><table class="labtable"><thead><tr>${lb.table.head.map((h) => html`<th>${labCell(h)}</th>`)}</tr></thead><tbody>${lb.table.rows.map((row) => html`<tr>${row.map((c) => html`<td>${labCell(c)}</td>`)}</tr>`)}</tbody></table></div>` : ''}</div>
+  <div class="card soft"><h3>📝 ${t('lab.form')}</h3>${lb.fields.map(field)}</div></div>
+  ${B.msgs ? (B.msgs.length ? html`<div class="fb bad"><b>${t('lab.valid_bad', { n: B.msgs.length })}</b><ul>${B.msgs.map((m) => html`<li>${m}</li>`)}</ul></div>` : html`<div class="fb ok">✅ ${t('lab.valid_ok')}</div>`) : ''}
+  ${B.checked ? (B.ok ? html`<div class="fb ok"><b>✅ ${t('lab.right')}</b><div class="small">${md(L(lb.debrief))}</div></div>` : html`<div class="fb bad">🔁 ${t('lab.retry', { n: lb.fields.filter((f) => !B.res[f.id]).length })}</div>`) : ''}
+  <div class="row between" style="margin-top:14px"><button class="btn ghost" data-act="prev">← ${t('common.back')}</button><div class="row">${(lb.rules || []).length ? html`<button class="btn ghost" data-act="lab-validate">${t('lab.validate')}</button>` : ''}<button class="btn gold" data-act="lab-check">${t('lab.check')}</button><button class="btn" data-act="next" ${B.checked ? '' : 'disabled'}>${t('common.next')} →</button></div></div>`;
+}
+INPUT['lab-val'] = (el) => { if (!P.lab) return; P.lab.vals[el.dataset.id] = el.value; P.lab.checked = false; };
+CHG['lab-val'] = (el) => { if (!P.lab) return; P.lab.vals[el.dataset.id] = el.value; P.lab.checked = false; };
+ACT['lab-validate'] = () => {
+  const lb = P.course.lab, B = P.lab, fl = Object.fromEntries(lb.fields.map((f) => [f.id, f])), val = (k) => (typeof k === 'number' ? k : num(B.vals[k]));
+  const name = (k) => (typeof k === 'number' ? String(k) : `${L(fl[k].label)} (${B.vals[k]})`);
+  B.msgs = (lb.rules || []).filter((r) => !Number.isNaN(val(r.a)) && !Number.isNaN(val(r.b)) && !OPS[r.op](val(r.a), val(r.b))).map((r) => `${L(r.msg)} — ${name(r.a)} ${r.op} ${name(r.b)}`);
+  if ((lb.rules || []).some((r) => Number.isNaN(val(r.a)) || Number.isNaN(val(r.b)))) B.msgs.push(t('lab.fill'));
+  hooks.render();
+};
+ACT['lab-check'] = async () => {
+  const lb = P.course.lab, B = P.lab; B.res = {};
+  for (const f of lb.fields) { const v = B.vals[f.id]; B.res[f.id] = f.type === 'select' ? v !== undefined && v !== '' && Number(v) === f.answer : Math.abs(num(v) - f.answer) <= (f.tol || 1e-9); }
+  B.ok = lb.fields.every((f) => B.res[f.id]); B.checked = true;
+  if (B.ok && !P.preview) api.call('POST', '/api/progress', { course: P.id, activity: true });
+  hooks.render();
+};

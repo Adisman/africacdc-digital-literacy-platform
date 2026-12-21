@@ -5,17 +5,19 @@ export const raw = (s) => ({ __raw: String(s) });
 const val = (v) => (Array.isArray(v) ? v.map(val).join('') : v && v.__raw !== undefined ? v.__raw : v == null || v === false ? '' : esc(v));
 export const html = (strs, ...vals) => raw(strs.reduce((a, s, i) => a + s + (i < vals.length ? val(vals[i]) : ''), ''));
 export const str = (h) => (h && h.__raw !== undefined ? h.__raw : String(h));
-// Markdown subset for lesson bodies: paragraphs, - bullets, 1. lists, **bold**, `code`. Input is escaped first.
-export function md(src) {
+// Markdown subset for lesson bodies: paragraphs, - bullets, 1. numbered steps (lists may follow a heading line
+// inside the same block), ### headings, **bold**, `code`. Input is escaped first.
+export const mdHtml = (src) => {
   const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
-  return raw(String(src || '').split(/\n\n+/).map((blk) => {
-    const lines = blk.split('\n');
-    if (lines.every((l) => /^- /.test(l))) return '<ul>' + lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('') + '</ul>';
-    if (lines.every((l) => /^\d+\. /.test(l))) return '<ol>' + lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>';
-    if (lines.length > 1 && /^- /.test(lines[1])) { const head = lines[0]; const rest = lines.slice(1); return `<p>${inline(head)}</p><ul>` + rest.map((l) => `<li>${inline(l.replace(/^- /, ''))}</li>`).join('') + '</ul>'; }
-    return `<p>${lines.map(inline).join('<br>')}</p>`;
-  }).join(''));
-}
+  const kind = (l) => (/^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : /^### /.test(l) ? 'h' : 'p');
+  return String(src || '').split(/\n\n+/).map((blk) => {
+    const runs = []; for (const l of blk.split('\n')) { const k = kind(l), last = runs[runs.length - 1]; if (last && last.k === k && k !== 'h') last.lines.push(l); else runs.push({ k, lines: [l] }); }
+    return runs.map(({ k, lines }) => k === 'ul' ? '<ul>' + lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('') + '</ul>'
+      : k === 'ol' ? `<ol start="${parseInt(lines[0], 10) || 1}">` + lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>'
+      : k === 'h' ? `<h3>${inline(lines[0].slice(4))}</h3>` : `<p>${lines.map(inline).join('<br>')}</p>`).join('');
+  }).join('');
+};
+export const md = (src) => raw(mdHtml(src));
 export const fmtDate = (ms, lang = 'en') => (ms ? new Date(ms).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : '—');
 export const pct = (x) => Math.round((x || 0) * 100) + '%';
 export const num = (x) => (typeof x === 'number' ? x.toLocaleString('en-US') : x);

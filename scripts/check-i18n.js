@@ -9,7 +9,8 @@ const dyn = { 'ceu.kind_': ['module', 'course', 'exam', 'external'], 'ceu.st_': 
   'exp.c_': ['users', 'ceu', 'enrolments', 'certificates'], 'verify.': ['valid', 'revoked', 'expired', 'tampered', 'unknown'], 'wf.': ['draft', 'in_review', 'approved', 'published'], 'vis.': ['private', 'shared', 'continental'],
   'check.': ['competency', 'accuracy', 'accessibility', 'branding'], 'ft.': ['health_post', 'health_centre', 'district_hospital', 'referral_hospital', 'community', 'admin_office', 'laboratory'],
   'prof.': ['nurse', 'midwife', 'clinical_officer', 'physician', 'chw', 'pharmacist', 'lab_tech', 'data_officer', 'public_health', 'other'], 'sex.': ['F', 'M', 'X'],
-  'role.': ['super_admin', 'ms_admin', 'facility_admin', 'trainer', 'learner'], 'nav.': ['home', 'learn', 'exam', 'ceu', 'certs', 'offline', 'dash', 'users', 'facilities', 'cohorts', 'tenants', 'author', 'audit', 'exports', 'verify', 'account'] };
+  'role.': ['super_admin', 'ms_admin', 'facility_admin', 'trainer', 'learner'], 'nav.': ['home', 'learn', 'programme', 'exam', 'ceu', 'certs', 'offline', 'dash', 'users', 'facilities', 'cohorts', 'tenants', 'author', 'audit', 'exports', 'verify', 'account'],
+  'tier.': ['basic', 'intermediate', 'advanced'] };
 for (const [p, vs] of Object.entries(dyn)) vs.forEach((v) => used.add(p + v));
 const locales = JSON.parse(read('locales/index.json')); const dicts = Object.fromEntries(Object.keys(locales).map((c) => [c, JSON.parse(read(`locales/${c}.json`))]));
 let bad = 0; const en = dicts.en;

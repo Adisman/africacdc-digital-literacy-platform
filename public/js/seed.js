@@ -54,6 +54,23 @@ export function seedDemo(db, env, starter, { scale = 1 } = {}) {
     }
     db.put('cohorts', cohort); out.tenants[code] = { learners: n, facilities: nf };
   }
+  // training-track activity for the three pilot cohorts (separate RNG so the core-curriculum numbers above stay stable)
+  const rt = mulberry32(20261221), tracks = cur.tracks || [], share = { literacy: 0.7, dhis2: 0.6, echis: 0.4, emr: 0.3, opensrp: 0.2 };
+  for (const code of tracks.length ? ['MR', 'CF', 'BI'] : []) {
+    for (const u of db.all('users').filter((x) => x.tenant === code && x.role === 'learner' && x.demo)) {
+      if (rt() > 0.55) continue;
+      let t0 = now - Math.floor((15 + rt() * 90) * DAY);
+      for (const tr of tracks.filter((x) => rt() < (share[x.id] || 0.3))) {
+        const k = Math.floor(rt() * (tr.modules.length + 1));
+        tr.modules.slice(0, Math.min(tr.modules.length, k + 1)).forEach((id, j) => {
+          const m = starter.modules[id], done = j < k; if (!m) return; t0 = Math.min(now, t0 + Math.floor((1 + rt() * 4) * DAY));
+          db.put('enrol', { id: `${u.id}:${id}`, user: u.id, tenant: code, facility: u.facility, course: id, lessons: done ? m.lessons.map((_, x) => x) : [0], activity: done, status: done ? 'completed' : 'in_progress', best: done ? Math.round(70 + rt() * 30) : null, fails: 0, startedAt: t0 - DAY, lastAt: t0, completedAt: done ? t0 : null });
+          if (done) db.put('ceu', { id: `${u.id}:${id}`, user: u.id, tenant: code, ref: id, kind: 'module', title: m.title, ceu: m.ceu, at: t0, status: 'approved' });
+        });
+        if (k === tr.modules.length) issueCert({ db, env: { ...env, now: () => t0 }, user: u }, u, { scope: `track-${tr.id}`, type: 'member_state', title: tr.cert, ceu: tr.ceu });
+      }
+    }
+  }
   // two hand-held demo learners
   const mr = db.all('facilities').filter(f => f.tenant === 'MR'); const fresh = mk({ tenant: 'MR', role: 'learner', facility: mr[0].id, name: 'Aminetou Demo (new learner)', email: 'learner@demo.africacdc.example', sex: 'F', ageBand: '25-34', profession: 'nurse', lang: 'fr' });
   const near = mk({ tenant: 'MR', role: 'learner', facility: mr[1].id, name: 'Seydou Demo (ready for exam)', email: 'exam@demo.africacdc.example', sex: 'M', ageBand: '35-44', profession: 'clinical_officer', lang: 'en' });
