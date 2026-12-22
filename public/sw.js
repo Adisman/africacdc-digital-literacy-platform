@@ -1,8 +1,9 @@
-// Service worker: caches the app shell, curriculum and locales so the platform opens and course content works offline.
+// Service worker: caches the app shell, curriculum, locales, simulators and the animated video player so the platform
+// opens, course content, practice and videos work offline (MP4 downloads are not pre-cached: they are large).
 // API calls are never cached here (the app keeps its own offline outbox and downloaded course packages).
-const V = 'dlp-v2';
+const V = 'dlp-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'locales/index.json', 'locales/en.json', 'locales/fr.json', 'icons/logo.png', 'icons/logo-sm.png', 'icons/icon-192.png', 'data/curriculum.json',
-  ...['app', 'admin', 'author', 'learner', 'api', 'charts', 'core', 'countries', 'env', 'i18n', 'qr', 'seed', 'sha256', 'state', 'store', 'ui', 'zip'].map((n) => `js/${n}.js`)];
+  ...['app', 'admin', 'author', 'learner', 'api', 'charts', 'core', 'countries', 'env', 'i18n', 'qr', 'seed', 'sha256', 'state', 'store', 'ui', 'zip', 'tools', 'sim', 'sim-kit', 'sims', 'sims-lit', 'sims-dhis2', 'sims-emr', 'sims-echis', 'sims-opensrp', 'player', 'explainers'].map((n) => `js/${n}.js`)];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

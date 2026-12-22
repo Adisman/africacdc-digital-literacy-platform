@@ -7,14 +7,17 @@ import { toSvg } from './qr.js';
 import * as learner from './learner.js';
 import * as admin from './admin.js';
 import * as author from './author.js';
+import * as tools from './tools.js';
+import { bindSim } from './sim.js';
+import { bindPlayer } from './player.js';
 
 const errText = (c) => (t('err.' + c) !== 'err.' + c ? t('err.' + c) : t('err.generic'));
 const NAV = {
-  learner: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['exam', '/exam', '🎓'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
-  trainer: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['author', '/author', '✍️'], ['cohorts', '/cohorts', '👥'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
-  facility_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['cohorts', '/cohorts', '👥'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['ceu', '/ceu', '⭐']],
-  ms_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['cohorts', '/cohorts', '👥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['ceu', '/ceu', '⭐']],
-  super_admin: [['dash', '/dash', '📊'], ['tenants', '/tenants', '🌍'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍']],
+  learner: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['exam', '/exam', '🎓'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
+  trainer: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['author', '/author', '✍️'], ['cohorts', '/cohorts', '👥'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
+  facility_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['cohorts', '/cohorts', '👥'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['ceu', '/ceu', '⭐']],
+  ms_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['cohorts', '/cohorts', '👥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['ceu', '/ceu', '⭐']],
+  super_admin: [['dash', '/dash', '📊'], ['tenants', '/tenants', '🌍'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰']],
 };
 const homeFor = (r) => (['learner', 'trainer'].includes(r) ? '/home' : '/dash');
 const L0 = { phase: 'boot', login: { step: 'creds' } };
@@ -22,7 +25,7 @@ const $app = () => $('#app');
 
 // ───────── routing ─────────
 const ROUTES = [
-  [/^\/home$/, () => learner.home(), 'learner'], [/^\/learn$/, () => learner.learn(S.tab || 'tracks')], [/^\/course\/([^/]+)$/, (m) => learner.course(m[1])], [/^\/track\/([^/]+)$/, (m) => learner.track(m[1])], [/^\/programme$/, () => learner.programme()],
+  [/^\/home$/, () => learner.home(), 'learner'], [/^\/learn$/, () => learner.learn(S.tab || 'tracks')], [/^\/course\/([^/]+)$/, (m) => learner.course(m[1])], [/^\/track\/([^/]+)$/, (m) => learner.track(m[1])], [/^\/programme$/, () => learner.programme()], [/^\/tools$/, () => tools.toolsIndex()], [/^\/tools\/([^/]+)$/, (m) => tools.tool(m[1])], [/^\/practice\/([^/]+)$/, (m) => tools.practice(m[1], /[?&]check\b/.test(location.hash))], [/^\/watch\/([^/]+)$/, (m) => tools.watch(m[1])],
   [/^\/exam$/, () => learner.exam()], [/^\/ceu$/, () => learner.ceu()], [/^\/certs$/, () => learner.certs()], [/^\/cert\/([^/]+)$/, (m) => learner.cert(m[1])], [/^\/offline$/, () => learner.offline()],
   [/^\/dash$/, () => admin.dash()], [/^\/users$/, () => admin.users()], [/^\/facilities$/, () => admin.facilities()], [/^\/cohorts$/, () => admin.cohorts()], [/^\/tenants$/, () => admin.tenants()],
   [/^\/audit$/, () => admin.audit()], [/^\/exports$/, () => admin.exports()], [/^\/author$/, () => author.list()], [/^\/author\/([^/]+)$/, (m) => author.detail(m[1])],
@@ -45,7 +48,7 @@ async function render() {
   const main = $('#main'); if (main) { main.innerHTML = str(view); } else app.innerHTML = shell(S.user, view).__raw;
   after();
 }
-const after = () => { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); if (!S.keep) h.focus({ preventScroll: true }); } S.keep = false; };
+const after = () => { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); if (!S.keep) h.focus({ preventScroll: true }); } S.keep = false; document.dispatchEvent(new CustomEvent('dlp:rendered')); };
 hooks.render = () => { S.keep = true; return render(); };
 hooks.refreshMe = async () => { const r = await api.call('GET', '/api/me'); if (r.status === 200) { Object.assign(S, { user: r.body.user, tenant: r.body.tenant, facility: r.body.facility, summary: r.body.summary }); } return r; };
 window.addEventListener('hashchange', () => { S.keep = false; window.scrollTo(0, 0); render(); });
@@ -66,7 +69,7 @@ function shell(user, body, bare) {
   ${nav ? html`<nav class="mob" aria-label="${t('nav.main')}">${nav.map(([k, p, i]) => html`<button data-act="nav" data-to="${p}" ${S.route.startsWith(p) ? 'aria-current="page"' : ''}>${i} ${t('nav.' + k)}</button>`)}</nav>` : ''}
   <div class="layout">${nav ? html`<nav class="side" aria-label="${t('nav.main')}"><div class="sep">${t('role.' + user.role)}</div>${nav.map(([k, p, i]) => html`<button data-act="nav" data-to="${p}" ${S.route.startsWith(p) ? 'aria-current="page"' : ''}>${i} ${t('nav.' + k)}</button>`)}<div class="sep">${t('nav.verify')}</div><button data-act="nav" data-to="/verify/">🔎 ${t('nav.verify')}</button></nav>` : ''}
   <main id="main" tabindex="-1">${body}</main></div>
-  <footer>${t('app.footer')} · v${'1.0.0'} · ${api.mode === 'server' ? t('app.mode_server') : t('app.mode_demo')} · <a href="https://github.com/" id="gh" rel="noopener" hidden></a></footer>`;
+  <footer>${t('app.footer')} · v${'1.1.0'} · ${api.mode === 'server' ? t('app.mode_server') : t('app.mode_demo')} · <a href="https://github.com/" id="gh" rel="noopener" hidden></a></footer>`;
 }
 ACT.nav = (el) => go(el.dataset.to);
 ACT['toggle-offline'] = async () => { api.forcedOffline = !api.forcedOffline; if (!api.forcedOffline) { const r = await api.flush(); if (r && r.length) { toast(t('sync.synced', { n: r.length })); await hooks.refreshMe(); } } api.emit(); render(); };
@@ -80,7 +83,11 @@ const qrBox = (text) => raw(`<div class="qrbox" style="width:200px;max-width:100
 function loginView() {
   const st = L0.login, demo = api.mode === 'demo';
   let inner;
-  if (demo && st.step === 'creds') inner = html`<h2>${t('auth.demo_title')}</h2><p class="small muted">${t('auth.demo_help')}</p>${api.demoPersonas().map((u) => html`<button class="persona" data-act="persona" data-id="${u.id}"><span class="avatar">${u.name[0]}</span><span><b>${u.name}</b><br><span class="small muted">${t('role.' + u.role)} · ${u.tenant}</span></span></button>`)}`;
+  if (demo && st.step === 'creds') {
+    // Demo sign-in: pick a role from a dropdown. The login screen names roles only, never a country or tenant.
+    const opts = demoRoles(), sel = opts.some(([k]) => k === st.role) ? st.role : (opts[0] || [])[0];
+    inner = html`<h2>${t('auth.demo_title')}</h2><p class="small muted">${t('auth.demo_help')}</p><form data-form="demo-enter"><label for="drole">${t('auth.role_pick')}</label><select id="drole" class="f" name="role" data-chg="demo-role">${opts.map(([k]) => html`<option value="${k}" ${k === sel ? 'selected' : ''}>${t('auth.as_' + k)}</option>`)}</select><p class="small muted" id="drole-desc" aria-live="polite">${sel ? t('auth.desc_' + sel) : ''}</p><button class="btn" type="submit" style="width:100%">${t('auth.enter')}</button></form>`;
+  }
   else if (st.step === 'creds') inner = html`<h2>${t('auth.login')}</h2><form data-form="login"><label for="le">Email</label><input id="le" name="email" type="email" autocomplete="username" value="${st.email || ''}" required><label for="lp">${t('auth.password')}</label><input id="lp" name="password" type="password" autocomplete="current-password" required>${st.err ? html`<p class="err" role="alert">${st.err}</p>` : ''}<button class="btn" style="margin-top:14px;width:100%">${t('auth.login')}</button></form>`;
   else if (st.step === 'mfa') inner = html`<h2>🔐 ${t('auth.mfa_title')}</h2><p class="small">${t('auth.mfa_help')}</p><form data-form="mfa"><label for="mc">${st.recovery ? t('auth.recovery_code') : t('auth.code')}</label><input id="mc" name="code" inputmode="${st.recovery ? 'text' : 'numeric'}" autocomplete="one-time-code" required ${st.recovery ? '' : 'pattern="[0-9]{6}" maxlength="6"'}>${st.err ? html`<p class="err" role="alert">${st.err}</p>` : ''}<button class="btn" style="margin-top:14px;width:100%">${t('auth.verify')}</button></form><button class="btn ghost sm" style="margin-top:8px" data-act="mfa-recovery">${st.recovery ? t('auth.use_code') : t('auth.use_recovery')}</button>`;
   else if (st.step === 'setup') inner = html`<h2>🔐 ${t('auth.mfa_setup')}</h2><p class="small">${t('auth.mfa_setup_help')}</p>${qrBox(st.otpauth)}<p class="small">${t('auth.mfa_manual')}: <span class="mono">${st.secret}</span></p><form data-form="mfa-confirm"><label for="mc">${t('auth.code')}</label><input id="mc" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>${st.err ? html`<p class="err" role="alert">${st.err}</p>` : ''}<button class="btn" style="margin-top:14px;width:100%">${t('auth.enable')}</button></form>`;
@@ -88,7 +95,12 @@ function loginView() {
   return shell(null, html`<div class="login"><div class="card"><div style="text-align:center"><img src="icons/logo.png" alt="Africa CDC" width="165" height="76" style="max-width:60%;height:auto"></div><h1 style="text-align:center;font-size:1.3rem">${t('app.name')}</h1>${inner}</div>
   <p style="text-align:center"><a href="#/verify/">🔎 ${t('nav.verify')}</a></p></div>`);
 }
-ACT.persona = async (el) => { api.demoLogin(el.dataset.id); await enter(); };
+// Role choices shown on the demo login (role key -> demo account email prefix). Kept to one account per role.
+const DEMO_ROLES = [['learner', 'learner'], ['exam', 'exam'], ['trainer', 'trainer.mr'], ['facility', 'facility.mr'], ['ms', 'admin.mr'], ['super', 'super']];
+const demoUser = (k) => { const e = (DEMO_ROLES.find((r) => r[0] === k) || [])[1]; return e && api.demoPersonas().find((u) => u.email.split('@')[0] === e); };
+const demoRoles = () => DEMO_ROLES.filter(([k]) => demoUser(k));
+CHG['demo-role'] = (el) => { L0.login.role = el.value; const p = $('#drole-desc'); if (p) p.textContent = t('auth.desc_' + el.value); };
+FORM['demo-enter'] = async (f, d) => { const u = demoUser(d.get('role')); if (!u) return; api.demoLogin(u.id); await enter(); };
 const enter = async () => { const r = await hooks.refreshMe(); if (r.status !== 200) { L0.phase = 'login'; return render(); } L0.phase = 'app'; if (S.user.lang && languages()[S.user.lang] && S.user.lang !== lang()) await setLang(S.user.lang); location.hash = '#' + homeFor(S.user.role); render(); };
 FORM.login = async (f, d) => {
   const r = await api.call('POST', '/api/login', { email: d.get('email'), password: d.get('password') }); const b = r.body;
@@ -116,10 +128,13 @@ ACT['my-export'] = async () => { const [a, b, c] = await Promise.all([api.call('
 
 // ───────── event delegation (CSP-safe: no inline handlers) ─────────
 const inDlg = (e) => e.target.closest && e.target.closest('dialog#dlg');
-document.addEventListener('click', (e) => { if (inDlg(e)) return; const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) { if (el.tagName === 'A' && !el.getAttribute('href')) e.preventDefault(); const r = ACT[el.dataset.act](el, e); if (r && r.catch) r.catch((x) => { console.error(x); toast(errText('generic'), 'bad'); }); } });
-document.addEventListener('submit', (e) => { if (inDlg(e)) return; const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault(); const h = FORM[f.dataset.form]; if (h) Promise.resolve(h(f, new FormData(f))).catch((x) => { console.error(x); toast(errText('generic'), 'bad'); }); });
+// a dialog's own listeners handle (and preventDefault) its events; its re-render can detach e.target before the event reaches here
+document.addEventListener('click', (e) => { if (e.defaultPrevented || inDlg(e)) return; const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) { if (el.tagName === 'A' && !el.getAttribute('href')) e.preventDefault(); const r = ACT[el.dataset.act](el, e); if (r && r.catch) r.catch((x) => { console.error(x); toast(errText('generic'), 'bad'); }); } });
+document.addEventListener('submit', (e) => { if (e.defaultPrevented || inDlg(e)) return; const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault(); const h = FORM[f.dataset.form]; if (h) Promise.resolve(h(f, new FormData(f))).catch((x) => { console.error(x); toast(errText('generic'), 'bad'); }); });
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-in]'); if (el && INPUT[el.dataset.in]) INPUT[el.dataset.in](el, e); });
 document.addEventListener('change', (e) => { const el = e.target.closest('[data-chg]'); if (el && CHG[el.dataset.chg]) Promise.resolve(CHG[el.dataset.chg](el, e)).catch(console.error); });
+
+bindSim({ ACT, INPUT, CHG, hooks, api }); bindPlayer({ ACT, INPUT }); tools.bindTools({ ACT });
 
 // ───────── boot ─────────
 (async function boot() {

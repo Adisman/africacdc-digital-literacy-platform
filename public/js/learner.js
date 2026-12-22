@@ -5,6 +5,8 @@ import { api } from './api.js';
 import { S, ACT, FORM, INPUT, CHG, go, hooks } from './state.js';
 import { ring } from './charts.js';
 import { toSvg } from './qr.js';
+import { simHost, simById } from './sim.js';
+import { videoHost, videoById } from './player.js';
 
 const errText = (c) => t('err.' + c) !== 'err.' + c ? t('err.' + c) : t('err.generic');
 export const levelOf = (n) => S.cur.levels[n - 1];
@@ -62,7 +64,11 @@ ACT.tab = (el) => { S.tab = el.dataset.tab; hooks.render(); };
 
 // ───────── course player ─────────
 const P = { id: null, course: null, enrol: null, step: 0, quiz: null, result: null, act: null, preview: false };
-const stepsOf = (c) => ['intro', ...c.lessons.map((_, i) => 'l' + i), ...(c.activity ? ['activity'] : []), ...(c.lab ? ['lab'] : []), 'quiz', 'done'];
+// watch (videos) → practise (guided simulator) → activity → lab → skills check (scored simulator) → quiz → done
+const hasV = (c) => (c.videos || []).length > 0, hasS = (c) => (c.sims || []).length > 0;
+const stepsOf = (c) => ['intro', ...c.lessons.map((_, i) => 'l' + i), ...(hasV(c) ? ['watch'] : []), ...(hasS(c) ? ['practise'] : []), ...(c.activity ? ['activity'] : []), ...(c.lab ? ['lab'] : []), ...(hasS(c) ? ['skill'] : []), 'quiz', 'done'];
+const afterLessons = (st) => st.find((x) => ['watch', 'practise', 'activity', 'lab', 'skill', 'quiz'].includes(x));
+const skillChip = (sim) => { const r = ((S.summary && S.summary.skills) || {})[sim]; return r && r.passed ? html`<span class="chip green">🏅 ${t('sim.passed_chip')}</span>` : html`<span class="chip">${t('sim.not_yet')}</span>`; };
 export async function course(id, previewCourse) {
   if (P.id !== id || previewCourse) {
     let c, e = null;
@@ -73,15 +79,18 @@ export async function course(id, previewCourse) {
       else { const r = await api.call('GET', '/api/courses/' + id); if (r.status === 200) { c = r.body.course; e = r.body.enrol; } else if (pk) c = pk.course; else return html`<div class="card"><h2>${t('err.not_found')}</h2><a class="btn" href="#/learn">${t('nav.learn')}</a></div>`; }
     }
     Object.assign(P, { id, course: c, enrol: e, step: 0, quiz: null, result: null, act: null, lab: null, preview: !!previewCourse });
-    const st = stepsOf(c); if (e && e.lessons.length) P.step = Math.min(e.lessons.length, c.lessons.length) < c.lessons.length ? 1 + e.lessons.length : st.indexOf('quiz') >= 0 ? st.indexOf(e.status === 'completed' ? 'done' : 'quiz') : 0;
+    const st = stepsOf(c); if (e && e.lessons.length) P.step = Math.min(e.lessons.length, c.lessons.length) < c.lessons.length ? 1 + e.lessons.length : st.indexOf(e.status === 'completed' ? 'done' : afterLessons(st));
   }
   const c = P.course, steps = stepsOf(c), cur = steps[P.step] || 'intro', read = (i) => (P.enrol ? P.enrol.lessons : []).includes(i);
   const nav = html`<div class="stepper" role="list">${steps.map((s, i) => html`<button role="listitem" class="${i < P.step ? 'done' : i === P.step ? 'cur' : ''}" data-act="step" data-i="${i}" aria-label="${i + 1}/${steps.length}" ${i > P.step && !P.preview ? 'disabled' : ''}></button>`)}</div>`;
   let body;
   if (cur === 'intro') body = html`${c.track && trackOf(c.track) ? html`<p class="row" style="gap:6px"><a class="chip" href="#/track/${c.track}">${trackOf(c.track).icon} ${L(trackOf(c.track).title)}</a><span class="chip gold">${t('tier.' + c.tier)}</span>${c.lab ? html`<span class="chip green">🧪 ${t('lab.badge')}</span>` : ''}</p>` : ''}<h1>${L(c.title)}</h1><p class="muted">${c.minutes} min · ${c.ceu} CEU${c.level ? ' · ' + L(levelOf(c.level).title) : ''}</p><p>${L(c.summary)}</p>
     ${(c.outcomes || []).length ? html`<h3>${t('course.outcomes')}</h3><ul>${c.outcomes.map((o) => html`<li>${L(o)}</li>`)}</ul>` : ''}
-    <p class="small muted">${t('course.flow', { n: c.lessons.length })}</p><button class="btn" data-act="next">${t('home.start')} →</button>`;
+    <p class="small muted">${t('course.flow', { n: c.lessons.length })}${hasV(c) || hasS(c) ? html` · ${hasV(c) ? html`🎬 ${t('tools.n_videos', { n: c.videos.length })}` : ''} ${hasS(c) ? html`· 🕹 ${t('tools.n_sims', { n: c.sims.length })} · ✅ ${t('sim.check')}` : ''}` : ''}</p><button class="btn" data-act="next">${t('home.start')} →</button>`;
   else if (/^l\d+$/.test(cur)) { const i = +cur.slice(1), l = c.lessons[i]; body = html`<div class="small muted">${t('course.lesson', { i: i + 1, n: c.lessons.length })}</div><h2>${L(l.title)}</h2><div class="lesson lessonbody">${md(L(l.body))}</div>${(l.key || []).length ? html`<div class="key"><b>💡 ${t('course.key')}</b><ul>${l.key.map((k) => html`<li>${L(k)}</li>`)}</ul></div>` : ''}<div class="row between" style="margin-top:16px"><button class="btn ghost" data-act="prev">← ${t('common.back')}</button><button class="btn" data-act="lesson-next" data-i="${i}">${read(i) || P.preview ? t('common.next') : t('course.mark_read')} →</button></div>`; }
+  else if (cur === 'watch') body = html`<h2>🎬 ${t('course.watch')}</h2><p class="small muted">${t('course.watch_note')}</p>${c.videos.map((id) => { const v = videoById(id); return v ? html`<h3 style="margin-top:14px">${v.icon} ${L(v.title)}</h3>${videoHost(id)}` : ''; })}${stepNav()}`;
+  else if (cur === 'practise') body = html`<h2>🎯 ${t('course.practise')}</h2><p class="small muted">${t('course.practise_note')}</p>${c.sims.map((id) => simHost(id, 'guided'))}${stepNav()}`;
+  else if (cur === 'skill') body = html`<h2>✅ ${t('course.skill')}</h2><p class="small muted">${t('course.skill_note')}</p>${c.sims.map((id) => html`<div class="row between" style="margin-top:12px"><b>${(simById(id) || {}).icon} ${L((simById(id) || {}).title)}</b>${skillChip(id)}</div>${simHost(id, 'check')}`)}${stepNav(t('course.to_quiz'))}`;
   else if (cur === 'activity') body = activityView(c.activity);
   else if (cur === 'lab') body = labView(c.lab);
   else if (cur === 'quiz') body = quizView();
@@ -89,6 +98,7 @@ export async function course(id, previewCourse) {
   const off = api.offline ? html`<p class="banner">📴 ${t('offline.banner')}</p>` : '';
   return html`${P.preview ? html`<p class="banner">👁 ${t('author.preview_note')}</p>` : ''}${off}<div class="card">${nav}${body}</div>`;
 }
+const stepNav = (label) => html`<div class="row between" style="margin-top:16px"><button class="btn ghost" data-act="prev">← ${t('common.back')}</button><button class="btn" data-act="next">${label || t('common.next')} →</button></div>`;
 ACT.step = (el) => { P.step = +el.dataset.i; hooks.render(); };
 ACT.next = () => { P.step++; hooks.render(); };
 ACT.prev = () => { P.step = Math.max(0, P.step - 1); hooks.render(); };
@@ -162,6 +172,7 @@ function doneView() {
   const c = P.course, r = P.result;
   if (P.preview) return html`<h2>${t('course.jobaid')}</h2>${jobAid(c)}`;
   return html`${r ? resultView(r, P.quiz, { ns: 'quiz' }) : P.enrol && P.enrol.status === 'completed' ? html`<div class="fb ok">✅ ${t('status.completed')} · ${P.enrol.best}%</div>` : html`<p>${t('course.finish_first')}</p>`}
+  ${hasS(c) ? html`<div class="key" style="margin-top:14px"><b>✅ ${t('course.skill')}</b>${c.sims.map((id) => html`<div class="row between" style="margin-top:6px"><span>${(simById(id) || {}).icon} ${L((simById(id) || {}).title)}</span><span class="row" style="gap:6px">${skillChip(id)}<a class="btn sm" href="#/practice/${id}?check">${t('sim.check')}</a></span></div>`)}<p class="small muted" style="margin-top:6px">${t('course.skill_cert')}</p></div>` : ''}
   ${c.job ? html`<h3 style="margin-top:18px">${t('course.jobaid')}</h3>${jobAid(c)}` : ''}<div class="row" style="margin-top:14px">${trackNav(c)}<button class="btn ghost" data-act="scorm" data-id="${c.id}">⬇ SCORM 1.2</button></div>`;
 }
 const jobAid = (c) => c.job ? html`<div class="key"><b>${L(c.job.title)}</b><ol>${c.job.steps.map((s) => html`<li>${L(s)}</li>`)}</ol><button class="btn sm ghost noprint" data-act="print">🖨 ${t('common.print')}</button></div>` : '';
@@ -203,7 +214,7 @@ export const verifyUrl = (code) => `${location.origin}${location.pathname}#/veri
 export async function cert(code) {
   const r = await api.call('GET', '/api/certificates/' + code); if (r.status !== 200) return html`<div class="card"><h2>${t('err.not_found')}</h2></div>`; const c = r.body.certificate, v = r.body.verification, acc = c.type === 'accredited';
   return html`<div class="cert-wrap"><div class="row noprint" style="margin-bottom:10px"><button class="btn" data-act="print">🖨 ${t('common.print')}</button><a class="btn ghost" href="#/certs">← ${t('nav.certs')}</a><span class="sbadge ${v.status === 'valid' ? 'valid' : 'bad'}">${t('verify.' + v.status)}</span></div>
-  <div class="cert ${acc ? 'accredited' : 'ms'}"><img class="lg" src="icons/logo.png" alt="Africa CDC"><div class="tier">${acc ? t('cert.accredited') : t('cert.ms_by', { x: c.issuer })}</div><h2>${L(c.title)}</h2><p>${t('cert.awarded')}</p><div class="nm">${c.holder}</div><p>${t('cert.ceu_line', { n: c.ceu })}</p>
+  <div class="cert ${acc ? 'accredited' : 'ms'}"><img class="lg" src="icons/logo.png" alt="Africa CDC"><div class="tier">${acc ? t('cert.accredited') : t('cert.ms_by', { x: c.issuer })}</div><h2>${L(c.title)}</h2><p>${t('cert.awarded')}</p><div class="nm">${c.holder}</div>${c.ceu ? html`<p>${t('cert.ceu_line', { n: c.ceu })}</p>` : ''}
   <div class="foot"><div style="text-align:start">${t('cert.issued')}: ${fmtDate(c.issuedAt, lang())}<br>${t('cert.expires')}: ${fmtDate(c.expiresAt, lang())}<br>${t('cert.issuer')}: <b>${c.issuer}</b><br><span class="mono">${c.id}</span></div><div class="qrbox" aria-label="${t('cert.qr')}">${raw(toSvg(verifyUrl(c.id), { ecc: 'M', scale: 4, title: t('cert.qr') }))}</div></div><p class="small muted" style="margin-top:8px">${t('cert.scan')}</p></div></div>`;
 }
 
@@ -247,7 +258,9 @@ export async function track(id) {
   <div class="card dark"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="ticon big" aria-hidden="true">${tr.icon}</div><div><h1 style="color:#fff;margin:0 0 6px">${L(tr.title)}</h1><p>${L(tr.blurb)}</p><p class="small">${t('track.audience')}: ${L(tr.audience)}</p></div></div>
     <div class="row" style="gap:6px"><span class="chip gold">${t('track.modules', { n: tr.modules.length })}</span><span class="chip">${t('track.hours', { h: Math.round(tr.minutes / 60) })}</span><span class="chip">${tr.ceu} CEU</span></div>
     <div class="bar gold" style="margin-top:12px" role="img" aria-label="${t('track.progress', { d: done, n: ms.length })}"><i style="width:${ms.length ? (done / ms.length) * 100 : 0}%"></i></div><p class="small">${t('track.progress', { d: done, n: ms.length })}</p>
-    ${cert ? html`<a class="btn gold" href="#/cert/${cert.id}">🎓 ${t('track.cert_earned')}</a>` : html`<p class="small">🎓 ${t('track.cert_hint', { n: ms.length, ceu: tr.ceu })}</p>`}</div>
+    ${(tr.skills || []).length ? html`<p class="small">🕹 ${t('track.skills', { d: (tr.skills || []).filter((sim) => (((S.summary && S.summary.skills) || {})[sim] || {}).passed).length, n: tr.skills.length })} · <a style="color:#fff" href="#/tools/${tr.id}">${t('track.see_tools')}</a></p>` : ''}
+    ${cert ? html`<a class="btn gold" href="#/cert/${cert.id}">🎓 ${t('track.cert_earned')}</a>` : html`<p class="small">🎓 ${t('track.cert_hint', { n: ms.length, ceu: tr.ceu })}</p>`}
+    <p class="small">📋 ${((S.summary && S.summary.practicals) || []).some((p) => p.track === id && p.passed) ? t('track.practical_done') : t('track.practical_todo')}</p></div>
   ${TIERS.map((tier) => { const list = ms.filter((m) => m.tier === tier); return list.length ? html`<h2 style="margin-top:20px">${t('tier.' + tier)}</h2><div class="grid g3">${list.map(card)}</div>` : ''; })}
   <div class="grid g2" style="margin-top:20px"><div class="card"><h3>${t('track.resources')}</h3><p class="small muted">${t('track.res_note')}</p><ul class="reslist">${tr.resources.map((x) => html`<li><span aria-hidden="true">${RES_ICON[x.kind] || '🔗'}</span> <a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.title} ↗</a><br><span class="small muted">${L(x.note)}</span></li>`)}</ul></div>
   <div class="card"><h3>🗓 ${t('track.agenda')}</h3><ol class="small">${tr.agenda.map((d) => html`<li>${L(d)}</li>`)}</ol><p class="small muted">${t('track.agenda_note')}</p></div></div>

@@ -55,7 +55,7 @@ export function seedDemo(db, env, starter, { scale = 1 } = {}) {
     db.put('cohorts', cohort); out.tenants[code] = { learners: n, facilities: nf };
   }
   // training-track activity for the three pilot cohorts (separate RNG so the core-curriculum numbers above stay stable)
-  const rt = mulberry32(20261221), tracks = cur.tracks || [], share = { literacy: 0.7, dhis2: 0.6, echis: 0.4, emr: 0.3, opensrp: 0.2 };
+  const rt = mulberry32(20261221), rs = mulberry32(20261222), tracks = cur.tracks || [], share = { literacy: 0.7, dhis2: 0.6, echis: 0.4, emr: 0.3, opensrp: 0.2 };
   for (const code of tracks.length ? ['MR', 'CF', 'BI'] : []) {
     for (const u of db.all('users').filter((x) => x.tenant === code && x.role === 'learner' && x.demo)) {
       if (rt() > 0.55) continue;
@@ -64,10 +64,17 @@ export function seedDemo(db, env, starter, { scale = 1 } = {}) {
         const k = Math.floor(rt() * (tr.modules.length + 1));
         tr.modules.slice(0, Math.min(tr.modules.length, k + 1)).forEach((id, j) => {
           const m = starter.modules[id], done = j < k; if (!m) return; t0 = Math.min(now, t0 + Math.floor((1 + rt() * 4) * DAY));
-          db.put('enrol', { id: `${u.id}:${id}`, user: u.id, tenant: code, facility: u.facility, course: id, lessons: done ? m.lessons.map((_, x) => x) : [0], activity: done, status: done ? 'completed' : 'in_progress', best: done ? Math.round(70 + rt() * 30) : null, fails: 0, startedAt: t0 - DAY, lastAt: t0, completedAt: done ? t0 : null });
+          // simulator skills checks passed alongside completed modules (separate RNG keeps the track numbers above stable)
+          const skills = done && (m.sims || []).length ? Object.fromEntries(m.sims.map((sim) => [sim, { passed: true, attempts: 1 + Math.floor(rs() * 2), best: Math.floor(rs() * 3), seconds: 150 + Math.floor(rs() * 300), at: t0 }])) : null;
+          db.put('enrol', { id: `${u.id}:${id}`, user: u.id, tenant: code, facility: u.facility, course: id, lessons: done ? m.lessons.map((_, x) => x) : [0], activity: done, status: done ? 'completed' : 'in_progress', best: done ? Math.round(70 + rt() * 30) : null, fails: 0, startedAt: t0 - DAY, lastAt: t0, completedAt: done ? t0 : null, ...(skills ? { skills } : {}) });
           if (done) db.put('ceu', { id: `${u.id}:${id}`, user: u.id, tenant: code, ref: id, kind: 'module', title: m.title, ceu: m.ceu, at: t0, status: 'approved' });
         });
-        if (k === tr.modules.length) issueCert({ db, env: { ...env, now: () => t0 }, user: u }, u, { scope: `track-${tr.id}`, type: 'member_state', title: tr.cert, ceu: tr.ceu });
+        if (k === tr.modules.length) {
+          issueCert({ db, env: { ...env, now: () => t0 }, user: u }, u, { scope: `track-${tr.id}`, type: 'member_state', title: tr.cert, ceu: tr.ceu });
+          // about half of them have already been observed and signed off by their supervisor on the real system
+          if (rs() < 0.5 && (tr.practical || []).length) { const at = Math.min(now, t0 + Math.floor((3 + rs() * 10) * DAY)); db.put('practicals', { id: `${u.id}:${tr.id}:${at}`, user: u.id, tenant: code, facility: u.facility, track: tr.id, by: null, byName: 'Supervisor (demo)', items: tr.practical.map((p) => p.id), total: tr.practical.length, passed: true, notes: '', system: '', at });
+            issueCert({ db, env: { ...env, now: () => at }, user: u }, u, { scope: `practical-${tr.id}`, type: 'member_state', title: { en: `Practical sign-off — ${tr.title.en}: ready for independent work`, fr: `Validation pratique — ${tr.title.fr} : prêt à travailler seul` }, ceu: 0 }); }
+        }
       }
     }
   }

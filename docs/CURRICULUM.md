@@ -158,6 +158,56 @@ Lessons: **O1** What OpenSRP is · The components of an OpenSRP 2 deployment · 
 
 Official resources: [OpenSRP FHIR Core (source code and docs)](https://github.com/opensrp/fhircore) · [OpenSRP documentation](https://docs.opensrp.io) · [fhir-web (OpenSRP Web)](https://github.com/onaio/fhir-web) · [Android FHIR SDK (Open Health Stack)](https://developers.google.com/open-health-stack/android-fhir) · [WHO SMART Guidelines](https://smart.who.int/) · [HL7 FHIR R4 specification](https://hl7.org/fhir/R4/)
 
+## Videos, simulators and skills checks per module
+
+Frontline modules carry short animated videos (*watch*), a guided simulator (*practise*) and a scored skills check; the course player shows them between the lessons and the quiz: intro → lessons → watch → practise → activity → lab → skills check → quiz. Passing every skills check of a track is required for its certificate. Critical day-one tasks and their coverage are listed in [READINESS_AUDIT.md](READINESS_AUDIT.md).
+
+| Module | Videos | Simulators (practice + skills check) |
+|---|---|---|
+| G1 | v-lit-phone, x-offline | lit-phone |
+| G4 | x-privacy, v-lit-phish | lit-phish |
+| D1 | x-dataflow | — |
+| D2 | v-d-entry | d-entry |
+| D3 | v-d-dash | d-dash |
+| D4 | x-tracker, v-d-tracker, v-d-android | d-tracker, d-android |
+| E1 | x-emr | — |
+| E2 | v-e-reg | e-reg |
+| E3 | v-e-consult | e-consult |
+| C1 | x-echis | — |
+| C2 | v-c-household, v-c-sickchild | c-household, c-sickchild |
+| C3 | x-offline | — |
+| O1 | x-opensrp | — |
+| O2 | v-o-visit | o-visit |
+
+### Simulators
+
+| Simulator | Tool · module | Steps | Video length | Critical error it catches |
+|---|---|---|---|---|
+| `lit-phone` Get your work phone ready for the day | Digital basics · G1 | 6 | 0.8 min | Clearing the health app's storage while records are not synced |
+| `lit-phish` Spot phishing and protect your account | Digital basics · G4 | 5 | 0.6 min | Opening the link in a phishing message; Sending a PIN in reply to a scam; Sharing your password with a colleague |
+| `d-entry` DHIS2: enter, validate and complete a monthly report | DHIS2 · D2 | 8 | 0.9 min | Completing a report whose values do not match the register |
+| `d-tracker` DHIS2 Capture: search, enrol and record an ANC visit | DHIS2 · D4 | 7 | 1.0 min | Completing a visit without acting on a severe-anaemia warning |
+| `d-android` DHIS2 Android: sync offline records and fix a sync error | DHIS2 · D4 | 6 | 0.7 min | Deleting local data while records are not synced |
+| `d-dash` DHIS2 dashboard: read the data and decide | DHIS2 · D3 | 4 | 0.5 min | — (errors only) |
+| `e-reg` EMR registration: search before you create | EMR/EHR · E2 | 6 | 1.0 min | Creating a duplicate record for a patient who already has one |
+| `e-consult` EMR consultation: vitals, lab, diagnosis and safe prescribing | EMR/EHR · E3 | 8 | 1.3 min | Overriding a penicillin-allergy alert |
+| `c-household` eCHIS: register a household and its members | eCHIS · C2 | 7 | 1.1 min | — (errors only) |
+| `c-sickchild` eCHIS: sick child visit with a danger sign | eCHIS · C2 | 7 | 0.9 min | Treating a child with a danger sign at home instead of referring |
+| `o-visit` OpenSRP 2: complete a due immunisation visit | OpenSRP 2 · O2 | 6 | 0.8 min | Recording a vaccine that was not given |
+
+
+### Concept explainers
+
+| Video | Tool | Length |
+|---|---|---|
+| `x-dataflow` From register to dashboard: how routine health data travels | DHIS2 | 1.0 min |
+| `x-tracker` Aggregate or tracker? Counting events or following people | DHIS2 | 0.9 min |
+| `x-offline` Working offline and syncing safely | Digital basics | 0.9 min |
+| `x-emr` One patient, one record: the EMR visit journey | EMR/EHR | 1.0 min |
+| `x-echis` eCHIS: from household visit to referral and supervision | eCHIS | 1.0 min |
+| `x-opensrp` OpenSRP 2: registers, due tasks and FHIR | OpenSRP 2 | 0.9 min |
+| `x-privacy` Protecting patient data every day | Digital basics | 0.9 min |
+
 ## Role-based learning paths
 
 | Path | Modules |

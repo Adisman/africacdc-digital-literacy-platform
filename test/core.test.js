@@ -193,11 +193,20 @@ test('tracks: catalogue lists track modules; quiz answers stay server-side (prac
   const c = w.call(l1, 'GET', '/api/courses/d2').body.course; assert.equal(c.quiz, undefined); assert.equal(c.quizCount, 8); assert.ok(c.lab && c.lab.fields.length === 5 && c.lab.rules.length === 3);
 });
 
-test('tracks: completing every module of a track issues one QR-verifiable track certificate; core level certificates and exam gating are unaffected', () => {
+test('tracks: every module plus every simulator skills check issues one QR-verifiable track certificate; core level certificates and exam gating are unaffected', () => {
   const w = makeWorld(); const { l1 } = w.users; const tr = w.starter.cur.tracks.find((t) => t.id === 'dhis2');
   let last; for (const id of tr.modules) { last = w.pass(l1, id); assert.equal(last.body.passed, true, id); }
-  assert.equal(last.body.certificates.length, 1, 'certificate issued with the last module');
+  assert.equal(last.body.certificates.length, 0, 'no certificate while skills checks are missing');
+  assert.deepEqual(tr.skills, ['d-entry', 'd-dash', 'd-tracker', 'd-android']);
+  const mod = (sim) => w.starter.cur.trackModules.find((m) => (m.sims || []).includes(sim)).id;
+  assert.equal(w.call(l1, 'POST', '/api/progress', { course: 'd2', skill: { sim: 'e-reg', passed: true } }).status, 400, 'a simulator can only be recorded on its own module');
+  let r = w.call(l1, 'POST', '/api/progress', { course: mod('d-entry'), skill: { sim: 'd-entry', passed: false, errors: 5, seconds: 300 } });
+  assert.equal(r.body.enrol.skills['d-entry'].passed, false); assert.equal(r.body.enrol.skills['d-entry'].attempts, 1);
+  for (const sim of tr.skills) r = w.call(l1, 'POST', '/api/progress', { course: mod(sim), skill: { sim, passed: true, errors: 1, seconds: 200 } });
+  assert.equal(r.body.certificates.length, 1, 'certificate issued with the last skills check');
   const me = w.call(l1, 'GET', '/api/me').body.summary;
+  assert.equal(me.skills['d-entry'].passed, true); assert.equal(me.skills['d-entry'].attempts, 2); assert.equal(me.skills['d-entry'].best, 1);
+  assert.deepEqual([me.tracks.find((x) => x.id === 'dhis2').skillsDone, me.tracks.find((x) => x.id === 'dhis2').skillsTotal], [4, 4]);
   const t = me.tracks.find((x) => x.id === 'dhis2'); assert.deepEqual([t.done, t.total, t.next], [6, 6, null]);
   assert.equal(me.completed, 0, 'track modules do not count towards the 21-module core path'); assert.equal(me.examEligible, false);
   const certs = me.certs.filter((c) => c.scope === 'track-dhis2'); assert.equal(certs.length, 1); assert.equal(certs[0].type, 'member_state');

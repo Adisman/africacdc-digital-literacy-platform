@@ -1,0 +1,151 @@
+{
+ "generated": "2026-12-22T11:38:43.425Z",
+ "fps": 30,
+ "size": "1280x720",
+ "files": {
+  "en/v-c-household.mp4": {
+   "bytes": 709589,
+   "dur": 63.7
+  },
+  "en/v-c-sickchild.mp4": {
+   "bytes": 626733,
+   "dur": 53.1
+  },
+  "en/v-d-android.mp4": {
+   "bytes": 434208,
+   "dur": 43.6
+  },
+  "en/v-d-dash.mp4": {
+   "bytes": 371424,
+   "dur": 28.1
+  },
+  "en/v-d-entry.mp4": {
+   "bytes": 622217,
+   "dur": 53.2
+  },
+  "en/v-d-tracker.mp4": {
+   "bytes": 612037,
+   "dur": 57.8
+  },
+  "en/v-e-consult.mp4": {
+   "bytes": 844747,
+   "dur": 78.3
+  },
+  "en/v-e-reg.mp4": {
+   "bytes": 630196,
+   "dur": 58.6
+  },
+  "en/v-lit-phish.mp4": {
+   "bytes": 469200,
+   "dur": 37
+  },
+  "en/v-lit-phone.mp4": {
+   "bytes": 566433,
+   "dur": 50.1
+  },
+  "en/v-o-visit.mp4": {
+   "bytes": 526294,
+   "dur": 49.6
+  },
+  "en/x-dataflow.mp4": {
+   "bytes": 379244,
+   "dur": 62
+  },
+  "en/x-echis.mp4": {
+   "bytes": 311472,
+   "dur": 58
+  },
+  "en/x-emr.mp4": {
+   "bytes": 317415,
+   "dur": 58
+  },
+  "en/x-offline.mp4": {
+   "bytes": 291494,
+   "dur": 54
+  },
+  "en/x-opensrp.mp4": {
+   "bytes": 299223,
+   "dur": 56
+  },
+  "en/x-privacy.mp4": {
+   "bytes": 302704,
+   "dur": 52
+  },
+  "en/x-tracker.mp4": {
+   "bytes": 324303,
+   "dur": 52
+  },
+  "fr/v-c-household.mp4": {
+   "bytes": 799166,
+   "dur": 63.7
+  },
+  "fr/v-c-sickchild.mp4": {
+   "bytes": 707004,
+   "dur": 53.1
+  },
+  "fr/v-d-android.mp4": {
+   "bytes": 517053,
+   "dur": 43.6
+  },
+  "fr/v-d-dash.mp4": {
+   "bytes": 431015,
+   "dur": 28.1
+  },
+  "fr/v-d-entry.mp4": {
+   "bytes": 692212,
+   "dur": 53.2
+  },
+  "fr/v-d-tracker.mp4": {
+   "bytes": 687586,
+   "dur": 57.8
+  },
+  "fr/v-e-consult.mp4": {
+   "bytes": 919017,
+   "dur": 78.3
+  },
+  "fr/v-e-reg.mp4": {
+   "bytes": 696850,
+   "dur": 58.6
+  },
+  "fr/v-lit-phish.mp4": {
+   "bytes": 541138,
+   "dur": 37
+  },
+  "fr/v-lit-phone.mp4": {
+   "bytes": 670200,
+   "dur": 50.1
+  },
+  "fr/v-o-visit.mp4": {
+   "bytes": 632982,
+   "dur": 49.6
+  },
+  "fr/x-dataflow.mp4": {
+   "bytes": 401236,
+   "dur": 62
+  },
+  "fr/x-echis.mp4": {
+   "bytes": 335360,
+   "dur": 58
+  },
+  "fr/x-emr.mp4": {
+   "bytes": 333211,
+   "dur": 58
+  },
+  "fr/x-offline.mp4": {
+   "bytes": 341065,
+   "dur": 54
+  },
+  "fr/x-opensrp.mp4": {
+   "bytes": 317692,
+   "dur": 56
+  },
+  "fr/x-privacy.mp4": {
+   "bytes": 341105,
+   "dur": 52
+  },
+  "fr/x-tracker.mp4": {
+   "bytes": 349045,
+   "dur": 52
+  }
+ }
+}

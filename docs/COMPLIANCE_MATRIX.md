@@ -23,7 +23,7 @@ Legend: ✅ delivered and tested · 🟡 partly delivered / needs deployment act
 
 ## Verification performed
 
-- 23 automated tests (core logic and secured HTTP server): isolation, scoring, lockout, exam expiry, certificate signing and tamper detection, CEU idempotency, authoring workflow, audit-chain tamper detection, offline sync replay, MFA, session expiry.
+- 36 automated tests (core logic, secured HTTP server, training tracks, job readiness — every simulator end to end in EN and FR, critical errors, practical sign-off): isolation, scoring, lockout, exam expiry, certificate signing and tamper detection, CEU idempotency, authoring workflow, audit-chain tamper detection, offline sync replay, MFA, session expiry.
 - Browser flows (Playwright): learner completes a module and passes the quiz; trainer→admin authoring and sharing across Member States; FR switch; mobile layout; offline mode; public certificate verification; real-server login with MFA enrolment and forced password change.
 - i18n key coverage check (`npm run check:i18n`).
 
@@ -36,3 +36,9 @@ Legend: ✅ delivered and tested · 🟡 partly delivered / needs deployment act
 | Cohort programme for Mauritania, CAR and Burundi | 🟡 | Programme page, role paths and training plan delivered; country notes are from public sources and **must be validated with MoH focal points** |
 | Landscape assessment of global platforms | ✅ | `docs/LANDSCAPE_ASSESSMENT.md` (desk review; no user research yet) |
 | Arabic content for Mauritania | ❌ | Interface supports RTL; content translation not done |
+| Job readiness for frontline roles (no classroom course needed to start supervised work) | ✅ | 27 critical tasks each explained, demonstrated, practised, assessed and verified; enforced by `scripts/build-content.js` and `test/readiness.test.js`; method and limits in `docs/READINESS_AUDIT.md` |
+| Tool simulators with skills checks | ✅ | 11 simulators (guided + scored), 11 critical errors that fail the check; results recorded per learner and required for the track certificate. Client-side and formative: independent-work status rests on the supervisor sign-off |
+| Animated videos | ✅ | 18 videos (11 walkthroughs + 7 explainers), EN + FR captions, transcript, offline in the app, MP4 download (17.5 MB for all 36 files). **No voice-over**; local-language narration not done |
+| Tool showcase pages | ✅ | Per tool: uses, interactive screen tour, videos, simulators, troubleshooting FAQ, supervisor checklist, official resources |
+| Supervisor practical sign-off | ✅ | Trainer (own cohorts), facility and national admins (in scope) and super admin; needs the online part done; partial saves; audited; issues a "ready for independent work" certificate; tested in `test/readiness.test.js` and UI flows |
+| Clinical review of simulator content | ❌ | EMR and eCHIS scenarios are illustrative; national programme experts must review before rollout |

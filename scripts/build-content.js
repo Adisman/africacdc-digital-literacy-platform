@@ -2,7 +2,7 @@
 // Core curriculum (21 modules, 4 levels, final exam) and training tracks (basic → advanced) are validated separately:
 // track modules are published as courses but never enter the core exam pool, level certificates or the 30-CEU total.
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
-import { MODULES, LEVELS, EXAM, POLICY, TRACKS, TRACK_MODULES, PATHS, PROGRAMME } from '../content/index.js';
+import { MODULES, LEVELS, EXAM, POLICY, TRACKS, TRACK_MODULES, PATHS, PROGRAMME, READINESS, PRACTICAL, MEDIA } from '../content/index.js';
 
 const out = new URL('../public/data/', import.meta.url);
 mkdirSync(new URL('modules/', out), { recursive: true });
@@ -74,16 +74,37 @@ for (const p of PATHS) { chk(p, 'path:' + p.id); for (const id of p.modules) if 
 chk(PROGRAMME, 'programme');
 for (const c of PROGRAMME.countries) for (const f of c.focus) if (!TRACKS.some((tr) => tr.id === f)) errs.push(`programme ${c.code}: unknown track ${f}`);
 
+// ── job readiness: media per module, supervisor practical checklists, critical frontline tasks (E/D/P/A/V) ──
+for (const [mid, md] of Object.entries(MEDIA)) { if (!byId[mid]) errs.push(`media: unknown track module ${mid}`); if (!Array.isArray(md.videos) || !Array.isArray(md.sims)) errs.push(`media ${mid}: videos and sims must be arrays`); }
+const pracIds = new Map();
+for (const [tid, items] of Object.entries(PRACTICAL)) { if (!TRACKS.some((tr) => tr.id === tid)) errs.push(`practical: unknown track ${tid}`); chk(items, 'practical:' + tid); for (const it of items) { if (pracIds.has(it.id)) errs.push(`practical: duplicate id ${it.id}`); pracIds.set(it.id, tid); } }
+for (const tr of TRACKS) if (!(PRACTICAL[tr.id] || []).length) errs.push(`track ${tr.id}: no practical sign-off checklist`);
+const taskIds = new Set();
+for (const r of READINESS) {
+  chk(r.task, 'readiness:' + r.id); if (taskIds.has(r.id)) errs.push(`readiness: duplicate ${r.id}`); taskIds.add(r.id);
+  if (!TRACKS.some((tr) => tr.id === r.tool)) errs.push(`readiness ${r.id}: unknown tool ${r.tool}`);
+  for (const k of ['modules', 'videos', 'sims', 'practical']) if (!r[k].length) errs.push(`readiness ${r.id}: no ${k} (coverage gap)`);
+  for (const m of r.modules) if (!byId[m]) errs.push(`readiness ${r.id}: unknown module ${m}`);
+  for (const p of r.practical) if (!pracIds.has(p)) errs.push(`readiness ${r.id}: unknown practical item ${p}`);
+  // every simulator and video a task relies on must be attached to one of the track modules (so learners meet it)
+  const attached = (kind, id) => Object.values(MEDIA).some((md) => md[kind].includes(id));
+  for (const v of r.videos) if (!attached('videos', v)) errs.push(`readiness ${r.id}: video ${v} not attached to any module`);
+  for (const sm of r.sims) if (!attached('sims', sm)) errs.push(`readiness ${r.id}: simulator ${sm} not attached to any module`);
+}
+for (const [tid, items] of Object.entries(PRACTICAL)) for (const it of items) if (!READINESS.some((r) => r.practical.includes(it.id))) errs.push(`practical ${it.id} (${tid}) is not linked to any critical task`);
+
 if (errs.length) { console.error('CONTENT ERRORS:\n' + errs.join('\n')); process.exit(1); }
 
 // ── write ──
-const metaOf = ({ id, n, level, tier, track, minutes, ceu, title, summary, outcomes, lab }) => ({ id, n, ...(level ? { level } : {}), ...(tier ? { tier, track } : {}), minutes, ceu, title, summary, outcomes, ...(lab ? { lab: true } : {}) });
-const tracks = TRACKS.map((tr) => ({ ...tr, minutes: tr.modules.reduce((a, id) => a + byId[id].minutes, 0), ceu: Math.round(tr.modules.reduce((a, id) => a + byId[id].ceu, 0) * 100) / 100 }));
-writeFileSync(new URL('curriculum.json', out), JSON.stringify({ levels: LEVELS, modules: MODULES.map(metaOf), exam: EXAM, policy: POLICY, totalCeu: grand, tracks, trackModules: TRACK_MODULES.map(metaOf), paths: PATHS, programme: PROGRAMME }));
+const withMedia = (m) => (MEDIA[m.id] ? { ...m, videos: MEDIA[m.id].videos, sims: MEDIA[m.id].sims } : m);
+const metaOf = ({ id, n, level, tier, track, minutes, ceu, title, summary, outcomes, lab, videos, sims }) => ({ id, n, ...(level ? { level } : {}), ...(tier ? { tier, track } : {}), minutes, ceu, title, summary, outcomes, ...(lab ? { lab: true } : {}), ...(videos && videos.length ? { videos } : {}), ...(sims && sims.length ? { sims } : {}) });
+const tracks = TRACKS.map((tr) => ({ ...tr, minutes: tr.modules.reduce((a, id) => a + byId[id].minutes, 0), ceu: Math.round(tr.modules.reduce((a, id) => a + byId[id].ceu, 0) * 100) / 100, practical: PRACTICAL[tr.id], skills: [...new Set(tr.modules.flatMap((id) => (MEDIA[id] || { sims: [] }).sims))] }));
+writeFileSync(new URL('curriculum.json', out), JSON.stringify({ levels: LEVELS, modules: MODULES.map(metaOf), exam: EXAM, policy: POLICY, totalCeu: grand, tracks, trackModules: TRACK_MODULES.map(withMedia).map(metaOf), paths: PATHS, programme: PROGRAMME, readiness: READINESS }));
 const keep = new Set([...MODULES, ...TRACK_MODULES].map((m) => `${m.id}.json`));
 for (const f of readdirSync(new URL('modules/', out))) if (!keep.has(f)) unlinkSync(new URL(`modules/${f}`, out));
-for (const m of [...MODULES, ...TRACK_MODULES]) writeFileSync(new URL(`modules/${m.id}.json`, out), JSON.stringify(m));
+for (const m of [...MODULES, ...TRACK_MODULES.map(withMedia)]) writeFileSync(new URL(`modules/${m.id}.json`, out), JSON.stringify(m));
 // Exam pool = every CORE module quiz item, tagged with module id (server draws a balanced paper). Track quizzes stay with their modules.
 writeFileSync(new URL('exam-pool.json', out), JSON.stringify(MODULES.flatMap((m) => m.quiz.map((q, j) => ({ id: `${m.id}.${j}`, m: m.id, ...q })))));
 console.log(`OK core: ${MODULES.length} modules, ${nq} quiz items, ${grand} CEUs (levels ${JSON.stringify(lv)} + exam ${EXAM.ceu})`);
+console.log(`OK readiness: ${READINESS.length} critical frontline tasks, each explained, demonstrated, practised, assessed and verified; ${pracIds.size} practical sign-off items; ${new Set(Object.values(MEDIA).flatMap((m) => m.videos)).size} videos and ${new Set(Object.values(MEDIA).flatMap((m) => m.sims)).size} simulators attached to modules`);
 console.log(`OK tracks: ${TRACKS.length} tracks, ${TRACK_MODULES.length} modules, ${lessons} lessons, ${tq} quiz items, ${labs} practice labs, ${Math.round(tceu * 100) / 100} CEUs; ${PATHS.length} role paths; ${PROGRAMME.countries.length} cohort countries`);

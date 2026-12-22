@@ -29,11 +29,26 @@ Suggested cohort per country: 25–40 participants. For example: 10 facility dat
 | When | Phase | What happens | Platform features |
 |---|---|---|---|
 | Weeks −4 to −1 | Preparation | Validate country notes and track focus with MoH focal points; nominate participants and facilitators; prepare training instances (a DHIS2 training/staging copy per country, eCHIS/OpenSRP test devices and accounts); check venue power and network | Member State admin: create facilities, **bulk-import users (CSV)**, create **cohorts** and assign trainers |
-| Weeks 1–4 | Self-paced | Participants complete their path: lessons, practice labs, quizzes (pass mark 70 %, 3 attempts); download modules for offline study where network is weak | Learner **tracks**, offline packages and sync; trainers follow cohort progress |
+| Weeks 1–4 | Self-paced | Participants complete their path: lessons, tool videos, guided simulators, practice labs, skills checks and quizzes (pass mark 70 %, 3 attempts); download modules for offline study where network is weak | Learner **tracks**, offline packages and sync; trainers follow cohort progress |
 | Week 5 | Hands-on workshop | 5 days per track, using each track's agenda (track page → *Suggested 5-day hands-on workshop*); parallel rooms if several tracks run together | Job aids (print), practice labs, links to official sandboxes and the country training instance |
 | Weeks 6–9 | Supervised practicum | Each participant completes 3–5 workplace tasks with a mentor, for example: submit and validate a monthly report; build a district dashboard; run a supervision visit with eCHIS data; configure a data element on staging; map an EMR report to DHIS2 | Trainers record progress; external learning can be logged as CEU claims for approval |
-| Week 10 | Certification and evaluation | Remaining quizzes; track certificates are issued automatically when every module of a track is passed; post-workshop survey | **QR-verifiable track certificates**, CEU ledger, MS dashboard export |
+| Week 10 | Certification and evaluation | Remaining quizzes; track certificates are issued automatically when every module and skills check of a track is passed; supervisors complete the practical sign-off; post-workshop survey | **QR-verifiable track certificates**, CEU ledger, MS dashboard export |
 | Months 3–6 | Mentoring and refresh | Digital champions support colleagues; quarterly cohort review of dashboards; refresher modules after system upgrades | Dashboards (track funnel, by sex, age, profession, facility type) |
+
+## 3b. Frontline roles without a workshop: the readiness pathway
+
+For frontline users (data clerks, nurses at the registration desk or in consultation, CHWs, vaccinators) the platform now covers every critical day-one task without a classroom session ([readiness audit](READINESS_AUDIT.md)). Use this pathway where a workshop is not possible, and keep the workshop for advanced roles (configuration, administration, implementation):
+
+| Step | Learner | Supervisor or trainer | Typical time |
+|---|---|---|---|
+| 1. Learn | Lessons and quiz of each module of the track | Follow progress in *Cohorts → Progress* | 1–2 h per module |
+| 2. Watch | Short animated walkthrough of each task (captions EN/FR; MP4 copies can be shared in the training room or a messaging group) | — | 1 min per video |
+| 3. Practise | Guided simulator: highlighted next step, hints, "Show me"; harmful actions explained and undone | — | 5–10 min per simulator, repeat at will |
+| 4. Prove it | Skills check: no hints, at most 3 errors, any critical error fails; required for the **track certificate** | Unlock and encourage learners who are stuck | 5–10 min per check |
+| 5. Supervised work | Uses the real national system with the supervisor nearby; country orientation module (local forms, codes, rules) | Observes real work against the track's practical checklist, coaches on mistakes | First 1–2 weeks |
+| 6. Sign-off | — | Ticks each checklist item once seen done correctly (*Cohorts → Progress → Sign-off*); when all are ticked the learner receives the **practical certificate** and works alone | 30–60 min of observation per learner, spread over visits |
+
+Prerequisites outside the platform: a device, an account on the national system, connectivity for sync, and a named supervisor with time to observe.
 
 ## 4. Workshop logistics checklist
 
@@ -50,9 +65,9 @@ Suggested cohort per country: 25–40 participants. For example: 10 facility dat
 | Level | Evidence | Where |
 |---|---|---|
 | Knowledge | Module quizzes (8 items, 70 % pass, explanations shown after submission) | Platform |
-| Skills (simulated) | Practice labs: DHIS2 data entry with validation, EMR identity search, sick-child visit, FHIR resource reading, spreadsheet indicators | Platform (offline) |
-| Skills (real work) | Practicum checklist signed by the mentor | Platform (CEU claim with evidence) or the cohort file |
-| Recognition | Track certificate (Member State issuer, QR-verifiable, 2-year validity) and CEUs | Platform |
+| Skills (simulated) | 11 tool simulators with scored skills checks (critical errors fail) and 5 practice labs (DHIS2 data entry with validation, EMR identity search, sick-child visit, FHIR resource reading, spreadsheet indicators) | Platform (offline) |
+| Skills (real work) | Supervisor's practical checklist per track (5–7 observed items on the real system), signed in the platform by the trainer, facility or national administrator | Platform: *Cohorts → Progress → Sign-off* (audited) |
+| Recognition | Track certificate when every module and skills check is passed; practical certificate "ready for independent work" when the checklist is fully signed (Member State issuer, QR-verifiable, 2-year validity) and CEUs | Platform |
 
 The 21-module core curriculum and its final exam (accredited Africa CDC certificate) remain available. Learners can take both.
 

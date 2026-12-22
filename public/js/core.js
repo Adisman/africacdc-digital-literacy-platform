@@ -79,14 +79,29 @@ function awardCompletion(ctx, user, course, score) {
   if (!db.get('ceu', lid)) { const ceu = course.ceu || 0; db.put('ceu', { id: lid, user: user.id, tenant: user.tenant, ref: course.id, kind: course.source === 'starter' ? 'module' : 'course', title: course.title, ceu, at: env.now(), status: 'approved' }); out.ceu = ceu; }
   xapi(ctx, user, 'completed', course, { result: { completion: true, success: true, score: { scaled: score / 100 } } });
   if (course.source === 'starter' && course.track) {
-    // training track: certificate when every module of the track is completed (core level certificates are unaffected)
-    const tr = (ctx.starter.cur.tracks || []).find(x => x.id === course.track);
-    if (tr && tr.modules.every(id => (db.get('enrol', eid(user.id, id)) || {}).status === 'completed')) { const c = issueCert(ctx, user, { scope: `track-${tr.id}`, type: 'member_state', title: tr.cert, ceu: Math.round(tr.modules.reduce((a, id) => a + ((ctx.starter.modules[id] || {}).ceu || 0), 0) * 100) / 100 }); if (c) out.certs.push(c.id); }
+    // training track: certificate when every module is completed AND every simulator skills check passed
+    const c = maybeTrackCert(ctx, user, course.track); if (c) out.certs.push(c.id);
   } else if (course.source === 'starter') {
     const level = course.level, ids = ctx.starter.cur.modules.filter(m => m.level === level).map(m => m.id);
     if (ids.every(id => (db.get('enrol', eid(user.id, id)) || {}).status === 'completed')) { const c = issueCert(ctx, user, { scope: `level-${level}`, type: 'member_state', title: { en: `Digital Literacy — ${ctx.starter.cur.levels[level - 1].title.en}`, fr: `Littératie numérique — ${ctx.starter.cur.levels[level - 1].title.fr}` }, ceu: ids.reduce((a, id) => a + ctx.starter.modules[id].ceu, 0) }); if (c) out.certs.push(c.id); }
   } else { const c = issueCert(ctx, user, { scope: `course:${course.id}`, type: 'member_state', title: course.title, ceu: course.ceu || 0 }); if (c) out.certs.push(c.id); }
   return out;
+}
+
+// ───────────────────────── skills checks (simulators) & track readiness ─────────────────────────
+// Skills-check results live on the enrolment of the module the simulator belongs to: enrol.skills[sim].
+export function skillsOf(ctx, userId) {
+  const out = {}; for (const e of ctx.db.all('enrol').filter(x => x.user === userId)) for (const [sim, r] of Object.entries(e.skills || {})) out[sim] = { ...r, module: e.course };
+  return out;
+}
+/** Online part of a track is done: every module completed and every skills check of the track passed. */
+export function trackReady(ctx, userId, trackId) {
+  const tr = (ctx.starter.cur.tracks || []).find(x => x.id === trackId); if (!tr) return false; const sk = skillsOf(ctx, userId);
+  return tr.modules.every(id => (ctx.db.get('enrol', eid(userId, id)) || {}).status === 'completed') && (tr.skills || []).every(sim => sk[sim] && sk[sim].passed);
+}
+function maybeTrackCert(ctx, user, trackId) {
+  const tr = (ctx.starter.cur.tracks || []).find(x => x.id === trackId); if (!tr || !trackReady(ctx, user.id, trackId)) return null;
+  return issueCert(ctx, user, { scope: `track-${tr.id}`, type: 'member_state', title: tr.cert, ceu: Math.round(tr.modules.reduce((a, id) => a + ((ctx.starter.modules[id] || {}).ceu || 0), 0) * 100) / 100 });
 }
 
 // ───────────────────────── certificates ─────────────────────────
@@ -272,8 +287,9 @@ function summary(ctx, u) {
   const ceu = db.all('ceu').filter(x => x.user === u.id && x.status === 'approved'), total = Math.round(ceu.reduce((a, x) => a + x.ceu, 0) * 100) / 100;
   const window = env.now() - 2 * 365 * DAY, recent = Math.round(ceu.filter(x => x.at >= window).reduce((a, x) => a + x.ceu, 0) * 100) / 100;
   // training tracks: progress per track (core exam eligibility above counts the 21 core modules only)
-  const tracks = (starter.cur.tracks || []).map(tr => { const st = tr.modules.map(id => (by[id] ? by[id].status : 'new')); return { id: tr.id, total: tr.modules.length, done: st.filter(s => s === 'completed').length, started: st.filter(s => s !== 'new').length, next: tr.modules.find((id, i) => st[i] !== 'completed') || null }; });
-  return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, tracks, certs: db.all('certs').filter(x => x.user === u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
+  const skills = skillsOf(ctx, u.id), practicals = db.all('practicals').filter(p => p.user === u.id).map(p => ({ track: p.track, passed: p.passed, items: p.items, at: p.at }));
+  const tracks = (starter.cur.tracks || []).map(tr => { const st = tr.modules.map(id => (by[id] ? by[id].status : 'new')); const sk = tr.skills || []; return { id: tr.id, total: tr.modules.length, done: st.filter(s => s === 'completed').length, started: st.filter(s => s !== 'new').length, next: tr.modules.find((id, i) => st[i] !== 'completed') || null, skillsTotal: sk.length, skillsDone: sk.filter(sim => skills[sim] && skills[sim].passed).length, practical: !!practicals.find(p => p.track === tr.id && p.passed) }; });
+  return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, tracks, skills, practicals, certs: db.all('certs').filter(x => x.user === u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
 }
 R('GET', '/api/me', (c) => { needRole(c); const t = c.db.get('tenants', c.user.tenant), f = c.user.facility ? c.db.get('facilities', c.user.facility) : null; return ok({ user: pubUser(c.user), tenant: t, facility: f, summary: summary(c, c.user) }); });
 R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en', 'fr', 'pt', 'ar'].includes(r.body.lang)) u.lang = r.body.lang; if (r.body.name) u.name = clean(r.body.name, 80) || u.name; c.db.put('users', u); return ok({ user: pubUser(u) }); });
@@ -290,7 +306,18 @@ R('GET', '/api/courses/:id', (c, r) => { needRole(c); const k = getCourse(c, r.p
 R('POST', '/api/progress', (c, r) => {
   needRole(c); const k = getCourse(c, r.body.course); if (!k || !visibleTo(k, c.user)) fail(404, 'not_found'); const e = ensureEnrol(c, c.user, k);
   if (Number.isInteger(r.body.lesson) && r.body.lesson >= 0 && r.body.lesson < lessonsTotal(k) && !e.lessons.includes(r.body.lesson)) { e.lessons.push(r.body.lesson); xapi(c, c.user, 'experienced', k); }
-  if (r.body.activity === true) e.activity = true; e.lastAt = c.env.now(); c.db.put('enrol', e); return ok({ enrol: e });
+  if (r.body.activity === true) e.activity = true;
+  const certs = [];
+  if (r.body.skill && typeof r.body.skill === 'object') {
+    // simulator skills check (formative, recorded per module): keep the best result and the number of attempts
+    const sk = r.body.skill, sim = clean(sk.sim, 40); if (!sim || !(k.sims || []).includes(sim)) fail(400, 'invalid');
+    const prev = (e.skills || {})[sim] || { passed: false, attempts: 0, best: null };
+    const errors = Math.max(0, Math.min(99, parseInt(sk.errors, 10) || 0)), passed = sk.passed === true;
+    e.skills = { ...(e.skills || {}), [sim]: { passed: prev.passed || passed, attempts: prev.attempts + 1, best: passed ? Math.min(prev.best == null ? 99 : prev.best, errors) : prev.best, seconds: Math.max(0, parseInt(sk.seconds, 10) || 0), at: c.env.now() } };
+    xapi(c, c.user, passed ? 'passed' : 'failed', k, { result: { success: passed, extensions: { sim, errors } } });
+    if (passed && k.track) { c.db.put('enrol', e); const cert = maybeTrackCert(c, c.user, k.track); if (cert) certs.push(cert.id); }
+  }
+  e.lastAt = c.env.now(); c.db.put('enrol', e); return ok({ enrol: e, certificates: certs });
 });
 
 // ---- quizzes & exam ----
@@ -418,6 +445,26 @@ R('POST', '/api/admin/cohorts/:id/members', (c, r) => {
   h.members = [...new Set([...h.members, ...add])]; c.db.put('cohorts', h); if (r.body.course) { const k = getCourse(c, r.body.course); if (k && visibleTo(k, { tenant: h.tenant, role: 'learner' })) h.members.forEach(id => { const u = c.db.get('users', id); if (u) ensureEnrol(c, u, k); }); } audit(c, 'cohort.members', h.id, { added: add.length }); return ok({ cohort: h });
 });
 R('POST', '/api/admin/unlock', (c, r) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const u = c.db.get('users', r.body.user); if (!u || (c.user.role === 'trainer' ? !c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : !inScope(c.user, u))) fail(403, 'forbidden'); const e = c.db.get('enrol', eid(u.id, r.body.course)); if (!e) fail(404, 'not_found'); e.fails = 0; c.db.put('enrol', e); audit(c, 'attempts.unlock', e.id, { by: c.user.id }); return ok({ enrol: e }); });
+
+// ---- practical sign-off: a supervisor observes the learner on the real system and signs the track checklist ----
+const canSupervise = (c, u) => (c.user.role === 'trainer' ? c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : inScope(c.user, u));
+R('GET', '/api/admin/practical/:user', (c, r) => {
+  needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const u = c.db.get('users', r.params.user); if (!u || !canSupervise(c, u)) fail(403, 'forbidden');
+  const tracks = (c.starter.cur.tracks || []).map(tr => ({ id: tr.id, ready: trackReady(c, u.id, tr.id), record: c.db.all('practicals').filter(p => p.user === u.id && p.track === tr.id).sort((a, b) => b.at - a.at)[0] || null }));
+  return ok({ user: { id: u.id, name: u.name }, tracks });
+});
+R('POST', '/api/admin/practical', (c, r) => {
+  needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const u = c.db.get('users', r.body.user); if (!u || !canSupervise(c, u)) fail(403, 'forbidden');
+  const tr = (c.starter.cur.tracks || []).find(x => x.id === r.body.track); if (!tr) fail(404, 'not_found');
+  if (!trackReady(c, u.id, tr.id)) fail(409, 'practical_not_ready');
+  const list = (tr.practical || []).map(p => p.id), items = [...new Set((Array.isArray(r.body.items) ? r.body.items : []).filter(x => list.includes(x)))];
+  const passed = list.length > 0 && list.every(id => items.includes(id));
+  const rec = { id: `${u.id}:${tr.id}:${c.env.now()}`, user: u.id, tenant: u.tenant, facility: u.facility || null, track: tr.id, by: c.user.id, byName: c.user.name, items, total: list.length, passed, notes: clean(r.body.notes, 500), system: clean(r.body.system, 120), at: c.env.now() };
+  c.db.put('practicals', rec); audit(c, 'practical.signoff', u.id, { track: tr.id, passed, items: items.length, of: list.length });
+  let cert = null;
+  if (passed) cert = issueCert(c, u, { scope: `practical-${tr.id}`, type: 'member_state', title: { en: `Practical sign-off — ${tr.title.en}: ready for independent work`, fr: `Validation pratique — ${tr.title.fr} : prêt à travailler seul` }, ceu: 0 });
+  return ok({ record: rec, certificate: cert ? cert.id : null });
+});
 
 // ---- analytics, audit, exports, xAPI ----
 R('GET', '/api/admin/analytics', (c, r) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); return ok(analytics(c, c.user.role === 'super_admin' ? clean(r.query.tenant, 8) || null : null)); });

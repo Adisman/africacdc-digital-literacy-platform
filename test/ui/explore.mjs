@@ -3,13 +3,11 @@ const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://127.0.0.1:8099/';
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const p = await ctx.newPage();
 const errs = []; p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
-await p.goto(base); await p.waitForFunction(() => window.__ready); await p.waitForSelector('.persona');
-const personas = await p.$$eval('.persona', (els) => els.map((e) => e.textContent.trim().replace(/\s+/g, ' ')));
-console.log('personas', personas);
-const routesFor = { 'learner': ['/home', '/learn', '/course/m1', '/exam', '/ceu', '/certs', '/offline', '/account'], 'admin.mr': ['/dash', '/users', '/facilities', '/cohorts', '/author', '/audit', '/exports', '/account'], 'super': ['/dash', '/tenants', '/users', '/facilities', '/author', '/audit', '/exports'], 'trainer.mr': ['/home', '/author', '/cohorts'], 'facility.mr': ['/dash', '/users', '/cohorts', '/exports'] };
+await p.goto(base); await p.waitForFunction(() => window.__ready); await p.waitForSelector('#drole');
+console.log('roles', await p.$$eval('#drole option', (o) => o.map((x) => x.textContent)));
+const routesFor = { 'learner': ['/home', '/learn', '/tools', '/tools/dhis2', '/practice/d-entry', '/watch/x-offline', '/course/m1', '/exam', '/ceu', '/certs', '/offline', '/account'], 'admin.mr': ['/dash', '/users', '/facilities', '/cohorts', '/author', '/audit', '/exports', '/account'], 'super': ['/dash', '/tenants', '/users', '/facilities', '/author', '/audit', '/exports'], 'trainer.mr': ['/home', '/author', '/cohorts'], 'facility.mr': ['/dash', '/users', '/cohorts', '/exports'] };
 for (const [who, routes] of Object.entries(routesFor)) {
-  await p.goto(base); await p.waitForFunction(() => window.__ready); await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.waitForSelector('.persona');
-  const idx = personas.findIndex((x, i) => true); // click by email via evaluate
+  await p.goto(base); await p.waitForFunction(() => window.__ready); await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.waitForSelector('#drole');
   const id = await p.evaluate(async (w) => { const { api } = await import('./js/api.js'); const u = api.demoPersonas().find((x) => x.email.startsWith(w + '@')); return u && u.id; }, who);
   await p.evaluate((i) => sessionStorage.setItem('dlp-demo-user', i), id); await p.reload(); await p.waitForFunction(() => window.__ready);
   for (const r of routes) {
