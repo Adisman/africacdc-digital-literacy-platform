@@ -10,7 +10,7 @@ import { diagramSvg, diagramBoxes, diagramNotes, diagramBody, DIAGRAM_KINDS } fr
 import { summarize, ceuOf } from '../public/js/academy-core.js';
 import { SIMS } from '../public/js/sims.js';
 import { ASIMS } from '../public/js/asims.js';
-import { VIDEOS } from '../public/js/player.js';
+import { VIDEOS, AVIDEOS } from '../public/js/player.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url))), SRC = join(ROOT, 'content/academy'), OUT = join(ROOT, 'public/data/academy'), DOCS = join(ROOT, 'public/downloads/academy');
 const REQUIRED_DOCS = ['manual_pdf', 'manual_docx', 'workbook_pdf', 'exercises_pdf', 'slides_pptx', 'assessment_pdf', 'trainer_pdf', 'quickref_pdf'];
@@ -19,7 +19,7 @@ const base = json('academies.json'), resources = json('resources.json'), labs = 
 // Labs may hold JSON as objects and API answers as a request; both become text for the screens and the printed sheets.
 const text = (v) => (v && typeof v === 'object' ? JSON.stringify(v, null, 2) : v), reqText = (r) => [`${r.method || 'GET'} ${r.url}`, ...Object.entries(r.headers || {}).map(([k, v]) => `${k}: ${v}`), ...(r.body ? ['', text(r.body)] : [])].join('\n');
 for (const l of labs) for (const t of (l.spec && l.spec.tasks) || []) { if (l.type === 'json') { t.start = text(t.start); t.solution = text(t.solution); } if (l.type === 'api' && t.req) { t.req.body = text(t.req.body); if (!t.solution) t.solution = reqText(t.req); } }
-const resKeys = new Set(resources.map((r) => r.key)), labIds = new Set(labs.map((l) => l.id)), simIds = new Set([...SIMS, ...ASIMS].map((x) => x.id)), videoIds = new Set(VIDEOS.map((x) => x.id));
+const resKeys = new Set(resources.map((r) => r.key)), labIds = new Set(labs.map((l) => l.id)), simIds = new Set([...SIMS, ...ASIMS].map((x) => x.id)), videoIds = new Set([...VIDEOS, ...AVIDEOS].map((x) => x.id));
 if (resKeys.size !== resources.length) problems.push('resources.json: duplicate keys'); if (labIds.size !== labs.length) problems.push('labs: duplicate ids');
 for (const r of resources) for (const k of ['key', 'title', 'org', 'url', 'course', 'audience', 'version', 'licence']) if (!r[k]) problems.push(`resource ${r.key || '?'}: missing ${k}`);
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(join(OUT, 'courses'), { recursive: true });

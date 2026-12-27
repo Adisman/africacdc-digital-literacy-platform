@@ -726,6 +726,8 @@ Dump at night > Check size and list > Encrypt > Copy off-site > Delete old copie
 * Restore test every quarter: Measure the time and write it down.
 ::
 
+::video y-backup
+
 ::steps Run a restore test
 1. Choose a backup from last week, not the newest one.
 2. Copy it from the **off-site** place, because this is the copy you need after a disaster.

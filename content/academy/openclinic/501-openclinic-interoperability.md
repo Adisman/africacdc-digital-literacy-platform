@@ -607,6 +607,8 @@ OpenClinic GA > DHIS2: monthly numbers
 * DHIS2: Receives numbers and no names.
 ::
 
+::video y-exchange
+
 ::steps Test an interface before you promise it
 1. Write the need in one sentence: which data, which direction, how often.
 2. Look for the interface in the release that the hospital **uses**.

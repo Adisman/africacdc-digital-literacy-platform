@@ -629,6 +629,8 @@ Trial order > Available for clinicians: all steps correct
 * Trial order: From the order to the result, and to the bill.
 ::
 
+::video y-exchange
+
 ::steps Add a new laboratory test
 1. Collect name, unit, sample type, normal ranges, department and price from the responsible persons.
 2. Search for an existing concept, and add the test to the correct panel and set.

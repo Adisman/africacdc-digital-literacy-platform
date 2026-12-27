@@ -590,6 +590,8 @@ Consultation pad
 * Disposition: Tells the ward or the front desk what happens next.
 ::
 
+::video v-b-consult
+
 ::steps Complete a consultation
 1. Choose Consultation on the dashboard.
 2. Open the form that fits, and record the observations.

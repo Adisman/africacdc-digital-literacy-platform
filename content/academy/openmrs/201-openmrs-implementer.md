@@ -740,6 +740,8 @@ Test with users > Release: accepted
 * Test with users: Let them do a task, and do not help too early.
 ::
 
+::video v-o3-visit
+
 ::steps Configure the outpatient queue of a hospital
 1. Draw the path of the patient from the gate to the pharmacy.
 2. Mark the points where patients wait. Each one is a possible queue.

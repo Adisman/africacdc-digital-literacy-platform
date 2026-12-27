@@ -1,76 +1,76 @@
 {
  "course": "dhis2-401",
- "hash": "dd619e262f3db152",
- "slides": "1da13bf2182af42c",
+ "hash": "116e60e02349ad62",
+ "slides": "c1f3df01a69feca2",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "dhis2-401-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 362264,
-   "pages": 60
+   "size": 598092,
+   "pages": 63
   },
   {
    "kind": "manual_docx",
    "file": "dhis2-401-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 375242,
+   "size": 572855,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "dhis2-401-workbook.pdf",
    "title": "Participant workbook",
-   "size": 143442,
+   "size": 143444,
    "pages": 28
   },
   {
    "kind": "exercises_pdf",
    "file": "dhis2-401-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 144161,
-   "pages": 26
+   "size": 378651,
+   "pages": 27
   },
   {
    "kind": "assessment_pdf",
    "file": "dhis2-401-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 75310,
+   "size": 75309,
    "pages": 8
   },
   {
    "kind": "trainer_pdf",
    "file": "dhis2-401-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 169156,
-   "pages": 34
+   "size": 403967,
+   "pages": 36
   },
   {
    "kind": "quickref_pdf",
    "file": "dhis2-401-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 99692,
+   "size": 99695,
    "pages": 12
   },
   {
    "kind": "config_pdf",
    "file": "dhis2-401-configuration-guide.pdf",
    "title": "Technical configuration guide",
-   "size": 83616,
+   "size": 83612,
    "pages": 10
   },
   {
    "kind": "checklist_pdf",
    "file": "dhis2-401-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42937,
+   "size": 42940,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "dhis2-401-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 820261,
+   "size": 1011153,
    "pages": 141
   }
  ]

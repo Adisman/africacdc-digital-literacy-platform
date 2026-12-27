@@ -1,69 +1,69 @@
 {
  "course": "opensrp-101",
- "hash": "878d6bb78264a317",
- "slides": "b8a5eba4c726a788",
+ "hash": "4977016e57574b06",
+ "slides": "659e4a8255e99f44",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "opensrp-101-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 321079,
+   "size": 321437,
    "pages": 35
   },
   {
    "kind": "manual_docx",
    "file": "opensrp-101-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 366280,
+   "size": 434573,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "opensrp-101-workbook.pdf",
    "title": "Participant workbook",
-   "size": 90369,
+   "size": 90372,
    "pages": 18
   },
   {
    "kind": "exercises_pdf",
    "file": "opensrp-101-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 161150,
+   "size": 161168,
    "pages": 12
   },
   {
    "kind": "assessment_pdf",
    "file": "opensrp-101-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 62047,
+   "size": 62045,
    "pages": 7
   },
   {
    "kind": "trainer_pdf",
    "file": "opensrp-101-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 179106,
+   "size": 179121,
    "pages": 16
   },
   {
    "kind": "quickref_pdf",
    "file": "opensrp-101-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 59702,
+   "size": 59701,
    "pages": 6
   },
   {
    "kind": "checklist_pdf",
    "file": "opensrp-101-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 41546,
+   "size": 41544,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "opensrp-101-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 593614,
+   "size": 593613,
    "pages": 70
   }
  ]

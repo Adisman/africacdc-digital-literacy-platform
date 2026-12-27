@@ -1108,6 +1108,8 @@ Android app > Health worker: Shows which records need correction
 
 ::sim d-android
 
+::video v-d-android
+
 ::steps Prepare a device for a field day
 1. Charge the device and a power bank.
 2. Connect to the internet and open the app.

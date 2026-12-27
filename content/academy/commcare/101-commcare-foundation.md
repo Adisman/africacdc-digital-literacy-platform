@@ -79,6 +79,8 @@ Other phones > Visit: next contact
 * Case updated: The next form already knows the new answers.
 ::
 
+::video x-echis
+
 ::steps Explore CommCare before you build anything
 1. Open the page of CommCare on the site of Dimagi and read what kinds of projects use it.
 2. Ask in your organisation whether CommCare is already in use, and by which programme.
@@ -716,6 +718,8 @@ Evening synchronisation > Zero unsent forms: check
 * Visit: Read the name, age and village aloud.
 * Zero unsent forms: Only now the working day is finished.
 ::
+
+::video v-cc-phone
 
 ::steps Your evening routine in five minutes
 1. Look at the number of visits in your notebook.

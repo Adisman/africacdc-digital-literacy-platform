@@ -1,55 +1,55 @@
 {
  "course": "bahmni-201",
- "hash": "b2191b3951a65c42",
- "slides": "d49eede13f1cc076",
+ "hash": "f17412bb4aa69c20",
+ "slides": "56a0628eea9360c0",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "bahmni-201-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 258348,
-   "pages": 35
+   "size": 328301,
+   "pages": 36
   },
   {
    "kind": "manual_docx",
    "file": "bahmni-201-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 359519,
+   "size": 422285,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "bahmni-201-workbook.pdf",
    "title": "Participant workbook",
-   "size": 95485,
+   "size": 95483,
    "pages": 17
   },
   {
    "kind": "exercises_pdf",
    "file": "bahmni-201-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 83861,
-   "pages": 12
+   "size": 154057,
+   "pages": 13
   },
   {
    "kind": "assessment_pdf",
    "file": "bahmni-201-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 62491,
+   "size": 62488,
    "pages": 7
   },
   {
    "kind": "trainer_pdf",
    "file": "bahmni-201-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 101161,
+   "size": 170324,
    "pages": 16
   },
   {
    "kind": "quickref_pdf",
    "file": "bahmni-201-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 71821,
+   "size": 71824,
    "pages": 7
   },
   {
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "bahmni-201-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 584625,
+   "size": 644602,
    "pages": 75
   }
  ]

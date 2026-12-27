@@ -494,6 +494,8 @@ Queue > Weekly check: failed messages
 * Weekly check: A person with a name is responsible.
 ::
 
+::video y-exchange
+
 ::steps Send the first indicator to DHIS2
 1. Choose one indicator with the HMIS team, for example "pregnant women with a home visit".
 2. Compare the definitions, the places and the months of both systems.

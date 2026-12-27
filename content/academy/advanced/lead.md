@@ -181,6 +181,8 @@ Register of systems > Review after 12 months
 * Review after 12 months: Systems without use are switched off.
 ::
 
+::video y-door
+
 ::steps Start governance in 100 days
 1. Days 1 to 20: make a list of all systems with owner, users, cost and end of the contract.
 2. Days 20 to 30: show the list to the leadership, with the three most expensive doubles.

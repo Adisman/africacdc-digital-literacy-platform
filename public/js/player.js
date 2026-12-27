@@ -3,17 +3,22 @@
 // so the same code plays in the browser (offline, EN/FR, captions) and renders the MP4 files (scripts/render-videos.mjs).
 import { html, raw, str, toast } from './ui.js';
 import { t, L } from './i18n.js';
-import { SIMS, simById } from './sims.js';
+import { SIMS, ASIMS, simById } from './sims.js';
 import { EXPLAINERS, explainerById } from './explainers.js';
+import { AEXPLAINERS, aexplainerById } from './aexplainers.js';
 import { timeline, stateAt, newRun, act, findTarget, TIMING } from './sim.js';
 
 export const W = 1280, H = 720;
-export const TOOL_NAME = { literacy: { en: 'Digital basics', fr: 'Bases du numérique' }, dhis2: { en: 'DHIS2', fr: 'DHIS2' }, emr: { en: 'EMR/EHR', fr: 'DME/DSE' }, echis: { en: 'eCHIS', fr: 'eCHIS' }, opensrp: { en: 'OpenSRP 2', fr: 'OpenSRP 2' } };
+export const TOOL_NAME = { literacy: { en: 'Digital basics', fr: 'Bases du numérique' }, dhis2: { en: 'DHIS2', fr: 'DHIS2' }, emr: { en: 'EMR/EHR', fr: 'DME/DSE' }, echis: { en: 'eCHIS', fr: 'eCHIS' }, opensrp: { en: 'OpenSRP 2', fr: 'OpenSRP 2' }, academy: { en: 'Digital Health Academy', fr: 'Académie de santé numérique' } };
 export const VIDEOS = [
   ...SIMS.map((s) => ({ id: 'v-' + s.id, kind: 'sim', ref: s.id, tool: s.tool, title: s.title, icon: s.icon })),
   ...EXPLAINERS.map((e) => ({ id: e.id, kind: 'explainer', ref: e.id, tool: e.tool, title: e.title, icon: e.icon })),
 ];
-export const videoById = (id) => VIDEOS.find((v) => v.id === id) || null;
+// Videos of the academy courses: walkthroughs of the academy simulators and concept animations. They are listed separately,
+// because the training tracks have their own list. A video of the academy shows the product name instead of the track name.
+const BRAND = { 'o3-': 'OpenMRS 3', 'b-': 'Bahmni', 'cc-': 'CommCare', 'oc-': 'OpenClinic GA' }, brandOf = (d) => { const b = d.brand || (Object.entries(BRAND).find(([k]) => String(d.id).startsWith(k)) || [])[1]; return b ? { en: b, fr: b } : TOOL_NAME[d.tool]; };
+export const AVIDEOS = [...ASIMS.map((s) => ({ id: 'v-' + s.id, kind: 'sim', ref: s.id, tool: s.tool, title: s.title, icon: s.icon, academy: true })), ...AEXPLAINERS.map((e) => ({ id: e.id, kind: 'explainer', ref: e.id, tool: 'academy', title: e.title, icon: e.icon, academy: true }))];
+export const videoById = (id) => VIDEOS.find((v) => v.id === id) || AVIDEOS.find((v) => v.id === id) || null;
 export const videosFor = (tool) => VIDEOS.filter((v) => v.tool === tool);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
@@ -21,8 +26,8 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(
 const q = (x) => Math.round(x * 20) / 20; // quantise transition progress for frame keys
 
 // ───────── stage skeleton ─────────
-function skeleton(v, title, tool, body) {
-  return `<div class="vstage" style="width:${W}px;height:${H}px"><div class="vs-head"><span class="vs-tool">${str(html`${L(TOOL_NAME[tool])}`)}</span><b>${str(html`${L(title)}`)}</b><span class="vs-tag">${str(html`${t(v.kind === 'sim' ? 'vid.tag_sim' : 'vid.tag_explainer')}`)}</span></div>${body}<div class="vs-cap"><span></span></div><div class="vs-card"></div><div class="vs-cursor" aria-hidden="true"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L17 38 L23 35 L17 22 L28 22 Z" fill="#111" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div class="vs-ripple" aria-hidden="true"></div></div>`;
+function skeleton(v, title, name, body) {
+  return `<div class="vstage" style="width:${W}px;height:${H}px"><div class="vs-head"><span class="vs-tool">${str(html`${L(name)}`)}</span><b>${str(html`${L(title)}`)}</b><span class="vs-tag">${str(html`${t(v.kind === 'sim' ? 'vid.tag_sim' : 'vid.tag_explainer')}`)}</span></div>${body}<div class="vs-cap"><span></span></div><div class="vs-card"></div><div class="vs-cursor" aria-hidden="true"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L17 38 L23 35 L17 22 L28 22 Z" fill="#111" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div class="vs-ripple" aria-hidden="true"></div></div>`;
 }
 const centerOf = (el, stage) => { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / W || 1; return { x: (r.left + r.width / 2 - s.left) / k, y: (r.top + r.height / 2 - s.top) / k }; };
 const scroller = (dev) => dev.querySelector('.s-screen, .s-page');
@@ -44,7 +49,7 @@ function simVideo(def) {
   return Object.assign(v, {
     dur: tl.dur, caps, chapters: def.steps.map((s, i) => ({ t: tl.caps[i + 1].t0, label: s.task })),
     mount(el) {
-      el.innerHTML = skeleton(v, def.title, def.tool, `<div class="vs-body sim ${def.device}"><div class="vs-dev"></div><div class="vs-side"></div></div>`);
+      el.innerHTML = skeleton(v, def.title, brandOf(def), `<div class="vs-body sim ${def.device}"><div class="vs-dev"></div><div class="vs-side"></div></div>`);
       stage = el.querySelector('.vstage'); dev = stage.querySelector('.vs-dev'); side = stage.querySelector('.vs-side'); capEl = stage.querySelector('.vs-cap span'); card = stage.querySelector('.vs-card'); cur = stage.querySelector('.vs-cursor'); rip = stage.querySelector('.vs-ripple');
       measure(); cache = {}; lastCap = -2; lastCard = '';
     },
@@ -56,7 +61,7 @@ function simVideo(def) {
       // title card at the start, key points at the end
       const tIn = clamp((TIMING.title - T0) / 0.4), outro = caps[caps.length - 1], tOut = clamp((T0 - outro.t0) / 0.5);
       const cardKey = tIn > 0 ? 'in' + q(tIn) : tOut > 0 ? 'out' + q(tOut) : '';
-      if (cardKey !== lastCard) { if (tIn > 0) { card.style.opacity = tIn; card.innerHTML = str(html`<div class="vs-ttl"><span>${def.icon} ${L(TOOL_NAME[def.tool])}</span><h2>${L(def.title)}</h2><p>${L(def.intro)}</p></div>`); } else if (tOut > 0) { card.style.opacity = tOut; card.innerHTML = str(html`<div class="vs-ttl end"><span>📝 ${t('sim.debrief')}</span><p>${L(def.debrief)}</p></div>`); } else { card.style.opacity = 0; card.innerHTML = ''; } lastCard = cardKey; }
+      if (cardKey !== lastCard) { if (tIn > 0) { card.style.opacity = tIn; card.innerHTML = str(html`<div class="vs-ttl"><span>${def.icon} ${L(brandOf(def))}</span><h2>${L(def.title)}</h2><p>${L(def.intro)}</p></div>`); } else if (tOut > 0) { card.style.opacity = tOut; card.innerHTML = str(html`<div class="vs-ttl end"><span>📝 ${t('sim.debrief')}</span><p>${L(def.debrief)}</p></div>`); } else { card.style.opacity = 0; card.innerHTML = ''; } lastCard = cardKey; }
       // cursor: glide to the next target, press, then type/select
       const a = tl.acts[n], prev = n > 0 ? pos[n - 1] : { x: W * 0.72, y: H * 0.8 };
       let x = prev.x, y = prev.y, press = 0, typed = -1, show = T0 > TIMING.title - 0.2 && tOut === 0;
@@ -96,7 +101,7 @@ function explainerVideo(e) {
         if (it.type === 'dot') return `<div class="vx-dot ${it.tone}" data-i="${i}">${it.icon || ''}</div>`;
         return '';
       }).join('');
-      el.innerHTML = skeleton(v, e.title, e.tool, `<div class="vs-body ex"><div class="vx-canvas" style="top:${OY}px"><svg class="vx-svg" width="${W}" height="540" viewBox="0 0 ${W} 540"><defs><marker id="vx-head" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M0,1 L18,9 L0,17 z" fill="#1B7A3D"/></marker></defs>${svg}</svg>${divs}</div></div>`);
+      el.innerHTML = skeleton(v, e.title, brandOf(e), `<div class="vs-body ex"><div class="vx-canvas" style="top:${OY}px"><svg class="vx-svg" width="${W}" height="540" viewBox="0 0 ${W} 540"><defs><marker id="vx-head" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M0,1 L18,9 L0,17 z" fill="#1B7A3D"/></marker></defs>${svg}</svg>${divs}</div></div>`);
       stage = el.querySelector('.vstage'); capEl = stage.querySelector('.vs-cap span'); card = stage.querySelector('.vs-card');
       const arrows = [...stage.querySelectorAll('.vx-arrow')]; let ai = 0;
       els = items.map((it, i) => (it.type === 'arrow' ? arrows[ai++] : stage.querySelector(`.vx-canvas > [data-i="${i}"]`)));
@@ -115,12 +120,12 @@ function explainerVideo(e) {
       const ci = caps.findIndex((c) => T0 >= c.t0 && T0 < c.t1);
       if (ci !== lastCap) { capEl.textContent = ci > 0 ? L(caps[ci].text) : ''; capEl.parentNode.style.opacity = capEl.textContent ? 1 : 0; lastCap = ci; }
       const tIn = clamp((TIMING.title - T0) / 0.4), cardKey = tIn > 0 ? 'in' + q(tIn) : '';
-      if (cardKey !== lastCard) { card.style.opacity = tIn; card.innerHTML = tIn > 0 ? str(html`<div class="vs-ttl"><span>${e.icon} ${L(TOOL_NAME[e.tool])}</span><h2>${L(e.title)}</h2></div>`) : ''; lastCard = cardKey; }
+      if (cardKey !== lastCard) { card.style.opacity = tIn; card.innerHTML = tIn > 0 ? str(html`<div class="vs-ttl"><span>${e.icon} ${L(brandOf(e))}</span><h2>${L(e.title)}</h2></div>`) : ''; lastCard = cardKey; }
       return key.join(',') + '|' + ci + '|' + cardKey;
     },
   });
 }
-export function makeVideo(id) { const v = videoById(id); if (!v) return null; return v.kind === 'sim' ? simVideo(simById(v.ref)) : explainerVideo(explainerById(v.ref)); }
+export function makeVideo(id) { const v = videoById(id); if (!v) return null; return v.kind === 'sim' ? simVideo(simById(v.ref)) : explainerVideo(explainerById(v.ref) || aexplainerById(v.ref)); }
 
 // ───────── player UI ─────────
 const PLAYERS = new WeakMap(); let manifest = null;

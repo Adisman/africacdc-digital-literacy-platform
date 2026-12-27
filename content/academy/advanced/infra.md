@@ -1050,6 +1050,8 @@ Automatic restore > Counts compared
 * Copy that cannot be changed: The last hope after an attack.
 ::
 
+::video y-backup
+
 ::steps Prepare the disaster game
 1. Choose a scenario: fire, encryption by an attacker, an administrator who left angrily.
 2. Tell the management and the users that it is an exercise.

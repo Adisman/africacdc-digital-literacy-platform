@@ -35,7 +35,7 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 const probe = await browser.newPage();
 await probe.goto(base + 'render.html?v=x-offline&lang=en'); await probe.waitForFunction(() => window.__renderReady);
-const durs = await probe.evaluate(async () => { const m = await import('./js/player.js'); return Object.fromEntries(m.VIDEOS.map((v) => [v.id, m.makeVideo(v.id).dur])); });
+const durs = await probe.evaluate(async () => { const m = await import('./js/player.js'); return Object.fromEntries([...m.VIDEOS, ...m.AVIDEOS].map((v) => [v.id, m.makeVideo(v.id).dur])); });
 let ids = Object.keys(durs);
 await probe.close();
 if (ONLY) ids = ids.filter((id) => ONLY.split(',').includes(id));

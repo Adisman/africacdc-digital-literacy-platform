@@ -15,13 +15,16 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public/downloads/academy'
 RES = ROOT / 'restricted/academy'
 MEDIA = ROOT / 'content/academy/media/sims'
-GEN = '2026.12-12'  # raise when the layout changes, so that every document is rebuilt
+LABPIC = ROOT / 'content/academy/media/labs'
+GEN = '2026.12-13'  # raise when the layout changes, so that every document is rebuilt
 ACADEMY = 'Digital Health Academy'
 E = html.escape
 CAT = json.loads((ROOT / 'public/data/academy/catalog.json').read_text())
 RESRC = {r['key']: r for r in CAT['resources']}
 ACA = {a['id']: a for a in CAT['academies']}
 SIM = json.loads((ROOT / 'content/academy/media/sims.json').read_text()) if (ROOT / 'content/academy/media/sims.json').exists() else {}
+VID = json.loads((ROOT / 'content/academy/media/videos.json').read_text()) if (ROOT / 'content/academy/media/videos.json').exists() else {}
+MOMENT = {1: 'start of the task', 2: 'during the task', 3: 'after the last step'}
 
 CSS = """
 @page { size: A4; margin: 22mm 18mm 20mm 18mm; @top-left { content: string(doc); font: 8.5pt 'Liberation Sans', Arial; color: #595959 } @top-right { content: string(chap); font: 8.5pt 'Liberation Sans', Arial; color: #595959 }
@@ -88,8 +91,11 @@ def lines(n): return '<div class="lines">' + '<div></div>' * n + '</div>'
 def figure(k, b, A): return f'<div class="fig"><img src="{(A / k["id"] / (b["img"] + ".svg")).as_uri()}"><div class="cap">{E(b["caption"])}</div></div>' + (f'<ul class="small">' + ''.join(f'<li><b>{E(n)}</b>: {E(t)}</li>' for n, t in notes(b)) + '</ul>' if notes(b) else '')
 def notes(b): return [(m.group(1), m.group(2)) for m in (re.match(r'^\* (.+?): (.+)$', l) for l in b['spec'].split('\n')) if m]
 def shots(sim, which=(1, 3)):
-    S = [MEDIA / f'{sim}-{i}.jpg' for i in which]; S = [s for s in S if s.exists()]; name = SIM.get(sim, sim)
-    return ''.join(f'<div class="fig shot"><img src="{s.as_uri()}"><div class="cap">Simulated training screen: {E(name)} ({"start of the task" if i == 0 else "after the last step"}). It is a simplified copy, not the real product.</div></div>' for i, s in enumerate(S))
+    S = [(i, MEDIA / f'{sim}-{i}.jpg') for i in which]; name = SIM.get(sim, sim)
+    return ''.join(f'<div class="fig shot"><img src="{s.as_uri()}"><div class="cap">Simulated training screen: {E(name)} ({MOMENT[i]}). It is a simplified copy, not the real product.</div></div>' for i, s in S if s.exists())
+def lab_picture(l): f = LABPIC / f'{l["id"]}.jpg'; return f if l['type'] != 'sim' and f.exists() else None
+def lab_caption(l): return f'The lab "{l["title"]}" on the platform. Simulated environment with synthetic data.'
+def video_line(i): return f'This lesson has an animated video on the platform: {VID.get(i, i)}. It can also be downloaded for use without internet.'
 def resource(key):
     r = RESRC[key]; return f'<li><b>{E(r["title"])}</b>. {E(r["org"])}. {E(r["version"])}. <a href="{E(r["url"])}">{E(r["url"])}</a> <span class="muted">({E(r["licence"])})</span></li>'
 
@@ -97,6 +103,7 @@ def resource(key):
 def lab_html(l, solutions=False, spaces=False):
     o = [f'<div class="small muted">{"Simulated environment with synthetic data" if l["type"] != "local" else "For your own computer"} · about {l["minutes"]} minutes</div>', l['introH']]
     if l['type'] == 'sim': o.append(shots(l['spec']['sim'], (1, 2, 3)))
+    if lab_picture(l): o.append(f'<div class="fig shot"><img src="{lab_picture(l).as_uri()}"><div class="cap">{E(lab_caption(l))}</div></div>')
     for i, t in enumerate(l['tasksH'], 1):
         o.append(f'<div class="box keep"><h4>Task {i}</h4>{t["task"]}' + (f'<p class="small"><b>Hint.</b> {re.sub("^<p>|</p>$", "", t["hint"])}</p>' if t['hint'] else '') + (f'<p class="small"><b>One solution</b></p><pre>{E(t["solution"])}</pre>' if solutions and t['solution'] else lines(3) if spaces else '') + '</div>')
     for s in l['sectionsH']: o.append(f'<div class="box"><h4>{E(s["title"])}</h4>{s["prompt"]}' + (lines(7) if spaces else '') + (f'<div class="small"><b>Example</b>{s["example"]}</div>' if s['example'] and not spaces else '') + '</div>')
@@ -122,7 +129,7 @@ def lesson_html(k, l, A, LABS):
         elif t == 'callout': o.append(f'<div class="box {dict(warning="red", version="blue", tip="gold").get(b["kind"], "")} keep"><b>{dict(note="Note", tip="Tip", warning="Take care", version="Version note")[b["kind"]]}.</b> {b["html"]}</div>')
         elif t == 'diagram': o.append(figure(k, b, A))
         elif t == 'sim': o.append(f'<div class="box"><b>Practise on the platform.</b> This lesson includes a system simulation: {E(SIM.get(b["id"], b["id"]))}.</div>' + shots(b['id']))
-        elif t == 'video': o.append('<div class="box small"><b>Video.</b> This lesson has an animated video on the platform.</div>')
+        elif t == 'video': o.append(f'<div class="box small"><b>Video.</b> {E(video_line(b["id"]))}</div>')
         elif t == 'lab' and b['id'] in LABS: o.append(f'<div class="box"><b>Practice lab.</b> {E(LABS[b["id"]]["title"])}. The instructions are in the section "Practice labs".</div>')
     return ''.join(o)
 
@@ -344,6 +351,8 @@ class Docx:
             self.H(d, 'Practice labs', 1); d.add_paragraph('Do these labs on the platform, where each step is checked. Simulated environments contain synthetic data only.')
             for l in L:
                 self.H(d, l['title'], 2); self.h(d, l['introH'])
+                if l['type'] == 'sim': [self.img(d, f, f'Simulated training screen: {SIM.get(l["spec"]["sim"], l["title"])} ({MOMENT[i]}). It is a simplified copy, not the real product.') for i in (1, 2, 3) for f in [MEDIA / f'{l["spec"]["sim"]}-{i}.jpg'] if f.exists()]
+                elif lab_picture(l): self.img(d, lab_picture(l), lab_caption(l))
                 for n, t in enumerate(l['tasksH'], 1): self.H(d, f'Task {n}', 4); self.h(d, t['task'])
                 for x in l['sectionsH']: self.H(d, x['title'], 4); self.h(d, x['prompt'])
                 if l.get('localH'): self.h(d, l['localH'])
@@ -418,6 +427,7 @@ class Docx:
                 for i, w in ((1, 'start of the task'), (3, 'after the last step')):
                     f = MEDIA / f'{b["id"]}-{i}.jpg'
                     if f.exists(): self.img(d, f, f'Simulated training screen: {SIM.get(b["id"], b["id"])} ({w}). It is a simplified copy, not the real product.')
+            elif t == 'video': d.add_paragraph().add_run('Video. ' + video_line(b['id'])).italic = True
             elif t == 'lab' and b['id'] in self.L: d.add_paragraph().add_run(f'Practice lab: {self.L[b["id"]]["title"]}. See the section "Practice labs".').italic = True
     def q(self, d, q, n):
         p = d.add_paragraph(); p.paragraph_format.keep_with_next = True; p.paragraph_format.space_before = self.Pt(6); p.add_run(f'{n}. {md_text(q["qh"])}').bold = True

@@ -162,6 +162,8 @@ Laboratory takes the sample > Result on the screen: 70 minutes
 * Result on the screen: Nobody carries paper.
 ::
 
+::video v-oc-opd
+
 ::steps Map one workflow in a workshop
 1. Choose a workflow with a clear beginning and end, for example "from the arrival to the medicine".
 2. Invite six to ten people who do the work, and no more than one boss.

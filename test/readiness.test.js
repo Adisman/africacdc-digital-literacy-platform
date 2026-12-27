@@ -3,7 +3,7 @@
 // the supervisor's practical sign-off is permission-checked, needs the online part done and issues a certificate.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { makeWorld, loadStarter } from './helpers.js';
 
 // the browser modules fetch locale files: serve them from disk so French can be exercised under Node
@@ -12,8 +12,9 @@ globalThis.document = globalThis.document || { documentElement: {} }; // i18n se
 const { initI18n, setLang } = await import('../public/js/i18n.js');
 const { SIMS, simById } = await import('../public/js/sims.js');
 const { newRun, act, timeline, resultOf } = await import('../public/js/sim.js');
-const { VIDEOS, videoById, makeVideo } = await import('../public/js/player.js');
+const { VIDEOS, AVIDEOS, videoById, makeVideo } = await import('../public/js/player.js');
 const { EXPLAINERS } = await import('../public/js/explainers.js');
+const { AEXPLAINERS } = await import('../public/js/aexplainers.js');
 const { str } = await import('../public/js/ui.js');
 await initI18n('en');
 const cur = loadStarter().cur;
@@ -90,11 +91,11 @@ test('simulators: too many errors fail the check even when the task is finished'
 });
 
 test('videos: explainers are well formed (boxes on canvas, arrows between known boxes, captions in order, EN+FR)', () => {
-  for (const e of EXPLAINERS) {
+  for (const e of [...EXPLAINERS, ...AEXPLAINERS]) {
     const boxes = new Set(e.items.filter((i) => i.type === 'box').map((b) => b.id));
     let t = 0;
     for (const it of e.items) {
-      if (it.type === 'box') { assert.ok(it.x >= 0 && it.y >= 0 && it.x + it.w <= 1280 && it.y + it.h <= 540, `${e.id}/${it.id} on canvas`); assert.ok(it.label.en && it.label.fr); }
+      if (it.type === 'box') { assert.ok(it.x >= 0 && it.y >= 0 && it.x + it.w <= 1280 && it.y + it.h <= 540, `${e.id}/${it.id} on canvas`); assert.ok(typeof it.label === 'string' ? /^[A-Z0-9 .:-]+$/.test(it.label) : it.label.en && it.label.fr, `${e.id}/${it.id} has both languages or is a code`); }
       if (it.type === 'arrow' || it.type === 'dot') assert.ok(boxes.has(it.from) && boxes.has(it.to), `${e.id}: ${it.from}→${it.to}`);
       if (it.type === 'badge') assert.ok(boxes.has(it.on), `${e.id}: badge on ${it.on}`);
       if (it.type === 'cap') { assert.ok(it.t0 >= t, `${e.id}: captions in order`); t = it.t0; assert.ok(it.text.en && it.text.fr); }
@@ -103,6 +104,20 @@ test('videos: explainers are well formed (boxes on canvas, arrows between known 
     const v = makeVideo(e.id); assert.equal(v.dur, e.dur); assert.ok(v.caps.length >= 5 && v.chapters.length >= 4);
   }
   for (const s of SIMS) { const v = makeVideo('v-' + s.id); assert.equal(v.chapters.length, s.steps.length); }
+});
+
+test('academy videos: every course has one, every video is used, can be made and has an MP4 file in English and French', () => {
+  const used = new Set(), man = JSON.parse(readFileSync(new URL('../public/media/videos/manifest.json', import.meta.url))).files;
+  const dir = new URL('../public/data/academy/courses/', import.meta.url);
+  for (const f of readdirSync(dir)) {
+    const c = JSON.parse(readFileSync(new URL(f, dir))), ids = c.modules.flatMap((m) => m.lessons.flatMap((l) => l.blocks.filter((b) => b.t === 'video').map((b) => b.id)));
+    assert.ok(ids.length, `${c.id} has a video`); for (const id of ids) { assert.ok(videoById(id), `${c.id}: video ${id} exists`); used.add(id); }
+  }
+  assert.equal(AVIDEOS.length, new Set(AVIDEOS.map((v) => v.id)).size, 'identifiers are unique'); assert.ok(AVIDEOS.length >= 17);
+  for (const v of AVIDEOS) {
+    assert.ok(used.has(v.id), `${v.id} is shown in a course`); const m = makeVideo(v.id); assert.ok(m.dur > 20 && m.chapters.length >= 3, `${v.id} can be made`);
+    for (const l of ['en', 'fr']) { const e = man[`${l}/${v.id}.mp4`], file = new URL(`../public/media/videos/${l}/${v.id}.mp4`, import.meta.url); assert.ok(e && existsSync(file) && statSync(file).size === e.bytes, `${l}/${v.id}.mp4 is complete`); assert.ok(Math.abs(e.dur - m.dur) < 1.5, `${l}/${v.id}.mp4 has the length of the animation`); }
+  }
 });
 
 // ── practical sign-off ──

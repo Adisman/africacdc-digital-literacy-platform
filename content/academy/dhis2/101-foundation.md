@@ -75,6 +75,8 @@ Patient register > Tally sheet > Monthly report > DHIS2 Data Entry > Validation 
 * Decision: The reason for all the other steps.
 ::
 
+::video x-dataflow
+
 ::steps See DHIS2 for yourself
 1. Ask your supervisor for the address of your organisation's DHIS2 **training** system. Never practise on the live system.
 2. Open the address in an up-to-date browser such as Firefox, Chrome or Edge.

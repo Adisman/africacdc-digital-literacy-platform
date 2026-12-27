@@ -856,6 +856,8 @@ Released for all > User Last Activity Report: who still has the old one?
 * User Last Activity Report: The release is finished when the phones have it.
 ::
 
+::video v-cc-builder
+
 ::steps Release version 18
 1. Finish all changes and save the forms.
 2. Run your ten most important tests in the preview.
@@ -985,6 +987,8 @@ Second export > Report of the month
 Automatic checks > Change in the form: the same error 20 times
 * Change in the form: the same error 20 times: Better than 20 corrections.
 ::
+
+::video x-offline
 
 ::steps Check the data of one month
 1. Export the forms and the cases of the month from the project.

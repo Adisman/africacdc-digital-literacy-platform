@@ -194,6 +194,8 @@ OpenClinic GA
 * Administrator: Two people, with a second account for daily work.
 ::
 
+::video v-oc-perm
+
 ::steps Design and test a profile
 1. Spend one hour with the person in the real workplace, and write a list of the tasks.
 2. Write for each task: view, add, edit, delete.
@@ -296,6 +298,8 @@ Sefa District Hospital
 * Outpatient department: Accepts visits.
 * Medical ward: 40 beds, and each one has a name on the wall.
 ::
+
+::video v-oc-setup
 
 ::steps Add a new ward
 1. Get the decision of the management with name, opening date, number of beds and cost center.

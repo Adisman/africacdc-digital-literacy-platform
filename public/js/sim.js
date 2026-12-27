@@ -57,14 +57,16 @@ export function stateAt(def, tl, t, cache) {
 }
 
 // ───────── interactive UI ─────────
-const RUNS = {}; // host key -> run (survives page re-renders)
+const RUNS = {}; let caret = null; // host key -> run (survives page re-renders); place of the cursor in the field in use
+/** The screen without the text inside its fields. If typing changes anything else (a result list, a new question), the screen is drawn again. */
+const look = (r) => { const o = { mode: r.mode }; return (str(r.def.view(r.s, o)) + (r.def.aside ? str(r.def.aside(r.s, o)) : '')).replace(/ value="[^"]*"/g, '').replace(/(<textarea[^>]*>)[^<]*/g, '$1'); };
 let hooksRef = null, apiRef = null;
 export function bindSim({ ACT, INPUT, CHG, hooks, api }) {
   hooksRef = hooks; apiRef = api;
   const host = (el) => el.closest('.sim-host');
   const run = (el) => { const h = host(el); return h && RUNS[h.dataset.key]; };
   ACT.sim = (el) => { const r = run(el); if (!r) return; const res = act(r, el.dataset.k, el.dataset.v); after(host(el), r, res); };
-  INPUT.sim = (el) => { const r = run(el); if (!r || !/^f:/.test(el.dataset.k)) return; const i0 = r.i; const res = act(r, el.dataset.k, el.value); if (res.render || res.err || res.harm) after(host(el), r, res, el.dataset.k); else if (r.i !== i0 || r.done) after(host(el), r, res, el.dataset.k, true); };
+  INPUT.sim = (el) => { const r = run(el); if (!r || !/^f:/.test(el.dataset.k)) return; const i0 = r.i, seen = look(r); caret = el.selectionStart; const res = act(r, el.dataset.k, el.value); if (res.render || res.err || res.harm || look(r) !== seen) after(host(el), r, res, el.dataset.k); else if (r.i !== i0 || r.done) after(host(el), r, res, el.dataset.k, true); };
   CHG.sim = (el) => { const r = run(el); if (!r) return; const k = el.dataset.k; if (/^f:/.test(k)) return; const res = act(r, k, k[0] === 'c' ? el.checked : el.value); after(host(el), r, res); };
   ACT['sim-restart'] = (el) => { const h = host(el); RUNS[h.dataset.key] = newRun(simById(h.dataset.sim), h.dataset.mode); paint(h); };
   ACT['sim-mode'] = (el) => { const h = host(el); h.dataset.mode = el.dataset.mode; h.dataset.key = h.dataset.sim + ':' + el.dataset.mode; if (!RUNS[h.dataset.key] || RUNS[h.dataset.key].done || RUNS[h.dataset.key].harm) RUNS[h.dataset.key] = newRun(simById(h.dataset.sim), el.dataset.mode); paint(h); };
@@ -103,7 +105,7 @@ function paint(h, focusKey) {
   h.dataset.painted = '1';
   h.innerHTML = str(html`<div class="sim-coach" aria-live="polite"></div><div class="sim-wrap ${def.device}"><div class="sim-dev">${def.view(r.s, { mode: r.mode })}</div>${def.aside ? html`<aside class="sim-aside">${def.aside(r.s, { mode: r.mode })}</aside>` : ''}</div>`);
   paintCoach(h, r); highlight(h, r);
-  if (focusKey) { const el = h.querySelector(`[data-k="${CSS.escape(focusKey)}"]`); if (el) { el.focus(); if (el.setSelectionRange && el.type === 'text') { const n = el.value.length; el.setSelectionRange(n, n); } } }
+  if (focusKey) { const el = h.querySelector(`[data-k="${CSS.escape(focusKey)}"]`); if (el) { el.focus(); if (el.setSelectionRange && /^(text|search|textarea|tel)$/.test(el.type)) { const n = Math.min(el.value.length, caret ?? el.value.length); el.setSelectionRange(n, n); } } }
 }
 const fmtS = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function paintCoach(h, r) {

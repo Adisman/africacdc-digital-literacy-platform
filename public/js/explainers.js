@@ -130,3 +130,4 @@ export const EXPLAINERS = [
   ] },
 ];
 export const explainerById = (id) => EXPLAINERS.find((e) => e.id === id) || null;
+export { T, box, arrow, dot, badge, note, cap };

@@ -544,6 +544,8 @@ Check sizes > Alarm: too small or missing
 * Folder with the date: All parts of one night stay together.
 ::
 
+::video y-backup
+
 ::steps Test the restore of Bahmni Standard
 1. Prepare a server with the same release and enough disk space.
 2. Copy one complete folder of the backup, and check its date and sizes.

@@ -84,6 +84,8 @@ Health worker visits > Next task: calculated again
 * Top of the list: The app shows who is waiting for the longest time.
 ::
 
+::video x-opensrp
+
 ::steps Find out which OpenSRP you use
 1. Open the app and look at the version number on the sign-in page or in the menu.
 2. Ask the programme office whether the server is a FHIR server.
@@ -477,6 +479,8 @@ Task completed > Next task becomes due
 * Care plan created: The rules come from the guideline of the country.
 * Task completed: The form closes the task. You do not tick it by hand.
 ::
+
+::video v-o-visit
 
 ::steps Register a newborn
 1. Ask the mother for permission and congratulate the family.

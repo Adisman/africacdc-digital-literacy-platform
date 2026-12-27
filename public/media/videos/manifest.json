@@ -1,8 +1,12 @@
 {
- "generated": "2026-12-22T11:47:33.315Z",
+ "generated": "2026-12-27T20:21:50.218Z",
  "fps": 30,
  "size": "1280x720",
  "files": {
+  "en/v-b-consult.mp4": {
+   "bytes": 715732,
+   "dur": 69.2
+  },
   "en/v-c-household.mp4": {
    "bytes": 709589,
    "dur": 63.7
@@ -10,6 +14,14 @@
   "en/v-c-sickchild.mp4": {
    "bytes": 626733,
    "dur": 53.1
+  },
+  "en/v-cc-builder.mp4": {
+   "bytes": 1067972,
+   "dur": 97.7
+  },
+  "en/v-cc-phone.mp4": {
+   "bytes": 712250,
+   "dur": 67.4
   },
   "en/v-d-android.mp4": {
    "bytes": 434208,
@@ -47,6 +59,42 @@
    "bytes": 526294,
    "dur": 49.6
   },
+  "en/v-o3-visit.mp4": {
+   "bytes": 1220378,
+   "dur": 108.4
+  },
+  "en/v-oc-lab.mp4": {
+   "bytes": 716688,
+   "dur": 54.3
+  },
+  "en/v-oc-merge.mp4": {
+   "bytes": 656561,
+   "dur": 50.2
+  },
+  "en/v-oc-opd.mp4": {
+   "bytes": 1375778,
+   "dur": 112
+  },
+  "en/v-oc-perm.mp4": {
+   "bytes": 660146,
+   "dur": 57.3
+  },
+  "en/v-oc-pharm.mp4": {
+   "bytes": 616250,
+   "dur": 51.2
+  },
+  "en/v-oc-reg.mp4": {
+   "bytes": 792670,
+   "dur": 72.1
+  },
+  "en/v-oc-setup.mp4": {
+   "bytes": 782379,
+   "dur": 67.1
+  },
+  "en/v-oc-ward.mp4": {
+   "bytes": 1069811,
+   "dur": 97.5
+  },
   "en/x-dataflow.mp4": {
    "bytes": 379244,
    "dur": 62
@@ -75,6 +123,30 @@
    "bytes": 324303,
    "dur": 52
   },
+  "en/y-backup.mp4": {
+   "bytes": 344878,
+   "dur": 64
+  },
+  "en/y-door.mp4": {
+   "bytes": 387513,
+   "dur": 62
+  },
+  "en/y-exchange.mp4": {
+   "bytes": 378328,
+   "dur": 66
+  },
+  "en/y-form.mp4": {
+   "bytes": 351448,
+   "dur": 62
+  },
+  "en/y-outbreak.mp4": {
+   "bytes": 354364,
+   "dur": 66
+  },
+  "fr/v-b-consult.mp4": {
+   "bytes": 744104,
+   "dur": 69.2
+  },
   "fr/v-c-household.mp4": {
    "bytes": 799166,
    "dur": 63.7
@@ -82,6 +154,14 @@
   "fr/v-c-sickchild.mp4": {
    "bytes": 707004,
    "dur": 53.1
+  },
+  "fr/v-cc-builder.mp4": {
+   "bytes": 1172922,
+   "dur": 97.7
+  },
+  "fr/v-cc-phone.mp4": {
+   "bytes": 785950,
+   "dur": 67.4
   },
   "fr/v-d-android.mp4": {
    "bytes": 517053,
@@ -119,6 +199,42 @@
    "bytes": 633124,
    "dur": 49.6
   },
+  "fr/v-o3-visit.mp4": {
+   "bytes": 1318090,
+   "dur": 108.4
+  },
+  "fr/v-oc-lab.mp4": {
+   "bytes": 719052,
+   "dur": 54.3
+  },
+  "fr/v-oc-merge.mp4": {
+   "bytes": 693460,
+   "dur": 50.2
+  },
+  "fr/v-oc-opd.mp4": {
+   "bytes": 1413897,
+   "dur": 112
+  },
+  "fr/v-oc-perm.mp4": {
+   "bytes": 709421,
+   "dur": 57.3
+  },
+  "fr/v-oc-pharm.mp4": {
+   "bytes": 645823,
+   "dur": 51.2
+  },
+  "fr/v-oc-reg.mp4": {
+   "bytes": 835324,
+   "dur": 72.1
+  },
+  "fr/v-oc-setup.mp4": {
+   "bytes": 821722,
+   "dur": 67.1
+  },
+  "fr/v-oc-ward.mp4": {
+   "bytes": 1087017,
+   "dur": 97.5
+  },
   "fr/x-dataflow.mp4": {
    "bytes": 401236,
    "dur": 62
@@ -146,6 +262,26 @@
   "fr/x-tracker.mp4": {
    "bytes": 349045,
    "dur": 52
+  },
+  "fr/y-backup.mp4": {
+   "bytes": 367039,
+   "dur": 64
+  },
+  "fr/y-door.mp4": {
+   "bytes": 420210,
+   "dur": 62
+  },
+  "fr/y-exchange.mp4": {
+   "bytes": 409996,
+   "dur": 66
+  },
+  "fr/y-form.mp4": {
+   "bytes": 359190,
+   "dur": 62
+  },
+  "fr/y-outbreak.mp4": {
+   "bytes": 382507,
+   "dur": 66
   }
  }
 }

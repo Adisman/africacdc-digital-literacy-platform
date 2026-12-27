@@ -87,6 +87,8 @@ Technical: Network | HTTPS | Address
 * Semantic: The same word means the same thing on both sides.
 ::
 
+::video y-exchange
+
 ::steps Write a use case for an exchange
 1. Spend one hour with the person who needs the information.
 2. Ask for the last three cases in which it was missing. What happened?

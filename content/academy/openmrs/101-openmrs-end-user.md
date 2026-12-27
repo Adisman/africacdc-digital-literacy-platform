@@ -86,6 +86,8 @@ Pharmacy > Front desk: next appointment
 * Pharmacy: Checks the prescription and the allergies, then gives the medicine.
 ::
 
+::video x-emr
+
 ::steps Prepare your workplace for electronic records
 1. Turn the screen so that patients in the waiting area cannot read it.
 2. Check that you have your own user name. Never start with the account of a colleague.
@@ -381,6 +383,8 @@ Clerk > OpenMRS: saves the registration
 OpenMRS > Clerk: shows the new identifier
 Clerk > Patient: writes the identifier on the card
 ::
+
+::video v-e-reg
 
 ::steps Register a patient
 1. Search for the patient with at least three different searches.
@@ -895,6 +899,8 @@ Pharmacist > Clinician: asks if something is unclear
 Pharmacist > OpenMRS: records what was dispensed
 OpenMRS > Clinician: shows dispensed medicine in the chart
 ::
+
+::video v-o3-visit
 
 ::steps Write a medication order
 1. Read the banner and the allergies.

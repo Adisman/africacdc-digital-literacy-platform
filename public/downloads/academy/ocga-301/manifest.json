@@ -1,20 +1,20 @@
 {
  "course": "ocga-301",
- "hash": "e88ac3991e2fc2e8",
- "slides": "bfa7b7baba28ec87",
+ "hash": "3ed18e339d6221be",
+ "slides": "1b76238dbc4ef0b9",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "ocga-301-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 619197,
-   "pages": 43
+   "size": 695195,
+   "pages": 44
   },
   {
    "kind": "manual_docx",
    "file": "ocga-301-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 450279,
+   "size": 743838,
    "pages": null
   },
   {
@@ -28,22 +28,22 @@
    "kind": "exercises_pdf",
    "file": "ocga-301-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 418890,
-   "pages": 17
+   "size": 494088,
+   "pages": 18
   },
   {
    "kind": "assessment_pdf",
    "file": "ocga-301-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 60660,
+   "size": 60657,
    "pages": 6
   },
   {
    "kind": "trainer_pdf",
    "file": "ocga-301-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 435473,
-   "pages": 21
+   "size": 510721,
+   "pages": 22
   },
   {
    "kind": "quickref_pdf",
@@ -56,14 +56,14 @@
    "kind": "checklist_pdf",
    "file": "ocga-301-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42030,
+   "size": 42031,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "ocga-301-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 777170,
+   "size": 838848,
    "pages": 83
   }
  ]

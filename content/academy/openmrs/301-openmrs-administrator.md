@@ -421,6 +421,8 @@ Monthly restore test > Log: time and result
 * Other site: Protects against fire, theft and flood.
 ::
 
+::video y-backup
+
 ::steps Restore test in one hour
 1. Prepare a test machine with Docker and the same release as production.
 2. Copy the newest backup of the database and of the data directory from the second machine.

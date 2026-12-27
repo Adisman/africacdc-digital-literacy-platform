@@ -656,6 +656,8 @@ Restore test > Time and counts in the server book
 * Restore test: Only this step proves that you have a backup.
 ::
 
+::video y-backup
+
 ::steps Restore on the second computer
 1. Take the newest backup from the storage, not from the server.
 2. Check the checksum, and decrypt the file.

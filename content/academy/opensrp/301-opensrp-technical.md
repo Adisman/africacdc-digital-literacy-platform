@@ -1492,6 +1492,8 @@ OpenHIM > FHIR server: updated Task
 * OpenHIM: Transforms, stores and logs the messages.
 ::
 
+::video y-exchange
+
 ::steps Build the DHIS2 integration
 1. Choose three indicators and write their definitions with the HMIS team.
 2. Fill in the mapping table for locations and data elements.

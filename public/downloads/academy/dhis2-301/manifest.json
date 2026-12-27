@@ -1,55 +1,55 @@
 {
  "course": "dhis2-301",
- "hash": "f528a3b8f84e089c",
- "slides": "cd03334748e075af",
+ "hash": "4c8b43d007f44596",
+ "slides": "6cada69e0b8f87ac",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "dhis2-301-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 356868,
-   "pages": 49
+   "size": 469281,
+   "pages": 51
   },
   {
    "kind": "manual_docx",
    "file": "dhis2-301-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 352492,
+   "size": 447543,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "dhis2-301-workbook.pdf",
    "title": "Participant workbook",
-   "size": 130539,
+   "size": 130537,
    "pages": 26
   },
   {
    "kind": "exercises_pdf",
    "file": "dhis2-301-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 111742,
-   "pages": 18
+   "size": 222543,
+   "pages": 19
   },
   {
    "kind": "assessment_pdf",
    "file": "dhis2-301-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 73569,
+   "size": 73568,
    "pages": 8
   },
   {
    "kind": "trainer_pdf",
    "file": "dhis2-301-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 129943,
+   "size": 239772,
    "pages": 25
   },
   {
    "kind": "quickref_pdf",
    "file": "dhis2-301-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 85287,
+   "size": 85285,
    "pages": 10
   },
   {
@@ -63,14 +63,14 @@
    "kind": "checklist_pdf",
    "file": "dhis2-301-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42189,
+   "size": 42186,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "dhis2-301-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 680684,
+   "size": 771664,
    "pages": 112
   }
  ]

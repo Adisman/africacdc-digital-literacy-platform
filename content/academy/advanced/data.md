@@ -755,6 +755,8 @@ Describe by time, place and person > Measures and next report
 * Notify: Do not wait for perfect data.
 ::
 
+::video y-outbreak
+
 ::steps React to a signal
 1. Write down the source, time, place, number and symptoms.
 2. Call the facility: is it real, are there more cases, are health workers ill?

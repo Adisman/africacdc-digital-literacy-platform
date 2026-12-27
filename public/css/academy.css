@@ -69,7 +69,7 @@ pre.code .copy{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.
 /* labs */
 .lab{margin:18px 0;border:2px solid var(--mid)}.lab-body{margin-top:8px}.labgrid.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}@media(max-width:900px){.labgrid.wide{grid-template-columns:minmax(0,1fr)}}
 .lab-task{background:var(--tint);border-radius:12px;padding:12px 14px}.codearea,textarea.mono,input.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.5;direction:ltr;text-align:left;tab-size:2;word-break:normal}
-textarea.codearea{white-space:pre;overflow:auto}.schema{list-style:none;padding:0}.schema li{margin:6px 0}
+textarea.codearea{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}.schema{list-style:none;padding:0}.schema li{margin:6px 0}
 .term{background:#0b1d12;color:#d9efe0;border-radius:12px;overflow:hidden;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;direction:ltr}.term-bar{background:#17351f;padding:6px 12px;font-size:.76rem;color:#b9d8c4}.term-log{height:320px;overflow:auto;padding:10px 12px}.term-log pre{margin:2px 0 8px;white-space:pre-wrap;color:#cfe6d7}.term-log pre.bad{color:#ffb4c4}.term-log pre.ok{color:#e9f7ee}.term .ps{color:var(--gold)}.term-in{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid #17351f}.term-in input{flex:1;background:transparent;border:0;color:#fff;font:inherit;outline-offset:4px}
 .scen{margin-top:10px}.ws{border-top:1px solid var(--line);padding:10px 0}
 /* staff */

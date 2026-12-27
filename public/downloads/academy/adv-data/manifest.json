@@ -1,49 +1,49 @@
 {
  "course": "adv-data",
- "hash": "df48169360e2c704",
- "slides": "ec46a9be45735293",
+ "hash": "7638f2c3e7c1f486",
+ "slides": "e34c362b461caf6d",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "adv-data-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 361896,
-   "pages": 53
+   "size": 658111,
+   "pages": 54
   },
   {
    "kind": "manual_docx",
    "file": "adv-data-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 539455,
+   "size": 792538,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "adv-data-workbook.pdf",
    "title": "Participant workbook",
-   "size": 113970,
+   "size": 113969,
    "pages": 22
   },
   {
    "kind": "exercises_pdf",
    "file": "adv-data-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 139120,
-   "pages": 24
+   "size": 435430,
+   "pages": 26
   },
   {
    "kind": "assessment_pdf",
    "file": "adv-data-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 58691,
+   "size": 58689,
    "pages": 6
   },
   {
    "kind": "trainer_pdf",
    "file": "adv-data-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 160758,
-   "pages": 29
+   "size": 457729,
+   "pages": 32
   },
   {
    "kind": "quickref_pdf",
@@ -56,14 +56,14 @@
    "kind": "checklist_pdf",
    "file": "adv-data-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42035,
+   "size": 42039,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "adv-data-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 857464,
+   "size": 1099106,
    "pages": 103
   }
  ]

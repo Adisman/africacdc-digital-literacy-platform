@@ -422,6 +422,8 @@ Card printed > Encounter for today
 * New patient: Only after three different searches.
 ::
 
+::video v-oc-reg
+
 ::steps Register a new patient
 1. Greet the patient, and ask whether he or she was ever in this hospital.
 2. Search with the card, with parts of the name and with the year of birth.
@@ -514,6 +516,8 @@ Merge > Check the joined record
 * Compare: Red values are different. Each one needs an explanation.
 * Merge: Only with the right, and never alone.
 ::
+
+::video v-oc-merge
 
 ::steps Compare two records before a merge
 1. Search both persons in **System > Merge patient records** by number, name or date of birth.

@@ -3,72 +3,72 @@
   "kind": "guide_pdf",
   "file": "guides/ocga-clinical-user-guide.pdf",
   "title": "OpenClinic GA Clinical User Guide",
-  "size": 356928,
+  "size": 358676,
   "pages": 44,
   "course": "ocga-201",
-  "hash": "4a72793ec67b"
+  "hash": "98d118942a53"
  },
  {
   "kind": "guide_pdf",
   "file": "guides/ocga-hospital-administrator-guide.pdf",
   "title": "OpenClinic GA Hospital Administrator Guide",
-  "size": 270282,
+  "size": 270946,
   "pages": 30,
   "course": "ocga-301",
-  "hash": "0419bea1c779"
+  "hash": "cabc94053501"
  },
  {
   "kind": "guide_pdf",
   "file": "guides/ocga-system-administrator-manual.pdf",
   "title": "OpenClinic GA System Administrator Manual",
-  "size": 264844,
+  "size": 265444,
   "pages": 28,
   "course": "ocga-401",
-  "hash": "7d8a8cc0a3ef"
+  "hash": "88f17db4c691"
  },
  {
   "kind": "guide_pdf",
   "file": "guides/ocga-installation-manual.pdf",
   "title": "OpenClinic GA Installation Manual",
-  "size": 143391,
+  "size": 207140,
   "pages": 17,
   "course": "ocga-401",
-  "hash": "621b9d373a7e"
+  "hash": "8b394f837128"
  },
  {
   "kind": "guide_pdf",
   "file": "guides/ocga-database-manual.pdf",
   "title": "OpenClinic GA Database Manual",
-  "size": 217214,
-  "pages": 27,
+  "size": 373471,
+  "pages": 28,
   "course": "ocga-501",
-  "hash": "a182a07cb08f"
+  "hash": "a09c60a40474"
  },
  {
   "kind": "guide_pdf",
   "file": "guides/ocga-configuration-guide.pdf",
   "title": "OpenClinic GA Configuration Guide",
-  "size": 537611,
+  "size": 538852,
   "pages": 25,
   "course": "ocga-301",
-  "hash": "ed253cd9925b"
+  "hash": "5beeaed12242"
  },
  {
   "kind": "guide_pdf",
   "file": "guides/ocga-troubleshooting-manual.pdf",
   "title": "OpenClinic GA Troubleshooting Manual",
-  "size": 171196,
+  "size": 216250,
   "pages": 21,
   "course": "ocga-401",
-  "hash": "de5f3e5c0c88"
+  "hash": "5bef1b8ab210"
  },
  {
   "kind": "guide_pdf",
   "file": "guides/ocga-practical-workbook.pdf",
   "title": "OpenClinic GA Practical Workbook",
-  "size": 1547511,
-  "pages": 54,
+  "size": 2260226,
+  "pages": 59,
   "course": "ocga-101",
-  "hash": "e42967eb640a"
+  "hash": "7346a75ad153"
  }
 ]

@@ -690,6 +690,8 @@ Antenatal care (program)
     Date and outcome
 ::
 
+::video x-tracker
+
 ::steps Decide what you really need
 1. Write the action that each question will trigger. Remove questions without an action.
 2. Choose aggregate, event or tracker for the rest.
@@ -770,6 +772,8 @@ Objects depend on each other. Build in this order:
 For attributes that are generated automatically, set a pattern. For example, `"ANC-" + ORG_UNIT_CODE(...) + "-" + SEQUENTIAL(#####)` joins a fixed text, the code of the facility and a number that counts up. The Android app downloads reserved values so that it can register people offline.
 
 ::sim d-tracker
+
+::video v-d-tracker
 
 ::steps Build "Antenatal care (training)"
 1. Create the option sets you need, such as "Yes, no, unknown".

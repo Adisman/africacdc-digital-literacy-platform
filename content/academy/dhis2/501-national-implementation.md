@@ -246,6 +246,8 @@ Facility forms > DHIS2 warehouse > Dashboards > Decisions
 * DHIS2 warehouse: One structure for places, periods and indicators.
 ::
 
+::video y-exchange
+
 ::steps Specify one data exchange
 1. Write the question that the exchange will answer.
 2. Choose the indicators and copy the definitions from both systems into one table.

@@ -125,7 +125,7 @@ export async function practice(simId, check) {
 export async function watch(id) {
   const v = videoById(id); if (!v) return html`<div class="card"><h2>${t('err.not_found')}</h2><a class="btn" href="#/tools">${t('nav.tools')}</a></div>`;
   const more = VIDEOS.filter((x) => x.tool === v.tool && x.id !== v.id).slice(0, 6);
-  return html`<p class="small"><a href="#/tools/${v.tool}">← ${L(TOOL_NAME[v.tool])}</a></p><h1>${v.icon} ${L(v.title)}</h1>${videoHost(v.id)}
+  return html`<p class="small"><a href="#/${v.academy ? 'academy' : 'tools/' + v.tool}">← ${L(TOOL_NAME[v.academy ? 'academy' : v.tool])}</a></p><h1>${v.icon} ${L(v.title)}</h1>${videoHost(v.id)}
   ${v.kind === 'sim' ? html`<div class="row" style="margin-top:8px"><a class="btn" href="#/practice/${v.ref}">🎯 ${t('vid.try_it')}</a><a class="btn ghost" href="#/practice/${v.ref}?check">✅ ${t('sim.check')}</a></div>` : ''}
   <p class="small muted">${t('vid.note')}</p>${more.length ? html`<h2 style="margin-top:18px">${t('vid.more')}</h2><div class="grid g3">${more.map(videoCard)}</div>` : ''}`;
 }

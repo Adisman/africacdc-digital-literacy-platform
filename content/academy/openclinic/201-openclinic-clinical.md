@@ -168,6 +168,8 @@ Pharmacy > Visit closed: final date and outcome
 * Visit closed: On the same day.
 ::
 
+::video v-oc-opd
+
 ::steps Open and close a visit
 1. Open the right patient, and check that no old visit is still open.
 2. Choose **New encounter** and the type *Visit*.
@@ -574,6 +576,8 @@ Second validation > Call: critical value
 * Call: The other person repeats the value.
 ::
 
+::video v-oc-lab
+
 ::steps Enter and validate a result
 1. Choose the sample or the worklist, and compare name and number on the tube with the screen.
 2. Look at the control measurement of the day.
@@ -670,6 +674,8 @@ Order > Delivery arrives
 * Received: The number on the box, not on the note.
 * Patient: The batch is recorded, so a recall is possible.
 ::
+
+::video v-oc-pharm
 
 ::steps Deliver a prescription
 1. Identify the patient with two characteristics.
@@ -792,6 +798,8 @@ Surgery ward, bed 7 > Discharge: final date
 * Transfer: The same encounter with a new service and bed.
 * Discharge: Frees the bed for the next patient.
 ::
+
+::video v-oc-ward
 
 ::steps Admit a patient to a ward
 1. Check the identity, and look for open encounters.

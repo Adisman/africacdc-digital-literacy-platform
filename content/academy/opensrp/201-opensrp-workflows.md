@@ -695,6 +695,8 @@ Only with a network: First sign-in | New password | Dashboards
 * Only with a network: Do these things at the office.
 ::
 
+::video x-offline
+
 ::steps Prepare three days without a network
 1. Synchronise in the morning and wait for the confirmation.
 2. Compare the date and time of the phone with another device.

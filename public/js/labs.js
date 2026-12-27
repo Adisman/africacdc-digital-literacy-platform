@@ -5,7 +5,7 @@ import { html, raw, str, toast, download, esc } from './ui.js';
 import { t } from './i18n.js';
 import { api } from './api.js';
 import { ACT, INPUT, CHG, FORM, S } from './state.js';
-import { mdToHtml } from './academy-parse.js';
+import { mdToHtml, mdInline } from './academy-parse.js';
 import { checkJson, checkExpr, runCheck, newTerm, termRun, newScenario, choose, scenarioScore, scenarioPassed, sameRows, sheetState, sheetText, wordCount } from './labs-core.js';
 import { sendApi, newApi, parseHeaders, apiHost } from './labs-api.js';
 import { simHost } from './sim.js';
@@ -17,10 +17,13 @@ export async function loadLabs() { if (!LABS) { const r = await fetch('data/acad
 export const labById = (id) => (LABS || []).find((l) => l.id === id) || null;
 export const labHost = (id) => raw(`<div class="lab-host" data-lab="${esc(id)}"></div>`);
 const stateOf = (lab) => ST[lab.id] || (ST[lab.id] = { i: 0, done: false, hint: false, sol: false, used: 0, msg: null });
-const host = (el) => el.closest('.lab-host'); const labOf = (el) => labById(host(el).dataset.lab);
+// A control is replaced when its lab is drawn again, so its host is remembered at the first look.
+const host = (el) => el.__host || (el.__host = el.closest('.lab-host')); const labOf = (el) => labById(host(el).dataset.lab);
 const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 // ───────── completion ─────────
+/** Shows "done" in the head of the lab without drawing the body again (a simulator or an open text keeps its place). */
+const markDone = (h) => { const r = h && h.querySelector('section.lab > .row > .row'); if (r && !r.querySelector('.chip.green')) r.insertAdjacentHTML('beforeend', str(html`<span class="chip green">✔ ${t('lab.done')}</span>`)); };
 async function finish(lab, st, score) {
   if (st.reported && st.score >= score) return; st.done = true; st.score = score; st.reported = true; if (!S.user) return; let n = 0;
   for (const c of lab.courses || []) { const r = await api.call('POST', '/api/academy/progress', { course: c, lab: lab.id, passed: true, score }); if (r.status === 200) { n++; (r.body.certificates || []).forEach(() => toast('🎓 ' + t('aca.course_done'))); } }
@@ -45,7 +48,7 @@ function tasks(lab, st, i = st.i) {
   const T = lab.spec.tasks, x = T[i], n = T.length; if (i >= n) return html`<div class="fb ok"><b>🎉 ${t('lab.all_done')}</b>${lab.debrief ? md(lab.debrief) : ''}</div><button class="btn ghost sm" data-act="lab-reset">⟲ ${t('lab.again')}</button>`;
   return html`<div class="lab-task" aria-live="polite"><div class="small muted">${t('lab.task_n', { i: i + 1, n })}</div><div class="bar" style="height:6px;margin:4px 0 8px"><i style="width:${(i / n) * 100}%"></i></div>${md(x.task)}<div class="row" style="gap:6px"><button class="btn sm ghost" data-act="lab-hint" aria-expanded="${String(!!(st.hint))}">💡 ${t('lab.hint')}</button>${x.solution !== undefined ? html`<button class="btn sm ghost" data-act="lab-sol" aria-expanded="${String(!!(st.sol))}">👁 ${t('lab.solution')}</button>` : ''}</div>${st.hint && x.hint ? html`<div class="note-box">${md(x.hint)}</div>` : ''}${st.sol && x.solution !== undefined ? html`<pre class="code"><code>${typeof x.solution === 'string' ? x.solution : JSON.stringify(x.solution, null, 2)}</code></pre>${lab.type !== 'api' ? html`<button class="btn sm" data-act="lab-use">${t('lab.use')}</button>` : ''}` : ''}</div>`;
 }
-const msgBox = (m) => (m ? html`<div class="fb ${m.ok ? 'ok' : 'bad'}" role="status">${m.ok ? '✅ ' : '⚠️ '}${m.text}${m.list && m.list.length ? html`<ul class="small">${m.list.map((x) => html`<li>${x}</li>`)}</ul>` : ''}</div>` : '');
+const msgBox = (m) => (m ? html`<div class="fb ${m.ok ? 'ok' : 'bad'}" role="status">${m.ok ? '✅ ' : '⚠️ '}${raw(mdInline(String(m.text)))}${m.list && m.list.length ? html`<ul class="small">${m.list.map((x) => html`<li>${raw(mdInline(String(x)))}</li>`)}</ul>` : ''}</div>` : '');
 function advance(el, lab, st, note) { const T = lab.spec.tasks; st.msg = { ok: true, text: note || t('lab.correct') }; st.i++; st.hint = st.sol = false; if (st.i < T.length && T[st.i].start !== undefined) st.text = asText(T[st.i].start); refresh(el); if (st.i >= T.length) finish(lab, st, taskScore(st, T.length)).then(() => { const h = host(el); if (h) paint(h); }); }
 ACT['lab-hint'] = (el) => { const st = stateOf(labOf(el)); st.hint = !st.hint; refresh(el); };
 ACT['lab-sol'] = (el) => { const st = stateOf(labOf(el)); st.sol = !st.sol; if (st.sol && !st['s' + st.i]) { st['s' + st.i] = 1; st.used++; } refresh(el); };
@@ -101,8 +104,8 @@ export function apiTaskOk(x, req, resp) { const e = x.expect || {}; const u = de
 ACT['lab-send'] = (el) => { const lab = labOf(el), st = stateOf(lab), x = lab.spec.tasks[st.i]; st.srv = st.srv || newApi(); const q = { ...st.req, headers: parseHeaders(st.req.headers) }; if (q.method === 'GET') q.body = ''; st.resp = sendApi(lab.spec.server, st.srv, q); if (x && apiTaskOk(x, st.req, st.resp)) return advance(el, lab, st, x.good); st.msg = x ? { ok: false, text: st.resp.status >= 400 ? t('lab.api_err', { s: st.resp.status }) : t('lab.api_not') } : null; refresh(el); };
 
 // ───────── terminal ─────────
-function vTerm(lab, st) { st.term = st.term || newTerm(lab); const T = st.term; st.i = T.i; return html`<div class="labgrid wide"><div>${tasks(lab, st, T.i)}</div><div class="term"><div class="term-bar">${lab.spec.host || 'training-server'} — ${t('lab.sim_terminal')}</div><div class="term-log" role="log" aria-live="polite" tabindex="0">${lab.spec.banner ? html`<pre>${lab.spec.banner}</pre>` : ''}${T.log.map((l) => html`<div><span class="ps">${lab.spec.user || 'admin'}:~$</span> ${l.cmd}</div>${l.out ? html`<pre class="${l.kind}">${l.out}</pre>` : ''}`)}</div><form class="term-in" data-form="lab-term"><label class="sr" for="tm-${lab.id}">${t('lab.command')}</label><span class="ps" aria-hidden="true">$</span><input id="tm-${lab.id}" name="line" data-f="line" data-in="lab-text" value="${st.line || ''}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm">⏎</button></form></div></div>`; }
-FORM['lab-term'] = (f, d) => { const lab = labOf(f), st = stateOf(lab); const r = termRun(lab, st.term, d.get('line')); st.line = ''; if (r.kind === 'ok') { st.hint = st.sol = false; } refresh(f, 'line'); if (r.done) finish(lab, st, taskScore(st, lab.spec.tasks.length)).then(() => { const h = document.querySelector(`.lab-host[data-lab="${CSS.escape(lab.id)}"]`); if (h) paint(h); }); };
+function vTerm(lab, st) { st.term = st.term || newTerm(lab); const T = st.term; st.i = T.i; return html`<div class="labgrid wide"><div>${msgBox(st.msg)}${tasks(lab, st, T.i)}</div><div class="term"><div class="term-bar">${lab.spec.host || 'training-server'} — ${t('lab.sim_terminal')}</div><div class="term-log" role="log" aria-live="polite" tabindex="0">${lab.spec.banner ? html`<pre>${lab.spec.banner}</pre>` : ''}${T.log.map((l) => html`<div><span class="ps">${lab.spec.user || 'admin'}:~$</span> ${l.cmd}</div>${l.out ? html`<pre class="${l.kind}">${l.out}</pre>` : ''}`)}</div><form class="term-in" data-form="lab-term"><label class="sr" for="tm-${lab.id}">${t('lab.command')}</label><span class="ps" aria-hidden="true">$</span><input id="tm-${lab.id}" name="line" data-f="line" data-in="lab-text" value="${st.line || ''}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm">⏎</button></form></div></div>`; }
+FORM['lab-term'] = (f, d) => { const lab = labOf(f), st = stateOf(lab); const x = lab.spec.tasks[st.term.i], r = termRun(lab, st.term, d.get('line')); st.line = ''; if (r.kind === 'ok') { st.hint = st.sol = false; st.msg = x && x.good ? { ok: true, text: x.good } : null; } else if (r.kind === 'bad') st.msg = null; refresh(f, 'line'); if (r.done) finish(lab, st, taskScore(st, lab.spec.tasks.length)).then(() => { const h = document.querySelector(`.lab-host[data-lab="${CSS.escape(lab.id)}"]`); if (h) paint(h); }); };
 
 // ───────── scenario ─────────
 function vScen(lab, st) {
@@ -122,9 +125,9 @@ ACT['lab-ws-dl'] = (el) => { const lab = labOf(el), st = stateOf(lab), text = sh
 
 // ───────── local environment and simulator ─────────
 function vLocal(lab, st) { return html`${md(lab.spec.md)}<div class="card tint"><label class="row" style="margin:0"><input type="checkbox" data-chg="lab-local" ${st.done ? 'checked' : ''} style="width:20px;height:20px"> ${t('lab.local_done')}</label><p class="small muted" style="margin:.4em 0 0">${t('lab.local_note')}</p></div>`; }
-CHG['lab-local'] = (el) => { const lab = labOf(el), st = stateOf(lab); if (el.checked) finish(lab, st, 100); };
+CHG['lab-local'] = (el) => { const lab = labOf(el), st = stateOf(lab), h = host(el); if (el.checked) finish(lab, st, 100).then(() => markDone(h)); };
 const vSim = (lab) => simHost(lab.spec.sim, 'guided');
-document.addEventListener('sim:done', (e) => { const h = e.detail.host.closest('.lab-host'); if (!h) return; const lab = labById(h.dataset.lab), r = e.detail.result; if (e.detail.mode === 'check' ? r.passed : true) finish(lab, stateOf(lab), e.detail.mode === 'check' ? Math.max(60, 100 - r.errors * 10) : 70); });
+document.addEventListener('sim:done', (e) => { const h = e.detail.host.closest('.lab-host'); if (!h) return; const lab = labById(h.dataset.lab), r = e.detail.result; if (e.detail.mode === 'check' ? r.passed : true) finish(lab, stateOf(lab), e.detail.mode === 'check' ? Math.max(60, 100 - r.errors * 10) : 70).then(() => markDone(h)); });
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.closest && e.target.closest('.lab-host')) { const b = host(e.target).querySelector('[data-act="lab-run"],[data-act="plab-check"],[data-act="lab-send"]'); if (b) { e.preventDefault(); ACT[b.dataset.act](b); } } });
 document.addEventListener('dlp:rendered', async () => { const H = document.querySelectorAll('.lab-host:not([data-painted])'); if (!H.length) return; await loadLabs(); H.forEach((h) => { if (!h.dataset.painted) paint(h); }); });

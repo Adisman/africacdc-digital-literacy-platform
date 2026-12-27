@@ -333,6 +333,8 @@ Review by the office > Export or OData: approved
 * Review by the office: Approved, has issues, or rejected.
 ::
 
+::video y-form
+
 ::steps Bring a form to twelve telephones
 1. Write the question sheet on paper with the people who will use the answers. Remove each question without a user.
 2. Fill the sheets `survey`, `choices` and `settings`. Use short names without spaces, for example `households`.

@@ -284,6 +284,8 @@ OpenMRS > FHIR API: observations
 FHIR API > App: Bundle with entries and next link
 ::
 
+::video y-exchange
+
 ::steps Plan a FHIR integration
 1. Read the CapabilityStatement and list the resources that you need.
 2. Check for each one: read, search, create, update.

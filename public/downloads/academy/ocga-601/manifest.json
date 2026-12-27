@@ -1,20 +1,20 @@
 {
  "course": "ocga-601",
- "hash": "bb137a2ee9a19063",
- "slides": "c4a6de77f4958926",
+ "hash": "6f230d5753ad97cc",
+ "slides": "cfafb7a5d69d70b6",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "ocga-601-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 292058,
-   "pages": 42
+   "size": 439856,
+   "pages": 43
   },
   {
    "kind": "manual_docx",
    "file": "ocga-601-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 451656,
+   "size": 575881,
    "pages": null
   },
   {
@@ -28,22 +28,22 @@
    "kind": "exercises_pdf",
    "file": "ocga-601-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 99685,
-   "pages": 19
+   "size": 246619,
+   "pages": 20
   },
   {
    "kind": "assessment_pdf",
    "file": "ocga-601-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 60944,
+   "size": 60943,
    "pages": 6
   },
   {
    "kind": "trainer_pdf",
    "file": "ocga-601-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 113439,
-   "pages": 21
+   "size": 260586,
+   "pages": 22
   },
   {
    "kind": "quickref_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "ocga-601-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 694358,
+   "size": 813918,
    "pages": 80
   }
  ]
