@@ -71,6 +71,7 @@ export function bindSim({ ACT, INPUT, CHG, hooks, api }) {
   ACT['sim-show'] = async (el) => { // perform the current step for the learner, slowly, so they can see where things are
     const h = host(el), r = RUNS[h.dataset.key]; if (!r || r.done) return; const st = r.def.steps[r.i]; el.disabled = true;
     for (const [k, v] of st.demo || []) { const tg = findTarget(h.querySelector('.sim-dev'), k, v); if (tg) { tg.classList.add('s-press'); await wait(650); } act(r, k, v); paint(h); await wait(250); }
+    if (r.done) after(h, r, {});
   };
   document.addEventListener('dlp:rendered', () => document.querySelectorAll('.sim-host').forEach((h) => { if (!h.dataset.painted) paint(h); }));
 }
@@ -87,6 +88,7 @@ function after(h, r, res, focusKey, coachOnly) {
   if (coachOnly) { paintCoach(h, r); highlight(h, r); }
   else paint(h, focusKey);
   if (r.mode === 'check' && (r.done || r.harm) && !r.reported) { r.reported = true; report(h, r); }
+  if (r.done && !r.announced) { r.announced = true; document.dispatchEvent(new CustomEvent('sim:done', { detail: { host: h, result: resultOf(r), mode: r.mode } })); } // academy labs listen for this
 }
 async function report(h, r) {
   const res = resultOf(r), def = r.def; r.result = res;

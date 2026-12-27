@@ -1,0 +1,1370 @@
+region,district,facility,period,indicator,value
+North Region,Kora District,Kora Health Centre,202601,ANC 1st visit,64
+North Region,Kora District,Kora Health Centre,202601,ANC 4th visit,38
+North Region,Kora District,Kora Health Centre,202601,Penta 1 doses given,56
+North Region,Kora District,Kora Health Centre,202601,Penta 3 doses given,46
+North Region,Kora District,Kora Health Centre,202601,Measles 1 doses given,39
+North Region,Kora District,Kora Health Centre,202601,OPD new visits,268
+North Region,Kora District,Kora Health Centre,202601,Malaria tests performed,113
+North Region,Kora District,Kora Health Centre,202601,Malaria confirmed cases,50
+North Region,Kora District,Kora Health Centre,202601,Facility deliveries,33
+North Region,Kora District,Kora Health Centre,202601,Live births,31
+North Region,Kora District,Kora Health Centre,202602,ANC 1st visit,54
+North Region,Kora District,Kora Health Centre,202602,ANC 4th visit,37
+North Region,Kora District,Kora Health Centre,202602,Penta 1 doses given,60
+North Region,Kora District,Kora Health Centre,202602,Penta 3 doses given,47
+North Region,Kora District,Kora Health Centre,202602,Measles 1 doses given,45
+North Region,Kora District,Kora Health Centre,202602,OPD new visits,292
+North Region,Kora District,Kora Health Centre,202602,Malaria tests performed,130
+North Region,Kora District,Kora Health Centre,202602,Malaria confirmed cases,53
+North Region,Kora District,Kora Health Centre,202602,Facility deliveries,39
+North Region,Kora District,Kora Health Centre,202602,Live births,34
+North Region,Kora District,Kora Health Centre,202603,ANC 1st visit,56
+North Region,Kora District,Kora Health Centre,202603,ANC 4th visit,34
+North Region,Kora District,Kora Health Centre,202603,Penta 1 doses given,50
+North Region,Kora District,Kora Health Centre,202603,Penta 3 doses given,50
+North Region,Kora District,Kora Health Centre,202603,Measles 1 doses given,48
+North Region,Kora District,Kora Health Centre,202603,OPD new visits,304
+North Region,Kora District,Kora Health Centre,202603,Malaria tests performed,128
+North Region,Kora District,Kora Health Centre,202603,Malaria confirmed cases,60
+North Region,Kora District,Kora Health Centre,202603,Facility deliveries,32
+North Region,Kora District,Kora Health Centre,202603,Live births,32
+North Region,Kora District,Kora Health Centre,202604,ANC 1st visit,66
+North Region,Kora District,Kora Health Centre,202604,ANC 4th visit,34
+North Region,Kora District,Kora Health Centre,202604,Penta 1 doses given,51
+North Region,Kora District,Kora Health Centre,202604,Penta 3 doses given,44
+North Region,Kora District,Kora Health Centre,202604,Measles 1 doses given,38
+North Region,Kora District,Kora Health Centre,202604,OPD new visits,359
+North Region,Kora District,Kora Health Centre,202604,Malaria tests performed,179
+North Region,Kora District,Kora Health Centre,202604,Malaria confirmed cases,75
+North Region,Kora District,Kora Health Centre,202604,Facility deliveries,35
+North Region,Kora District,Kora Health Centre,202604,Live births,31
+North Region,Kora District,Kora Health Centre,202605,ANC 1st visit,55
+North Region,Kora District,Kora Health Centre,202605,ANC 4th visit,42
+North Region,Kora District,Kora Health Centre,202605,Penta 1 doses given,54
+North Region,Kora District,Kora Health Centre,202605,Penta 3 doses given,50
+North Region,Kora District,Kora Health Centre,202605,Measles 1 doses given,41
+North Region,Kora District,Kora Health Centre,202605,OPD new visits,464
+North Region,Kora District,Kora Health Centre,202605,Malaria tests performed,177
+North Region,Kora District,Kora Health Centre,202605,Malaria confirmed cases,83
+North Region,Kora District,Kora Health Centre,202605,Facility deliveries,29
+North Region,Kora District,Kora Health Centre,202605,Live births,30
+North Region,Kora District,Kora Health Centre,202606,ANC 1st visit,53
+North Region,Kora District,Kora Health Centre,202606,ANC 4th visit,36
+North Region,Kora District,Kora Health Centre,202606,Penta 1 doses given,47
+North Region,Kora District,Kora Health Centre,202606,Penta 3 doses given,47
+North Region,Kora District,Kora Health Centre,202606,Measles 1 doses given,39
+North Region,Kora District,Kora Health Centre,202606,OPD new visits,502
+North Region,Kora District,Kora Health Centre,202606,Malaria tests performed,247
+North Region,Kora District,Kora Health Centre,202606,Malaria confirmed cases,83
+North Region,Kora District,Kora Health Centre,202606,Live births,29
+North Region,Kora District,Kora Health Centre,202607,ANC 1st visit,67
+North Region,Kora District,Kora Health Centre,202607,ANC 4th visit,41
+North Region,Kora District,Kora Health Centre,202607,Penta 1 doses given,56
+North Region,Kora District,Kora Health Centre,202607,Penta 3 doses given,52
+North Region,Kora District,Kora Health Centre,202607,Measles 1 doses given,49
+North Region,Kora District,Kora Health Centre,202607,OPD new visits,529
+North Region,Kora District,Kora Health Centre,202607,Malaria tests performed,219
+North Region,Kora District,Kora Health Centre,202607,Malaria confirmed cases,117
+North Region,Kora District,Kora Health Centre,202607,Facility deliveries,36
+North Region,Kora District,Kora Health Centre,202607,Live births,29
+North Region,Kora District,Kora Health Centre,202608,ANC 1st visit,60
+North Region,Kora District,Kora Health Centre,202608,ANC 4th visit,33
+North Region,Kora District,Kora Health Centre,202608,Penta 1 doses given,47
+North Region,Kora District,Kora Health Centre,202608,Penta 3 doses given,47
+North Region,Kora District,Kora Health Centre,202608,Measles 1 doses given,43
+North Region,Kora District,Kora Health Centre,202608,OPD new visits,484
+North Region,Kora District,Kora Health Centre,202608,Malaria tests performed,257
+North Region,Kora District,Kora Health Centre,202608,Malaria confirmed cases,117
+North Region,Kora District,Kora Health Centre,202608,Facility deliveries,37
+North Region,Kora District,Kora Health Centre,202608,Live births,33
+North Region,Kora District,Kora Health Centre,202609,ANC 1st visit,69
+North Region,Kora District,Kora Health Centre,202609,ANC 4th visit,36
+North Region,Kora District,Kora Health Centre,202609,Penta 1 doses given,56
+North Region,Kora District,Kora Health Centre,202609,Penta 3 doses given,44
+North Region,Kora District,Kora Health Centre,202609,Measles 1 doses given,51
+North Region,Kora District,Kora Health Centre,202609,OPD new visits,585
+North Region,Kora District,Kora Health Centre,202609,Malaria tests performed,217
+North Region,Kora District,Kora Health Centre,202609,Malaria confirmed cases,103
+North Region,Kora District,Kora Health Centre,202609,Facility deliveries,39
+North Region,Kora District,Kora Health Centre,202609,Live births,31
+North Region,Kora District,Kora Health Centre,202610,ANC 1st visit,63
+North Region,Kora District,Kora Health Centre,202610,ANC 4th visit,41
+North Region,Kora District,Kora Health Centre,202610,Penta 1 doses given,52
+North Region,Kora District,Kora Health Centre,202610,Penta 3 doses given,48
+North Region,Kora District,Kora Health Centre,202610,Measles 1 doses given,43
+North Region,Kora District,Kora Health Centre,202610,OPD new visits,480
+North Region,Kora District,Kora Health Centre,202610,Malaria tests performed,203
+North Region,Kora District,Kora Health Centre,202610,Malaria confirmed cases,99
+North Region,Kora District,Kora Health Centre,202610,Facility deliveries,37
+North Region,Kora District,Kora Health Centre,202610,Live births,37
+North Region,Kora District,Kora Health Centre,202611,ANC 1st visit,68
+North Region,Kora District,Kora Health Centre,202611,ANC 4th visit,39
+North Region,Kora District,Kora Health Centre,202611,Penta 1 doses given,52
+North Region,Kora District,Kora Health Centre,202611,Penta 3 doses given,52
+North Region,Kora District,Kora Health Centre,202611,Measles 1 doses given,40
+North Region,Kora District,Kora Health Centre,202611,OPD new visits,382
+North Region,Kora District,Kora Health Centre,202611,Malaria tests performed,178
+North Region,Kora District,Kora Health Centre,202611,Malaria confirmed cases,81
+North Region,Kora District,Kora Health Centre,202611,Facility deliveries,38
+North Region,Kora District,Kora Health Centre,202611,Live births,29
+North Region,Kora District,Kora Health Centre,202612,ANC 1st visit,62
+North Region,Kora District,Kora Health Centre,202612,ANC 4th visit,33
+North Region,Kora District,Kora Health Centre,202612,Penta 1 doses given,50
+North Region,Kora District,Kora Health Centre,202612,Penta 3 doses given,50
+North Region,Kora District,Kora Health Centre,202612,Measles 1 doses given,39
+North Region,Kora District,Kora Health Centre,202612,OPD new visits,327
+North Region,Kora District,Kora Health Centre,202612,Malaria tests performed,163
+North Region,Kora District,Kora Health Centre,202612,Malaria confirmed cases,63
+North Region,Kora District,Kora Health Centre,202612,Facility deliveries,30
+North Region,Kora District,Kora Health Centre,202612,Live births,29
+North Region,Kora District,Mandi Health Post,202601,ANC 1st visit,23
+North Region,Kora District,Mandi Health Post,202601,ANC 4th visit,17
+North Region,Kora District,Mandi Health Post,202601,Penta 1 doses given,26
+North Region,Kora District,Mandi Health Post,202601,Penta 3 doses given,19
+North Region,Kora District,Mandi Health Post,202601,Measles 1 doses given,20
+North Region,Kora District,Mandi Health Post,202601,OPD new visits,138
+North Region,Kora District,Mandi Health Post,202601,Malaria tests performed,62
+North Region,Kora District,Mandi Health Post,202601,Malaria confirmed cases,24
+North Region,Kora District,Mandi Health Post,202601,Facility deliveries,13
+North Region,Kora District,Mandi Health Post,202601,Live births,14
+North Region,Kora District,Mandi Health Post,202602,ANC 1st visit,29
+North Region,Kora District,Mandi Health Post,202602,ANC 4th visit,19
+North Region,Kora District,Mandi Health Post,202602,Penta 1 doses given,25
+North Region,Kora District,Mandi Health Post,202602,Penta 3 doses given,23
+North Region,Kora District,Mandi Health Post,202602,Measles 1 doses given,23
+North Region,Kora District,Mandi Health Post,202602,OPD new visits,107
+North Region,Kora District,Mandi Health Post,202602,Malaria tests performed,53
+North Region,Kora District,Mandi Health Post,202602,Malaria confirmed cases,28
+North Region,Kora District,Mandi Health Post,202602,Facility deliveries,14
+North Region,Kora District,Mandi Health Post,202602,Live births,13
+North Region,Kora District,Mandi Health Post,202603,ANC 1st visit,25
+North Region,Kora District,Mandi Health Post,202603,ANC 4th visit,15
+North Region,Kora District,Mandi Health Post,202603,Penta 1 doses given,23
+North Region,Kora District,Mandi Health Post,202603,Penta 3 doses given,23
+North Region,Kora District,Mandi Health Post,202603,Measles 1 doses given,17
+North Region,Kora District,Mandi Health Post,202603,OPD new visits,138
+North Region,Kora District,Mandi Health Post,202603,Malaria tests performed,66
+North Region,Kora District,Mandi Health Post,202603,Malaria confirmed cases,22
+North Region,Kora District,Mandi Health Post,202603,Facility deliveries,16
+North Region,Kora District,Mandi Health Post,202603,Live births,14
+North Region,Kora District,Mandi Health Post,202604,ANC 1st visit,25
+North Region,Kora District,Mandi Health Post,202604,ANC 4th visit,18
+North Region,Kora District,Mandi Health Post,202604,Penta 1 doses given,27
+North Region,Kora District,Mandi Health Post,202604,Penta 3 doses given,20
+North Region,Kora District,Mandi Health Post,202604,Measles 1 doses given,20
+North Region,Kora District,Mandi Health Post,202604,OPD new visits,172
+North Region,Kora District,Mandi Health Post,202604,Malaria tests performed,66
+North Region,Kora District,Mandi Health Post,202604,Malaria confirmed cases,32
+North Region,Kora District,Mandi Health Post,202604,Facility deliveries,15
+North Region,Kora District,Mandi Health Post,202604,Live births,15
+North Region,Kora District,Mandi Health Post,202605,ANC 1st visit,27
+North Region,Kora District,Mandi Health Post,202605,ANC 4th visit,15
+North Region,Kora District,Mandi Health Post,202605,Penta 1 doses given,24
+North Region,Kora District,Mandi Health Post,202605,Penta 3 doses given,20
+North Region,Kora District,Mandi Health Post,202605,Measles 1 doses given,18
+North Region,Kora District,Mandi Health Post,202605,OPD new visits,171
+North Region,Kora District,Mandi Health Post,202605,Malaria tests performed,77
+North Region,Kora District,Mandi Health Post,202605,Malaria confirmed cases,39
+North Region,Kora District,Mandi Health Post,202605,Facility deliveries,17
+North Region,Kora District,Mandi Health Post,202605,Live births,13
+North Region,Kora District,Mandi Health Post,202606,ANC 1st visit,28
+North Region,Kora District,Mandi Health Post,202606,ANC 4th visit,15
+North Region,Kora District,Mandi Health Post,202606,Penta 1 doses given,22
+North Region,Kora District,Mandi Health Post,202606,Penta 3 doses given,22
+North Region,Kora District,Mandi Health Post,202606,Measles 1 doses given,17
+North Region,Kora District,Mandi Health Post,202606,OPD new visits,242
+North Region,Kora District,Mandi Health Post,202606,Malaria tests performed,107
+North Region,Kora District,Mandi Health Post,202606,Malaria confirmed cases,38
+North Region,Kora District,Mandi Health Post,202606,Facility deliveries,13
+North Region,Kora District,Mandi Health Post,202606,Live births,14
+North Region,Kora District,Mandi Health Post,202607,ANC 1st visit,25
+North Region,Kora District,Mandi Health Post,202607,ANC 4th visit,15
+North Region,Kora District,Mandi Health Post,202607,Penta 1 doses given,27
+North Region,Kora District,Mandi Health Post,202607,Penta 3 doses given,20
+North Region,Kora District,Mandi Health Post,202607,Measles 1 doses given,20
+North Region,Kora District,Mandi Health Post,202607,OPD new visits,223
+North Region,Kora District,Mandi Health Post,202607,Malaria tests performed,107
+North Region,Kora District,Mandi Health Post,202607,Malaria confirmed cases,48
+North Region,Kora District,Mandi Health Post,202607,Facility deliveries,16
+North Region,Kora District,Mandi Health Post,202607,Live births,15
+North Region,Kora District,Mandi Health Post,202608,ANC 1st visit,30
+North Region,Kora District,Mandi Health Post,202608,ANC 4th visit,17
+North Region,Kora District,Mandi Health Post,202608,Penta 1 doses given,25
+North Region,Kora District,Mandi Health Post,202608,Penta 3 doses given,18
+North Region,Kora District,Mandi Health Post,202608,Measles 1 doses given,21
+North Region,Kora District,Mandi Health Post,202608,OPD new visits,287
+North Region,Kora District,Mandi Health Post,202608,Malaria tests performed,110
+North Region,Kora District,Mandi Health Post,202608,Malaria confirmed cases,56
+North Region,Kora District,Mandi Health Post,202608,Facility deliveries,16
+North Region,Kora District,Mandi Health Post,202608,Live births,14
+North Region,Kora District,Mandi Health Post,202609,ANC 1st visit,27
+North Region,Kora District,Mandi Health Post,202609,ANC 4th visit,19
+North Region,Kora District,Mandi Health Post,202609,Penta 1 doses given,25
+North Region,Kora District,Mandi Health Post,202609,Penta 3 doses given,20
+North Region,Kora District,Mandi Health Post,202609,Measles 1 doses given,17
+North Region,Kora District,Mandi Health Post,202609,OPD new visits,227
+North Region,Kora District,Mandi Health Post,202609,Malaria tests performed,120
+North Region,Kora District,Mandi Health Post,202609,Malaria confirmed cases,43
+North Region,Kora District,Mandi Health Post,202609,Facility deliveries,16
+North Region,Kora District,Mandi Health Post,202609,Live births,17
+North Region,Kora District,Mandi Health Post,202610,ANC 1st visit,31
+North Region,Kora District,Mandi Health Post,202610,ANC 4th visit,18
+North Region,Kora District,Mandi Health Post,202610,Penta 1 doses given,27
+North Region,Kora District,Mandi Health Post,202610,Penta 3 doses given,21
+North Region,Kora District,Mandi Health Post,202610,Measles 1 doses given,21
+North Region,Kora District,Mandi Health Post,202610,OPD new visits,240
+North Region,Kora District,Mandi Health Post,202610,Malaria tests performed,108
+North Region,Kora District,Mandi Health Post,202610,Malaria confirmed cases,39
+North Region,Kora District,Mandi Health Post,202610,Facility deliveries,15
+North Region,Kora District,Mandi Health Post,202610,Live births,14
+North Region,Kora District,Mandi Health Post,202611,ANC 1st visit,27
+North Region,Kora District,Mandi Health Post,202611,ANC 4th visit,16
+North Region,Kora District,Mandi Health Post,202611,Penta 1 doses given,23
+North Region,Kora District,Mandi Health Post,202611,Penta 3 doses given,20
+North Region,Kora District,Mandi Health Post,202611,Measles 1 doses given,20
+North Region,Kora District,Mandi Health Post,202611,OPD new visits,200
+North Region,Kora District,Mandi Health Post,202611,Malaria tests performed,73
+North Region,Kora District,Mandi Health Post,202611,Malaria confirmed cases,32
+North Region,Kora District,Mandi Health Post,202611,Facility deliveries,16
+North Region,Kora District,Mandi Health Post,202611,Live births,14
+North Region,Kora District,Kora District Hospital,202601,ANC 1st visit,125
+North Region,Kora District,Kora District Hospital,202601,ANC 4th visit,87
+North Region,Kora District,Kora District Hospital,202601,Penta 1 doses given,128
+North Region,Kora District,Kora District Hospital,202601,Penta 3 doses given,109
+North Region,Kora District,Kora District Hospital,202601,Measles 1 doses given,82
+North Region,Kora District,Kora District Hospital,202601,OPD new visits,649
+North Region,Kora District,Kora District Hospital,202601,Malaria tests performed,257
+North Region,Kora District,Kora District Hospital,202601,Malaria confirmed cases,112
+North Region,Kora District,Kora District Hospital,202601,Facility deliveries,72
+North Region,Kora District,Kora District Hospital,202601,Live births,63
+North Region,Kora District,Kora District Hospital,202602,ANC 1st visit,133
+North Region,Kora District,Kora District Hospital,202602,ANC 4th visit,74
+North Region,Kora District,Kora District Hospital,202602,Penta 1 doses given,127
+North Region,Kora District,Kora District Hospital,202602,Penta 3 doses given,109
+North Region,Kora District,Kora District Hospital,202602,Measles 1 doses given,87
+North Region,Kora District,Kora District Hospital,202602,OPD new visits,550
+North Region,Kora District,Kora District Hospital,202602,Malaria tests performed,248
+North Region,Kora District,Kora District Hospital,202602,Malaria confirmed cases,107
+North Region,Kora District,Kora District Hospital,202602,Facility deliveries,80
+North Region,Kora District,Kora District Hospital,202602,Live births,79
+North Region,Kora District,Kora District Hospital,202603,ANC 1st visit,131
+North Region,Kora District,Kora District Hospital,202603,ANC 4th visit,90
+North Region,Kora District,Kora District Hospital,202603,Penta 1 doses given,125
+North Region,Kora District,Kora District Hospital,202603,Penta 3 doses given,101
+North Region,Kora District,Kora District Hospital,202603,Measles 1 doses given,93
+North Region,Kora District,Kora District Hospital,202603,OPD new visits,659
+North Region,Kora District,Kora District Hospital,202603,Malaria tests performed,283
+North Region,Kora District,Kora District Hospital,202603,Malaria confirmed cases,122
+North Region,Kora District,Kora District Hospital,202603,Facility deliveries,65
+North Region,Kora District,Kora District Hospital,202603,Live births,66
+North Region,Kora District,Kora District Hospital,202604,ANC 1st visit,137
+North Region,Kora District,Kora District Hospital,202604,ANC 4th visit,91
+North Region,Kora District,Kora District Hospital,202604,Penta 1 doses given,117
+North Region,Kora District,Kora District Hospital,202604,Penta 3 doses given,108
+North Region,Kora District,Kora District Hospital,202604,Measles 1 doses given,107
+North Region,Kora District,Kora District Hospital,202604,OPD new visits,743
+North Region,Kora District,Kora District Hospital,202604,Malaria tests performed,328
+North Region,Kora District,Kora District Hospital,202604,Malaria confirmed cases,125
+North Region,Kora District,Kora District Hospital,202604,Facility deliveries,77
+North Region,Kora District,Kora District Hospital,202604,Live births,68
+North Region,Kora District,Kora District Hospital,202605,ANC 1st visit,124
+North Region,Kora District,Kora District Hospital,202605,ANC 4th visit,75
+North Region,Kora District,Kora District Hospital,202605,Penta 1 doses given,114
+North Region,Kora District,Kora District Hospital,202605,Penta 3 doses given,102
+North Region,Kora District,Kora District Hospital,202605,Measles 1 doses given,107
+North Region,Kora District,Kora District Hospital,202605,OPD new visits,849
+North Region,Kora District,Kora District Hospital,202605,Malaria tests performed,380
+North Region,Kora District,Kora District Hospital,202605,Malaria confirmed cases,158
+North Region,Kora District,Kora District Hospital,202605,Facility deliveries,70
+North Region,Kora District,Kora District Hospital,202605,Live births,71
+North Region,Kora District,Kora District Hospital,202606,ANC 1st visit,124
+North Region,Kora District,Kora District Hospital,202606,ANC 4th visit,82
+North Region,Kora District,Kora District Hospital,202606,Penta 1 doses given,131
+North Region,Kora District,Kora District Hospital,202606,Penta 3 doses given,108
+North Region,Kora District,Kora District Hospital,202606,Measles 1 doses given,100
+North Region,Kora District,Kora District Hospital,202606,OPD new visits,1149
+North Region,Kora District,Kora District Hospital,202606,Malaria tests performed,499
+North Region,Kora District,Kora District Hospital,202606,Malaria confirmed cases,175
+North Region,Kora District,Kora District Hospital,202606,Facility deliveries,74
+North Region,Kora District,Kora District Hospital,202606,Live births,69
+North Region,Kora District,Kora District Hospital,202607,ANC 1st visit,119
+North Region,Kora District,Kora District Hospital,202607,ANC 4th visit,86
+North Region,Kora District,Kora District Hospital,202607,Penta 1 doses given,113
+North Region,Kora District,Kora District Hospital,202607,Penta 3 doses given,90
+North Region,Kora District,Kora District Hospital,202607,Measles 1 doses given,100
+North Region,Kora District,Kora District Hospital,202607,OPD new visits,1248
+North Region,Kora District,Kora District Hospital,202607,Malaria tests performed,512
+North Region,Kora District,Kora District Hospital,202607,Malaria confirmed cases,213
+North Region,Kora District,Kora District Hospital,202607,Facility deliveries,79
+North Region,Kora District,Kora District Hospital,202607,Live births,61
+North Region,Kora District,Kora District Hospital,202608,ANC 1st visit,144
+North Region,Kora District,Kora District Hospital,202608,ANC 4th visit,72
+North Region,Kora District,Kora District Hospital,202608,Penta 1 doses given,126
+North Region,Kora District,Kora District Hospital,202608,Penta 3 doses given,92
+North Region,Kora District,Kora District Hospital,202608,Measles 1 doses given,99
+North Region,Kora District,Kora District Hospital,202608,OPD new visits,1277
+North Region,Kora District,Kora District Hospital,202608,Malaria tests performed,502
+North Region,Kora District,Kora District Hospital,202608,Malaria confirmed cases,224
+North Region,Kora District,Kora District Hospital,202608,Facility deliveries,81
+North Region,Kora District,Kora District Hospital,202608,Live births,64
+North Region,Kora District,Kora District Hospital,202609,ANC 1st visit,140
+North Region,Kora District,Kora District Hospital,202609,ANC 4th visit,91
+North Region,Kora District,Kora District Hospital,202609,Penta 1 doses given,102
+North Region,Kora District,Kora District Hospital,202609,Penta 3 doses given,102
+North Region,Kora District,Kora District Hospital,202609,Measles 1 doses given,84
+North Region,Kora District,Kora District Hospital,202609,OPD new visits,1021
+North Region,Kora District,Kora District Hospital,202609,Malaria tests performed,515
+North Region,Kora District,Kora District Hospital,202609,Malaria confirmed cases,232
+North Region,Kora District,Kora District Hospital,202609,Facility deliveries,64
+North Region,Kora District,Kora District Hospital,202609,Live births,65
+North Region,Kora District,Kora District Hospital,202610,ANC 1st visit,126
+North Region,Kora District,Kora District Hospital,202610,ANC 4th visit,71
+North Region,Kora District,Kora District Hospital,202610,Penta 1 doses given,131
+North Region,Kora District,Kora District Hospital,202610,Penta 3 doses given,106
+North Region,Kora District,Kora District Hospital,202610,Measles 1 doses given,103
+North Region,Kora District,Kora District Hospital,202610,OPD new visits,1119
+North Region,Kora District,Kora District Hospital,202610,Malaria tests performed,505
+North Region,Kora District,Kora District Hospital,202610,Malaria confirmed cases,209
+North Region,Kora District,Kora District Hospital,202610,Facility deliveries,62
+North Region,Kora District,Kora District Hospital,202610,Live births,63
+North Region,Kora District,Kora District Hospital,202611,ANC 1st visit,108
+North Region,Kora District,Kora District Hospital,202611,ANC 4th visit,77
+North Region,Kora District,Kora District Hospital,202611,Penta 1 doses given,132
+North Region,Kora District,Kora District Hospital,202611,Penta 3 doses given,93
+North Region,Kora District,Kora District Hospital,202611,Measles 1 doses given,87
+North Region,Kora District,Kora District Hospital,202611,OPD new visits,835
+North Region,Kora District,Kora District Hospital,202611,Malaria tests performed,396
+North Region,Kora District,Kora District Hospital,202611,Malaria confirmed cases,198
+North Region,Kora District,Kora District Hospital,202611,Facility deliveries,74
+North Region,Kora District,Kora District Hospital,202611,Live births,59
+North Region,Kora District,Kora District Hospital,202612,ANC 1st visit,141
+North Region,Kora District,Kora District Hospital,202612,ANC 4th visit,79
+North Region,Kora District,Kora District Hospital,202612,Penta 1 doses given,114
+North Region,Kora District,Kora District Hospital,202612,Penta 3 doses given,103
+North Region,Kora District,Kora District Hospital,202612,Measles 1 doses given,81
+North Region,Kora District,Kora District Hospital,202612,OPD new visits,650
+North Region,Kora District,Kora District Hospital,202612,Malaria tests performed,307
+North Region,Kora District,Kora District Hospital,202612,Malaria confirmed cases,154
+North Region,Kora District,Kora District Hospital,202612,Facility deliveries,71
+North Region,Kora District,Kora District Hospital,202612,Live births,71
+North Region,Lako District,Lako Health Centre,202601,ANC 1st visit,62
+North Region,Lako District,Lako Health Centre,202601,ANC 4th visit,43
+North Region,Lako District,Lako Health Centre,202601,Penta 1 doses given,59
+North Region,Lako District,Lako Health Centre,202601,Penta 3 doses given,55
+North Region,Lako District,Lako Health Centre,202601,Measles 1 doses given,40
+North Region,Lako District,Lako Health Centre,202601,OPD new visits,327
+North Region,Lako District,Lako Health Centre,202601,Malaria tests performed,116
+North Region,Lako District,Lako Health Centre,202601,Malaria confirmed cases,60
+North Region,Lako District,Lako Health Centre,202601,Facility deliveries,37
+North Region,Lako District,Lako Health Centre,202601,Live births,35
+North Region,Lako District,Lako Health Centre,202602,ANC 1st visit,68
+North Region,Lako District,Lako Health Centre,202602,ANC 4th visit,40
+North Region,Lako District,Lako Health Centre,202602,Penta 1 doses given,50
+North Region,Lako District,Lako Health Centre,202602,Penta 3 doses given,47
+North Region,Lako District,Lako Health Centre,202602,Measles 1 doses given,44
+North Region,Lako District,Lako Health Centre,202602,OPD new visits,311
+North Region,Lako District,Lako Health Centre,202602,Malaria tests performed,133
+North Region,Lako District,Lako Health Centre,202602,Malaria confirmed cases,51
+North Region,Lako District,Lako Health Centre,202602,Facility deliveries,34
+North Region,Lako District,Lako Health Centre,202602,Live births,30
+North Region,Lako District,Lako Health Centre,202603,ANC 1st visit,68
+North Region,Lako District,Lako Health Centre,202603,ANC 4th visit,36
+North Region,Lako District,Lako Health Centre,202603,Penta 1 doses given,58
+North Region,Lako District,Lako Health Centre,202603,Penta 3 doses given,42
+North Region,Lako District,Lako Health Centre,202603,Measles 1 doses given,46
+North Region,Lako District,Lako Health Centre,202603,OPD new visits,303
+North Region,Lako District,Lako Health Centre,202603,Malaria tests performed,146
+North Region,Lako District,Lako Health Centre,202603,Malaria confirmed cases,60
+North Region,Lako District,Lako Health Centre,202603,Facility deliveries,29
+North Region,Lako District,Lako Health Centre,202603,Live births,30
+North Region,Lako District,Lako Health Centre,202604,ANC 1st visit,56
+North Region,Lako District,Lako Health Centre,202604,ANC 4th visit,34
+North Region,Lako District,Lako Health Centre,202604,Penta 1 doses given,51
+North Region,Lako District,Lako Health Centre,202604,Penta 3 doses given,51
+North Region,Lako District,Lako Health Centre,202604,Measles 1 doses given,47
+North Region,Lako District,Lako Health Centre,202604,OPD new visits,346
+North Region,Lako District,Lako Health Centre,202604,Malaria tests performed,170
+North Region,Lako District,Lako Health Centre,202604,Malaria confirmed cases,68
+North Region,Lako District,Lako Health Centre,202604,Facility deliveries,38
+North Region,Lako District,Lako Health Centre,202604,Live births,30
+North Region,Lako District,Lako Health Centre,202605,ANC 1st visit,64
+North Region,Lako District,Lako Health Centre,202605,ANC 4th visit,36
+North Region,Lako District,Lako Health Centre,202605,Penta 1 doses given,62
+North Region,Lako District,Lako Health Centre,202605,Penta 3 doses given,43
+North Region,Lako District,Lako Health Centre,202605,Measles 1 doses given,49
+North Region,Lako District,Lako Health Centre,202605,OPD new visits,386
+North Region,Lako District,Lako Health Centre,202605,Malaria tests performed,165
+North Region,Lako District,Lako Health Centre,202605,Malaria confirmed cases,88
+North Region,Lako District,Lako Health Centre,202605,Facility deliveries,39
+North Region,Lako District,Lako Health Centre,202605,Live births,33
+North Region,Lako District,Lako Health Centre,202606,ANC 1st visit,66
+North Region,Lako District,Lako Health Centre,202606,ANC 4th visit,40
+North Region,Lako District,Lako Health Centre,202606,Penta 1 doses given,60
+North Region,Lako District,Lako Health Centre,202606,Penta 3 doses given,52
+North Region,Lako District,Lako Health Centre,202606,Measles 1 doses given,39
+North Region,Lako District,Lako Health Centre,202606,OPD new visits,556
+North Region,Lako District,Lako Health Centre,202606,Malaria tests performed,232
+North Region,Lako District,Lako Health Centre,202606,Malaria confirmed cases,108
+North Region,Lako District,Lako Health Centre,202606,Facility deliveries,36
+North Region,Lako District,Lako Health Centre,202606,Live births,34
+North Region,Lako District,Lako Health Centre,202607,ANC 1st visit,57
+North Region,Lako District,Lako Health Centre,202607,ANC 4th visit,34
+North Region,Lako District,Lako Health Centre,202607,Penta 1 doses given,54
+North Region,Lako District,Lako Health Centre,202607,Penta 3 doses given,50
+North Region,Lako District,Lako Health Centre,202607,Measles 1 doses given,41
+North Region,Lako District,Lako Health Centre,202607,OPD new visits,593
+North Region,Lako District,Lako Health Centre,202607,Malaria tests performed,252
+North Region,Lako District,Lako Health Centre,202607,Malaria confirmed cases,122
+North Region,Lako District,Lako Health Centre,202607,Facility deliveries,36
+North Region,Lako District,Lako Health Centre,202607,Live births,29
+North Region,Lako District,Lako Health Centre,202608,ANC 1st visit,56
+North Region,Lako District,Lako Health Centre,202608,ANC 4th visit,43
+North Region,Lako District,Lako Health Centre,202608,Penta 1 doses given,57
+North Region,Lako District,Lako Health Centre,202608,Penta 3 doses given,71
+North Region,Lako District,Lako Health Centre,202608,Measles 1 doses given,41
+North Region,Lako District,Lako Health Centre,202608,OPD new visits,541
+North Region,Lako District,Lako Health Centre,202608,Malaria tests performed,247
+North Region,Lako District,Lako Health Centre,202608,Malaria confirmed cases,96
+North Region,Lako District,Lako Health Centre,202608,Facility deliveries,33
+North Region,Lako District,Lako Health Centre,202608,Live births,34
+North Region,Lako District,Lako Health Centre,202609,ANC 1st visit,60
+North Region,Lako District,Lako Health Centre,202609,ANC 4th visit,36
+North Region,Lako District,Lako Health Centre,202609,Penta 1 doses given,52
+North Region,Lako District,Lako Health Centre,202609,Penta 3 doses given,49
+North Region,Lako District,Lako Health Centre,202609,Measles 1 doses given,42
+North Region,Lako District,Lako Health Centre,202609,OPD new visits,598
+North Region,Lako District,Lako Health Centre,202609,Malaria tests performed,220
+North Region,Lako District,Lako Health Centre,202609,Malaria confirmed cases,104
+North Region,Lako District,Lako Health Centre,202609,Facility deliveries,34
+North Region,Lako District,Lako Health Centre,202609,Live births,34
+North Region,Lako District,Lako Health Centre,202610,ANC 1st visit,52
+North Region,Lako District,Lako Health Centre,202610,ANC 4th visit,40
+North Region,Lako District,Lako Health Centre,202610,Penta 1 doses given,56
+North Region,Lako District,Lako Health Centre,202610,Penta 3 doses given,52
+North Region,Lako District,Lako Health Centre,202610,Measles 1 doses given,50
+North Region,Lako District,Lako Health Centre,202610,OPD new visits,537
+North Region,Lako District,Lako Health Centre,202610,Malaria tests performed,245
+North Region,Lako District,Lako Health Centre,202610,Malaria confirmed cases,85
+North Region,Lako District,Lako Health Centre,202610,Facility deliveries,35
+North Region,Lako District,Lako Health Centre,202610,Live births,36
+North Region,Lako District,Lako Health Centre,202611,ANC 1st visit,66
+North Region,Lako District,Lako Health Centre,202611,ANC 4th visit,42
+North Region,Lako District,Lako Health Centre,202611,Penta 1 doses given,61
+North Region,Lako District,Lako Health Centre,202611,Penta 3 doses given,47
+North Region,Lako District,Lako Health Centre,202611,Measles 1 doses given,51
+North Region,Lako District,Lako Health Centre,202611,OPD new visits,373
+North Region,Lako District,Lako Health Centre,202611,Malaria tests performed,203
+North Region,Lako District,Lako Health Centre,202611,Malaria confirmed cases,87
+North Region,Lako District,Lako Health Centre,202611,Facility deliveries,31
+North Region,Lako District,Lako Health Centre,202611,Live births,32
+North Region,Lako District,Lako Health Centre,202612,ANC 1st visit,58
+North Region,Lako District,Lako Health Centre,202612,ANC 4th visit,33
+North Region,Lako District,Lako Health Centre,202612,Penta 1 doses given,52
+North Region,Lako District,Lako Health Centre,202612,Penta 3 doses given,52
+North Region,Lako District,Lako Health Centre,202612,Measles 1 doses given,47
+North Region,Lako District,Lako Health Centre,202612,OPD new visits,317
+North Region,Lako District,Lako Health Centre,202612,Malaria tests performed,137
+North Region,Lako District,Lako Health Centre,202612,Malaria confirmed cases,63
+North Region,Lako District,Lako Health Centre,202612,Facility deliveries,34
+North Region,Lako District,Lako Health Centre,202612,Live births,31
+North Region,Lako District,Sefa Health Post,202601,ANC 1st visit,31
+North Region,Lako District,Sefa Health Post,202601,ANC 4th visit,16
+North Region,Lako District,Sefa Health Post,202601,Penta 1 doses given,27
+North Region,Lako District,Sefa Health Post,202601,Penta 3 doses given,19
+North Region,Lako District,Sefa Health Post,202601,Measles 1 doses given,23
+North Region,Lako District,Sefa Health Post,202601,OPD new visits,128
+North Region,Lako District,Sefa Health Post,202601,Malaria tests performed,59
+North Region,Lako District,Sefa Health Post,202601,Malaria confirmed cases,23
+North Region,Lako District,Sefa Health Post,202601,Facility deliveries,13
+North Region,Lako District,Sefa Health Post,202601,Live births,14
+North Region,Lako District,Sefa Health Post,202602,ANC 1st visit,25
+North Region,Lako District,Sefa Health Post,202602,ANC 4th visit,18
+North Region,Lako District,Sefa Health Post,202602,Penta 1 doses given,22
+North Region,Lako District,Sefa Health Post,202602,Penta 3 doses given,22
+North Region,Lako District,Sefa Health Post,202602,Measles 1 doses given,19
+North Region,Lako District,Sefa Health Post,202602,OPD new visits,119
+North Region,Lako District,Sefa Health Post,202602,Malaria tests performed,57
+North Region,Lako District,Sefa Health Post,202602,Malaria confirmed cases,21
+North Region,Lako District,Sefa Health Post,202602,Facility deliveries,15
+North Region,Lako District,Sefa Health Post,202602,Live births,15
+North Region,Lako District,Sefa Health Post,202605,ANC 1st visit,25
+North Region,Lako District,Sefa Health Post,202605,ANC 4th visit,15
+North Region,Lako District,Sefa Health Post,202605,Penta 1 doses given,22
+North Region,Lako District,Sefa Health Post,202605,Penta 3 doses given,21
+North Region,Lako District,Sefa Health Post,202605,Measles 1 doses given,20
+North Region,Lako District,Sefa Health Post,202605,OPD new visits,189
+North Region,Lako District,Sefa Health Post,202605,Malaria tests performed,98
+North Region,Lako District,Sefa Health Post,202605,Malaria confirmed cases,32
+North Region,Lako District,Sefa Health Post,202605,Facility deliveries,16
+North Region,Lako District,Sefa Health Post,202605,Live births,17
+North Region,Lako District,Sefa Health Post,202606,ANC 1st visit,27
+North Region,Lako District,Sefa Health Post,202606,ANC 4th visit,17
+North Region,Lako District,Sefa Health Post,202606,Penta 1 doses given,28
+North Region,Lako District,Sefa Health Post,202606,Penta 3 doses given,24
+North Region,Lako District,Sefa Health Post,202606,Measles 1 doses given,20
+North Region,Lako District,Sefa Health Post,202606,OPD new visits,201
+North Region,Lako District,Sefa Health Post,202606,Malaria tests performed,98
+North Region,Lako District,Sefa Health Post,202606,Malaria confirmed cases,48
+North Region,Lako District,Sefa Health Post,202606,Facility deliveries,13
+North Region,Lako District,Sefa Health Post,202606,Live births,14
+North Region,Lako District,Sefa Health Post,202607,ANC 1st visit,29
+North Region,Lako District,Sefa Health Post,202607,ANC 4th visit,18
+North Region,Lako District,Sefa Health Post,202607,Penta 1 doses given,27
+North Region,Lako District,Sefa Health Post,202607,Penta 3 doses given,22
+North Region,Lako District,Sefa Health Post,202607,Measles 1 doses given,21
+North Region,Lako District,Sefa Health Post,202607,OPD new visits,239
+North Region,Lako District,Sefa Health Post,202607,Malaria tests performed,117
+North Region,Lako District,Sefa Health Post,202607,Malaria confirmed cases,42
+North Region,Lako District,Sefa Health Post,202607,Facility deliveries,16
+North Region,Lako District,Sefa Health Post,202607,Live births,15
+North Region,Lako District,Sefa Health Post,202608,ANC 1st visit,24
+North Region,Lako District,Sefa Health Post,202608,ANC 4th visit,15
+North Region,Lako District,Sefa Health Post,202608,Penta 1 doses given,23
+North Region,Lako District,Sefa Health Post,202608,Penta 3 doses given,23
+North Region,Lako District,Sefa Health Post,202608,Measles 1 doses given,22
+North Region,Lako District,Sefa Health Post,202608,OPD new visits,223
+North Region,Lako District,Sefa Health Post,202608,Malaria tests performed,115
+North Region,Lako District,Sefa Health Post,202608,Malaria confirmed cases,51
+North Region,Lako District,Sefa Health Post,202608,Facility deliveries,16
+North Region,Lako District,Sefa Health Post,202608,Live births,13
+North Region,Lako District,Sefa Health Post,202609,ANC 1st visit,28
+North Region,Lako District,Sefa Health Post,202609,ANC 4th visit,18
+North Region,Lako District,Sefa Health Post,202609,Penta 1 doses given,26
+North Region,Lako District,Sefa Health Post,202609,Penta 3 doses given,24
+North Region,Lako District,Sefa Health Post,202609,Measles 1 doses given,23
+North Region,Lako District,Sefa Health Post,202609,OPD new visits,273
+North Region,Lako District,Sefa Health Post,202609,Malaria tests performed,102
+North Region,Lako District,Sefa Health Post,202609,Malaria confirmed cases,46
+North Region,Lako District,Sefa Health Post,202609,Facility deliveries,13
+North Region,Lako District,Sefa Health Post,202609,Live births,14
+North Region,Lako District,Sefa Health Post,202610,ANC 1st visit,29
+North Region,Lako District,Sefa Health Post,202610,ANC 4th visit,16
+North Region,Lako District,Sefa Health Post,202610,Penta 1 doses given,27
+North Region,Lako District,Sefa Health Post,202610,Penta 3 doses given,24
+North Region,Lako District,Sefa Health Post,202610,Measles 1 doses given,18
+North Region,Lako District,Sefa Health Post,202610,OPD new visits,229
+North Region,Lako District,Sefa Health Post,202610,Malaria tests performed,108
+North Region,Lako District,Sefa Health Post,202610,Malaria confirmed cases,48
+North Region,Lako District,Sefa Health Post,202610,Facility deliveries,15
+North Region,Lako District,Sefa Health Post,202610,Live births,15
+North Region,Lako District,Sefa Health Post,202611,ANC 1st visit,27
+North Region,Lako District,Sefa Health Post,202611,ANC 4th visit,17
+North Region,Lako District,Sefa Health Post,202611,Penta 1 doses given,26
+North Region,Lako District,Sefa Health Post,202611,Penta 3 doses given,20
+North Region,Lako District,Sefa Health Post,202611,Measles 1 doses given,21
+North Region,Lako District,Sefa Health Post,202611,OPD new visits,192
+North Region,Lako District,Sefa Health Post,202611,Malaria tests performed,74
+North Region,Lako District,Sefa Health Post,202611,Malaria confirmed cases,33
+North Region,Lako District,Sefa Health Post,202611,Facility deliveries,17
+North Region,Lako District,Sefa Health Post,202611,Live births,17
+North Region,Lako District,Sefa Health Post,202612,ANC 1st visit,30
+North Region,Lako District,Sefa Health Post,202612,ANC 4th visit,18
+North Region,Lako District,Sefa Health Post,202612,Penta 1 doses given,25
+North Region,Lako District,Sefa Health Post,202612,Penta 3 doses given,23
+North Region,Lako District,Sefa Health Post,202612,Measles 1 doses given,22
+North Region,Lako District,Sefa Health Post,202612,OPD new visits,151
+North Region,Lako District,Sefa Health Post,202612,Malaria tests performed,78
+North Region,Lako District,Sefa Health Post,202612,Malaria confirmed cases,32
+North Region,Lako District,Sefa Health Post,202612,Facility deliveries,17
+North Region,Lako District,Sefa Health Post,202612,Live births,17
+North Region,Lako District,Bira Health Post,202601,ANC 1st visit,24
+North Region,Lako District,Bira Health Post,202601,ANC 4th visit,18
+North Region,Lako District,Bira Health Post,202601,Penta 1 doses given,26
+North Region,Lako District,Bira Health Post,202601,Penta 3 doses given,18
+North Region,Lako District,Bira Health Post,202601,Measles 1 doses given,21
+North Region,Lako District,Bira Health Post,202601,OPD new visits,136
+North Region,Lako District,Bira Health Post,202601,Malaria tests performed,57
+North Region,Lako District,Bira Health Post,202601,Malaria confirmed cases,23
+North Region,Lako District,Bira Health Post,202601,Facility deliveries,15
+North Region,Lako District,Bira Health Post,202601,Live births,13
+North Region,Lako District,Bira Health Post,202602,ANC 1st visit,24
+North Region,Lako District,Bira Health Post,202602,ANC 4th visit,19
+North Region,Lako District,Bira Health Post,202602,Penta 1 doses given,26
+North Region,Lako District,Bira Health Post,202602,Penta 3 doses given,20
+North Region,Lako District,Bira Health Post,202602,Measles 1 doses given,20
+North Region,Lako District,Bira Health Post,202602,OPD new visits,131
+North Region,Lako District,Bira Health Post,202602,Malaria tests performed,47
+North Region,Lako District,Bira Health Post,202602,Malaria confirmed cases,26
+North Region,Lako District,Bira Health Post,202602,Facility deliveries,14
+North Region,Lako District,Bira Health Post,202602,Live births,15
+North Region,Lako District,Bira Health Post,202603,ANC 1st visit,28
+North Region,Lako District,Bira Health Post,202603,ANC 4th visit,19
+North Region,Lako District,Bira Health Post,202603,Penta 1 doses given,23
+North Region,Lako District,Bira Health Post,202603,Penta 3 doses given,23
+North Region,Lako District,Bira Health Post,202603,Measles 1 doses given,22
+North Region,Lako District,Bira Health Post,202603,OPD new visits,119
+North Region,Lako District,Bira Health Post,202603,Malaria tests performed,57
+North Region,Lako District,Bira Health Post,202603,Malaria confirmed cases,24
+North Region,Lako District,Bira Health Post,202603,Facility deliveries,13
+North Region,Lako District,Bira Health Post,202603,Live births,13
+North Region,Lako District,Bira Health Post,202604,ANC 1st visit,28
+North Region,Lako District,Bira Health Post,202604,ANC 4th visit,18
+North Region,Lako District,Bira Health Post,202604,Penta 1 doses given,28
+North Region,Lako District,Bira Health Post,202604,Penta 3 doses given,19
+North Region,Lako District,Bira Health Post,202604,Measles 1 doses given,19
+North Region,Lako District,Bira Health Post,202604,OPD new visits,149
+North Region,Lako District,Bira Health Post,202604,Malaria tests performed,69
+North Region,Lako District,Bira Health Post,202604,Malaria confirmed cases,28
+North Region,Lako District,Bira Health Post,202604,Facility deliveries,14
+North Region,Lako District,Bira Health Post,202604,Live births,15
+North Region,Lako District,Bira Health Post,202605,ANC 1st visit,30
+North Region,Lako District,Bira Health Post,202605,ANC 4th visit,17
+North Region,Lako District,Bira Health Post,202605,Penta 1 doses given,25
+North Region,Lako District,Bira Health Post,202605,Penta 3 doses given,23
+North Region,Lako District,Bira Health Post,202605,Measles 1 doses given,22
+North Region,Lako District,Bira Health Post,202605,OPD new visits,164
+North Region,Lako District,Bira Health Post,202605,Malaria tests performed,76
+North Region,Lako District,Bira Health Post,202605,Malaria confirmed cases,35
+North Region,Lako District,Bira Health Post,202605,Facility deliveries,14
+North Region,Lako District,Bira Health Post,202605,Live births,15
+North Region,Lako District,Bira Health Post,202606,ANC 1st visit,28
+North Region,Lako District,Bira Health Post,202606,ANC 4th visit,19
+North Region,Lako District,Bira Health Post,202606,Penta 1 doses given,26
+North Region,Lako District,Bira Health Post,202606,Penta 3 doses given,19
+North Region,Lako District,Bira Health Post,202606,Measles 1 doses given,20
+North Region,Lako District,Bira Health Post,202606,OPD new visits,196
+North Region,Lako District,Bira Health Post,202606,Malaria tests performed,106
+North Region,Lako District,Bira Health Post,202606,Malaria confirmed cases,39
+North Region,Lako District,Bira Health Post,202606,Facility deliveries,17
+North Region,Lako District,Bira Health Post,202606,Live births,15
+North Region,Lako District,Bira Health Post,202607,ANC 1st visit,24
+North Region,Lako District,Bira Health Post,202607,ANC 4th visit,18
+North Region,Lako District,Bira Health Post,202607,Penta 1 doses given,24
+North Region,Lako District,Bira Health Post,202607,Penta 3 doses given,20
+North Region,Lako District,Bira Health Post,202607,Measles 1 doses given,21
+North Region,Lako District,Bira Health Post,202607,OPD new visits,265
+North Region,Lako District,Bira Health Post,202607,Malaria tests performed,113
+North Region,Lako District,Bira Health Post,202607,Malaria confirmed cases,53
+North Region,Lako District,Bira Health Post,202607,Facility deliveries,15
+North Region,Lako District,Bira Health Post,202607,Live births,14
+North Region,Lako District,Bira Health Post,202608,ANC 1st visit,25
+North Region,Lako District,Bira Health Post,202608,ANC 4th visit,17
+North Region,Lako District,Bira Health Post,202608,Penta 1 doses given,23
+North Region,Lako District,Bira Health Post,202608,Penta 3 doses given,23
+North Region,Lako District,Bira Health Post,202608,Measles 1 doses given,22
+North Region,Lako District,Bira Health Post,202608,OPD new visits,281
+North Region,Lako District,Bira Health Post,202608,Malaria tests performed,105
+North Region,Lako District,Bira Health Post,202608,Malaria confirmed cases,46
+North Region,Lako District,Bira Health Post,202608,Facility deliveries,15
+North Region,Lako District,Bira Health Post,202608,Live births,13
+North Region,Lako District,Bira Health Post,202609,ANC 1st visit,24
+North Region,Lako District,Bira Health Post,202609,ANC 4th visit,19
+North Region,Lako District,Bira Health Post,202609,Penta 1 doses given,21
+North Region,Lako District,Bira Health Post,202609,Penta 3 doses given,21
+North Region,Lako District,Bira Health Post,202609,Measles 1 doses given,22
+North Region,Lako District,Bira Health Post,202609,OPD new visits,216
+North Region,Lako District,Bira Health Post,202609,Malaria tests performed,110
+North Region,Lako District,Bira Health Post,202609,Malaria confirmed cases,43
+North Region,Lako District,Bira Health Post,202609,Facility deliveries,16
+North Region,Lako District,Bira Health Post,202609,Live births,15
+North Region,Lako District,Bira Health Post,202610,ANC 1st visit,25
+North Region,Lako District,Bira Health Post,202610,ANC 4th visit,15
+North Region,Lako District,Bira Health Post,202610,Penta 1 doses given,22
+North Region,Lako District,Bira Health Post,202610,Penta 3 doses given,22
+North Region,Lako District,Bira Health Post,202610,Measles 1 doses given,18
+North Region,Lako District,Bira Health Post,202610,OPD new visits,235
+North Region,Lako District,Bira Health Post,202610,Malaria tests performed,92
+North Region,Lako District,Bira Health Post,202610,Malaria confirmed cases,43
+North Region,Lako District,Bira Health Post,202610,Facility deliveries,14
+North Region,Lako District,Bira Health Post,202610,Live births,14
+North Region,Lako District,Bira Health Post,202611,ANC 1st visit,23
+North Region,Lako District,Bira Health Post,202611,ANC 4th visit,19
+North Region,Lako District,Bira Health Post,202611,Penta 1 doses given,22
+North Region,Lako District,Bira Health Post,202611,Penta 3 doses given,22
+North Region,Lako District,Bira Health Post,202611,Measles 1 doses given,17
+North Region,Lako District,Bira Health Post,202611,OPD new visits,209
+North Region,Lako District,Bira Health Post,202611,Malaria tests performed,92
+North Region,Lako District,Bira Health Post,202611,Malaria confirmed cases,37
+North Region,Lako District,Bira Health Post,202611,Facility deliveries,14
+North Region,Lako District,Bira Health Post,202611,Live births,14
+North Region,Lako District,Bira Health Post,202612,ANC 1st visit,31
+North Region,Lako District,Bira Health Post,202612,ANC 4th visit,15
+North Region,Lako District,Bira Health Post,202612,Penta 1 doses given,22
+North Region,Lako District,Bira Health Post,202612,Penta 3 doses given,19
+North Region,Lako District,Bira Health Post,202612,Measles 1 doses given,22
+North Region,Lako District,Bira Health Post,202612,OPD new visits,149
+North Region,Lako District,Bira Health Post,202612,Malaria tests performed,80
+North Region,Lako District,Bira Health Post,202612,Malaria confirmed cases,30
+North Region,Lako District,Bira Health Post,202612,Facility deliveries,14
+North Region,Lako District,Bira Health Post,202612,Live births,15
+South Region,Tamba District,Tamba Health Centre,202601,ANC 1st visit,66
+South Region,Tamba District,Tamba Health Centre,202601,ANC 4th visit,40
+South Region,Tamba District,Tamba Health Centre,202601,Penta 1 doses given,51
+South Region,Tamba District,Tamba Health Centre,202601,Penta 3 doses given,41
+South Region,Tamba District,Tamba Health Centre,202601,Measles 1 doses given,45
+South Region,Tamba District,Tamba Health Centre,202601,OPD new visits,315
+South Region,Tamba District,Tamba Health Centre,202601,Malaria tests performed,136
+South Region,Tamba District,Tamba Health Centre,202601,Malaria confirmed cases,54
+South Region,Tamba District,Tamba Health Centre,202601,Facility deliveries,29
+South Region,Tamba District,Tamba Health Centre,202601,Live births,30
+South Region,Tamba District,Tamba Health Centre,202602,ANC 1st visit,63
+South Region,Tamba District,Tamba Health Centre,202602,ANC 4th visit,39
+South Region,Tamba District,Tamba Health Centre,202602,Penta 1 doses given,60
+South Region,Tamba District,Tamba Health Centre,202602,Penta 3 doses given,52
+South Region,Tamba District,Tamba Health Centre,202602,Measles 1 doses given,50
+South Region,Tamba District,Tamba Health Centre,202602,OPD new visits,289
+South Region,Tamba District,Tamba Health Centre,202602,Malaria tests performed,115
+South Region,Tamba District,Tamba Health Centre,202602,Malaria confirmed cases,56
+South Region,Tamba District,Tamba Health Centre,202602,Facility deliveries,36
+South Region,Tamba District,Tamba Health Centre,202602,Live births,36
+South Region,Tamba District,Tamba Health Centre,202603,ANC 1st visit,54
+South Region,Tamba District,Tamba Health Centre,202603,ANC 4th visit,38
+South Region,Tamba District,Tamba Health Centre,202603,Penta 1 doses given,62
+South Region,Tamba District,Tamba Health Centre,202603,Penta 3 doses given,53
+South Region,Tamba District,Tamba Health Centre,202603,Measles 1 doses given,41
+South Region,Tamba District,Tamba Health Centre,202603,OPD new visits,311
+South Region,Tamba District,Tamba Health Centre,202603,Malaria tests performed,139
+South Region,Tamba District,Tamba Health Centre,202603,Malaria confirmed cases,49
+South Region,Tamba District,Tamba Health Centre,202603,Facility deliveries,36
+South Region,Tamba District,Tamba Health Centre,202603,Live births,32
+South Region,Tamba District,Tamba Health Centre,202604,ANC 1st visit,61
+South Region,Tamba District,Tamba Health Centre,202604,ANC 4th visit,40
+South Region,Tamba District,Tamba Health Centre,202604,Penta 1 doses given,53
+South Region,Tamba District,Tamba Health Centre,202604,Penta 3 doses given,43
+South Region,Tamba District,Tamba Health Centre,202604,Measles 1 doses given,51
+South Region,Tamba District,Tamba Health Centre,202604,OPD new visits,361
+South Region,Tamba District,Tamba Health Centre,202604,Malaria tests performed,138
+South Region,Tamba District,Tamba Health Centre,202604,Malaria confirmed cases,74
+South Region,Tamba District,Tamba Health Centre,202604,Facility deliveries,38
+South Region,Tamba District,Tamba Health Centre,202604,Live births,34
+South Region,Tamba District,Tamba Health Centre,202605,ANC 1st visit,66
+South Region,Tamba District,Tamba Health Centre,202605,ANC 4th visit,36
+South Region,Tamba District,Tamba Health Centre,202605,Penta 1 doses given,52
+South Region,Tamba District,Tamba Health Centre,202605,Penta 3 doses given,52
+South Region,Tamba District,Tamba Health Centre,202605,Measles 1 doses given,49
+South Region,Tamba District,Tamba Health Centre,202605,OPD new visits,4510
+South Region,Tamba District,Tamba Health Centre,202605,Malaria tests performed,189
+South Region,Tamba District,Tamba Health Centre,202605,Malaria confirmed cases,88
+South Region,Tamba District,Tamba Health Centre,202605,Facility deliveries,36
+South Region,Tamba District,Tamba Health Centre,202605,Live births,37
+South Region,Tamba District,Tamba Health Centre,202606,ANC 1st visit,59
+South Region,Tamba District,Tamba Health Centre,202606,ANC 4th visit,38
+South Region,Tamba District,Tamba Health Centre,202606,Penta 1 doses given,54
+South Region,Tamba District,Tamba Health Centre,202606,Penta 3 doses given,41
+South Region,Tamba District,Tamba Health Centre,202606,Measles 1 doses given,47
+South Region,Tamba District,Tamba Health Centre,202606,OPD new visits,558
+South Region,Tamba District,Tamba Health Centre,202606,Malaria tests performed,224
+South Region,Tamba District,Tamba Health Centre,202606,Malaria confirmed cases,84
+South Region,Tamba District,Tamba Health Centre,202606,Facility deliveries,39
+South Region,Tamba District,Tamba Health Centre,202606,Live births,33
+South Region,Tamba District,Tamba Health Centre,202607,ANC 1st visit,55
+South Region,Tamba District,Tamba Health Centre,202607,ANC 4th visit,42
+South Region,Tamba District,Tamba Health Centre,202607,Penta 1 doses given,61
+South Region,Tamba District,Tamba Health Centre,202607,Penta 3 doses given,44
+South Region,Tamba District,Tamba Health Centre,202607,Measles 1 doses given,44
+South Region,Tamba District,Tamba Health Centre,202607,OPD new visits,591
+South Region,Tamba District,Tamba Health Centre,202607,Malaria tests performed,255
+South Region,Tamba District,Tamba Health Centre,202607,Malaria confirmed cases,122
+South Region,Tamba District,Tamba Health Centre,202607,Facility deliveries,29
+South Region,Tamba District,Tamba Health Centre,202607,Live births,30
+South Region,Tamba District,Tamba Health Centre,202608,ANC 1st visit,63
+South Region,Tamba District,Tamba Health Centre,202608,ANC 4th visit,40
+South Region,Tamba District,Tamba Health Centre,202608,Penta 1 doses given,57
+South Region,Tamba District,Tamba Health Centre,202608,Penta 3 doses given,41
+South Region,Tamba District,Tamba Health Centre,202608,Measles 1 doses given,39
+South Region,Tamba District,Tamba Health Centre,202608,OPD new visits,555
+South Region,Tamba District,Tamba Health Centre,202608,Malaria tests performed,233
+South Region,Tamba District,Tamba Health Centre,202608,Malaria confirmed cases,118
+South Region,Tamba District,Tamba Health Centre,202608,Facility deliveries,38
+South Region,Tamba District,Tamba Health Centre,202608,Live births,31
+South Region,Tamba District,Tamba Health Centre,202609,ANC 1st visit,68
+South Region,Tamba District,Tamba Health Centre,202609,ANC 4th visit,43
+South Region,Tamba District,Tamba Health Centre,202609,Penta 1 doses given,54
+South Region,Tamba District,Tamba Health Centre,202609,Penta 3 doses given,45
+South Region,Tamba District,Tamba Health Centre,202609,Measles 1 doses given,41
+South Region,Tamba District,Tamba Health Centre,202609,OPD new visits,619
+South Region,Tamba District,Tamba Health Centre,202609,Malaria tests performed,257
+South Region,Tamba District,Tamba Health Centre,202609,Malaria confirmed cases,121
+South Region,Tamba District,Tamba Health Centre,202609,Facility deliveries,36
+South Region,Tamba District,Tamba Health Centre,202609,Live births,33
+South Region,Tamba District,Tamba Health Centre,202610,ANC 1st visit,65
+South Region,Tamba District,Tamba Health Centre,202610,ANC 4th visit,42
+South Region,Tamba District,Tamba Health Centre,202610,Penta 1 doses given,57
+South Region,Tamba District,Tamba Health Centre,202610,Penta 3 doses given,47
+South Region,Tamba District,Tamba Health Centre,202610,Measles 1 doses given,49
+South Region,Tamba District,Tamba Health Centre,202610,OPD new visits,463
+South Region,Tamba District,Tamba Health Centre,202610,Malaria tests performed,204
+South Region,Tamba District,Tamba Health Centre,202610,Malaria confirmed cases,106
+South Region,Tamba District,Tamba Health Centre,202610,Facility deliveries,31
+South Region,Tamba District,Tamba Health Centre,202610,Live births,32
+South Region,Tamba District,Tamba Health Centre,202611,ANC 1st visit,57
+South Region,Tamba District,Tamba Health Centre,202611,ANC 4th visit,40
+South Region,Tamba District,Tamba Health Centre,202611,Penta 1 doses given,47
+South Region,Tamba District,Tamba Health Centre,202611,Penta 3 doses given,47
+South Region,Tamba District,Tamba Health Centre,202611,Measles 1 doses given,40
+South Region,Tamba District,Tamba Health Centre,202611,OPD new visits,395
+South Region,Tamba District,Tamba Health Centre,202611,Malaria tests performed,199
+South Region,Tamba District,Tamba Health Centre,202611,Malaria confirmed cases,76
+South Region,Tamba District,Tamba Health Centre,202611,Facility deliveries,39
+South Region,Tamba District,Tamba Health Centre,202611,Live births,32
+South Region,Tamba District,Tamba Health Centre,202612,ANC 1st visit,56
+South Region,Tamba District,Tamba Health Centre,202612,ANC 4th visit,36
+South Region,Tamba District,Tamba Health Centre,202612,Penta 1 doses given,57
+South Region,Tamba District,Tamba Health Centre,202612,Penta 3 doses given,55
+South Region,Tamba District,Tamba Health Centre,202612,Measles 1 doses given,47
+South Region,Tamba District,Tamba Health Centre,202612,OPD new visits,325
+South Region,Tamba District,Tamba Health Centre,202612,Malaria tests performed,140
+South Region,Tamba District,Tamba Health Centre,202612,Malaria confirmed cases,76
+South Region,Tamba District,Tamba Health Centre,202612,Facility deliveries,33
+South Region,Tamba District,Tamba Health Centre,202612,Live births,32
+South Region,Tamba District,Nele Health Post,202601,ANC 1st visit,27
+South Region,Tamba District,Nele Health Post,202601,ANC 4th visit,15
+South Region,Tamba District,Nele Health Post,202601,Penta 1 doses given,26
+South Region,Tamba District,Nele Health Post,202601,Penta 3 doses given,19
+South Region,Tamba District,Nele Health Post,202601,Measles 1 doses given,20
+South Region,Tamba District,Nele Health Post,202601,OPD new visits,120
+South Region,Tamba District,Nele Health Post,202601,Malaria tests performed,61
+South Region,Tamba District,Nele Health Post,202601,Malaria confirmed cases,26
+South Region,Tamba District,Nele Health Post,202601,Facility deliveries,16
+South Region,Tamba District,Nele Health Post,202601,Live births,14
+South Region,Tamba District,Nele Health Post,202602,ANC 1st visit,28
+South Region,Tamba District,Nele Health Post,202602,ANC 4th visit,17
+South Region,Tamba District,Nele Health Post,202602,Penta 1 doses given,26
+South Region,Tamba District,Nele Health Post,202602,Penta 3 doses given,21
+South Region,Tamba District,Nele Health Post,202602,Measles 1 doses given,19
+South Region,Tamba District,Nele Health Post,202602,OPD new visits,115
+South Region,Tamba District,Nele Health Post,202602,Malaria tests performed,51
+South Region,Tamba District,Nele Health Post,202602,Malaria confirmed cases,25
+South Region,Tamba District,Nele Health Post,202602,Facility deliveries,16
+South Region,Tamba District,Nele Health Post,202602,Live births,15
+South Region,Tamba District,Nele Health Post,202603,ANC 1st visit,28
+South Region,Tamba District,Nele Health Post,202603,ANC 4th visit,15
+South Region,Tamba District,Nele Health Post,202603,Penta 1 doses given,24
+South Region,Tamba District,Nele Health Post,202603,Penta 3 doses given,20
+South Region,Tamba District,Nele Health Post,202603,Measles 1 doses given,22
+South Region,Tamba District,Nele Health Post,202603,OPD new visits,147
+South Region,Tamba District,Nele Health Post,202603,Malaria tests performed,51
+South Region,Tamba District,Nele Health Post,202603,Malaria confirmed cases,29
+South Region,Tamba District,Nele Health Post,202603,Facility deliveries,15
+South Region,Tamba District,Nele Health Post,202603,Live births,16
+South Region,Tamba District,Nele Health Post,202604,ANC 1st visit,24
+South Region,Tamba District,Nele Health Post,202604,ANC 4th visit,15
+South Region,Tamba District,Nele Health Post,202604,Penta 1 doses given,23
+South Region,Tamba District,Nele Health Post,202604,Penta 3 doses given,23
+South Region,Tamba District,Nele Health Post,202604,Measles 1 doses given,22
+South Region,Tamba District,Nele Health Post,202604,OPD new visits,154
+South Region,Tamba District,Nele Health Post,202604,Malaria tests performed,66
+South Region,Tamba District,Nele Health Post,202604,Malaria confirmed cases,28
+South Region,Tamba District,Nele Health Post,202604,Facility deliveries,15
+South Region,Tamba District,Nele Health Post,202604,Live births,13
+South Region,Tamba District,Nele Health Post,202605,ANC 1st visit,26
+South Region,Tamba District,Nele Health Post,202605,ANC 4th visit,18
+South Region,Tamba District,Nele Health Post,202605,Penta 1 doses given,22
+South Region,Tamba District,Nele Health Post,202605,Penta 3 doses given,22
+South Region,Tamba District,Nele Health Post,202605,Measles 1 doses given,20
+South Region,Tamba District,Nele Health Post,202605,OPD new visits,176
+South Region,Tamba District,Nele Health Post,202605,Malaria tests performed,85
+South Region,Tamba District,Nele Health Post,202605,Malaria confirmed cases,37
+South Region,Tamba District,Nele Health Post,202605,Facility deliveries,14
+South Region,Tamba District,Nele Health Post,202605,Live births,14
+South Region,Tamba District,Nele Health Post,202606,ANC 1st visit,26
+South Region,Tamba District,Nele Health Post,202606,ANC 4th visit,17
+South Region,Tamba District,Nele Health Post,202606,Penta 1 doses given,25
+South Region,Tamba District,Nele Health Post,202606,Penta 3 doses given,23
+South Region,Tamba District,Nele Health Post,202606,Measles 1 doses given,18
+South Region,Tamba District,Nele Health Post,202606,OPD new visits,229
+South Region,Tamba District,Nele Health Post,202606,Malaria tests performed,108
+South Region,Tamba District,Nele Health Post,202606,Malaria confirmed cases,37
+South Region,Tamba District,Nele Health Post,202606,Facility deliveries,13
+South Region,Tamba District,Nele Health Post,202606,Live births,14
+South Region,Tamba District,Nele Health Post,202607,ANC 1st visit,26
+South Region,Tamba District,Nele Health Post,202607,ANC 4th visit,15
+South Region,Tamba District,Nele Health Post,202607,Penta 1 doses given,23
+South Region,Tamba District,Nele Health Post,202607,Penta 3 doses given,21
+South Region,Tamba District,Nele Health Post,202607,Measles 1 doses given,19
+South Region,Tamba District,Nele Health Post,202607,OPD new visits,238
+South Region,Tamba District,Nele Health Post,202607,Malaria tests performed,118
+South Region,Tamba District,Nele Health Post,202607,Malaria confirmed cases,47
+South Region,Tamba District,Nele Health Post,202607,Facility deliveries,15
+South Region,Tamba District,Nele Health Post,202607,Live births,16
+South Region,Tamba District,Nele Health Post,202608,ANC 1st visit,24
+South Region,Tamba District,Nele Health Post,202608,ANC 4th visit,17
+South Region,Tamba District,Nele Health Post,202608,Penta 1 doses given,26
+South Region,Tamba District,Nele Health Post,202608,Penta 3 doses given,23
+South Region,Tamba District,Nele Health Post,202608,Measles 1 doses given,19
+South Region,Tamba District,Nele Health Post,202608,OPD new visits,224
+South Region,Tamba District,Nele Health Post,202608,Malaria tests performed,111
+South Region,Tamba District,Nele Health Post,202608,Malaria confirmed cases,49
+South Region,Tamba District,Nele Health Post,202608,Facility deliveries,16
+South Region,Tamba District,Nele Health Post,202608,Live births,14
+South Region,Tamba District,Nele Health Post,202609,ANC 1st visit,31
+South Region,Tamba District,Nele Health Post,202609,ANC 4th visit,16
+South Region,Tamba District,Nele Health Post,202609,Penta 1 doses given,22
+South Region,Tamba District,Nele Health Post,202609,Penta 3 doses given,20
+South Region,Tamba District,Nele Health Post,202609,Measles 1 doses given,20
+South Region,Tamba District,Nele Health Post,202609,OPD new visits,220
+South Region,Tamba District,Nele Health Post,202609,Malaria tests performed,120
+South Region,Tamba District,Nele Health Post,202609,Malaria confirmed cases,49
+South Region,Tamba District,Nele Health Post,202609,Facility deliveries,15
+South Region,Tamba District,Nele Health Post,202609,Live births,14
+South Region,Tamba District,Nele Health Post,202610,ANC 1st visit,25
+South Region,Tamba District,Nele Health Post,202610,ANC 4th visit,17
+South Region,Tamba District,Nele Health Post,202610,Penta 1 doses given,26
+South Region,Tamba District,Nele Health Post,202610,Penta 3 doses given,24
+South Region,Tamba District,Nele Health Post,202610,Measles 1 doses given,22
+South Region,Tamba District,Nele Health Post,202610,OPD new visits,219
+South Region,Tamba District,Nele Health Post,202610,Malaria tests performed,88
+South Region,Tamba District,Nele Health Post,202610,Malaria confirmed cases,50
+South Region,Tamba District,Nele Health Post,202610,Facility deliveries,16
+South Region,Tamba District,Nele Health Post,202610,Live births,16
+South Region,Tamba District,Nele Health Post,202611,ANC 1st visit,26
+South Region,Tamba District,Nele Health Post,202611,ANC 4th visit,19
+South Region,Tamba District,Nele Health Post,202611,Penta 1 doses given,26
+South Region,Tamba District,Nele Health Post,202611,Penta 3 doses given,22
+South Region,Tamba District,Nele Health Post,202611,Measles 1 doses given,22
+South Region,Tamba District,Nele Health Post,202611,OPD new visits,191
+South Region,Tamba District,Nele Health Post,202611,Malaria tests performed,84
+South Region,Tamba District,Nele Health Post,202611,Malaria confirmed cases,36
+South Region,Tamba District,Nele Health Post,202611,Facility deliveries,13
+South Region,Tamba District,Nele Health Post,202611,Live births,14
+South Region,Tamba District,Nele Health Post,202612,ANC 1st visit,27
+South Region,Tamba District,Nele Health Post,202612,ANC 4th visit,17
+South Region,Tamba District,Nele Health Post,202612,Penta 1 doses given,21
+South Region,Tamba District,Nele Health Post,202612,Penta 3 doses given,20
+South Region,Tamba District,Nele Health Post,202612,Measles 1 doses given,20
+South Region,Tamba District,Nele Health Post,202612,OPD new visits,169
+South Region,Tamba District,Nele Health Post,202612,Malaria tests performed,80
+South Region,Tamba District,Nele Health Post,202612,Malaria confirmed cases,28
+South Region,Tamba District,Nele Health Post,202612,Facility deliveries,16
+South Region,Tamba District,Nele Health Post,202612,Live births,15
+South Region,Tamba District,Tamba Hospital,202601,ANC 1st visit,115
+South Region,Tamba District,Tamba Hospital,202601,ANC 4th visit,77
+South Region,Tamba District,Tamba Hospital,202601,Penta 1 doses given,125
+South Region,Tamba District,Tamba Hospital,202601,Penta 3 doses given,93
+South Region,Tamba District,Tamba Hospital,202601,Measles 1 doses given,80
+South Region,Tamba District,Tamba Hospital,202601,OPD new visits,702
+South Region,Tamba District,Tamba Hospital,202601,Malaria tests performed,269
+South Region,Tamba District,Tamba Hospital,202601,Malaria confirmed cases,102
+South Region,Tamba District,Tamba Hospital,202601,Facility deliveries,77
+South Region,Tamba District,Tamba Hospital,202601,Live births,60
+South Region,Tamba District,Tamba Hospital,202602,ANC 1st visit,127
+South Region,Tamba District,Tamba Hospital,202602,ANC 4th visit,80
+South Region,Tamba District,Tamba Hospital,202602,Penta 1 doses given,129
+South Region,Tamba District,Tamba Hospital,202602,Penta 3 doses given,101
+South Region,Tamba District,Tamba Hospital,202602,Measles 1 doses given,93
+South Region,Tamba District,Tamba Hospital,202602,OPD new visits,617
+South Region,Tamba District,Tamba Hospital,202602,Malaria tests performed,298
+South Region,Tamba District,Tamba Hospital,202602,Malaria confirmed cases,106
+South Region,Tamba District,Tamba Hospital,202602,Facility deliveries,80
+South Region,Tamba District,Tamba Hospital,202602,Live births,62
+South Region,Tamba District,Tamba Hospital,202603,ANC 1st visit,123
+South Region,Tamba District,Tamba Hospital,202603,ANC 4th visit,76
+South Region,Tamba District,Tamba Hospital,202603,Penta 1 doses given,101
+South Region,Tamba District,Tamba Hospital,202603,Penta 3 doses given,101
+South Region,Tamba District,Tamba Hospital,202603,Measles 1 doses given,97
+South Region,Tamba District,Tamba Hospital,202603,OPD new visits,574
+South Region,Tamba District,Tamba Hospital,202603,Malaria tests performed,244
+South Region,Tamba District,Tamba Hospital,202603,Malaria confirmed cases,119
+South Region,Tamba District,Tamba Hospital,202603,Facility deliveries,78
+South Region,Tamba District,Tamba Hospital,202603,Live births,72
+South Region,Tamba District,Tamba Hospital,202604,ANC 1st visit,131
+South Region,Tamba District,Tamba Hospital,202604,ANC 4th visit,73
+South Region,Tamba District,Tamba Hospital,202604,Penta 1 doses given,129
+South Region,Tamba District,Tamba Hospital,202604,Penta 3 doses given,89
+South Region,Tamba District,Tamba Hospital,202604,Measles 1 doses given,84
+South Region,Tamba District,Tamba Hospital,202604,OPD new visits,818
+South Region,Tamba District,Tamba Hospital,202604,Malaria tests performed,338
+South Region,Tamba District,Tamba Hospital,202604,Malaria confirmed cases,152
+South Region,Tamba District,Tamba Hospital,202604,Facility deliveries,79
+South Region,Tamba District,Tamba Hospital,202604,Live births,65
+South Region,Tamba District,Tamba Hospital,202605,ANC 1st visit,124
+South Region,Tamba District,Tamba Hospital,202605,ANC 4th visit,86
+South Region,Tamba District,Tamba Hospital,202605,Penta 1 doses given,124
+South Region,Tamba District,Tamba Hospital,202605,Penta 3 doses given,87
+South Region,Tamba District,Tamba Hospital,202605,Measles 1 doses given,97
+South Region,Tamba District,Tamba Hospital,202605,OPD new visits,796
+South Region,Tamba District,Tamba Hospital,202605,Malaria tests performed,427
+South Region,Tamba District,Tamba Hospital,202605,Malaria confirmed cases,155
+South Region,Tamba District,Tamba Hospital,202605,Facility deliveries,78
+South Region,Tamba District,Tamba Hospital,202605,Live births,69
+South Region,Tamba District,Tamba Hospital,202606,ANC 1st visit,143
+South Region,Tamba District,Tamba Hospital,202606,ANC 4th visit,85
+South Region,Tamba District,Tamba Hospital,202606,Penta 1 doses given,121
+South Region,Tamba District,Tamba Hospital,202606,Penta 3 doses given,87
+South Region,Tamba District,Tamba Hospital,202606,Measles 1 doses given,93
+South Region,Tamba District,Tamba Hospital,202606,OPD new visits,1092
+South Region,Tamba District,Tamba Hospital,202606,Malaria tests performed,478
+South Region,Tamba District,Tamba Hospital,202606,Malaria confirmed cases,231
+South Region,Tamba District,Tamba Hospital,202606,Facility deliveries,78
+South Region,Tamba District,Tamba Hospital,202606,Live births,76
+South Region,Tamba District,Tamba Hospital,202607,ANC 1st visit,121
+South Region,Tamba District,Tamba Hospital,202607,ANC 4th visit,89
+South Region,Tamba District,Tamba Hospital,202607,Penta 1 doses given,112
+South Region,Tamba District,Tamba Hospital,202607,Penta 3 doses given,111
+South Region,Tamba District,Tamba Hospital,202607,Measles 1 doses given,99
+South Region,Tamba District,Tamba Hospital,202607,OPD new visits,1197
+South Region,Tamba District,Tamba Hospital,202607,Malaria tests performed,579
+South Region,Tamba District,Tamba Hospital,202607,Malaria confirmed cases,246
+South Region,Tamba District,Tamba Hospital,202607,Facility deliveries,68
+South Region,Tamba District,Tamba Hospital,202607,Live births,69
+South Region,Tamba District,Tamba Hospital,202608,ANC 1st visit,122
+South Region,Tamba District,Tamba Hospital,202608,ANC 4th visit,73
+South Region,Tamba District,Tamba Hospital,202608,Penta 1 doses given,116
+South Region,Tamba District,Tamba Hospital,202608,Penta 3 doses given,91
+South Region,Tamba District,Tamba Hospital,202608,Measles 1 doses given,106
+South Region,Tamba District,Tamba Hospital,202608,OPD new visits,1271
+South Region,Tamba District,Tamba Hospital,202608,Malaria tests performed,557
+South Region,Tamba District,Tamba Hospital,202608,Malaria confirmed cases,244
+South Region,Tamba District,Tamba Hospital,202608,Facility deliveries,71
+South Region,Tamba District,Tamba Hospital,202608,Live births,69
+South Region,Tamba District,Tamba Hospital,202609,ANC 1st visit,115
+South Region,Tamba District,Tamba Hospital,202609,ANC 4th visit,70
+South Region,Tamba District,Tamba Hospital,202609,Penta 1 doses given,113
+South Region,Tamba District,Tamba Hospital,202609,Penta 3 doses given,104
+South Region,Tamba District,Tamba Hospital,202609,Measles 1 doses given,89
+South Region,Tamba District,Tamba Hospital,202609,OPD new visits,1055
+South Region,Tamba District,Tamba Hospital,202609,Malaria tests performed,595
+South Region,Tamba District,Tamba Hospital,202609,Malaria confirmed cases,244
+South Region,Tamba District,Tamba Hospital,202609,Facility deliveries,63
+South Region,Tamba District,Tamba Hospital,202609,Live births,64
+South Region,Tamba District,Tamba Hospital,202610,ANC 1st visit,136
+South Region,Tamba District,Tamba Hospital,202610,ANC 4th visit,82
+South Region,Tamba District,Tamba Hospital,202610,Penta 1 doses given,101
+South Region,Tamba District,Tamba Hospital,202610,Penta 3 doses given,92
+South Region,Tamba District,Tamba Hospital,202610,Measles 1 doses given,104
+South Region,Tamba District,Tamba Hospital,202610,OPD new visits,1114
+South Region,Tamba District,Tamba Hospital,202610,Malaria tests performed,526
+South Region,Tamba District,Tamba Hospital,202610,Malaria confirmed cases,212
+South Region,Tamba District,Tamba Hospital,202610,Facility deliveries,68
+South Region,Tamba District,Tamba Hospital,202610,Live births,61
+South Region,Tamba District,Tamba Hospital,202611,ANC 1st visit,138
+South Region,Tamba District,Tamba Hospital,202611,ANC 4th visit,83
+South Region,Tamba District,Tamba Hospital,202611,Penta 1 doses given,113
+South Region,Tamba District,Tamba Hospital,202611,Penta 3 doses given,107
+South Region,Tamba District,Tamba Hospital,202611,Measles 1 doses given,105
+South Region,Tamba District,Tamba Hospital,202611,OPD new visits,844
+South Region,Tamba District,Tamba Hospital,202611,Malaria tests performed,459
+South Region,Tamba District,Tamba Hospital,202611,Malaria confirmed cases,172
+South Region,Tamba District,Tamba Hospital,202611,Facility deliveries,65
+South Region,Tamba District,Tamba Hospital,202611,Live births,66
+South Region,Tamba District,Tamba Hospital,202612,ANC 1st visit,110
+South Region,Tamba District,Tamba Hospital,202612,ANC 4th visit,87
+South Region,Tamba District,Tamba Hospital,202612,Penta 1 doses given,124
+South Region,Tamba District,Tamba Hospital,202612,Penta 3 doses given,105
+South Region,Tamba District,Tamba Hospital,202612,Measles 1 doses given,96
+South Region,Tamba District,Tamba Hospital,202612,OPD new visits,649
+South Region,Tamba District,Tamba Hospital,202612,Malaria tests performed,322
+South Region,Tamba District,Tamba Hospital,202612,Malaria confirmed cases,129
+South Region,Tamba District,Tamba Hospital,202612,Facility deliveries,67
+South Region,Tamba District,Tamba Hospital,202612,Live births,67
+South Region,Wote District,Wote Health Centre,202601,ANC 1st visit,53
+South Region,Wote District,Wote Health Centre,202601,ANC 4th visit,36
+South Region,Wote District,Wote Health Centre,202601,Penta 1 doses given,58
+South Region,Wote District,Wote Health Centre,202601,Penta 3 doses given,52
+South Region,Wote District,Wote Health Centre,202601,Measles 1 doses given,43
+South Region,Wote District,Wote Health Centre,202601,OPD new visits,291
+South Region,Wote District,Wote Health Centre,202601,Malaria tests performed,151
+South Region,Wote District,Wote Health Centre,202601,Malaria confirmed cases,58
+South Region,Wote District,Wote Health Centre,202601,Facility deliveries,30
+South Region,Wote District,Wote Health Centre,202601,Live births,31
+South Region,Wote District,Wote Health Centre,202602,ANC 1st visit,57
+South Region,Wote District,Wote Health Centre,202602,ANC 4th visit,33
+South Region,Wote District,Wote Health Centre,202602,Penta 1 doses given,55
+South Region,Wote District,Wote Health Centre,202602,Penta 3 doses given,52
+South Region,Wote District,Wote Health Centre,202602,Measles 1 doses given,43
+South Region,Wote District,Wote Health Centre,202602,OPD new visits,307
+South Region,Wote District,Wote Health Centre,202602,Malaria tests performed,123
+South Region,Wote District,Wote Health Centre,202602,Malaria confirmed cases,132
+South Region,Wote District,Wote Health Centre,202602,Facility deliveries,30
+South Region,Wote District,Wote Health Centre,202602,Live births,31
+South Region,Wote District,Wote Health Centre,202603,ANC 1st visit,58
+South Region,Wote District,Wote Health Centre,202603,ANC 4th visit,33
+South Region,Wote District,Wote Health Centre,202603,Penta 1 doses given,52
+South Region,Wote District,Wote Health Centre,202603,Penta 3 doses given,52
+South Region,Wote District,Wote Health Centre,202603,Measles 1 doses given,50
+South Region,Wote District,Wote Health Centre,202603,OPD new visits,279
+South Region,Wote District,Wote Health Centre,202603,Malaria tests performed,137
+South Region,Wote District,Wote Health Centre,202603,Malaria confirmed cases,49
+South Region,Wote District,Wote Health Centre,202603,Facility deliveries,36
+South Region,Wote District,Wote Health Centre,202603,Live births,29
+South Region,Wote District,Wote Health Centre,202604,ANC 1st visit,60
+South Region,Wote District,Wote Health Centre,202604,ANC 4th visit,36
+South Region,Wote District,Wote Health Centre,202604,Penta 1 doses given,52
+South Region,Wote District,Wote Health Centre,202604,Penta 3 doses given,52
+South Region,Wote District,Wote Health Centre,202604,Measles 1 doses given,48
+South Region,Wote District,Wote Health Centre,202604,OPD new visits,297
+South Region,Wote District,Wote Health Centre,202604,Malaria tests performed,144
+South Region,Wote District,Wote Health Centre,202604,Malaria confirmed cases,70
+South Region,Wote District,Wote Health Centre,202604,Facility deliveries,31
+South Region,Wote District,Wote Health Centre,202604,Live births,32
+South Region,Wote District,Wote Health Centre,202605,ANC 1st visit,60
+South Region,Wote District,Wote Health Centre,202605,ANC 4th visit,43
+South Region,Wote District,Wote Health Centre,202605,Penta 1 doses given,48
+South Region,Wote District,Wote Health Centre,202605,Penta 3 doses given,42
+South Region,Wote District,Wote Health Centre,202605,Measles 1 doses given,49
+South Region,Wote District,Wote Health Centre,202605,OPD new visits,369
+South Region,Wote District,Wote Health Centre,202605,Malaria tests performed,169
+South Region,Wote District,Wote Health Centre,202605,Malaria confirmed cases,75
+South Region,Wote District,Wote Health Centre,202605,Facility deliveries,32
+South Region,Wote District,Wote Health Centre,202605,Live births,33
+South Region,Wote District,Wote Health Centre,202606,ANC 1st visit,66
+South Region,Wote District,Wote Health Centre,202606,ANC 4th visit,43
+South Region,Wote District,Wote Health Centre,202606,Penta 1 doses given,62
+South Region,Wote District,Wote Health Centre,202606,Penta 3 doses given,46
+South Region,Wote District,Wote Health Centre,202606,Measles 1 doses given,48
+South Region,Wote District,Wote Health Centre,202606,OPD new visits,566
+South Region,Wote District,Wote Health Centre,202606,Malaria tests performed,210
+South Region,Wote District,Wote Health Centre,202606,Malaria confirmed cases,94
+South Region,Wote District,Wote Health Centre,202606,Facility deliveries,32
+South Region,Wote District,Wote Health Centre,202606,Live births,33
+South Region,Wote District,Wote Health Centre,202607,ANC 1st visit,54
+South Region,Wote District,Wote Health Centre,202607,ANC 4th visit,42
+South Region,Wote District,Wote Health Centre,202607,Penta 1 doses given,57
+South Region,Wote District,Wote Health Centre,202607,Penta 3 doses given,45
+South Region,Wote District,Wote Health Centre,202607,Measles 1 doses given,46
+South Region,Wote District,Wote Health Centre,202607,OPD new visits,513
+South Region,Wote District,Wote Health Centre,202607,Malaria tests performed,224
+South Region,Wote District,Wote Health Centre,202607,Malaria confirmed cases,121
+South Region,Wote District,Wote Health Centre,202607,Facility deliveries,33
+South Region,Wote District,Wote Health Centre,202607,Live births,34
+South Region,Wote District,Wote Health Centre,202608,ANC 1st visit,62
+South Region,Wote District,Wote Health Centre,202608,ANC 4th visit,39
+South Region,Wote District,Wote Health Centre,202608,Penta 1 doses given,48
+South Region,Wote District,Wote Health Centre,202608,Penta 3 doses given,45
+South Region,Wote District,Wote Health Centre,202608,Measles 1 doses given,39
+South Region,Wote District,Wote Health Centre,202608,OPD new visits,568
+South Region,Wote District,Wote Health Centre,202608,Malaria tests performed,240
+South Region,Wote District,Wote Health Centre,202608,Malaria confirmed cases,97
+South Region,Wote District,Wote Health Centre,202608,Facility deliveries,38
+South Region,Wote District,Wote Health Centre,202608,Live births,35
+South Region,Wote District,Wote Health Centre,202609,ANC 1st visit,60
+South Region,Wote District,Wote Health Centre,202609,ANC 4th visit,39
+South Region,Wote District,Wote Health Centre,202609,Penta 1 doses given,54
+South Region,Wote District,Wote Health Centre,202609,Penta 3 doses given,53
+South Region,Wote District,Wote Health Centre,202609,Measles 1 doses given,50
+South Region,Wote District,Wote Health Centre,202609,OPD new visits,596
+South Region,Wote District,Wote Health Centre,202609,Malaria tests performed,218
+South Region,Wote District,Wote Health Centre,202609,Malaria confirmed cases,104
+South Region,Wote District,Wote Health Centre,202609,Facility deliveries,31
+South Region,Wote District,Wote Health Centre,202609,Live births,32
+South Region,Wote District,Wote Health Centre,202610,ANC 1st visit,67
+South Region,Wote District,Wote Health Centre,202610,ANC 4th visit,38
+South Region,Wote District,Wote Health Centre,202610,Penta 1 doses given,49
+South Region,Wote District,Wote Health Centre,202610,Penta 3 doses given,49
+South Region,Wote District,Wote Health Centre,202610,Measles 1 doses given,41
+South Region,Wote District,Wote Health Centre,202610,OPD new visits,489
+South Region,Wote District,Wote Health Centre,202610,Malaria tests performed,237
+South Region,Wote District,Wote Health Centre,202610,Malaria confirmed cases,85
+South Region,Wote District,Wote Health Centre,202610,Facility deliveries,38
+South Region,Wote District,Wote Health Centre,202610,Live births,35
+South Region,Wote District,Wote Health Centre,202611,ANC 1st visit,57
+South Region,Wote District,Wote Health Centre,202611,ANC 4th visit,42
+South Region,Wote District,Wote Health Centre,202611,Penta 1 doses given,55
+South Region,Wote District,Wote Health Centre,202611,Penta 3 doses given,55
+South Region,Wote District,Wote Health Centre,202611,Measles 1 doses given,48
+South Region,Wote District,Wote Health Centre,202611,OPD new visits,403
+South Region,Wote District,Wote Health Centre,202611,Malaria tests performed,167
+South Region,Wote District,Wote Health Centre,202611,Malaria confirmed cases,72
+South Region,Wote District,Wote Health Centre,202611,Facility deliveries,36
+South Region,Wote District,Wote Health Centre,202611,Live births,33
+South Region,Wote District,Wote Health Centre,202612,ANC 1st visit,58
+South Region,Wote District,Wote Health Centre,202612,ANC 4th visit,33
+South Region,Wote District,Wote Health Centre,202612,Penta 1 doses given,48
+South Region,Wote District,Wote Health Centre,202612,Penta 3 doses given,43
+South Region,Wote District,Wote Health Centre,202612,Measles 1 doses given,49
+South Region,Wote District,Wote Health Centre,202612,OPD new visits,383
+South Region,Wote District,Wote Health Centre,202612,Malaria tests performed,153
+South Region,Wote District,Wote Health Centre,202612,Malaria confirmed cases,75
+South Region,Wote District,Wote Health Centre,202612,Facility deliveries,33
+South Region,Wote District,Wote Health Centre,202612,Live births,34
+South Region,Wote District,Duma Health Post,202601,ANC 1st visit,29
+South Region,Wote District,Duma Health Post,202601,ANC 4th visit,19
+South Region,Wote District,Duma Health Post,202601,Penta 1 doses given,26
+South Region,Wote District,Duma Health Post,202601,Penta 3 doses given,21
+South Region,Wote District,Duma Health Post,202601,Measles 1 doses given,23
+South Region,Wote District,Duma Health Post,202601,OPD new visits,138
+South Region,Wote District,Duma Health Post,202601,Malaria tests performed,66
+South Region,Wote District,Duma Health Post,202601,Malaria confirmed cases,27
+South Region,Wote District,Duma Health Post,202601,Facility deliveries,15
+South Region,Wote District,Duma Health Post,202601,Live births,13
+South Region,Wote District,Duma Health Post,202602,ANC 1st visit,28
+South Region,Wote District,Duma Health Post,202602,ANC 4th visit,17
+South Region,Wote District,Duma Health Post,202602,Penta 1 doses given,23
+South Region,Wote District,Duma Health Post,202602,Penta 3 doses given,22
+South Region,Wote District,Duma Health Post,202602,Measles 1 doses given,23
+South Region,Wote District,Duma Health Post,202602,OPD new visits,123
+South Region,Wote District,Duma Health Post,202602,Malaria tests performed,57
+South Region,Wote District,Duma Health Post,202602,Malaria confirmed cases,27
+South Region,Wote District,Duma Health Post,202602,Facility deliveries,17
+South Region,Wote District,Duma Health Post,202602,Live births,13
+South Region,Wote District,Duma Health Post,202603,ANC 1st visit,29
+South Region,Wote District,Duma Health Post,202603,ANC 4th visit,20
+South Region,Wote District,Duma Health Post,202603,Penta 1 doses given,24
+South Region,Wote District,Duma Health Post,202603,Penta 3 doses given,22
+South Region,Wote District,Duma Health Post,202603,Measles 1 doses given,21
+South Region,Wote District,Duma Health Post,202603,OPD new visits,118
+South Region,Wote District,Duma Health Post,202603,Malaria tests performed,67
+South Region,Wote District,Duma Health Post,202603,Malaria confirmed cases,25
+South Region,Wote District,Duma Health Post,202603,Facility deliveries,15
+South Region,Wote District,Duma Health Post,202603,Live births,16
+South Region,Wote District,Duma Health Post,202604,ANC 1st visit,24
+South Region,Wote District,Duma Health Post,202604,ANC 4th visit,15
+South Region,Wote District,Duma Health Post,202604,Penta 1 doses given,23
+South Region,Wote District,Duma Health Post,202604,Penta 3 doses given,20
+South Region,Wote District,Duma Health Post,202604,Measles 1 doses given,21
+South Region,Wote District,Duma Health Post,202604,OPD new visits,154
+South Region,Wote District,Duma Health Post,202604,Malaria tests performed,68
+South Region,Wote District,Duma Health Post,202604,Malaria confirmed cases,31
+South Region,Wote District,Duma Health Post,202604,Facility deliveries,16
+South Region,Wote District,Duma Health Post,202604,Live births,14
+South Region,Wote District,Duma Health Post,202605,ANC 1st visit,29
+South Region,Wote District,Duma Health Post,202605,ANC 4th visit,17
+South Region,Wote District,Duma Health Post,202605,Penta 1 doses given,26
+South Region,Wote District,Duma Health Post,202605,Penta 3 doses given,19
+South Region,Wote District,Duma Health Post,202605,Measles 1 doses given,22
+South Region,Wote District,Duma Health Post,202605,OPD new visits,207
+South Region,Wote District,Duma Health Post,202605,Malaria tests performed,86
+South Region,Wote District,Duma Health Post,202605,Malaria confirmed cases,36
+South Region,Wote District,Duma Health Post,202605,Facility deliveries,13
+South Region,Wote District,Duma Health Post,202605,Live births,14
+South Region,Wote District,Duma Health Post,202606,ANC 1st visit,30
+South Region,Wote District,Duma Health Post,202606,ANC 4th visit,19
+South Region,Wote District,Duma Health Post,202606,Penta 1 doses given,25
+South Region,Wote District,Duma Health Post,202606,Penta 3 doses given,20
+South Region,Wote District,Duma Health Post,202606,Measles 1 doses given,18
+South Region,Wote District,Duma Health Post,202606,OPD new visits,253
+South Region,Wote District,Duma Health Post,202606,Malaria tests performed,89
+South Region,Wote District,Duma Health Post,202606,Malaria confirmed cases,44
+South Region,Wote District,Duma Health Post,202606,Facility deliveries,15
+South Region,Wote District,Duma Health Post,202606,Live births,15
+South Region,Wote District,Duma Health Post,202608,ANC 1st visit,25
+South Region,Wote District,Duma Health Post,202608,ANC 4th visit,15
+South Region,Wote District,Duma Health Post,202608,Penta 1 doses given,27
+South Region,Wote District,Duma Health Post,202608,Penta 3 doses given,22
+South Region,Wote District,Duma Health Post,202608,Measles 1 doses given,18
+South Region,Wote District,Duma Health Post,202608,OPD new visits,232
+South Region,Wote District,Duma Health Post,202608,Malaria tests performed,124
+South Region,Wote District,Duma Health Post,202608,Malaria confirmed cases,50
+South Region,Wote District,Duma Health Post,202608,Facility deliveries,17
+South Region,Wote District,Duma Health Post,202608,Live births,14
+South Region,Wote District,Duma Health Post,202609,ANC 1st visit,25
+South Region,Wote District,Duma Health Post,202609,ANC 4th visit,17
+South Region,Wote District,Duma Health Post,202609,Penta 1 doses given,23
+South Region,Wote District,Duma Health Post,202609,Penta 3 doses given,23
+South Region,Wote District,Duma Health Post,202609,Measles 1 doses given,19
+South Region,Wote District,Duma Health Post,202609,OPD new visits,267
+South Region,Wote District,Duma Health Post,202609,Malaria tests performed,122
+South Region,Wote District,Duma Health Post,202609,Malaria confirmed cases,52
+South Region,Wote District,Duma Health Post,202609,Facility deliveries,14
+South Region,Wote District,Duma Health Post,202609,Live births,13
+South Region,Wote District,Duma Health Post,202610,ANC 1st visit,26
+South Region,Wote District,Duma Health Post,202610,ANC 4th visit,15
+South Region,Wote District,Duma Health Post,202610,Penta 1 doses given,25
+South Region,Wote District,Duma Health Post,202610,Penta 3 doses given,22
+South Region,Wote District,Duma Health Post,202610,Measles 1 doses given,19
+South Region,Wote District,Duma Health Post,202610,OPD new visits,244
+South Region,Wote District,Duma Health Post,202610,Malaria tests performed,93
+South Region,Wote District,Duma Health Post,202610,Malaria confirmed cases,44
+South Region,Wote District,Duma Health Post,202610,Facility deliveries,16
+South Region,Wote District,Duma Health Post,202610,Live births,17
+South Region,Wote District,Duma Health Post,202611,ANC 1st visit,24
+South Region,Wote District,Duma Health Post,202611,ANC 4th visit,15
+South Region,Wote District,Duma Health Post,202611,Penta 1 doses given,24
+South Region,Wote District,Duma Health Post,202611,Penta 3 doses given,21
+South Region,Wote District,Duma Health Post,202611,Measles 1 doses given,18
+South Region,Wote District,Duma Health Post,202611,OPD new visits,191
+South Region,Wote District,Duma Health Post,202611,Malaria tests performed,93
+South Region,Wote District,Duma Health Post,202611,Malaria confirmed cases,37
+South Region,Wote District,Duma Health Post,202611,Facility deliveries,16
+South Region,Wote District,Duma Health Post,202611,Live births,17
+South Region,Wote District,Duma Health Post,202612,ANC 1st visit,29
+South Region,Wote District,Duma Health Post,202612,ANC 4th visit,17
+South Region,Wote District,Duma Health Post,202612,Penta 1 doses given,26
+South Region,Wote District,Duma Health Post,202612,Penta 3 doses given,19
+South Region,Wote District,Duma Health Post,202612,Measles 1 doses given,20
+South Region,Wote District,Duma Health Post,202612,OPD new visits,143
+South Region,Wote District,Duma Health Post,202612,Malaria tests performed,69
+South Region,Wote District,Duma Health Post,202612,Malaria confirmed cases,27
+South Region,Wote District,Duma Health Post,202612,Facility deliveries,16
+South Region,Wote District,Duma Health Post,202612,Live births,14
+South Region,Wote District,Ruvi Health Post,202601,ANC 1st visit,26
+South Region,Wote District,Ruvi Health Post,202601,ANC 4th visit,16
+South Region,Wote District,Ruvi Health Post,202601,Penta 1 doses given,22
+South Region,Wote District,Ruvi Health Post,202601,Penta 3 doses given,19
+South Region,Wote District,Ruvi Health Post,202601,Measles 1 doses given,18
+South Region,Wote District,Ruvi Health Post,202601,OPD new visits,143
+South Region,Wote District,Ruvi Health Post,202601,Malaria tests performed,68
+South Region,Wote District,Ruvi Health Post,202601,Malaria confirmed cases,26
+South Region,Wote District,Ruvi Health Post,202601,Facility deliveries,15
+South Region,Wote District,Ruvi Health Post,202601,Live births,13
+South Region,Wote District,Ruvi Health Post,202602,ANC 1st visit,29
+South Region,Wote District,Ruvi Health Post,202602,ANC 4th visit,18
+South Region,Wote District,Ruvi Health Post,202602,Penta 1 doses given,22
+South Region,Wote District,Ruvi Health Post,202602,Penta 3 doses given,20
+South Region,Wote District,Ruvi Health Post,202602,Measles 1 doses given,21
+South Region,Wote District,Ruvi Health Post,202602,OPD new visits,128
+South Region,Wote District,Ruvi Health Post,202602,Malaria tests performed,57
+South Region,Wote District,Ruvi Health Post,202602,Malaria confirmed cases,21
+South Region,Wote District,Ruvi Health Post,202602,Facility deliveries,17
+South Region,Wote District,Ruvi Health Post,202602,Live births,14
+South Region,Wote District,Ruvi Health Post,202603,ANC 1st visit,29
+South Region,Wote District,Ruvi Health Post,202603,ANC 4th visit,17
+South Region,Wote District,Ruvi Health Post,202603,Penta 1 doses given,24
+South Region,Wote District,Ruvi Health Post,202603,Penta 3 doses given,22
+South Region,Wote District,Ruvi Health Post,202603,Measles 1 doses given,21
+South Region,Wote District,Ruvi Health Post,202603,OPD new visits,120
+South Region,Wote District,Ruvi Health Post,202603,Malaria tests performed,62
+South Region,Wote District,Ruvi Health Post,202603,Malaria confirmed cases,29
+South Region,Wote District,Ruvi Health Post,202603,Facility deliveries,16
+South Region,Wote District,Ruvi Health Post,202603,Live births,16
+South Region,Wote District,Ruvi Health Post,202604,ANC 1st visit,27
+South Region,Wote District,Ruvi Health Post,202604,ANC 4th visit,16
+South Region,Wote District,Ruvi Health Post,202604,Penta 1 doses given,26
+South Region,Wote District,Ruvi Health Post,202604,Penta 3 doses given,20
+South Region,Wote District,Ruvi Health Post,202604,Measles 1 doses given,21
+South Region,Wote District,Ruvi Health Post,202604,OPD new visits,164
+South Region,Wote District,Ruvi Health Post,202604,Malaria tests performed,75
+South Region,Wote District,Ruvi Health Post,202604,Malaria confirmed cases,27
+South Region,Wote District,Ruvi Health Post,202604,Facility deliveries,14
+South Region,Wote District,Ruvi Health Post,202604,Live births,15
+South Region,Wote District,Ruvi Health Post,202605,ANC 1st visit,31
+South Region,Wote District,Ruvi Health Post,202605,ANC 4th visit,19
+South Region,Wote District,Ruvi Health Post,202605,Penta 1 doses given,26
+South Region,Wote District,Ruvi Health Post,202605,Penta 3 doses given,21
+South Region,Wote District,Ruvi Health Post,202605,Measles 1 doses given,21
+South Region,Wote District,Ruvi Health Post,202605,OPD new visits,166
+South Region,Wote District,Ruvi Health Post,202605,Malaria tests performed,91
+South Region,Wote District,Ruvi Health Post,202605,Malaria confirmed cases,40
+South Region,Wote District,Ruvi Health Post,202605,Facility deliveries,14
+South Region,Wote District,Ruvi Health Post,202605,Live births,15
+South Region,Wote District,Ruvi Health Post,202606,ANC 1st visit,31
+South Region,Wote District,Ruvi Health Post,202606,ANC 4th visit,16
+South Region,Wote District,Ruvi Health Post,202606,Penta 1 doses given,26
+South Region,Wote District,Ruvi Health Post,202606,Penta 3 doses given,21
+South Region,Wote District,Ruvi Health Post,202606,Measles 1 doses given,23
+South Region,Wote District,Ruvi Health Post,202606,OPD new visits,201
+South Region,Wote District,Ruvi Health Post,202606,Malaria tests performed,86
+South Region,Wote District,Ruvi Health Post,202606,Malaria confirmed cases,46
+South Region,Wote District,Ruvi Health Post,202606,Facility deliveries,16
+South Region,Wote District,Ruvi Health Post,202606,Live births,14
+South Region,Wote District,Ruvi Health Post,202607,ANC 1st visit,24
+South Region,Wote District,Ruvi Health Post,202607,ANC 4th visit,16
+South Region,Wote District,Ruvi Health Post,202607,Penta 1 doses given,22
+South Region,Wote District,Ruvi Health Post,202607,Penta 3 doses given,19
+South Region,Wote District,Ruvi Health Post,202607,Measles 1 doses given,18
+South Region,Wote District,Ruvi Health Post,202607,OPD new visits,243
+South Region,Wote District,Ruvi Health Post,202607,Malaria tests performed,96
+South Region,Wote District,Ruvi Health Post,202607,Malaria confirmed cases,52
+South Region,Wote District,Ruvi Health Post,202607,Facility deliveries,16
+South Region,Wote District,Ruvi Health Post,202607,Live births,15
+South Region,Wote District,Ruvi Health Post,202608,ANC 1st visit,30
+South Region,Wote District,Ruvi Health Post,202608,ANC 4th visit,17
+South Region,Wote District,Ruvi Health Post,202608,Penta 1 doses given,24
+South Region,Wote District,Ruvi Health Post,202608,Penta 3 doses given,24
+South Region,Wote District,Ruvi Health Post,202608,Measles 1 doses given,23
+South Region,Wote District,Ruvi Health Post,202608,OPD new visits,255
+South Region,Wote District,Ruvi Health Post,202608,Malaria tests performed,103
+South Region,Wote District,Ruvi Health Post,202608,Malaria confirmed cases,51
+South Region,Wote District,Ruvi Health Post,202608,Facility deliveries,14
+South Region,Wote District,Ruvi Health Post,202608,Live births,15
+South Region,Wote District,Ruvi Health Post,202612,ANC 1st visit,26
+South Region,Wote District,Ruvi Health Post,202612,ANC 4th visit,16
+South Region,Wote District,Ruvi Health Post,202612,Penta 1 doses given,24
+South Region,Wote District,Ruvi Health Post,202612,Penta 3 doses given,20
+South Region,Wote District,Ruvi Health Post,202612,Measles 1 doses given,20
+South Region,Wote District,Ruvi Health Post,202612,OPD new visits,134
+South Region,Wote District,Ruvi Health Post,202612,Malaria tests performed,71
+South Region,Wote District,Ruvi Health Post,202612,Malaria confirmed cases,34
+South Region,Wote District,Ruvi Health Post,202612,Facility deliveries,17
+South Region,Wote District,Ruvi Health Post,202612,Live births,13

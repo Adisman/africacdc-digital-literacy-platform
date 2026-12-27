@@ -8,24 +8,39 @@ import * as learner from './learner.js';
 import * as admin from './admin.js';
 import * as author from './author.js';
 import * as tools from './tools.js';
+import * as aca from './academy.js';
+import * as staff from './academy-staff.js';
+import './labs.js';
 import { bindSim } from './sim.js';
 import { bindPlayer } from './player.js';
 
 const errText = (c) => (t('err.' + c) !== 'err.' + c ? t('err.' + c) : t('err.generic'));
+// Navigation per role: '§key' starts a group, [label key, path, icon] is an entry.
+const ACA = ['§academy', ['academy', '/academy', '🎓'], ['catalogue', '/catalogue', '🔎'], ['pathways', '/pathways', '📜'], ['labs', '/labs', '🔬'], ['library', '/library', '📚'], ['calendar', '/calendar', '📅']];
+const FRONT = ['§frontline', ['learn', '/learn', '🧭'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰']];
 const NAV = {
-  learner: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['exam', '/exam', '🎓'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
-  trainer: [['home', '/home', '🏠'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['author', '/author', '✍️'], ['cohorts', '/cohorts', '👥'], ['ceu', '/ceu', '⭐'], ['certs', '/certs', '📜'], ['offline', '/offline', '📥']],
-  facility_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['cohorts', '/cohorts', '👥'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['ceu', '/ceu', '⭐']],
-  ms_admin: [['dash', '/dash', '📊'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['cohorts', '/cohorts', '👥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰'], ['ceu', '/ceu', '⭐']],
-  super_admin: [['dash', '/dash', '📊'], ['tenants', '/tenants', '🌍'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['author', '/author', '✍️'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ['learn', '/learn', '📚'], ['programme', '/programme', '🌍'], ['tools', '/tools', '🧰']],
+  learner: [['home', '/home', '🏠'], ['mylearning', '/mylearning', '📈'], ['certs', '/certs', '🏅'], ...ACA, ...FRONT, ['exam', '/exam', '🎯'], ['ceu', '/ceu', '⭐'], ['offline', '/offline', '📥']],
+  trainer: [['home', '/home', '🏠'], ['mylearning', '/mylearning', '📈'], ['certs', '/certs', '🏅'], '§teach', ['teach', '/teach', '👩‍🏫'], ['grading', '/grading', '✅'], ['cohorts', '/cohorts', '👥'], ['author', '/author', '✍️'], ...ACA, ...FRONT, ['ceu', '/ceu', '⭐'], ['offline', '/offline', '📥']],
+  coordinator: ['§manage', ['institutions', '/institutions', '🏛'], ['workforce', '/workforce', '📊'], ['teach', '/teach', '👩‍🏫'], ['cohorts', '/cohorts', '👥'], ['users', '/users', '👤'], ['grading', '/grading', '✅'], ...ACA, ['mylearning', '/mylearning', '📈'], ['certs', '/certs', '🏅'], ...FRONT],
+  facility_admin: ['§manage', ['dash', '/dash', '📊'], ['workforce', '/workforce', '📈'], ['users', '/users', '👤'], ['cohorts', '/cohorts', '👥'], ['teach', '/teach', '👩‍🏫'], ['grading', '/grading', '✅'], ['exports', '/exports', '⬇️'], ...ACA, ...FRONT, ['ceu', '/ceu', '⭐']],
+  designer: ['§content', ['studio', '/studio', '🛠'], ['completeness', '/completeness', '📋'], ['resources', '/resources', '🔗'], ...ACA, ['mylearning', '/mylearning', '📈'], ...FRONT],
+  course_manager: ['§content', ['studio', '/studio', '🛠'], ['completeness', '/completeness', '📋'], ['resources', '/resources', '🔗'], ['grading', '/grading', '✅'], ['workforce', '/workforce', '📊'], ...ACA, ['mylearning', '/mylearning', '📈'], ...FRONT],
+  academy_admin: ['§manage', ['workforce', '/workforce', '📊'], ['institutions', '/institutions', '🏛'], ['users', '/users', '👤'], ['cohorts', '/cohorts', '👥'], ['teach', '/teach', '👩‍🏫'], ['grading', '/grading', '✅'], '§content', ['studio', '/studio', '🛠'], ['completeness', '/completeness', '📋'], ['resources', '/resources', '🔗'], ...ACA, ...FRONT],
+  ms_admin: ['§manage', ['dash', '/dash', '📊'], ['workforce', '/workforce', '📈'], ['institutions', '/institutions', '🏛'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['cohorts', '/cohorts', '👥'], ['teach', '/teach', '👩‍🏫'], ['grading', '/grading', '✅'], ['author', '/author', '✍️'], ['completeness', '/completeness', '📋'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], ...ACA, ...FRONT, ['ceu', '/ceu', '⭐']],
+  super_admin: ['§manage', ['dash', '/dash', '📊'], ['workforce', '/workforce', '📈'], ['institutions', '/institutions', '🏛'], ['tenants', '/tenants', '🌍'], ['users', '/users', '👤'], ['facilities', '/facilities', '🏥'], ['cohorts', '/cohorts', '👥'], ['grading', '/grading', '✅'], ['audit', '/audit', '🛡'], ['exports', '/exports', '⬇️'], '§content', ['studio', '/studio', '🛠'], ['completeness', '/completeness', '📋'], ['resources', '/resources', '🔗'], ['author', '/author', '✍️'], ...ACA, ...FRONT],
 };
-const homeFor = (r) => (['learner', 'trainer'].includes(r) ? '/home' : '/dash');
+const navItems = (r) => NAV[r].filter(Array.isArray);
+const homeFor = (r) => ({ learner: '/home', trainer: '/home', coordinator: '/institutions', designer: '/studio', course_manager: '/studio', academy_admin: '/workforce' }[r] || '/dash');
 const L0 = { phase: 'boot', login: { step: 'creds' } };
 const $app = () => $('#app');
 
 // ───────── routing ─────────
 const ROUTES = [
-  [/^\/home$/, () => learner.home(), 'learner'], [/^\/learn$/, () => learner.learn(S.tab || 'tracks')], [/^\/course\/([^/]+)$/, (m) => learner.course(m[1])], [/^\/track\/([^/]+)$/, (m) => learner.track(m[1])], [/^\/programme$/, () => learner.programme()], [/^\/tools$/, () => tools.toolsIndex()], [/^\/tools\/([^/]+)$/, (m) => tools.tool(m[1])], [/^\/practice\/([^/]+)$/, (m) => tools.practice(m[1], /[?&]check\b/.test(location.hash))], [/^\/watch\/([^/]+)$/, (m) => tools.watch(m[1])],
+  [/^\/academy$/, () => aca.academies()], [/^\/academy\/([\w-]+)$/, (m) => aca.academy(m[1])], [/^\/catalogue$/, () => aca.catalogue()], [/^\/acourse\/([\w-]+)$/, (m) => aca.course(m[1])], [/^\/pathways$/, () => aca.pathways()], [/^\/library$/, () => aca.library()], [/^\/labs$/, () => aca.labs()], [/^\/lab\/([\w-]+)$/, (m) => aca.lab(m[1])], [/^\/register-institution$/, () => aca.registerInstitution()], [/^\/calendar$/, () => aca.calendar()],
+  [/^\/study\/([\w-]+)$/, (m) => aca.study(m[1])], [/^\/study\/([\w-]+)\/exam$/, (m) => aca.quiz(m[1], null)], [/^\/study\/([\w-]+)\/assignment$/, (m) => aca.assignment(m[1])], [/^\/study\/([\w-]+)\/quiz\/(m\d+)$/, (m) => aca.quiz(m[1], m[2])], [/^\/study\/([\w-]+)\/([\w-]+)$/, (m) => aca.study(m[1], m[2])], [/^\/mylearning(?:\/(\w+))?$/, (m) => aca.mylearning(m[1] || 'assess')],
+  [/^\/teach$/, () => staff.teach()], [/^\/teach\/([\w-]+)$/, (m) => staff.cohort(m[1])], [/^\/grading$/, () => staff.grading()], [/^\/grading\/([\w-]+)$/, (m) => staff.gradeOne(m[1])], [/^\/institutions$/, () => staff.institutions()], [/^\/institutions\/([\w-]+)(?:\/(\w+))?$/, (m) => staff.institution(m[1], m[2] || 'overview')], [/^\/workforce$/, () => staff.workforce()], [/^\/completeness$/, () => staff.completeness()], [/^\/resources$/, () => staff.resources()],
+  [/^\/studio$/, () => staff.studio()], [/^\/studio\/([\w-]+)(?:\/(\w+)(?:\/([\w-]+))?)?$/, (m) => staff.studioCourse(m[1], m[2] || 'overview', m[3])],
+  [/^\/home$/, async () => html`${await aca.dashboard()}<details class="front" ${S.summary && (S.summary.completed || (S.summary.tracks || []).some((x) => x.started)) ? 'open' : ''}><summary><h2>${t('aca.frontline')}</h2><span class="small muted">${t('aca.frontline_t')}</span></summary>${await learner.home()}</details>`, 'learner'], [/^\/learn$/, () => learner.learn(S.tab || 'tracks')], [/^\/course\/([^/]+)$/, (m) => learner.course(m[1])], [/^\/track\/([^/]+)$/, (m) => learner.track(m[1])], [/^\/programme$/, () => learner.programme()], [/^\/tools$/, () => tools.toolsIndex()], [/^\/tools\/([^/]+)$/, (m) => tools.tool(m[1])], [/^\/practice\/([^/]+)$/, (m) => tools.practice(m[1], /[?&]check\b/.test(location.hash))], [/^\/watch\/([^/]+)$/, (m) => tools.watch(m[1])],
   [/^\/exam$/, () => learner.exam()], [/^\/ceu$/, () => learner.ceu()], [/^\/certs$/, () => learner.certs()], [/^\/cert\/([^/]+)$/, (m) => learner.cert(m[1])], [/^\/offline$/, () => learner.offline()],
   [/^\/dash$/, () => admin.dash()], [/^\/users$/, () => admin.users()], [/^\/facilities$/, () => admin.facilities()], [/^\/cohorts$/, () => admin.cohorts()], [/^\/tenants$/, () => admin.tenants()],
   [/^\/audit$/, () => admin.audit()], [/^\/exports$/, () => admin.exports()], [/^\/author$/, () => author.list()], [/^\/author\/([^/]+)$/, (m) => author.detail(m[1])],
@@ -33,12 +48,17 @@ const ROUTES = [
   [/^\/account$/, () => account()],
 ];
 const route = () => (location.hash.replace(/^#/, '') || '/').split('?')[0];
-const allowed = (p) => { const r = S.user.role; if (/^\/(dash|users|facilities|cohorts|tenants|audit|exports)/.test(p)) return NAV[r].some((n) => p.startsWith(n[1])); if (p.startsWith('/author')) return ['ms_admin', 'trainer', 'super_admin'].includes(r); if (/^\/(exam|certs|cert|offline|home)/.test(p)) return ['learner', 'trainer'].includes(r) || p.startsWith('/cert/'); return true; };
+const PUBLIC = /^\/(academy(\/[\w-]+)?|catalogue|acourse\/[\w-]+|pathways|library|labs|lab\/[\w-]+|register-institution)$/;
+const allowed = (p) => { const r = S.user.role; if (/^\/(dash|users|facilities|cohorts|tenants|audit|exports|teach|grading|institutions|workforce|studio|completeness|resources)/.test(p)) return navItems(r).some((n) => p === n[1] || p.startsWith(n[1] + '/')); if (p.startsWith('/author')) return ['ms_admin', 'trainer', 'super_admin'].includes(r); if (/^\/(exam|offline|home)/.test(p)) return ['learner', 'trainer'].includes(r); return true; };
 
 async function render() {
   const p = route(), my = ++S.rt, app = $app();
   const vm = /^\/verify\/(.*)$/.exec(p); if (vm) { app.innerHTML = shell(null, html`<div class="skeleton" aria-busy="true"></div>`).__raw; app.innerHTML = shell(null, await learner.verify(decodeURIComponent(vm[1]))).__raw; return after(); }
-  if (L0.phase === 'login' || !S.user) { app.innerHTML = loginView().__raw; return after(); }
+  if (L0.phase === 'login' || !S.user) {
+    // visitors can browse the academy; everything else shows the landing page with the sign-in card
+    const pub = PUBLIC.test(p); S.route = p; if (!$('#main') || pub) app.innerHTML = shell(null, html`<div class="skeleton" aria-busy="true">${t('common.loading')}</div>`).__raw; let v; try { v = pub ? await ROUTES.find(([re]) => re.test(p))[1](ROUTES.find(([re]) => re.test(p))[0].exec(p)) : await aca.landing(loginCard()); } catch (e) { console.error(e); v = html`<div class="login">${loginCard()}</div>`; }
+    if (my !== S.rt) return; app.innerHTML = shell(null, v).__raw; return after();
+  }
   if (S.user.mustChange) { app.innerHTML = shell(S.user, forcePw(), true).__raw; return after(); }
   if (p === '/' || p === '') return go(homeFor(S.user.role));
   if (!allowed(p)) return go(homeFor(S.user.role));
@@ -50,7 +70,7 @@ async function render() {
 }
 const after = () => { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); if (!S.keep) h.focus({ preventScroll: true }); } S.keep = false; document.dispatchEvent(new CustomEvent('dlp:rendered')); };
 hooks.render = () => { S.keep = true; return render(); };
-hooks.refreshMe = async () => { const r = await api.call('GET', '/api/me'); if (r.status === 200) { Object.assign(S, { user: r.body.user, tenant: r.body.tenant, facility: r.body.facility, summary: r.body.summary }); } return r; };
+hooks.refreshMe = async () => { const r = await api.call('GET', '/api/me'); if (r.status === 200) { Object.assign(S, { user: r.body.user, tenant: r.body.tenant, facility: r.body.facility, institution: r.body.institution, summary: r.body.summary }); } return r; };
 window.addEventListener('hashchange', () => { S.keep = false; window.scrollTo(0, 0); render(); });
 
 // ───────── layout ─────────
@@ -60,27 +80,28 @@ function syncPill() {
 }
 function langSelect() { return html`<label class="ctl"><span class="sr">${t('common.language')}</span><select data-chg="lang" aria-label="${t('common.language')}">${Object.entries(languages()).map(([c, m]) => html`<option value="${c}" ${lang() === c ? 'selected' : ''}>${m.name}</option>`)}</select></label>`; }
 function shell(user, body, bare) {
-  const nav = user && !bare ? NAV[user.role] : null;
+  const nav = user && !bare ? NAV[user.role] : null, cur = (p) => S.route === p || S.route.startsWith(p + '/') || (p === '/catalogue' && /^\/(acourse|study)\//.test(S.route)) || (p === '/labs' && S.route.startsWith('/lab/'));
   return html`<a class="skip" href="#main">${t('common.skip')}</a>
   <header class="top"><a class="brand" href="#/" aria-label="${t('app.name')}"><span class="logo"><img src="icons/logo-sm.png" alt="" width="40" height="40"></span><b>${t('app.short')}<small style="display:block;font-weight:400;font-size:.7rem;opacity:.8">${t('app.sub')}</small></b></a><span style="flex:1"></span>
     ${syncPill()}${user ? html`<label class="row small" style="margin:0;color:#fff;gap:6px">${t('sync.simulate')} <button class="switch" role="switch" aria-pressed="${api.forcedOffline}" aria-label="${t('sync.simulate')}" data-act="toggle-offline"></button></label>` : ''}
     ${langSelect()}${user ? html`<a class="pill" href="#/account" aria-label="${t('nav.account')}"><span class="avatar" style="width:26px;height:26px;font-size:.75rem">${user.name.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>${user.name.split(' ')[0]}</a><button class="pill gold" data-act="logout">${t('auth.logout')}</button>` : html`<a class="pill gold" href="#/">${t('auth.login')}</a>`}</header>
   ${api.mode === 'demo' ? html`<div class="banner" style="margin:0;border-radius:0;text-align:center">🧪 ${t('demo.banner')} <button class="btn sm ghost" data-act="demo-reset" style="margin-inline-start:8px">${t('demo.reset')}</button></div>` : ''}
-  ${nav ? html`<nav class="mob" aria-label="${t('nav.main')}">${nav.map(([k, p, i]) => html`<button data-act="nav" data-to="${p}" ${S.route.startsWith(p) ? 'aria-current="page"' : ''}>${i} ${t('nav.' + k)}</button>`)}</nav>` : ''}
-  <div class="layout">${nav ? html`<nav class="side" aria-label="${t('nav.main')}"><div class="sep">${t('role.' + user.role)}</div>${nav.map(([k, p, i]) => html`<button data-act="nav" data-to="${p}" ${S.route.startsWith(p) ? 'aria-current="page"' : ''}>${i} ${t('nav.' + k)}</button>`)}<div class="sep">${t('nav.verify')}</div><button data-act="nav" data-to="/verify/">🔎 ${t('nav.verify')}</button></nav>` : ''}
+  ${nav ? html`<nav class="mob" aria-label="${t('nav.main')}">${nav.filter(Array.isArray).map(([k, p, i]) => html`<button data-act="nav" data-to="${p}" ${cur(p) ? 'aria-current="page"' : ''}>${i} ${t('nav.' + k)}</button>`)}</nav>` : !user ? html`<nav class="pubnav" aria-label="${t('nav.main')}">${ACA.filter(Array.isArray).slice(0, 5).map(([k, p]) => html`<a href="#${p}" ${cur(p) ? 'aria-current="page"' : ''}>${t('nav.' + k)}</a>`)}<a href="#/verify/">${t('nav.verify')}</a></nav>` : ''}
+  <div class="layout ${/^\/study\//.test(S.route) ? 'focus' : ''}">${nav ? html`<nav class="side" aria-label="${t('nav.main')}"><div class="sep">${t('role.' + user.role)}</div>${nav.map((n) => (Array.isArray(n) ? html`<button data-act="nav" data-to="${n[1]}" ${cur(n[1]) ? 'aria-current="page"' : ''}>${n[2]} ${t('nav.' + n[0])}</button>` : html`<div class="sep">${t('nav.g_' + n.slice(1))}</div>`))}<div class="sep">${t('nav.verify')}</div><button data-act="nav" data-to="/verify/">🔎 ${t('nav.verify')}</button></nav>` : ''}
   <main id="main" tabindex="-1">${body}</main></div>
-  <footer>${t('app.footer')} · v${'1.1.0'} · ${api.mode === 'server' ? t('app.mode_server') : t('app.mode_demo')} · <a href="https://github.com/" id="gh" rel="noopener" hidden></a></footer>`;
+  <footer>${t('app.footer')} · v${'2.0.0'} · ${api.mode === 'server' ? t('app.mode_server') : t('app.mode_demo')} · <a href="https://github.com/" id="gh" rel="noopener" hidden></a></footer>`;
 }
 ACT.nav = (el) => go(el.dataset.to);
 ACT['toggle-offline'] = async () => { api.forcedOffline = !api.forcedOffline; if (!api.forcedOffline) { const r = await api.flush(); if (r && r.length) { toast(t('sync.synced', { n: r.length })); await hooks.refreshMe(); } } api.emit(); render(); };
 api.on(() => { const s = $('.sync'); if (s) s.outerHTML = str(syncPill()); });
 CHG.lang = async (el) => { await setLang(el.value); if (S.user && api.mode === 'server') api.call('PATCH', '/api/me', { lang: el.value }); render(); };
 ACT['demo-reset'] = () => { if (confirm(t('demo.reset_confirm'))) api.resetDemo(); };
-ACT.logout = async () => { if (api.mode === 'server') await api.call('POST', '/api/logout', {}); else api.demoLogout(); Object.assign(S, { user: null, tenant: null, facility: null, summary: null }); L0.phase = 'login'; L0.login = { step: 'creds' }; location.hash = '#/'; render(); };
+ACT.logout = async () => { if (api.mode === 'server') await api.call('POST', '/api/logout', {}); else api.demoLogout(); Object.assign(S, { user: null, tenant: null, facility: null, institution: null, summary: null }); aca.dropCatalog(); L0.phase = 'login'; L0.login = { step: 'creds' }; location.hash = '#/'; render(); };
 
 // ───────── login ─────────
 const qrBox = (text) => raw(`<div class="qrbox" style="width:200px;max-width:100%;margin:8px auto" role="img" aria-label="QR">${toSvg(text, { margin: 2, cls: 'qr' })}</div>`);
-function loginView() {
+/** The sign-in card (demo role picker, password, MFA steps). It names roles only, never a country or tenant. */
+function loginCard() {
   const st = L0.login, demo = api.mode === 'demo';
   let inner;
   if (demo && st.step === 'creds') {
@@ -92,11 +113,10 @@ function loginView() {
   else if (st.step === 'mfa') inner = html`<h2>🔐 ${t('auth.mfa_title')}</h2><p class="small">${t('auth.mfa_help')}</p><form data-form="mfa"><label for="mc">${st.recovery ? t('auth.recovery_code') : t('auth.code')}</label><input id="mc" name="code" inputmode="${st.recovery ? 'text' : 'numeric'}" autocomplete="one-time-code" required ${st.recovery ? '' : 'pattern="[0-9]{6}" maxlength="6"'}>${st.err ? html`<p class="err" role="alert">${st.err}</p>` : ''}<button class="btn" style="margin-top:14px;width:100%">${t('auth.verify')}</button></form><button class="btn ghost sm" style="margin-top:8px" data-act="mfa-recovery">${st.recovery ? t('auth.use_code') : t('auth.use_recovery')}</button>`;
   else if (st.step === 'setup') inner = html`<h2>🔐 ${t('auth.mfa_setup')}</h2><p class="small">${t('auth.mfa_setup_help')}</p>${qrBox(st.otpauth)}<p class="small">${t('auth.mfa_manual')}: <span class="mono">${st.secret}</span></p><form data-form="mfa-confirm"><label for="mc">${t('auth.code')}</label><input id="mc" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>${st.err ? html`<p class="err" role="alert">${st.err}</p>` : ''}<button class="btn" style="margin-top:14px;width:100%">${t('auth.enable')}</button></form>`;
   else if (st.step === 'codes') inner = html`<h2>✅ ${t('auth.recovery_title')}</h2><p class="small">${t('auth.recovery_help')}</p><pre class="mono card tint">${st.codes.join('\n')}</pre><div class="row"><button class="btn ghost" data-act="codes-dl">⬇ ${t('auth.download')}</button><button class="btn" data-act="codes-done">${t('auth.saved_continue')}</button></div>`;
-  return shell(null, html`<div class="login"><div class="card"><div style="text-align:center"><img src="icons/logo.png" alt="Africa CDC" width="165" height="76" style="max-width:60%;height:auto"></div><h1 style="text-align:center;font-size:1.3rem">${t('app.name')}</h1>${inner}</div>
-  <p style="text-align:center"><a href="#/verify/">🔎 ${t('nav.verify')}</a></p></div>`);
+  return html`<div class="card logincard"><div style="text-align:center"><img src="icons/logo.png" alt="Africa CDC" width="165" height="76" style="max-width:55%;height:auto"></div>${inner}</div>`;
 }
 // Role choices shown on the demo login (role key -> demo account email prefix). Kept to one account per role.
-const DEMO_ROLES = [['learner', 'learner'], ['exam', 'exam'], ['trainer', 'trainer.mr'], ['facility', 'facility.mr'], ['ms', 'admin.mr'], ['super', 'super']];
+const DEMO_ROLES = [['learner', 'learner'], ['exam', 'exam'], ['trainer', 'trainer.mr'], ['coord', 'coordinator'], ['facility', 'facility.mr'], ['designer', 'designer'], ['coursem', 'course.manager'], ['academy', 'academy'], ['ms', 'admin.mr'], ['super', 'super']];
 const demoUser = (k) => { const e = (DEMO_ROLES.find((r) => r[0] === k) || [])[1]; return e && api.demoPersonas().find((u) => u.email.split('@')[0] === e); };
 const demoRoles = () => DEMO_ROLES.filter(([k]) => demoUser(k));
 CHG['demo-role'] = (el) => { L0.login.role = el.value; const p = $('#drole-desc'); if (p) p.textContent = t('auth.desc_' + el.value); };
@@ -120,7 +140,7 @@ const forcePw = () => html`<div class="login"><div class="card"><h2>🔑 ${t('au
 FORM.pw = async (f, d) => { if (d.get('password') !== d.get('again')) return toast(t('auth.pw_mismatch'), 'bad'); const r = await api.call('POST', '/api/password', { current: d.get('current'), password: d.get('password') }); if (r.status !== 200) return toast(r.body.problems ? t('auth.pw_weak') + ': ' + r.body.problems.join(', ') : errText(r.body.error), 'bad'); S.user.mustChange = false; toast(t('common.saved')); f.reset(); await hooks.refreshMe(); render(); };
 async function account() {
   const u = S.user;
-  return html`<h1>${t('nav.account')}</h1><div class="grid g2"><div class="card"><h3>${u.name}</h3><p class="small muted">${u.email}</p><p>${t('role.' + u.role)} · ${S.tenant ? S.tenant.name : ''}${S.facility ? ' · ' + S.facility.name : ''}</p><p class="small">${u.mfa ? '🔐 ' + t('account.mfa_on') : t('account.mfa_off')}</p></div>
+  return html`<h1>${t('nav.account')}</h1><div class="grid g2"><div class="card"><h3>${u.name}</h3><p class="small muted">${u.email}</p><p>${t('role.' + u.role)} · ${S.tenant ? S.tenant.name : ''}${S.facility ? ' · ' + S.facility.name : ''}${S.institution ? ' · ' + S.institution.name : ''}</p><p class="small">${u.mfa ? '🔐 ' + t('account.mfa_on') : t('account.mfa_off')}</p></div>
   ${api.mode === 'server' ? html`<div class="card"><h3>${t('auth.change_password')}</h3>${pwForm(false)}</div>` : html`<div class="card"><p class="small muted">${t('account.demo_note')}</p></div>`}
   <div class="card"><h3>${t('account.privacy')}</h3><p class="small">${t('account.privacy_text')}</p>${['learner', 'trainer'].includes(u.role) ? html`<button class="btn ghost sm" data-act="my-export">⬇ ${t('account.export_mine')}</button>` : ''}</div></div>`;
 }
@@ -144,7 +164,7 @@ bindSim({ ACT, INPUT, CHG, hooks, api }); bindPlayer({ ACT, INPUT }); tools.bind
   try { await api.init(); } catch (e) { $app().innerHTML = `<p style="padding:24px">Could not load platform data. ${e.message}</p>`; return; }
   if (api.mode === 'server') { const c = await api.call('GET', '/api/curriculum'); S.cur = c.body; } else S.cur = api.starter.cur;
   const mine = await (api.mode === 'server' ? api.call('GET', '/api/me') : api.demoUser() ? hooks.refreshMe() : { status: 401 });
-  if (api.mode === 'server' && mine.status === 200) Object.assign(S, { user: mine.body.user, tenant: mine.body.tenant, facility: mine.body.facility, summary: mine.body.summary });
+  if (api.mode === 'server' && mine.status === 200) Object.assign(S, { user: mine.body.user, tenant: mine.body.tenant, facility: mine.body.facility, institution: mine.body.institution, summary: mine.body.summary });
   L0.phase = S.user ? 'app' : 'login';
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) navigator.serviceWorker.register('sw.js').catch(() => {});
   window.__ready = true; render();

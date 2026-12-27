@@ -4,26 +4,29 @@
 import { hmac, sha256hex } from './sha256.js';
 
 export const CONTINENTAL = 'AFRICACDC';
-export const ROLES = ['super_admin', 'ms_admin', 'facility_admin', 'trainer', 'learner'];
-export const TIER = { super_admin: 1, ms_admin: 2, facility_admin: 3, trainer: 4, learner: 4 };
+// Roles. The first five are the original platform roles; the academy adds four more (academy administrator,
+// course manager, instructional designer, institutional training coordinator).
+export const ROLES = ['super_admin', 'academy_admin', 'course_manager', 'designer', 'ms_admin', 'coordinator', 'facility_admin', 'trainer', 'learner'];
+export const TIER = { super_admin: 1, academy_admin: 1, course_manager: 1, designer: 1, ms_admin: 2, coordinator: 3, facility_admin: 3, trainer: 4, learner: 4 };
 export const FACILITY_TYPES = ['health_post', 'health_centre', 'district_hospital', 'referral_hospital', 'community', 'admin_office', 'laboratory'];
 export const PROFESSIONS = ['nurse', 'midwife', 'clinical_officer', 'physician', 'chw', 'pharmacist', 'lab_tech', 'data_officer', 'public_health', 'other'];
 export const AGE_BANDS = ['<25', '25-34', '35-44', '45-54', '55+'];
 export const SEXES = ['F', 'M', 'X'];
 export const PASS_MARK = 70, MAX_ATTEMPTS = 3, DAY = 86400000;
+export const ACADEMY_NAME = 'Digital Health Academy';
 
 // ───────────────────────── helpers ─────────────────────────
-class HttpError extends Error { constructor(status, msg, extra) { super(msg); this.status = status; this.extra = extra; } }
-const fail = (s, m, x) => { throw new HttpError(s, m, x); };
-const clean = (v, max = 200) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
-const isEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e);
+export class HttpError extends Error { constructor(status, msg, extra) { super(msg); this.status = status; this.extra = extra; } }
+export const fail = (s, m, x) => { throw new HttpError(s, m, x); };
+export const clean = (v, max = 200) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
+export const isEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e);
 const tl = (o) => (o && typeof o === 'object' ? { en: clean(o.en, 400), fr: clean(o.fr, 400) } : { en: clean(o, 400), fr: '' });
 
 export function mulberry32(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const seedNum = (s) => parseInt(sha256hex(String(s)).slice(0, 8), 16);
+export const seedNum = (s) => parseInt(sha256hex(String(s)).slice(0, 8), 16);
 export function shuffle(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 export const permFor = (seed, qid, n = 3) => shuffle([...Array(n).keys()], mulberry32(seedNum(seed + '|' + qid)));
-const pubUser = (u) => { if (!u) return u; const { pw, mfaSecret, mfaPending, ...r } = u; return { ...r, mfa: !!u.mfaEnabled }; };
+export const pubUser = (u) => { if (!u) return u; const { pw, mfaSecret, mfaPending, ...r } = u; return { ...r, mfa: !!u.mfaEnabled }; };
 export const maskName = (n) => { const p = String(n || '').trim().split(/\s+/); return p.length < 2 ? (p[0] || '') : `${p[0]} ${p[p.length - 1][0]}.`; };
 
 // ───────────────────────── audit (tamper-evident hash chain) ─────────────────────────
@@ -112,7 +115,7 @@ export function issueCert(ctx, user, { scope, type, title, ceu }) {
   const { db, env } = ctx; const existing = db.all('certs').find(c => c.user === user.id && c.scope === scope && !c.revoked && c.expiresAt > env.now());
   if (existing) return null;
   const tenant = db.get('tenants', user.tenant); const issued = env.now();
-  const c = { id: mkCode(env), user: user.id, tenant: user.tenant, holder: user.name, type, scope, title, ceu, issuer: type === 'accredited' ? 'Africa CDC' : (tenant ? tenant.name : user.tenant), issuedAt: issued, expiresAt: issued + 2 * 365 * DAY, revoked: false };
+  const c = { id: mkCode(env), user: user.id, tenant: user.tenant, holder: user.name, type, scope, title, ceu, issuer: type === 'accredited' ? 'Africa CDC' : type === 'academy' || type === 'academy_course' ? ACADEMY_NAME : (tenant ? tenant.name : user.tenant), issuedAt: issued, expiresAt: issued + 2 * 365 * DAY, revoked: false };
   c.sig = hmac(env.secret, certPayload(c)); db.put('certs', c); audit(ctx, 'cert.issue', c.id, { scope, type }, user); return c;
 }
 export function verifyCert(ctx, code) {
@@ -158,16 +161,20 @@ function gradeAttempt(ctx, user, att, answers) {
 }
 
 // ───────────────────────── scoping ─────────────────────────
-const inScope = (actor, u) => actor.role === 'super_admin' || (u.tenant === actor.tenant && (actor.role === 'ms_admin' || (actor.role === 'facility_admin' && u.facility === actor.facility) || actor.id === u.id));
+// super_admin and academy_admin work across all tenants; a coordinator sees only the people of their own institution.
+export const isGlobal = (u) => u.role === 'super_admin' || u.role === 'academy_admin';
+export const inScope = (actor, u) => isGlobal(actor) || (u.tenant === actor.tenant && (actor.role === 'ms_admin' || (actor.role === 'facility_admin' && u.facility === actor.facility) || (actor.role === 'coordinator' && !!actor.institution && u.institution === actor.institution) || actor.id === u.id));
 const canManage = (actor, target) => {
   if (actor.role === 'super_admin') return true;
+  if (actor.role === 'academy_admin') return creatableRoles(actor).includes(target.role);
   if (target.tenant !== actor.tenant) return false;
-  if (actor.role === 'ms_admin') return ['facility_admin', 'trainer', 'learner'].includes(target.role);
+  if (actor.role === 'ms_admin') return ['coordinator', 'facility_admin', 'trainer', 'learner'].includes(target.role);
   if (actor.role === 'facility_admin') return ['trainer', 'learner'].includes(target.role) && target.facility === actor.facility;
+  if (actor.role === 'coordinator') return ['trainer', 'learner'].includes(target.role) && !!actor.institution && target.institution === actor.institution;
   return false;
 };
-const creatableRoles = (actor) => ({ super_admin: ROLES, ms_admin: ['facility_admin', 'trainer', 'learner'], facility_admin: ['trainer', 'learner'] }[actor.role] || []);
-const needRole = (ctx, ...roles) => { if (!ctx.user) fail(401, 'auth_required'); if (roles.length && !roles.includes(ctx.user.role)) fail(403, 'forbidden'); };
+export const creatableRoles = (actor) => ({ super_admin: ROLES, academy_admin: ['course_manager', 'designer', 'coordinator', 'trainer', 'learner'], ms_admin: ['coordinator', 'facility_admin', 'trainer', 'learner'], facility_admin: ['trainer', 'learner'], coordinator: ['trainer', 'learner'] }[actor.role] || []);
+export const needRole = (ctx, ...roles) => { if (!ctx.user) fail(401, 'auth_required'); if (roles.length && !roles.includes(ctx.user.role)) fail(403, 'forbidden'); };
 
 // ───────────────────────── analytics ─────────────────────────
 const cnt = (o, k) => { o[k] = (o[k] || 0) + 1; };
@@ -260,8 +267,8 @@ if(api){api.LMSSetValue("cmi.core.score.raw",String(s));api.LMSSetValue("cmi.cor
 
 // ───────────────────────── router ─────────────────────────
 const routes = [];
-const R = (method, pattern, fn) => routes.push({ method, re: new RegExp('^' + pattern.replace(/:([a-z]+)/g, '(?<$1>[^/]+)') + '$'), fn });
-const ok = (body, status = 200) => ({ status, body });
+export const R = (method, pattern, fn) => routes.push({ method, re: new RegExp('^' + pattern.replace(/:([a-z]+)/g, '(?<$1>[^/]+)') + '$'), fn });
+export const ok = (body, status = 200) => ({ status, body });
 
 export function handle(ctx, req) {
   try {
@@ -291,8 +298,8 @@ function summary(ctx, u) {
   const tracks = (starter.cur.tracks || []).map(tr => { const st = tr.modules.map(id => (by[id] ? by[id].status : 'new')); const sk = tr.skills || []; return { id: tr.id, total: tr.modules.length, done: st.filter(s => s === 'completed').length, started: st.filter(s => s !== 'new').length, next: tr.modules.find((id, i) => st[i] !== 'completed') || null, skillsTotal: sk.length, skillsDone: sk.filter(sim => skills[sim] && skills[sim].passed).length, practical: !!practicals.find(p => p.track === tr.id && p.passed) }; });
   return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, tracks, skills, practicals, certs: db.all('certs').filter(x => x.user === u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
 }
-R('GET', '/api/me', (c) => { needRole(c); const t = c.db.get('tenants', c.user.tenant), f = c.user.facility ? c.db.get('facilities', c.user.facility) : null; return ok({ user: pubUser(c.user), tenant: t, facility: f, summary: summary(c, c.user) }); });
-R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en', 'fr', 'pt', 'ar'].includes(r.body.lang)) u.lang = r.body.lang; if (r.body.name) u.name = clean(r.body.name, 80) || u.name; c.db.put('users', u); return ok({ user: pubUser(u) }); });
+R('GET', '/api/me', (c) => { needRole(c); const t = c.db.get('tenants', c.user.tenant), f = c.user.facility ? c.db.get('facilities', c.user.facility) : null; const inst = c.user.institution ? c.db.get('institutions', c.user.institution) : null; return ok({ user: pubUser(c.user), tenant: t, facility: f, institution: inst, summary: summary(c, c.user) }); });
+R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en', 'fr', 'pt', 'ar', 'am'].includes(r.body.lang)) u.lang = r.body.lang; if (r.body.name) u.name = clean(r.body.name, 80) || u.name; c.db.put('users', u); return ok({ user: pubUser(u) }); });
 
 // ---- catalog & content ----
 R('GET', '/api/courses', (c) => {
@@ -364,6 +371,7 @@ R('POST', '/api/sync', (c, r) => {
     let result, status = 'ok';
     try {
       if (ev.type === 'progress') { const res = handle(c, { method: 'POST', path: '/api/progress', body: ev.payload }); result = res.body; if (res.status >= 400) status = 'error'; }
+      else if (ev.type === 'academy_progress') { const res = handle(c, { method: 'POST', path: '/api/academy/progress', body: ev.payload }); result = res.body; if (res.status >= 400) status = 'error'; }
       else if (ev.type === 'quiz_submit') { result = submitAttempt(c, c.user, ev.payload.attemptId, ev.payload.answers); }
       else { status = 'error'; result = { error: 'unknown_type' }; }
     } catch (e) { status = 'error'; result = { error: e instanceof HttpError ? e.message : 'server_error' }; }
@@ -391,7 +399,7 @@ R('GET', '/api/certificates/:code', (c, r) => { needRole(c); const x = c.db.get(
 R('POST', '/api/admin/certificates/:code/revoke', (c, r) => { needRole(c, 'super_admin', 'ms_admin'); const x = c.db.get('certs', r.params.code); if (!x) fail(404, 'not_found'); if (c.user.role !== 'super_admin' && (x.tenant !== c.user.tenant || x.type === 'accredited')) fail(403, 'forbidden'); x.revoked = true; x.revokedReason = clean(r.body.reason, 200); c.db.put('certs', x); audit(c, 'cert.revoke', x.id, { reason: x.revokedReason }); return ok({ certificate: x }); });
 
 // ---- tenants, facilities, users, cohorts ----
-R('GET', '/api/admin/tenants', (c) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); return ok({ tenants: c.db.all('tenants').filter(t => c.user.role === 'super_admin' || t.id === c.user.tenant) }); });
+R('GET', '/api/admin/tenants', (c) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); return ok({ tenants: c.db.all('tenants').filter(t => isGlobal(c.user) || t.id === c.user.tenant) }); });
 R('POST', '/api/admin/tenants', (c, r) => {
   needRole(c, 'super_admin'); const id = clean(r.body.id, 8).toUpperCase().replace(/[^A-Z0-9]/g, ''), name = clean(r.body.name, 80); if (!id || !name) fail(400, 'id_and_name_required'); if (c.db.get('tenants', id)) fail(409, 'tenant_exists');
   const t = { id, name, status: 'provisioned', pilot: !!r.body.pilot, languages: ['en', 'fr'], createdAt: c.env.now() }; c.db.put('tenants', t); audit(c, 'tenant.create', id, { name });
@@ -399,7 +407,7 @@ R('POST', '/api/admin/tenants', (c, r) => {
   return ok({ tenant: t, admin: admin && { user: pubUser(admin.user), tempPassword: admin.tempPassword } }, 201);
 });
 R('PATCH', '/api/admin/tenants/:id', (c, r) => { needRole(c, 'super_admin'); const t = c.db.get('tenants', r.params.id); if (!t) fail(404, 'not_found'); if (['provisioned', 'pilot', 'live', 'suspended'].includes(r.body.status)) t.status = r.body.status; if (typeof r.body.pilot === 'boolean') t.pilot = r.body.pilot; c.db.put('tenants', t); audit(c, 'tenant.update', t.id, { status: t.status }); return ok({ tenant: t }); });
-R('GET', '/api/admin/facilities', (c, r) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const t = c.user.role === 'super_admin' ? r.query.tenant : c.user.tenant; return ok({ facilities: c.db.all('facilities').filter(f => (!t || f.tenant === t) && (c.user.role !== 'facility_admin' || f.id === c.user.facility)) }); });
+R('GET', '/api/admin/facilities', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const t = isGlobal(c.user) ? r.query.tenant : c.user.tenant; return ok({ facilities: c.db.all('facilities').filter(f => (!t || f.tenant === t) && (c.user.role !== 'facility_admin' || f.id === c.user.facility)) }); });
 R('POST', '/api/admin/facilities', (c, r) => {
   needRole(c, 'super_admin', 'ms_admin'); const tenant = c.user.role === 'super_admin' ? clean(r.body.tenant, 8) : c.user.tenant; if (!c.db.get('tenants', tenant)) fail(400, 'invalid_tenant'); const type = FACILITY_TYPES.includes(r.body.type) ? r.body.type : 'health_centre'; const name = clean(r.body.name, 100); if (!name) fail(400, 'name_required');
   const f = { id: c.env.uid('f'), tenant, name, type, region: clean(r.body.region, 80), lat: Number.isFinite(+r.body.lat) ? +r.body.lat : null, lon: Number.isFinite(+r.body.lon) ? +r.body.lon : null, createdAt: c.env.now() }; c.db.put('facilities', f); audit(c, 'facility.create', f.id, { tenant }); return ok({ facility: f }, 201);
@@ -408,46 +416,52 @@ export function createUser(c, b) {
   const email = clean(b.email, 200).toLowerCase(); if (!isEmail(email)) fail(400, 'invalid_email'); if (c.db.all('users').some(u => u.email === email)) fail(409, 'email_exists');
   const tenant = c.db.get('tenants', b.tenant); if (!tenant) fail(400, 'invalid_tenant'); if (!ROLES.includes(b.role)) fail(400, 'invalid_role');
   if (b.facility) { const f = c.db.get('facilities', b.facility); if (!f || f.tenant !== b.tenant) fail(400, 'invalid_facility'); }
-  const temp = b.password || c.env.newPassword(); const u = { id: c.env.uid('u'), tenant: b.tenant, facility: b.facility || null, role: b.role, name: clean(b.name, 80) || email.split('@')[0], email, phone: clean(b.phone, 30), sex: SEXES.includes(b.sex) ? b.sex : 'X', ageBand: AGE_BANDS.includes(b.ageBand) ? b.ageBand : null, profession: PROFESSIONS.includes(b.profession) ? b.profession : 'other', lang: ['en', 'fr'].includes(b.lang) ? b.lang : 'en', pw: c.env.hashPassword(temp), mustChange: !b.password, createdAt: c.env.now(), disabled: false };
+  if (b.institution) { const x = c.db.get('institutions', b.institution); if (!x || x.tenant !== b.tenant) fail(400, 'invalid_institution'); }
+  if (b.role === 'coordinator' && !b.institution) fail(400, 'institution_required');
+  const temp = b.password || c.env.newPassword(); const u = { id: c.env.uid('u'), tenant: b.tenant, facility: b.facility || null, institution: b.institution || null, role: b.role, name: clean(b.name, 80) || email.split('@')[0], email, phone: clean(b.phone, 30), sex: SEXES.includes(b.sex) ? b.sex : 'X', ageBand: AGE_BANDS.includes(b.ageBand) ? b.ageBand : null, profession: PROFESSIONS.includes(b.profession) ? b.profession : 'other', lang: ['en', 'fr', 'pt', 'ar', 'am'].includes(b.lang) ? b.lang : 'en', pw: c.env.hashPassword(temp), mustChange: !b.password, createdAt: c.env.now(), disabled: false };
   c.db.put('users', u); return { user: u, tempPassword: b.password ? undefined : temp };
 }
 R('GET', '/api/admin/users', (c, r) => {
-  needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const q = clean(r.query.q, 60).toLowerCase(), tenant = c.user.role === 'super_admin' ? r.query.tenant : c.user.tenant;
-  let list = c.db.all('users').filter(u => (!tenant || u.tenant === tenant) && (c.user.role !== 'facility_admin' || u.facility === c.user.facility) && (!r.query.role || u.role === r.query.role) && (!r.query.facility || u.facility === r.query.facility) && (!q || u.name.toLowerCase().includes(q) || u.email.includes(q)));
+  needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const q = clean(r.query.q, 60).toLowerCase(), tenant = isGlobal(c.user) ? r.query.tenant : c.user.tenant;
+  let list = c.db.all('users').filter(u => (!tenant || u.tenant === tenant) && (c.user.role !== 'facility_admin' || u.facility === c.user.facility) && (c.user.role !== 'coordinator' || (!!c.user.institution && u.institution === c.user.institution)) && (!r.query.institution || u.institution === r.query.institution) && (!r.query.role || u.role === r.query.role) && (!r.query.facility || u.facility === r.query.facility) && (!q || u.name.toLowerCase().includes(q) || u.email.includes(q)));
   if (c.user.role === 'trainer') { const mine = new Set(c.db.all('cohorts').filter(h => h.trainer === c.user.id).flatMap(h => h.members)); list = list.filter(u => mine.has(u.id)); }
   const total = list.length, off = Math.max(0, parseInt(r.query.offset) || 0), lim = Math.min(200, parseInt(r.query.limit) || 50); const en = c.db.all('enrol');
   const prog = {}; en.forEach(e => { if (e.course !== 'final') { const p = prog[e.user] = prog[e.user] || { started: 0, completed: 0 }; p.started++; if (e.status === 'completed') p.completed++; } });
   return ok({ total, users: list.sort((a, b) => a.name.localeCompare(b.name)).slice(off, off + lim).map(u => ({ ...pubUser(u), progress: prog[u.id] || { started: 0, completed: 0 } })) });
 });
 R('POST', '/api/admin/users', (c, r) => {
-  needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const role = r.body.role || 'learner'; if (!creatableRoles(c.user).includes(role)) fail(403, 'role_not_allowed');
-  const tenant = c.user.role === 'super_admin' ? r.body.tenant : c.user.tenant; const facility = c.user.role === 'facility_admin' ? c.user.facility : r.body.facility;
-  const res = createUser(c, { ...r.body, tenant, facility, role, password: undefined }); audit(c, 'user.create', res.user.id, { role, tenant }); return ok({ user: pubUser(res.user), tempPassword: res.tempPassword }, 201);
+  needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const role = r.body.role || 'learner'; if (!creatableRoles(c.user).includes(role)) fail(403, 'role_not_allowed');
+  const inst = c.user.role === 'coordinator' ? c.user.institution : r.body.institution || null; if (c.user.role === 'coordinator' && !inst) fail(403, 'forbidden');
+  const tenant = isGlobal(c.user) ? (['academy_admin', 'course_manager', 'designer'].includes(role) ? CONTINENTAL : r.body.tenant) : c.user.tenant; const facility = c.user.role === 'facility_admin' ? c.user.facility : r.body.facility;
+  const res = createUser(c, { ...r.body, tenant, facility, institution: inst, role, password: undefined }); audit(c, 'user.create', res.user.id, { role, tenant }); return ok({ user: pubUser(res.user), tempPassword: res.tempPassword }, 201);
 });
 R('POST', '/api/admin/users/import', (c, r) => {
-  needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const rows = (Array.isArray(r.body.rows) ? r.body.rows : []).slice(0, 500); const created = [], errors = [];
-  const tenant = c.user.role === 'super_admin' ? r.body.tenant : c.user.tenant; const facs = Object.fromEntries(c.db.all('facilities').filter(f => f.tenant === tenant).map(f => [f.name.toLowerCase(), f.id]));
-  rows.forEach((row, i) => { try { const role = creatableRoles(c.user).includes(row.role) ? row.role : 'learner'; const facility = c.user.role === 'facility_admin' ? c.user.facility : (facs[String(row.facility || '').toLowerCase()] || null); const x = createUser(c, { ...row, tenant, facility, role, password: undefined }); created.push({ email: x.user.email, name: x.user.name, tempPassword: x.tempPassword }); } catch (e) { errors.push({ row: i + 1, error: e instanceof HttpError ? e.message : 'error' }); } });
+  needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const rows = (Array.isArray(r.body.rows) ? r.body.rows : []).slice(0, 500); const created = [], errors = [];
+  const tenant = isGlobal(c.user) ? r.body.tenant : c.user.tenant, inst = c.user.role === 'coordinator' ? c.user.institution : r.body.institution || null; if (c.user.role === 'coordinator' && !inst) fail(403, 'forbidden'); const facs = Object.fromEntries(c.db.all('facilities').filter(f => f.tenant === tenant).map(f => [f.name.toLowerCase(), f.id]));
+  rows.forEach((row, i) => { try { const role = creatableRoles(c.user).includes(row.role) ? row.role : 'learner'; const facility = c.user.role === 'facility_admin' ? c.user.facility : (facs[String(row.facility || '').toLowerCase()] || null); const x = createUser(c, { ...row, tenant, facility, institution: inst, role, password: undefined }); created.push({ id: x.user.id, email: x.user.email, name: x.user.name, tempPassword: x.tempPassword }); } catch (e) { errors.push({ row: i + 1, error: e instanceof HttpError ? e.message : 'error' }); } });
   audit(c, 'user.import', tenant, { created: created.length, errors: errors.length }); return ok({ created, errors });
 });
 R('PATCH', '/api/admin/users/:id', (c, r) => {
-  needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const u = c.db.get('users', r.params.id); if (!u || !canManage(c.user, u)) fail(403, 'forbidden'); const before = { role: u.role, disabled: u.disabled, facility: u.facility };
+  needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const u = c.db.get('users', r.params.id); if (!u || !canManage(c.user, u)) fail(403, 'forbidden'); const before = { role: u.role, disabled: u.disabled, facility: u.facility };
   if (r.body.role && r.body.role !== u.role) { if (!creatableRoles(c.user).includes(r.body.role)) fail(403, 'role_not_allowed'); u.role = r.body.role; }
   if (typeof r.body.disabled === 'boolean') { if (u.id === c.user.id) fail(400, 'cannot_disable_self'); u.disabled = r.body.disabled; }
   if (r.body.facility !== undefined) { if (r.body.facility) { const f = c.db.get('facilities', r.body.facility); if (!f || f.tenant !== u.tenant) fail(400, 'invalid_facility'); } u.facility = r.body.facility || null; }
+  if (r.body.institution !== undefined && c.user.role !== 'coordinator' && c.user.role !== 'facility_admin') { if (r.body.institution) { const x = c.db.get('institutions', r.body.institution); if (!x || x.tenant !== u.tenant) fail(400, 'invalid_institution'); } u.institution = r.body.institution || null; }
+  if (u.role === 'coordinator' && !u.institution) fail(400, 'institution_required');
   for (const k of ['sex', 'ageBand', 'profession']) if (r.body[k] !== undefined) u[k] = r.body[k]; if (r.body.name) u.name = clean(r.body.name, 80);
   c.db.put('users', u); audit(c, 'user.update', u.id, { before, after: { role: u.role, disabled: u.disabled, facility: u.facility } }); return ok({ user: pubUser(u) });
 });
-R('GET', '/api/admin/cohorts', (c) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); return ok({ cohorts: c.db.all('cohorts').filter(h => (c.user.role === 'super_admin' || h.tenant === c.user.tenant) && (c.user.role !== 'trainer' || h.trainer === c.user.id) && (c.user.role !== 'facility_admin' || h.facility === c.user.facility)) }); });
-R('POST', '/api/admin/cohorts', (c, r) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const tenant = c.user.role === 'super_admin' ? r.body.tenant : c.user.tenant; const name = clean(r.body.name, 80); if (!name || !c.db.get('tenants', tenant)) fail(400, 'invalid'); const h = { id: c.env.uid('h'), tenant, facility: c.user.role === 'facility_admin' ? c.user.facility : (r.body.facility || null), name, trainer: r.body.trainer || null, members: [], createdAt: c.env.now() }; c.db.put('cohorts', h); audit(c, 'cohort.create', h.id); return ok({ cohort: h }, 201); });
+R('GET', '/api/admin/cohorts', (c) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); return ok({ cohorts: c.db.all('cohorts').filter(h => (isGlobal(c.user) || h.tenant === c.user.tenant) && (c.user.role !== 'coordinator' || (!!c.user.institution && h.institution === c.user.institution)) && (c.user.role !== 'trainer' || h.trainer === c.user.id) && (c.user.role !== 'facility_admin' || h.facility === c.user.facility)) }); });
+R('POST', '/api/admin/cohorts', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const tenant = isGlobal(c.user) ? r.body.tenant : c.user.tenant; const name = clean(r.body.name, 80); if (!name || !c.db.get('tenants', tenant)) fail(400, 'invalid'); const institution = c.user.role === 'coordinator' ? c.user.institution : r.body.institution || null; if (institution) { const x = c.db.get('institutions', institution); if (!x || x.tenant !== tenant) fail(400, 'invalid_institution'); } else if (c.user.role === 'coordinator') fail(403, 'forbidden'); if (r.body.trainer) { const tr = c.db.get('users', r.body.trainer); if (!tr || tr.tenant !== tenant || tr.role !== 'trainer') fail(400, 'invalid_trainer'); } const h = { id: c.env.uid('h'), tenant, institution, start: clean(r.body.start, 10) || null, end: clean(r.body.end, 10) || null, facility: c.user.role === 'facility_admin' ? c.user.facility : (r.body.facility || null), name, trainer: r.body.trainer || null, members: [], createdAt: c.env.now() }; c.db.put('cohorts', h); audit(c, 'cohort.create', h.id); return ok({ cohort: h }, 201); });
+R('PATCH', '/api/admin/cohorts/:id', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const h = c.db.get('cohorts', r.params.id); if (!h || (!isGlobal(c.user) && h.tenant !== c.user.tenant) || (c.user.role === 'facility_admin' && h.facility !== c.user.facility) || (c.user.role === 'coordinator' && (!c.user.institution || h.institution !== c.user.institution))) fail(404, 'not_found'); if (r.body.name) h.name = clean(r.body.name, 80); if (r.body.trainer !== undefined) { if (r.body.trainer) { const tr = c.db.get('users', r.body.trainer); if (!tr || tr.tenant !== h.tenant || tr.role !== 'trainer') fail(400, 'invalid_trainer'); } h.trainer = r.body.trainer || null; } for (const k of ['start', 'end']) if (r.body[k] !== undefined) h[k] = clean(r.body[k], 10) || null; if (Array.isArray(r.body.remove)) h.members = h.members.filter((id) => !r.body.remove.includes(id)); c.db.put('cohorts', h); audit(c, 'cohort.update', h.id, { trainer: h.trainer }); return ok({ cohort: h }); });
 R('POST', '/api/admin/cohorts/:id/members', (c, r) => {
-  needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const h = c.db.get('cohorts', r.params.id); if (!h || (c.user.role !== 'super_admin' && h.tenant !== c.user.tenant)) fail(404, 'not_found'); const add = (Array.isArray(r.body.users) ? r.body.users : []).filter(id => { const u = c.db.get('users', id); return u && u.tenant === h.tenant && inScope(c.user, u); });
+  needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const h = c.db.get('cohorts', r.params.id); if (!h || (!isGlobal(c.user) && h.tenant !== c.user.tenant) || (c.user.role === 'coordinator' && (!c.user.institution || h.institution !== c.user.institution))) fail(404, 'not_found'); const add = (Array.isArray(r.body.users) ? r.body.users : []).filter(id => { const u = c.db.get('users', id); return u && u.tenant === h.tenant && inScope(c.user, u); });
   h.members = [...new Set([...h.members, ...add])]; c.db.put('cohorts', h); if (r.body.course) { const k = getCourse(c, r.body.course); if (k && visibleTo(k, { tenant: h.tenant, role: 'learner' })) h.members.forEach(id => { const u = c.db.get('users', id); if (u) ensureEnrol(c, u, k); }); } audit(c, 'cohort.members', h.id, { added: add.length }); return ok({ cohort: h });
 });
-R('POST', '/api/admin/unlock', (c, r) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const u = c.db.get('users', r.body.user); if (!u || (c.user.role === 'trainer' ? !c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : !inScope(c.user, u))) fail(403, 'forbidden'); const e = c.db.get('enrol', eid(u.id, r.body.course)); if (!e) fail(404, 'not_found'); e.fails = 0; c.db.put('enrol', e); audit(c, 'attempts.unlock', e.id, { by: c.user.id }); return ok({ enrol: e }); });
+R('POST', '/api/admin/unlock', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const u = c.db.get('users', r.body.user); if (!u || (c.user.role === 'trainer' ? !c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : !inScope(c.user, u))) fail(403, 'forbidden'); const e = c.db.get('enrol', eid(u.id, r.body.course)); if (!e) fail(404, 'not_found'); e.fails = 0; c.db.put('enrol', e); audit(c, 'attempts.unlock', e.id, { by: c.user.id }); return ok({ enrol: e }); });
 
 // ---- practical sign-off: a supervisor observes the learner on the real system and signs the track checklist ----
-const canSupervise = (c, u) => (c.user.role === 'trainer' ? c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : inScope(c.user, u));
+export const canSupervise = (c, u) => (c.user.role === 'trainer' ? c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : inScope(c.user, u));
 R('GET', '/api/admin/practical/:user', (c, r) => {
   needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const u = c.db.get('users', r.params.user); if (!u || !canSupervise(c, u)) fail(403, 'forbidden');
   const tracks = (c.starter.cur.tracks || []).map(tr => ({ id: tr.id, ready: trackReady(c, u.id, tr.id), record: c.db.all('practicals').filter(p => p.user === u.id && p.track === tr.id).sort((a, b) => b.at - a.at)[0] || null }));
@@ -475,7 +489,7 @@ R('GET', '/api/admin/export', (c, r) => {
   const data = { format: 'africacdc-dlp-export/1', exportedAt: c.env.now(), scope: tenant || 'all', tenants: c.db.all('tenants').filter(t => !tenant || t.id === tenant), facilities: c.db.all('facilities').filter(keep), users: users.map(pubUser), cohorts: c.db.all('cohorts').filter(keep), enrolments: c.db.all('enrol').filter(keep), ceuLedger: c.db.all('ceu').filter(keep), certificates: c.db.all('certs').filter(keep), courses: c.db.all('courses').filter(keep), attempts: c.db.all('attempts').filter(keep).map(({ answers, seed, ...a }) => a), xapi: c.db.all('xapi').filter(keep).map(x => x.statement) };
   audit(c, 'export', data.scope, { users: users.length }); return ok(data);
 });
-const toCsv = (rows) => { if (!rows.length) return ''; const cols = [...new Set(rows.flatMap(Object.keys))]; const q = (v) => { v = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return [cols.join(','), ...rows.map(r => cols.map(k => q(r[k])).join(','))].join('\n'); };
+export const toCsv = (rows) => { if (!rows.length) return ''; const cols = [...new Set(rows.flatMap(Object.keys))]; const q = (v) => { v = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return [cols.join(','), ...rows.map(r => cols.map(k => q(r[k])).join(','))].join('\n'); };
 R('GET', '/api/admin/export.csv', (c, r) => { const res = handle(c, { method: 'GET', path: '/api/admin/export', query: { tenant: r.query.tenant } }); if (res.status !== 200) return res; const key = { users: 'users', ceu: 'ceuLedger', enrolments: 'enrolments', certificates: 'certificates' }[r.query.collection] || 'users'; return { status: 200, body: { kind: 'text', filename: `${key}.csv`, contentType: 'text/csv; charset=utf-8', text: toCsv(res.body[key]) } }; });
 R('POST', '/api/xapi/statements', (c, r) => {
   needRole(c); const arr = Array.isArray(r.body) ? r.body : r.body && r.body.statements ? r.body.statements : [r.body]; const ids = [];
@@ -521,4 +535,4 @@ R('DELETE', '/api/authoring/courses/:id', (c, r) => { needRole(c, 'ms_admin', 't
 R('GET', '/api/export/scorm/:id', (c, r) => { needRole(c); const k = getCourse(c, r.params.id); if (!k || !visibleTo(k, c.user)) fail(404, 'not_found'); const full = k.source === 'starter' ? k : c.db.get('courses', k.id); return ok({ kind: 'zip', filename: `scorm12-${k.id}.zip`, files: buildScorm(full) }); });
 
 export const _internal = { summary, HttpError };
-export { canManage, inScope };
+export { canManage };

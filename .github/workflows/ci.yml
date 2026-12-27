@@ -8,5 +8,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/build-content.js
+      - run: node scripts/build-academy.js --quiet
       - run: node scripts/check-i18n.js
       - run: node --test "test/*.test.js"

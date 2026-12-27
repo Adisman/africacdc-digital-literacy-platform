@@ -1,0 +1,13 @@
+{
+ "lit-phone": "Get your work phone ready for the day",
+ "lit-phish": "Spot phishing and protect your account",
+ "d-entry": "DHIS2: enter, validate and complete a monthly report",
+ "d-tracker": "DHIS2 Capture: search, enrol and record an ANC visit",
+ "d-android": "DHIS2 Android: sync offline records and fix a sync error",
+ "d-dash": "DHIS2 dashboard: read the data and decide",
+ "e-reg": "EMR registration: search before you create",
+ "e-consult": "EMR consultation: vitals, lab, diagnosis and safe prescribing",
+ "c-household": "eCHIS: register a household and its members",
+ "c-sickchild": "eCHIS: sick child visit with a danger sign",
+ "o-visit": "OpenSRP 2: complete a due immunisation visit"
+}

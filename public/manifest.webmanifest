@@ -1,7 +1,7 @@
 {
-  "name": "Africa CDC Digital Literacy Platform",
-  "short_name": "Digital Literacy",
-  "description": "Digital literacy learning for the African public health workforce",
+  "name": "Africa CDC Digital Health Academy",
+  "short_name": "Health Academy",
+  "description": "Digital literacy and digital health training for the African public health workforce",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

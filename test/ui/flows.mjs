@@ -78,10 +78,10 @@ const hash = async (p, r) => { await p.evaluate((r) => { location.hash = '#' + r
   await p.goto(base); await p.waitForFunction(() => window.__ready); await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.waitForSelector('#drole');
   ok(!(await p.$('.persona')), 'demo login is a role dropdown, not a list of personas');
   const opts = await p.$$eval('#drole option', (o) => o.map((x) => x.textContent));
-  ok(opts.length === 6 && opts.some((o) => /Trainer \/ facilitator/.test(o)) && opts.filter((o) => /administrator/i.test(o)).length === 3, 'dropdown offers learner, trainer/facilitator and admin roles: ' + opts.join(' | '));
-  ok(!COUNTRY.test(await p.$eval('.login', (e) => e.innerText)), 'login screen names no country (EN)');
+  ok(opts.length === 10 && opts.some((o) => /Trainer \/ facilitator/.test(o)) && opts.filter((o) => /administrator/i.test(o)).length === 4, 'dropdown offers learner, trainer/facilitator and admin roles: ' + opts.join(' | '));
+  ok(!COUNTRY.test(await p.$eval('.land-login', (e) => e.innerText)), 'login screen names no country (EN)');
   await p.selectOption('#drole', 'trainer'); ok(/cohort/i.test(await p.$eval('#drole-desc', (e) => e.textContent)), 'role description follows the selection');
-  await p.selectOption('select[data-chg="lang"]', 'fr'); await p.waitForTimeout(300); ok(!COUNTRY.test(await p.$eval('.login', (e) => e.innerText)), 'login screen names no country (FR)');
+  await p.selectOption('select[data-chg="lang"]', 'fr'); await p.waitForTimeout(300); ok(!COUNTRY.test(await p.$eval('.land-login', (e) => e.innerText)), 'login screen names no country (FR)');
   await p.selectOption('select[data-chg="lang"]', 'en'); await p.waitForSelector('#drole');
   await p.selectOption('#drole', 'learner'); await p.click('form[data-form="demo-enter"] button'); await p.waitForSelector('#main h1');
   ok(await p.evaluate(async () => (await (await import('./js/api.js')).api.call('GET', '/api/me')).body.user.role === 'learner'), 'dropdown signs in as the chosen role');

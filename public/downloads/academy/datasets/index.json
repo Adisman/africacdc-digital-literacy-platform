@@ -1,0 +1,62 @@
+[
+ {
+  "file": "hmis.sql",
+  "title": "Routine facility data, DHIS2-style tables (12 facilities, 12 months)",
+  "size": 84898,
+  "rows": 1369
+ },
+ {
+  "file": "hmis-monthly.csv",
+  "title": "The same facility data as one flat table for spreadsheets, Python and Power BI",
+  "size": 101675,
+  "rows": 1369
+ },
+ {
+  "file": "org-units.csv",
+  "title": "Organisation unit list for the training country",
+  "size": 954,
+  "rows": 19
+ },
+ {
+  "file": "emr.sql",
+  "title": "Electronic medical record, OpenMRS-style tables (92 patient records)",
+  "size": 86196,
+  "rows": 971
+ },
+ {
+  "file": "hospital.sql",
+  "title": "Hospital information system, OpenClinic GA-style tables (110 patients, 230 encounters)",
+  "size": 69937,
+  "rows": 230
+ },
+ {
+  "file": "surveillance.csv",
+  "title": "Outbreak line list, 20 weeks, clean version",
+  "size": 28940,
+  "rows": 360
+ },
+ {
+  "file": "surveillance.sql",
+  "title": "The outbreak line list as SQL, with district populations",
+  "size": 39505,
+  "rows": 360
+ },
+ {
+  "file": "surveillance-messy.csv",
+  "title": "Outbreak line list with data-quality problems to find and fix",
+  "size": 13170,
+  "rows": 163
+ },
+ {
+  "file": "fhir-bundle.json",
+  "title": "FHIR R4 transaction bundle: 25 patients, encounters and temperatures",
+  "size": 49360,
+  "rows": 75
+ },
+ {
+  "file": "community-cases.csv",
+  "title": "Community pregnancy cases for case-management exercises",
+  "size": 6116,
+  "rows": 80
+ }
+]

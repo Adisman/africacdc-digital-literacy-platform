@@ -3,32 +3,37 @@
 import http from 'node:http';
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync, readdirSync, chmodSync } from 'node:fs';
-import { join, resolve, extname, sep } from 'node:path';
+import { join, resolve, relative, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { SqliteStore } from './store-sqlite.js';
 import { hashPassword, verifyPassword, DUMMY_HASH, passwordProblems, sign, unsign, newTotpSecret, totpCheck, otpauth, RateLimiter } from './auth.js';
 import { makeEnv } from '../public/js/env.js';
 import { handle, audit, createUser, canManage, verifyAudit } from '../public/js/core.js';
-import { seedBase, seedDemo } from '../public/js/seed.js';
+import { seedBase, seedDemo, seedAcademy } from '../public/js/seed.js';
+import { migrate, SCHEMA_VERSION, STAFF_ROLES, CONTENT_ROLES } from '../public/js/academy-core.js';
 import { zip } from '../public/js/zip.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.geojson': 'application/geo+json', '.mp4': 'video/mp4' };
-const COMPRESS = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest', '.geojson']);
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.geojson': 'application/geo+json', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.csv': 'text/csv; charset=utf-8', '.sql': 'text/plain; charset=utf-8', '.zip': 'application/zip', '.md': 'text/markdown; charset=utf-8', '.yml': 'text/plain; charset=utf-8' };
+// Never served as static files: they contain quiz and exam answers. Learners get them through the API without the answers.
+const PRIVATE = /^\/data\/(exam-pool\.json|modules\/|academy\/courses\/)/i;
+const COMPRESS = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest', '.geojson', '.wasm', '.csv', '.sql', '.md']);
 
 export function loadStarter(dir = join(PUBLIC, 'data')) {
   const cur = JSON.parse(readFileSync(join(dir, 'curriculum.json'))), modules = {};
   for (const f of readdirSync(join(dir, 'modules'))) { const m = JSON.parse(readFileSync(join(dir, 'modules', f))); modules[m.id] = m; }
-  return { cur, modules, pool: JSON.parse(readFileSync(join(dir, 'exam-pool.json'))) };
+  const aca = join(dir, 'academy'), academy = { catalog: JSON.parse(readFileSync(join(aca, 'catalog.json'))), labs: JSON.parse(readFileSync(join(aca, 'labs.json'))), courses: {} };
+  for (const f of readdirSync(join(aca, 'courses'))) { const k = JSON.parse(readFileSync(join(aca, 'courses', f))); academy.courses[k.id] = k; }
+  return { cur, modules, pool: JSON.parse(readFileSync(join(dir, 'exam-pool.json'))), academy };
 }
 
 export function loadConfig(e = process.env) {
   const production = e.NODE_ENV === 'production';
   const cfg = { port: +(e.PORT || 8080), host: e.HOST || '0.0.0.0', dataDir: resolve(e.DATA_DIR || join(ROOT, 'data-store')), production,
     secret: e.SESSION_SECRET || '', encKey: e.DB_ENCRYPTION_KEY || '', adminEmail: e.ADMIN_EMAIL || '', adminPassword: e.ADMIN_PASSWORD || '', demo: e.DEMO_DATA === '1',
-    baseUrl: e.BASE_URL || '', trustProxy: e.TRUST_PROXY === '1', mfaRoles: (e.MFA_REQUIRED_ROLES === undefined ? 'super_admin,ms_admin,facility_admin' : e.MFA_REQUIRED_ROLES).split(',').filter(Boolean), allowLocalKeys: e.ALLOW_LOCAL_KEYS === '1', quiet: e.QUIET === '1' };
+    baseUrl: e.BASE_URL || '', trustProxy: e.TRUST_PROXY === '1', mfaRoles: (e.MFA_REQUIRED_ROLES === undefined ? 'super_admin,academy_admin,ms_admin,facility_admin,coordinator,course_manager' : e.MFA_REQUIRED_ROLES).split(',').filter(Boolean), allowLocalKeys: e.ALLOW_LOCAL_KEYS === '1', quiet: e.QUIET === '1', restrictedDir: e.RESTRICTED_DIR ? resolve(e.RESTRICTED_DIR) : '' };
   return cfg;
 }
 function resolveKeys(cfg) {
@@ -45,14 +50,17 @@ export function createApp(cfg) {
   const starter = loadStarter(), db = new SqliteStore(join(cfg.dataDir, 'dlp.sqlite'), { key: Buffer.from(cfg.encKey, 'hex') });
   const env = makeEnv({ secret: cfg.secret, mode: 'server', baseUrl: cfg.baseUrl, hashPassword, verifyPassword: (p, h) => verifyPassword(p, h), version: JSON.parse(readFileSync(join(ROOT, 'package.json'))).version });
   const mfaOn = (u) => cfg.mfaRoles.includes(u.role);
+  // structural data migrations run once per schema version; an encrypted copy of the database is written first
+  const have = (db.get('meta', 'schema') || { version: 1 }).version; if (have < SCHEMA_VERSION && db.count('users') > 0) { const f = join(cfg.dataDir, `pre-migration-v${have}-${Date.now()}.sqlite`); db.backup(f); if (!cfg.quiet) console.warn(`[migrate] schema v${have} -> v${SCHEMA_VERSION}; backup written to ${f}`); }
   db.batch(() => {
     seedBase(db, env, cfg.adminEmail && cfg.adminPassword ? { admin: { email: cfg.adminEmail, password: cfg.adminPassword, name: 'Africa CDC Administrator', mustChange: true } } : {});
     if (cfg.demo) { if (cfg.production && process.env.ALLOW_DEMO_IN_PRODUCTION !== '1') throw new Error('DEMO_DATA=1 refused in production (demo accounts share a public password).'); if (!db.all('users').some(u => u.demo)) seedDemo(db, env, starter); }
+    migrate(db, env); if (cfg.demo) seedAcademy(db, env, starter.academy.catalog);
   });
   const loginIp = new RateLimiter(30, 15 * 60000), loginFail = new RateLimiter(5, 15 * 60000), apiIp = new RateLimiter(600, 60000), mfaFail = new RateLimiter(6, 15 * 60000);
   const ctx = (user = null) => ({ db, env, starter, user });
   const log = (o) => { if (!cfg.quiet) console.log(JSON.stringify({ t: new Date().toISOString(), ...o })); };
-  const H = (https) => ({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'", ...(https ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}) });
+  const H = (https) => ({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'", ...(https ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}) });
   const isHttps = (req) => !!req.socket.encrypted || (cfg.trustProxy && req.headers['x-forwarded-proto'] === 'https');
   const ipOf = (req) => (cfg.trustProxy && req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.socket.remoteAddress) || '?';
 
@@ -80,7 +88,7 @@ export function createApp(cfg) {
       const o = req.headers.origin; if (o) { try { if (new URL(o).host !== req.headers.host) return send(res, req, 403, { error: 'bad_origin' }); } catch { return send(res, req, 403, { error: 'bad_origin' }); } }
       if (!/^application\/json/i.test(req.headers['content-type'] || '') && Number(req.headers['content-length'] || 0) > 0) return send(res, req, 415, { error: 'json_required' });
     }
-    const body = method === 'GET' || method === 'HEAD' ? {} : await readBody(req);
+    const body = method === 'GET' || method === 'HEAD' ? {} : await readBody(req, path === '/api/academy/assignment' ? 18 * 1048576 : /^\/api\/academy\/studio\/[^/]+\/files$/.test(path) ? 6 * 1048576 : 2 * 1048576);
     const query = Object.fromEntries(url.searchParams);
     // ── authentication endpoints (server-only) ──
     if (path === '/api/login' && method === 'POST') {
@@ -127,11 +135,14 @@ export function createApp(cfg) {
     }
     if (path === '/api/admin/backup' && method === 'POST' && user.role === 'super_admin') { const f = join(cfg.dataDir, `backup-${Date.now()}.sqlite`); db.backup(f); audit(ctx(user), 'system.backup', f.split(sep).pop(), {}); return send(res, req, 200, { file: f.split(sep).pop(), note: 'Encrypted-at-rest copy written to DATA_DIR; move it off-site.' }); }
     if (path === '/api/admin/system' && method === 'GET' && user.role === 'super_admin') { const a = verifyAudit(db); return send(res, req, 200, { node: process.version, uptimeSec: Math.round(process.uptime()), docs: Object.fromEntries(Object.keys(db.c).map((k) => [k, db.count(k)])), auditChain: a, encryptionAtRest: 'AES-256-GCM (PII fields)', mfaRoles: cfg.mfaRoles, tls: isHttps(req) }); }
+    // printed answer keys live outside the public folder (restricted/, not in the repository) and are for staff only
+    if ((m = /^\/api\/academy\/keyfile\/([\w-]+)$/.exec(path)) && method === 'GET') { if (![...STAFF_ROLES, ...CONTENT_ROLES].includes(user.role)) return send(res, req, 403, { error: 'forbidden' }); const f = join(cfg.restrictedDir || join(ROOT, 'restricted'), m[1], 'answer-key.pdf'); if (!existsSync(f)) return send(res, req, 404, { error: 'not_found' }); audit(ctx(user), 'academy.answer_key_file', m[1], {}); const buf = readFileSync(f); res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${m[1]}-answer-key.pdf"`, 'Cache-Control': 'no-store', ...H(isHttps(req)) }); return res.end(buf); }
     // refresh idle timer
     const out = {}; if (Date.now() - sess.token.la > 60000) out['Set-Cookie'] = sessionCookie(req, user, sess.token);
     const r = handle(ctx(user), { method, path, query, body });
     if (r.body && r.body.kind === 'zip') { const buf = Buffer.from(zip(r.body.files)); res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${r.body.filename}"`, 'Cache-Control': 'no-store', ...H(isHttps(req)), ...out }); return res.end(buf); }
     if (r.body && r.body.kind === 'text') { res.writeHead(200, { 'Content-Type': r.body.contentType, 'Content-Disposition': `attachment; filename="${r.body.filename}"`, 'Cache-Control': 'no-store', ...H(isHttps(req)), ...out }); return res.end(r.body.text); }
+    if (r.body && r.body.kind === 'file') { const buf = Buffer.from(r.body.b64, 'base64'); res.writeHead(200, { 'Content-Type': r.body.contentType, 'Content-Disposition': `attachment; filename="${encodeURIComponent(r.body.filename).replace(/%20/g, ' ')}"`, 'Cache-Control': 'no-store', ...H(isHttps(req)), ...out }); return res.end(buf); }
     if (r.status === 200 && path === '/api/me') r.body.user = { ...r.body.user, mustChange: !!user.mustChange };
     return send(res, req, r.status, r.body, out);
   }
@@ -141,7 +152,7 @@ export function createApp(cfg) {
     let p = decodeURIComponent(url.pathname); if (p.endsWith('/')) p += 'index.html'; const file = resolve(PUBLIC, '.' + p);
     const https = isHttps(req); let target = file;
     const bad = !file.startsWith(PUBLIC + sep) && file !== PUBLIC || p.split('/').some((s) => s.startsWith('.'));
-    if (bad) { res.writeHead(404, H(https)); return res.end('Not found'); }
+    if (bad || PRIVATE.test('/' + relative(PUBLIC, file).split(sep).join('/'))) { res.writeHead(404, H(https)); return res.end('Not found'); }
     if (!existsSync(target) || !statSync(target).isFile()) { if (extname(p)) { res.writeHead(404, { 'Content-Type': 'text/plain', ...H(https) }); return res.end('Not found'); } target = join(PUBLIC, 'index.html'); }
     const st = statSync(target), ext = extname(target).toLowerCase(), etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
     const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream', ETag: etag, 'Cache-Control': ['.html', '.webmanifest'].includes(ext) || target.endsWith('sw.js') ? 'no-cache' : 'public, max-age=3600', ...H(https) };
@@ -160,7 +171,7 @@ export function createApp(cfg) {
     } catch (e) { const s = e.status || 500; if (s === 500) console.error(e); if (!res.headersSent) send(res, req, s, { error: s === 500 ? 'server_error' : e.message }); else res.end(); }
     finally { log({ m: req.method, p: String(req.url).split('?')[0], s: res.statusCode, ms: Date.now() - t0 }); }
   });
-  server.headersTimeout = 15000; server.requestTimeout = 30000;
+  server.headersTimeout = 15000; server.requestTimeout = 180000; // file uploads over slow connections
   return { server, db, ctx, cfg, close: () => new Promise((r) => { server.close(() => { try { db.close(); } catch {} r(); }); server.closeAllConnections?.(); }) };
 }
 

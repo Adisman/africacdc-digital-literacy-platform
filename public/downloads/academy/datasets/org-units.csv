@@ -1,0 +1,20 @@
+uid,code,name,parent,level
+gUFMwQJ7oew,TC,Training Country,,1
+Px2CgdybmUq,R1,North Region,Training Country,2
+cMcJdz2zT5L,D11,Kora District,North Region,3
+djiEaMgjc7z,F001,Kora Health Centre,Kora District,4
+hUuTnC5iqK7,F002,Mandi Health Post,Kora District,4
+wvUgYLHA2vn,F003,Kora District Hospital,Kora District,4
+huMMfgVhSNJ,D12,Lako District,North Region,3
+nKQQYk3YLLG,F004,Lako Health Centre,Lako District,4
+juDjG7XGjjP,F005,Sefa Health Post,Lako District,4
+ZewMCgZf4KX,F006,Bira Health Post,Lako District,4
+wxFsEezRBJF,R2,South Region,Training Country,2
+ztqBcnZ4ZTo,D21,Tamba District,South Region,3
+qqrsr88VLWP,F007,Tamba Health Centre,Tamba District,4
+ZRNyHN3EwrR,F008,Nele Health Post,Tamba District,4
+beyBcXJrvro,F009,Tamba Hospital,Tamba District,4
+HLeqxeyPAFj,D22,Wote District,South Region,3
+GHXxH53La8Y,F010,Wote Health Centre,Wote District,4
+M4FJiK3JgNK,F011,Duma Health Post,Wote District,4
+cBpy35zHEdL,F012,Ruvi Health Post,Wote District,4

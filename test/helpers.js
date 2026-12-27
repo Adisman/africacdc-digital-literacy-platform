@@ -3,11 +3,14 @@ import { MemStore } from '../public/js/store.js';
 import { makeEnv } from '../public/js/env.js';
 import { seedBase } from '../public/js/seed.js';
 import { handle, createUser, permFor } from '../public/js/core.js';
+import { gradeQ } from '../public/js/academy-core.js';
 const D = new URL('../public/data/', import.meta.url);
 export function loadStarter() {
   const cur = JSON.parse(readFileSync(new URL('curriculum.json', D))), modules = {};
   for (const f of readdirSync(new URL('modules/', D))) { const m = JSON.parse(readFileSync(new URL('modules/' + f, D))); modules[m.id] = m; }
-  return { cur, modules, pool: JSON.parse(readFileSync(new URL('exam-pool.json', D))) };
+  const academy = { catalog: JSON.parse(readFileSync(new URL('academy/catalog.json', D))), labs: JSON.parse(readFileSync(new URL('academy/labs.json', D))), courses: {} };
+  for (const f of readdirSync(new URL('academy/courses/', D))) { const k = JSON.parse(readFileSync(new URL('academy/courses/' + f, D))); academy.courses[k.id] = k; }
+  return { cur, modules, pool: JSON.parse(readFileSync(new URL('exam-pool.json', D))), academy };
 }
 export function makeWorld() {
   const starter = loadStarter(), db = new MemStore(), env = makeEnv({ secret: 'test-secret', mode: 'test' });
@@ -28,5 +31,10 @@ export function makeWorld() {
   const take = (u, start, right = true) => { const s = start; if (s.status !== 200) return s; const att = db.get('attempts', s.body.attemptId); const ans = s.body.questions.map((q) => { const p = permFor(att.seed, q.id); const correct = p.indexOf(0); return right ? correct : (correct + 1) % 3; }); return call(u, 'POST', '/api/quiz/submit', { attemptId: att.id, answers: ans }); };
   const study = (u, id) => { const n = starter.modules[id].lessons.length; for (let i = 0; i < n; i++) call(u, 'POST', '/api/progress', { course: id, lesson: i }); };
   const pass = (u, id) => { study(u, id); tick(); return take(u, call(u, 'POST', '/api/quiz/start', { course: id })); };
-  return { starter, db, env, tick, call, users, root, f1, f2, g1, take, study, pass, ctxFor };
+  // academy: the right answers for an open attempt (test-only: reads the key through the seed)
+  const key = (attemptId, course) => { const a = db.get('aattempt', attemptId), k = starter.academy.courses[course], pool = new Map([...k.modules.flatMap((m) => m.quiz), ...k.exam].map((q) => [q.id, q])); return Object.fromEntries(a.items.map((id) => { const q = pool.get(id); return [id, gradeQ(q, null, a.seed).right]; })); };
+  const aTake = (u, course, o, right = true) => { const s = call(u, 'POST', '/api/academy/quiz/start', { course, ...o }); if (s.status !== 200) return s; return call(u, 'POST', '/api/academy/quiz/submit', { attemptId: s.body.attemptId, answers: right ? key(s.body.attemptId, course) : {} }); };
+  const aStudy = (u, course) => { const k = starter.academy.courses[course]; call(u, 'POST', '/api/academy/enrol', { course }); for (const m of k.modules) for (const l of m.lessons) call(u, 'POST', '/api/academy/progress', { course, lesson: l.id, done: true }); for (const id of new Set(k.modules.flatMap((m) => m.lessons).flatMap((l) => l.blocks).filter((b) => b.t === 'lab').map((b) => b.id))) call(u, 'POST', '/api/academy/progress', { course, lab: id, passed: true, score: 100 }); for (const m of k.modules) aTake(u, course, { module: m.id }); };
+  const aPass = (u, course) => { aStudy(u, course); tick(); return aTake(u, course, { exam: true }); };
+  return { starter, db, env, tick, call, users, root, f1, f2, g1, take, study, pass, ctxFor, mkUser, key, aTake, aStudy, aPass };
 }
