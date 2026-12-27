@@ -1,0 +1,1198 @@
+[
+ {
+  "id": "dhis2-api-first",
+  "academy": "dhis2",
+  "title": "First steps with the DHIS2 Web API",
+  "type": "api",
+  "minutes": 25,
+  "intro": "You ask a simulated DHIS2 server for data, in the same way as a program does. Nothing can break: the server lives in your browser and contains synthetic data only.\n\nThe login is already written in the header field. It uses a training account. On a real server you would use a personal access token with few rights and an end date. Read each answer before you go on: the status code and the names in the JSON tell you what happened.",
+  "debrief": "You used the four parts of a request: method, address, parameters and headers. `filter` chooses the rows, `fields` chooses the columns, and the three dimensions `dx`, `pe` and `ou` describe an analytics question. In a real project you now decide which account the program uses, how often it asks, and what happens when the answer is an error.",
+  "spec": {
+   "server": "dhis2",
+   "url": "/api/me",
+   "headers": {
+    "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2"
+   },
+   "tasks": [
+    {
+     "task": "Ask the server who you are. Send `GET /api/me`.",
+     "hint": "The method is GET. The address is `/api/me`. Keep the Authorization header.",
+     "req": {
+      "method": "GET",
+      "url": "/api/me",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/api(/\\d+)?/me",
+      "status": 200,
+      "checks": [
+       {
+        "p": "username",
+        "is": "learner"
+       }
+      ]
+     },
+     "good": "The server knows you as `learner`. The answer also shows the organisation units of the account."
+    },
+    {
+     "task": "Find the data elements whose name contains `malaria`. Return only the identifier and the name.",
+     "hint": "Use `/api/dataElements` with `filter=name:ilike:malaria` and `fields=id,name`. The first parameter follows a `?`, the next one an `&`.",
+     "req": {
+      "method": "GET",
+      "url": "/api/dataElements?filter=name:ilike:malaria&fields=id,name",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/api(/\\d+)?/dataElements",
+      "also": [
+       "filter=name:i?like:malaria",
+       "fields="
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "dataElements",
+        "min": 2
+       }
+      ]
+     },
+     "good": "Two data elements. `ilike` ignores capital letters."
+    },
+    {
+     "task": "List all facilities. They are organisation units at level 4. Do not divide the answer into pages.",
+     "hint": "Address `/api/organisationUnits`, filter `level:eq:4`, and `paging=false`.",
+     "req": {
+      "method": "GET",
+      "url": "/api/organisationUnits?filter=level:eq:4&fields=id,name&paging=false",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/api(/\\d+)?/organisationUnits",
+      "also": [
+       "level:eq:4",
+       "paging=false"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "organisationUnits",
+        "min": 3
+       }
+      ]
+     },
+     "good": "Without `paging=false` you would only receive the first page, and you might miss facilities."
+    },
+    {
+     "task": "Ask analytics for `Penta 3 doses given` (`fbPenta3dos`) in the last three months for Kora District (`bKoraDstr01`).",
+     "hint": "Use three dimensions: `dimension=dx:fbPenta3dos`, `dimension=pe:LAST_3_MONTHS` and `dimension=ou:bKoraDstr01`.",
+     "req": {
+      "method": "GET",
+      "url": "/api/analytics?dimension=dx:fbPenta3dos&dimension=pe:LAST_3_MONTHS&dimension=ou:bKoraDstr01",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/api(/\\d+)?/analytics",
+      "also": [
+       "dx:fbPenta3dos",
+       "pe:LAST_3_MONTHS",
+       "ou:bKoraDstr01"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "rows",
+        "min": 3
+       }
+      ]
+     },
+     "good": "Three rows, one for each month. Analytics needs data, period and place, exactly like a chart."
+    },
+    {
+     "task": "Now see what a missing login looks like. Delete the Authorization line and send `GET /api/me` again.",
+     "hint": "Empty the header field completely and send the request.",
+     "req": {
+      "method": "GET",
+      "url": "/api/me",
+      "headers": {}
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/api(/\\d+)?/me",
+      "status": 401
+     },
+     "good": "Status 401: the server does not know you. If your script suddenly receives 401, the token has probably expired."
+    }
+   ]
+  }
+ },
+ {
+  "id": "dhis2-metadata-json",
+  "academy": "dhis2",
+  "title": "Create metadata as JSON",
+  "type": "json",
+  "minutes": 30,
+  "intro": "Administrators often create or change many metadata objects at once with a JSON file. You write three small files and check them before an import. The checks follow the rules of the DHIS2 metadata import: required properties, allowed values and references between objects.\n\nEverything is synthetic. On a real server you would first send the file with `importMode=VALIDATE`, read the report and only then import it.",
+  "debrief": "Required properties, correct codes and valid references are what the server checks. What it cannot check is whether the name is clear and whether anybody needs the object. Keep each import file with a date and a short reason, so that you can explain a change one year later.",
+  "spec": {
+   "label": "metadata.json",
+   "rows": 18,
+   "tasks": [
+    {
+     "task": "Complete the data element \"Malaria rapid tests performed\". It is an aggregate number that can be zero, and monthly values are added up. The short name may have 50 characters at most.",
+     "hint": "You need `shortName`, `domainType` AGGREGATE, `valueType` INTEGER_ZERO_OR_POSITIVE and `aggregationType` SUM.",
+     "start": {
+      "dataElements": [
+       {
+        "name": "Malaria rapid tests performed",
+        "shortName": "",
+        "domainType": "",
+        "valueType": "TEXT",
+        "aggregationType": "",
+        "categoryCombo": {
+         "id": "bjDvmb4bfuf"
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "dataElements[0].name",
+       "msg": "The data element has a name"
+      },
+      {
+       "p": "dataElements[0].shortName",
+       "re": "^.{3,50}$",
+       "msg": "`shortName` has 3 to 50 characters"
+      },
+      {
+       "p": "dataElements[0].domainType",
+       "is": "AGGREGATE",
+       "msg": "`domainType` is AGGREGATE"
+      },
+      {
+       "p": "dataElements[0].valueType",
+       "is": "INTEGER_ZERO_OR_POSITIVE",
+       "msg": "`valueType` accepts whole numbers from zero"
+      },
+      {
+       "p": "dataElements[0].aggregationType",
+       "is": "SUM",
+       "msg": "`aggregationType` is SUM"
+      }
+     ],
+     "solution": {
+      "dataElements": [
+       {
+        "name": "Malaria rapid tests performed",
+        "shortName": "Malaria RDT performed",
+        "domainType": "AGGREGATE",
+        "valueType": "INTEGER_ZERO_OR_POSITIVE",
+        "aggregationType": "SUM",
+        "categoryCombo": {
+         "id": "bjDvmb4bfuf"
+        }
+       }
+      ]
+     },
+     "good": "A correct value type stops typing errors such as `12.5 tests` or `-3`."
+    },
+    {
+     "task": "Write an indicator \"Malaria test positivity rate (%)\". Numerator: confirmed cases `#{fbMalariaCf}`. Denominator: tests `#{fbMalariaTs}`. The indicator type is the percentage type with the identifier `hmSnCXmLYwt`.",
+     "hint": "An indicator needs `name`, `shortName`, `indicatorType` with an `id`, `numerator`, `numeratorDescription`, `denominator` and `denominatorDescription`.",
+     "start": {
+      "indicators": [
+       {
+        "name": "Malaria test positivity rate (%)",
+        "shortName": "Malaria positivity",
+        "indicatorType": {
+         "id": ""
+        },
+        "numerator": "",
+        "numeratorDescription": "",
+        "denominator": "",
+        "denominatorDescription": "",
+        "annualized": false
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "indicators[0].indicatorType.id",
+       "is": "hmSnCXmLYwt",
+       "msg": "The indicator type is the percentage type"
+      },
+      {
+       "p": "indicators[0].numerator",
+       "re": "^\\s*#\\{fbMalariaCf\\}\\s*$",
+       "msg": "The numerator is the number of confirmed cases"
+      },
+      {
+       "p": "indicators[0].denominator",
+       "re": "^\\s*#\\{fbMalariaTs\\}\\s*$",
+       "msg": "The denominator is the number of tests"
+      },
+      {
+       "p": "indicators[0].numeratorDescription",
+       "re": "\\w{4,}",
+       "msg": "The numerator is described in words"
+      },
+      {
+       "p": "indicators[0].denominatorDescription",
+       "re": "\\w{4,}",
+       "msg": "The denominator is described in words"
+      }
+     ],
+     "solution": {
+      "indicators": [
+       {
+        "name": "Malaria test positivity rate (%)",
+        "shortName": "Malaria positivity",
+        "indicatorType": {
+         "id": "hmSnCXmLYwt"
+        },
+        "numerator": "#{fbMalariaCf}",
+        "numeratorDescription": "Confirmed malaria cases",
+        "denominator": "#{fbMalariaTs}",
+        "denominatorDescription": "Malaria tests performed",
+        "annualized": false
+       }
+      ]
+     },
+     "good": "The descriptions look optional, but every analyst reads them. Write them for a person who does not know the codes."
+    },
+    {
+     "task": "Write a validation rule \"Confirmed malaria cases must not exceed tests\". Left side: cases. Operator: less than or equal to. Right side: tests. Period type: Monthly. Importance: HIGH.",
+     "hint": "The operator is written `less_than_or_equal_to`. Each side has an `expression`, a `description` and a `missingValueStrategy`, for example `NEVER_SKIP` or `SKIP_IF_ANY_VALUE_MISSING`.",
+     "start": {
+      "validationRules": [
+       {
+        "name": "Confirmed malaria cases must not exceed tests",
+        "importance": "MEDIUM",
+        "periodType": "",
+        "operator": "equal_to",
+        "instruction": "",
+        "leftSide": {
+         "expression": "",
+         "description": "",
+         "missingValueStrategy": "NEVER_SKIP"
+        },
+        "rightSide": {
+         "expression": "",
+         "description": "",
+         "missingValueStrategy": "NEVER_SKIP"
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "validationRules[0].importance",
+       "is": "HIGH",
+       "msg": "The importance is HIGH"
+      },
+      {
+       "p": "validationRules[0].periodType",
+       "is": "Monthly",
+       "msg": "The period type is Monthly"
+      },
+      {
+       "p": "validationRules[0].operator",
+       "is": "less_than_or_equal_to",
+       "msg": "The operator is less_than_or_equal_to"
+      },
+      {
+       "p": "validationRules[0].leftSide.expression",
+       "re": "^#\\{fbMalariaCf\\}$",
+       "msg": "The left side is the number of cases"
+      },
+      {
+       "p": "validationRules[0].rightSide.expression",
+       "re": "^#\\{fbMalariaTs\\}$",
+       "msg": "The right side is the number of tests"
+      },
+      {
+       "p": "validationRules[0].instruction",
+       "re": ".{15,}",
+       "msg": "The instruction tells the clerk what to do"
+      }
+     ],
+     "solution": {
+      "validationRules": [
+       {
+        "name": "Confirmed malaria cases must not exceed tests",
+        "importance": "HIGH",
+        "periodType": "Monthly",
+        "operator": "less_than_or_equal_to",
+        "instruction": "Compare both numbers with the laboratory register.",
+        "leftSide": {
+         "expression": "#{fbMalariaCf}",
+         "description": "Confirmed cases",
+         "missingValueStrategy": "SKIP_IF_ANY_VALUE_MISSING"
+        },
+        "rightSide": {
+         "expression": "#{fbMalariaTs}",
+         "description": "Tests performed",
+         "missingValueStrategy": "SKIP_IF_ANY_VALUE_MISSING"
+        }
+       }
+      ]
+     },
+     "good": "The instruction appears next to the result in Data Entry. A good one saves a phone call."
+    }
+   ]
+  }
+ },
+ {
+  "id": "dhis2-program-rules",
+  "academy": "dhis2",
+  "title": "Write program rule expressions",
+  "type": "expr",
+  "minutes": 30,
+  "intro": "Program rules make a tracker or event form intelligent: they hide questions, show warnings and calculate values. The heart of each rule is an expression that is true or false, or that returns a value.\n\nYou write expressions for an antenatal care program and test them with several clients at once. Variables are written as `#{name}` for data elements and `A{name}` for attributes. Compare with `==`, combine with `&&` (and) and `||` (or). The simulated current date is 15 December 2026.",
+  "debrief": "Always test a rule with values below, exactly at and above the limit, and with an empty value. In DHIS2 you choose the action after the condition: hide field, show warning, show error, assign value, make a field mandatory, or send a message. Check in the documentation whether each action is also supported by the Android app.",
+  "spec": {
+   "tasks": [
+    {
+     "task": "Show a warning when the systolic blood pressure is 140 or higher.",
+     "hint": "Use the variable `#{systolic}` and the sign `>=`.",
+     "dialect": "dhis2",
+     "label": "Condition",
+     "solution": "#{systolic} >= 140",
+     "cases": [
+      {
+       "in": {
+        "systolic": 118
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "systolic": 140
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "systolic": 139
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "systolic": 165
+       },
+       "out": true
+      }
+     ],
+     "good": "The value 140 itself must be included. Limits are where most mistakes happen."
+    },
+    {
+     "task": "Hide the question about the HIV test result unless the test was done. The rule hides the field when `hiv_tested` is **not** `Yes`.",
+     "hint": "Text needs quotation marks: `#{hiv_tested} != 'Yes'`.",
+     "dialect": "dhis2",
+     "label": "Condition for \"Hide field\"",
+     "solution": "#{hiv_tested} != 'Yes'",
+     "cases": [
+      {
+       "in": {
+        "hiv_tested": "Yes"
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "hiv_tested": "No"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "hiv_tested": ""
+       },
+       "out": true
+      }
+     ],
+     "good": "When the question is empty, the result stays hidden. This is what you want at the start of a visit."
+    },
+    {
+     "task": "Calculate the weeks of pregnancy from the last menstrual period (`#{lmp}`) to the visit date (`V{event_date}`).",
+     "hint": "The function is `d2:weeksBetween(first, second)`. The earlier date comes first.",
+     "dialect": "dhis2",
+     "label": "Expression for \"Assign value\"",
+     "solution": "d2:weeksBetween(#{lmp}, V{event_date})",
+     "cases": [
+      {
+       "in": {
+        "lmp": "2026-06-01",
+        "event_date": "2026-06-29"
+       },
+       "out": 4
+      },
+      {
+       "in": {
+        "lmp": "2026-03-02",
+        "event_date": "2026-11-09"
+       },
+       "out": 36
+      },
+      {
+       "in": {
+        "lmp": "2026-09-07",
+        "event_date": "2026-10-19"
+       },
+       "out": 6
+      }
+     ],
+     "good": "The visit date is better than the current date, because visits are sometimes entered later."
+    },
+    {
+     "task": "Mark the pregnancy as high risk when the woman is younger than 18 **or** older than 35 **or** had a caesarean section before (`#{prev_cs}` is `true`). Her age is `#{age}`.",
+     "hint": "Join three conditions with `||`. A yes/no value can be compared with `== true`.",
+     "dialect": "dhis2",
+     "label": "Condition",
+     "solution": "#{age} < 18 || #{age} > 35 || #{prev_cs} == true",
+     "cases": [
+      {
+       "in": {
+        "age": 25,
+        "prev_cs": false
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "age": 17,
+        "prev_cs": false
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "age": 35,
+        "prev_cs": false
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "age": 36,
+        "prev_cs": false
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "age": 28,
+        "prev_cs": true
+       },
+       "out": true
+      }
+     ],
+     "good": "Five test clients cover every branch. Keep such a list with the documentation of the program."
+    },
+    {
+     "task": "Show an error when the weight is entered but is not plausible: below 30 or above 200 kg. An empty weight must not produce an error.",
+     "hint": "Start with `d2:hasValue(#{weight}) && ( ... )`. The brackets are important.",
+     "dialect": "dhis2",
+     "label": "Condition for \"Show error\"",
+     "solution": "d2:hasValue(#{weight}) && (#{weight} < 30 || #{weight} > 200)",
+     "cases": [
+      {
+       "in": {
+        "weight": ""
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "weight": 62
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "weight": 12
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "weight": 620
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "weight": 30
+       },
+       "out": false
+      }
+     ],
+     "good": "Without `d2:hasValue` an empty field could be read as zero and block the form."
+    }
+   ]
+  }
+ },
+ {
+  "id": "dhis2-server-terminal",
+  "academy": "dhis2",
+  "title": "Look after a DHIS2 server on the command line",
+  "type": "terminal",
+  "minutes": 35,
+  "intro": "You are the administrator of a training server with Ubuntu 24.04. DHIS2 runs in a Tomcat service, PostgreSQL holds the database, and Nginx receives the web requests. The disk is filling up and users say that DHIS2 is slow.\n\nType the commands yourself. The terminal is simulated: it accepts the correct commands for each task and explains dangerous ones. You can read files with `cat` and list them with `ls`.",
+  "debrief": "You checked the disk, the services, the logs and the backup before you changed anything. This order prevents most accidents. On your own server the service name, the paths and the database name can be different, for example when DHIS2 runs in LXD containers. Write the real names into your operations handbook.",
+  "spec": {
+   "host": "dhis2-prod",
+   "user": "admin",
+   "cwd": "~",
+   "banner": "Ubuntu 24.04 LTS · training server (simulated)",
+   "files": {
+    "notes.txt": "DHIS2 home: /opt/dhis2\nDatabase: dhis2 (owner dhis)\nService: tomcat10\nBackups: /var/backups/dhis2\n",
+    "/opt/dhis2/dhis.conf": "connection.dialect = org.hibernate.dialect.PostgreSQLDialect\nconnection.driver_class = org.postgresql.Driver\nconnection.url = jdbc:postgresql:dhis2\nconnection.username = dhis\nconnection.password = ********\nserver.https = on\nserver.base.url = https://dhis2.training.example\n"
+   },
+   "tasks": [
+    {
+     "task": "Check how full the disks are, with sizes that people can read.",
+     "hint": "`df` shows free disk space. The option `-h` makes it human-readable.",
+     "accept": [
+      "df -h( /\\S*)?"
+     ],
+     "solution": "df -h",
+     "out": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       197G  171G   17G  92% /\ntmpfs            16G  1.1M   16G   1% /run\n",
+     "near": [
+      [
+       "^df$",
+       "That works, but the numbers are hard to read. Add -h."
+      ]
+     ]
+    },
+    {
+     "task": "92% is too much. Find out how much space the backup folder `/var/backups/dhis2` uses.",
+     "hint": "`du -sh` shows the total size of a folder. You need administrator rights.",
+     "accept": [
+      "sudo du -sh /var/backups/dhis2/?",
+      "du -sh /var/backups/dhis2/?"
+     ],
+     "solution": "sudo du -sh /var/backups/dhis2",
+     "out": "96G\t/var/backups/dhis2\n"
+    },
+    {
+     "task": "Check whether the Tomcat service that runs DHIS2 is active.",
+     "hint": "`systemctl status` followed by the service name. The name is in `notes.txt`.",
+     "accept": [
+      "(sudo )?systemctl status tomcat10(\\.service)?( --no-pager)?"
+     ],
+     "solution": "sudo systemctl status tomcat10",
+     "out": "● tomcat10.service - Apache Tomcat 10 Web Application Server\n     Active: active (running) since Mon 2026-12-07 02:10:41 UTC; 1 week 1 day ago\n   Main PID: 1204 (java)\n      Tasks: 143\n     Memory: 11.8G\n",
+     "near": [
+      [
+       "systemctl status tomcat$",
+       "The service has another name here. Read notes.txt."
+      ]
+     ]
+    },
+    {
+     "task": "Look at the last 50 lines of the DHIS2 log. DHIS2 writes its log to `/opt/dhis2/logs/dhis.log`.",
+     "hint": "`tail -n 50` shows the last 50 lines of a file.",
+     "accept": [
+      "(sudo )?tail (-n ?50|-50) /opt/dhis2/logs/dhis\\.log"
+     ],
+     "solution": "sudo tail -n 50 /opt/dhis2/logs/dhis.log",
+     "out": "* INFO  2026-12-15T02:00:01,114 Analytics table update: started\n* INFO  2026-12-15T02:14:07,382 Analytics table update: 14 min 6 s\n* WARN  2026-12-15T08:41:12,007 Slow query: 9184 ms (analytics, user: dash.national)\n* WARN  2026-12-15T08:41:55,221 Slow query: 8730 ms (analytics, user: dash.national)\n"
+    },
+    {
+     "task": "Before you change anything, make a fresh database dump in the compressed custom format. Database: `dhis2`. File: `/var/backups/dhis2/before-maintenance.dump`.",
+     "hint": "Run `pg_dump` as the user postgres: `sudo -u postgres pg_dump -Fc dhis2 -f FILE`.",
+     "accept": [
+      "sudo -u postgres pg_dump (-Fc|--format=custom|-F c) (-f )?/var/backups/dhis2/before-maintenance\\.dump (-d )?dhis2",
+      "sudo -u postgres pg_dump (-Fc|--format=custom|-F c) (-d )?dhis2 (-f|--file=?) ?/var/backups/dhis2/before-maintenance\\.dump"
+     ],
+     "solution": "sudo -u postgres pg_dump -Fc dhis2 -f /var/backups/dhis2/before-maintenance.dump",
+     "out": "(no output means that the dump was written)\n",
+     "near": [
+      [
+       "^pg_dump",
+       "The database belongs to the user postgres. Start with sudo -u postgres."
+      ],
+      [
+       "pg_dump dhis2",
+       "Add -Fc for the compressed custom format, and -f with the file name."
+      ]
+     ]
+    },
+    {
+     "task": "A dump is only useful if it can be read. List the content of the file.",
+     "hint": "`pg_restore --list` reads the table of contents without restoring anything.",
+     "accept": [
+      "(sudo( -u postgres)? )?pg_restore (-l|--list) /var/backups/dhis2/before-maintenance\\.dump( ?\\| ?(head|less)( -n? ?\\d+)?)?"
+     ],
+     "solution": "sudo pg_restore --list /var/backups/dhis2/before-maintenance.dump | head",
+     "out": ";\n; Archive created at 2026-12-15 09:22:40 UTC\n;     dbname: dhis2\n;     TOC Entries: 3911\n;     Compression: gzip\n;     Dump Version: 1.15-0\n;     Format: CUSTOM\n"
+    },
+    {
+     "task": "Show the backups that are older than 30 days in `/var/backups/dhis2`. Only list them, do not delete anything yet.",
+     "hint": "`find FOLDER -name \"*.dump\" -mtime +30`.",
+     "accept": [
+      "(sudo )?find /var/backups/dhis2/? (-type f )?(-name [\"\\']?\\*\\.dump[\"\\']? )?(-type f )?-mtime \\+30( -ls)?"
+     ],
+     "solution": "sudo find /var/backups/dhis2 -name \"*.dump\" -mtime +30",
+     "out": "/var/backups/dhis2/2026-09-01.dump\n/var/backups/dhis2/2026-10-01.dump\n/var/backups/dhis2/2026-11-01.dump\n",
+     "near": [
+      [
+       "-delete",
+       "Look at the list first. Delete only after a second person has confirmed that copies exist off-site."
+      ]
+     ]
+    },
+    {
+     "task": "The three monthly dumps also exist on the off-site server, so the oldest one may go. Delete only `/var/backups/dhis2/2026-09-01.dump`.",
+     "hint": "`sudo rm` with the full path of one file. Do not use a star.",
+     "accept": [
+      "sudo rm (-i |-v )?/var/backups/dhis2/2026-09-01\\.dump"
+     ],
+     "solution": "sudo rm /var/backups/dhis2/2026-09-01.dump",
+     "out": "",
+     "near": [
+      [
+       "rm .*\\*",
+       "A star would delete more than one file. Name the one file."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "dhis2-sql-database",
+  "academy": "dhis2",
+  "title": "Read the DHIS2 database with SQL",
+  "type": "sql",
+  "minutes": 40,
+  "intro": "The database in this lab has tables with the same names and roles as the core tables of DHIS2: `organisationunit`, `dataelement`, `period`, `datavalue` and `completedatasetregistration`. It contains twelve facilities and twelve months of synthetic data.\n\nYou only read. On a production server, administrators also read with SQL for support and checks, and they change data through the applications or the Web API, never with `UPDATE` or `DELETE` in these tables. Click a table name to see its columns and first rows.",
+  "debrief": "You found missing reports and impossible values without opening one form. SQL is fast for such checks. Remember two limits. Values are stored as text, so you must convert them before you calculate. And table structures can change between versions, so queries that you keep must be tested after each upgrade.",
+  "spec": {
+   "dataset": "hmis",
+   "tasks": [
+    {
+     "task": "List the names of all districts. Districts are at `hierarchylevel` 3. Sort by name.",
+     "hint": "`SELECT name FROM organisationunit WHERE hierarchylevel = 3 ORDER BY name`",
+     "solution": "SELECT name FROM organisationunit WHERE hierarchylevel = 3 ORDER BY name",
+     "ordered": true
+    },
+    {
+     "task": "Show each facility (level 4) with the name of its district. Return two columns: facility and district.",
+     "hint": "Join the table with itself: the facility's `parentid` is the `organisationunitid` of the district.",
+     "solution": "SELECT f.name AS facility, d.name AS district FROM organisationunit f JOIN organisationunit d ON d.organisationunitid = f.parentid WHERE f.hierarchylevel = 4"
+    },
+    {
+     "task": "How many completed reports did each facility send in the year? Return the facility name and the number, with the lowest number first. Sort equal numbers by name.",
+     "hint": "Count the rows of `completedatasetregistration` for each `sourceid`. Join with `organisationunit` for the name.",
+     "solution": "SELECT o.name, COUNT(*) AS reports FROM completedatasetregistration c JOIN organisationunit o ON o.organisationunitid = c.sourceid GROUP BY o.name ORDER BY reports, o.name",
+     "ordered": true,
+     "good": "Twelve reports are expected. Ruvi Health Post sent only nine."
+    },
+    {
+     "task": "Calculate the total of `Penta 1 doses given` for each district. Return the district name and the total.",
+     "hint": "Values are text. Use `SUM(CAST(value AS INTEGER))`. Join `datavalue` with the data element, the facility and the parent of the facility.",
+     "solution": "SELECT d.name, SUM(CAST(v.value AS INTEGER)) AS penta1 FROM datavalue v JOIN dataelement e ON e.dataelementid = v.dataelementid JOIN organisationunit f ON f.organisationunitid = v.sourceid JOIN organisationunit d ON d.organisationunitid = f.parentid WHERE e.name = 'Penta 1 doses given' GROUP BY d.name"
+    },
+    {
+     "task": "Find every facility and month in which `Malaria confirmed cases` is higher than `Malaria tests performed`. Return the facility name, the period (`iso`), the cases and the tests.",
+     "hint": "Join `datavalue` twice: once for the cases and once for the tests, with the same `sourceid` and `periodid`.",
+     "solution": "SELECT o.name, p.iso, c.value AS cases, t.value AS tests FROM datavalue c JOIN datavalue t ON t.sourceid = c.sourceid AND t.periodid = c.periodid JOIN organisationunit o ON o.organisationunitid = c.sourceid JOIN period p ON p.periodid = c.periodid WHERE c.dataelementid = (SELECT dataelementid FROM dataelement WHERE name = 'Malaria confirmed cases') AND t.dataelementid = (SELECT dataelementid FROM dataelement WHERE name = 'Malaria tests performed') AND CAST(c.value AS INTEGER) > CAST(t.value AS INTEGER)",
+     "good": "This is the same check as a validation rule, but for all facilities and months at once."
+    },
+    {
+     "task": "Find the facility and month with the highest number of `OPD new visits`. Return the facility name, the period and the value as a number. One row only.",
+     "hint": "Sort by the value as a number, not as text: `ORDER BY CAST(value AS INTEGER) DESC LIMIT 1`.",
+     "solution": "SELECT o.name, p.iso, CAST(v.value AS INTEGER) AS visits FROM datavalue v JOIN organisationunit o ON o.organisationunitid = v.sourceid JOIN period p ON p.periodid = v.periodid JOIN dataelement e ON e.dataelementid = v.dataelementid WHERE e.name = 'OPD new visits' ORDER BY visits DESC LIMIT 1",
+     "good": "4,510 visits in a health centre: an outlier that somebody must check in the register."
+    }
+   ]
+  }
+ },
+ {
+  "id": "dhis2-api-write",
+  "academy": "dhis2",
+  "title": "Send data and metadata through the Web API",
+  "type": "api",
+  "minutes": 30,
+  "intro": "An integration sends monthly values from a hospital system to DHIS2. You play the part of the integration: you test the values, send them, read the import summary and solve an error. Then you validate a metadata file before an import.\n\nThe server is simulated and the account is a training account. The identifiers in the tasks belong to the training country.",
+  "debrief": "Three habits make an integration reliable. Test with `dryRun=true` or `importMode=VALIDATE` first. Read the import summary, not only the status code, because some rows can fail while others succeed. And log every request with date, number of rows and conflicts, so that you can repeat a failed transfer.",
+  "spec": {
+   "server": "dhis2",
+   "url": "/api/dataValueSets",
+   "headers": {
+    "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2",
+    "Content-Type": "application/json"
+   },
+   "tasks": [
+    {
+     "task": "Test one value without saving it: 41 first antenatal visits (`fbANCfirst1`) at Kora Health Centre (`cKoraHC0001`) for November 2026 (`202611`). Use `dryRun=true`.",
+     "hint": "`POST /api/dataValueSets?dryRun=true` with a body that contains `dataValues`, a list with `dataElement`, `period`, `orgUnit` and `value`.",
+     "req": {
+      "method": "POST",
+      "url": "/api/dataValueSets?dryRun=true",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "dataValues": [
+        {
+         "dataElement": "fbANCfirst1",
+         "period": "202611",
+         "orgUnit": "cKoraHC0001",
+         "value": "41"
+        }
+       ]
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/dataValueSets",
+      "also": [
+       "dryRun=true"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "response.importCount.imported",
+        "is": 1
+       }
+      ]
+     },
+     "good": "The server checked the value and saved nothing."
+    },
+    {
+     "task": "Now send the same value for real.",
+     "hint": "Remove `dryRun=true` from the address.",
+     "req": {
+      "method": "POST",
+      "url": "/api/dataValueSets",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "dataValues": [
+        {
+         "dataElement": "fbANCfirst1",
+         "period": "202611",
+         "orgUnit": "cKoraHC0001",
+         "value": "41"
+        }
+       ]
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/dataValueSets$",
+      "status": 200,
+      "checks": [
+       {
+        "p": "response.status",
+        "is": "SUCCESS"
+       }
+      ]
+     }
+    },
+    {
+     "task": "Read the value back to be sure. Use `/api/dataValues` with the parameters `de`, `pe` and `ou`.",
+     "hint": "`GET /api/dataValues?de=fbANCfirst1&pe=202611&ou=cKoraHC0001`",
+     "req": {
+      "method": "GET",
+      "url": "/api/dataValues?de=fbANCfirst1&pe=202611&ou=cKoraHC0001",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/dataValues\\?",
+      "status": 200,
+      "checks": [
+       {
+        "p": "[0]",
+        "is": "41"
+       }
+      ]
+     }
+    },
+    {
+     "task": "The hospital system sent the period as `2026-11`. Send the value 18 for `fbANCfourt4` with this wrong period and look at the conflict.",
+     "hint": "Use the same body with `\"period\": \"2026-11\"`. The status will be 409.",
+     "req": {
+      "method": "POST",
+      "url": "/api/dataValueSets",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "dataValues": [
+        {
+         "dataElement": "fbANCfourt4",
+         "period": "2026-11",
+         "orgUnit": "cKoraHC0001",
+         "value": "18"
+        }
+       ]
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/dataValueSets$",
+      "status": 409,
+      "checks": [
+       {
+        "p": "response.conflicts[0].value",
+        "re": "Period"
+       }
+      ]
+     },
+     "good": "The conflict names the wrong object. A monthly period is written `202611`."
+    },
+    {
+     "task": "Correct the period and send the value again.",
+     "hint": "`\"period\": \"202611\"`",
+     "req": {
+      "method": "POST",
+      "url": "/api/dataValueSets",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "dataValues": [
+        {
+         "dataElement": "fbANCfourt4",
+         "period": "202611",
+         "orgUnit": "cKoraHC0001",
+         "value": "18"
+        }
+       ]
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/dataValueSets$",
+      "status": 200,
+      "checks": [
+       {
+        "p": "response.importCount.imported",
+        "is": 1
+       }
+      ]
+     }
+    },
+    {
+     "task": "Validate a new data element before you import it. Send it to `/api/metadata` with `importMode=VALIDATE`. The name is `Malaria rapid tests performed`.",
+     "hint": "The body needs `dataElements` with `name`, `shortName`, `domainType`, `valueType` and `aggregationType`.",
+     "req": {
+      "method": "POST",
+      "url": "/api/metadata?importMode=VALIDATE",
+      "headers": {
+       "Authorization": "Basic bGVhcm5lcjpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "dataElements": [
+        {
+         "name": "Malaria rapid tests performed",
+         "shortName": "Malaria RDT performed",
+         "domainType": "AGGREGATE",
+         "valueType": "INTEGER_ZERO_OR_POSITIVE",
+         "aggregationType": "SUM"
+        }
+       ]
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/metadata\\?",
+      "also": [
+       "importMode=VALIDATE"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "response.status",
+        "is": "OK"
+       }
+      ]
+     },
+     "good": "Valid, and nothing was created. Now a second person can review the file before the real import."
+    }
+   ]
+  }
+ },
+ {
+  "id": "dhis2-incident",
+  "academy": "dhis2",
+  "title": "Incident: DHIS2 is not available",
+  "type": "scenario",
+  "minutes": 20,
+  "intro": "It is 08:20 on the last day of the reporting period. The help desk calls you: DHIS2 does not open, and 300 clerks are waiting. You are the administrator on duty.\n\nTake one decision after another. Each decision has an effect, and you get an explanation. There is more than one acceptable way, but some choices make the situation worse.",
+  "debrief": "A good incident response has a fixed order: confirm, inform, look, act, verify, learn. The cause was a full disk, and the real problem was that nobody was warned at 80%. The most valuable result of an incident is the change that prevents the next one.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "The help desk reports that the page shows **502 Bad Gateway**. What do you do first?",
+     "options": [
+      {
+       "t": "Open the address myself, also from another network, and note the time and the message",
+       "to": "b",
+       "fb": "Right. You confirm the problem and its size before you act. 502 means that Nginx answers but the application behind it does not."
+      },
+      {
+       "t": "Restart the whole server immediately",
+       "to": "a2",
+       "ok": false,
+       "fb": "A restart destroys information about the cause, and a database that is stopped hard needs time to recover."
+      },
+      {
+       "t": "Restore last night's backup",
+       "to": "a3",
+       "ok": false,
+       "fb": "You would lose everything entered since last night, and you do not know yet whether the database has a problem at all."
+      }
+     ]
+    },
+    "a2": {
+     "text": "The server has restarted, and after ten minutes the same error appears. What now?",
+     "options": [
+      {
+       "t": "Stop and look at the situation step by step",
+       "to": "b",
+       "fb": "Good. The cause is still there, so you need to find it."
+      },
+      {
+       "t": "Restart again",
+       "to": "a2",
+       "ok": false,
+       "fb": "Repeating an action that did not help only costs time."
+      }
+     ]
+    },
+    "a3": {
+     "text": "A colleague stops you just before you start the restore. What do you do now?",
+     "options": [
+      {
+       "t": "Cancel the restore and check which part does not work",
+       "to": "b",
+       "fb": "Good. A restore is the last step, not the first."
+      },
+      {
+       "t": "Continue, because a backup is always safe",
+       "to": "z",
+       "ok": false,
+       "fb": "The restore overwrites the data of today, the busiest day of the month."
+      }
+     ]
+    },
+    "b": {
+     "text": "You see 502 as well. Who should know now, and what do you say?",
+     "options": [
+      {
+       "t": "Send a short message to users and the manager: the system is down since 08:15, we are working on it, next update at 09:00",
+       "to": "c",
+       "fb": "A clear message with the time of the next update stops hundreds of calls. Clerks can continue on paper."
+      },
+      {
+       "t": "Tell nobody until the problem is solved",
+       "to": "c",
+       "ok": false,
+       "fb": "Users will keep calling and trying, and managers will hear about it from others."
+      }
+     ]
+    },
+    "c": {
+     "text": "You log in to the server. Which check comes first?",
+     "options": [
+      {
+       "t": "Services and resources: `systemctl status`, `df -h`, `free -h`, then the logs",
+       "to": "d",
+       "fb": "A quick overview shows most causes in two minutes."
+      },
+      {
+       "t": "Change the memory settings of Java",
+       "to": "c",
+       "ok": false,
+       "fb": "You would change a setting without evidence."
+      },
+      {
+       "t": "Update the operating system",
+       "to": "c",
+       "ok": false,
+       "fb": "Never make a second change during an incident."
+      }
+     ]
+    },
+    "d": {
+     "text": "PostgreSQL has stopped. The log says: `No space left on device`. `df -h` shows 100%. In `/var/backups` there are 140 GB of old dumps. What do you do?",
+     "options": [
+      {
+       "t": "Check that old dumps exist off-site, delete the oldest ones, then start PostgreSQL and DHIS2",
+       "to": "e",
+       "fb": "You free space with files whose copies you have verified, and then start the services in the right order."
+      },
+      {
+       "t": "Delete files in the PostgreSQL folder `pg_wal`, because they are large",
+       "to": "z",
+       "ok": false,
+       "fb": "These files are needed to bring the database to a consistent state. Deleting them can destroy it."
+      },
+      {
+       "t": "Delete the DHIS2 log files only",
+       "to": "d",
+       "ok": false,
+       "fb": "That frees a few hundred megabytes. It helps for some minutes and removes information about the incident."
+      }
+     ]
+    },
+    "e": {
+     "text": "The services run again, and the login page opens. What is next?",
+     "options": [
+      {
+       "t": "Log in, open a form, save a test value on a test facility, check the last analytics run, then inform the users",
+       "to": "f",
+       "fb": "You verify the functions that users need before you say that it works."
+      },
+      {
+       "t": "Send the message \"solved\" at once",
+       "to": "e",
+       "ok": false,
+       "fb": "The page can open while saving still fails. Test first."
+      }
+     ]
+    },
+    "f": {
+     "text": "Everything works. At 14:00 you sit down with the team. What do you agree?",
+     "options": [
+      {
+       "t": "A short report, an alarm at 80% disk use, automatic removal of old local dumps after the off-site copy",
+       "to": "g",
+       "fb": "The alarm and the clean-up remove the cause. The report helps the next person on duty."
+      },
+      {
+       "t": "The person who made the backups gets a warning letter",
+       "to": "f",
+       "ok": false,
+       "fb": "Blame hides problems. The process failed, because nobody was responsible for old files."
+      }
+     ]
+    },
+    "g": {
+     "text": "**The system is stable, the users are informed, and the next full disk will be noticed in time.** Total interruption: 55 minutes.",
+     "end": "good"
+    },
+    "z": {
+     "text": "**The database is damaged or the data of today is lost.** The team needs two days to recover. Start again and choose the careful way.",
+     "end": "bad"
+    }
+   }
+  }
+ },
+ {
+  "id": "dhis2-local-docker",
+  "academy": "dhis2",
+  "title": "Run DHIS2 on your own computer with Docker",
+  "type": "local",
+  "minutes": 60,
+  "intro": "A local DHIS2 lets you test metadata, upgrades and apps without any risk for a real system. You need a computer with at least 8 GB of memory, 20 GB of free disk space and Docker with Docker Compose.\n\nThis lab runs on your own computer, so the platform cannot check it. Use it for learning and testing only: the settings below are not safe for a server on the internet.",
+  "debrief": "You can now reproduce a problem or test an upgrade without touching a real server. When you change the version in the file, always keep a copy of the volume or the database first.",
+  "spec": {
+   "md": "### What you will build\nTwo containers: a PostgreSQL database with the PostGIS extension, and a DHIS2 web application.\n\n### Step 1. Prepare the folder\n```\nmkdir dhis2-lab && cd dhis2-lab\nmkdir config\n```\n\n### Step 2. Write `config/dhis.conf`\n```\nconnection.dialect = org.hibernate.dialect.PostgreSQLDialect\nconnection.driver_class = org.postgresql.Driver\nconnection.url = jdbc:postgresql://db/dhis2\nconnection.username = dhis\nconnection.password = local-training-only\n```\n\n### Step 3. Write `docker-compose.yml`\n```\nservices:\n  db:\n    image: postgis/postgis:16-3.4\n    environment:\n      POSTGRES_USER: dhis\n      POSTGRES_PASSWORD: local-training-only\n      POSTGRES_DB: dhis2\n    volumes:\n      - dbdata:/var/lib/postgresql/data\n  web:\n    image: dhis2/core:42\n    depends_on: [db]\n    ports:\n      - \"127.0.0.1:8080:8080\"\n    volumes:\n      - ./config/dhis.conf:/opt/dhis2/dhis.conf:ro\nvolumes:\n  dbdata:\n```\nThe address `127.0.0.1` makes the system reachable from your own computer only. Choose the image tag of the version you want to test. The available tags are listed on Docker Hub under `dhis2/core`.\n\n### Step 4. Start and watch\n```\ndocker compose up -d\ndocker compose logs -f web\n```\nThe first start creates the tables and can take several minutes. Stop watching the log with Ctrl+C.\n\n### Step 5. Log in\nOpen `http://localhost:8080` in your browser. A new, empty database has the user `admin` with the password `district`. Change the password at once, also on a test system.\n\n### Step 6. Test something\n1. Create an organisation unit, a data element and a data set.\n2. Enter one value.\n3. Run the analytics tables in **Data Administration** or **Scheduler**.\n4. Make a chart with your value.\n\n### Step 7. Stop or remove\n```\ndocker compose stop          # keeps the data\ndocker compose down          # removes the containers, keeps the volume\ndocker compose down -v       # removes everything, including the data\n```\n\n### If it does not work\n| Problem | Check |\n|---|---|\n| The page does not open | `docker compose ps` and `docker compose logs web` |\n| \"Connection refused\" to the database | Wait one minute, then `docker compose restart web` |\n| Port 8080 is in use | Change the first number, for example `127.0.0.1:8085:8080` |\n| The computer becomes slow | Give Docker less memory, or stop the lab when you do not use it |"
+  }
+ },
+ {
+  "id": "dhis2-national-plan",
+  "academy": "dhis2",
+  "title": "Plan a national DHIS2 implementation",
+  "type": "worksheet",
+  "minutes": 60,
+  "intro": "You write the core of an implementation plan for a national or regional DHIS2. Each part has a question, a minimum length and an example from the fictional training country. Write about your own country or institution if you can, but do not enter confidential information.\n\nYour text stays in this browser until you finish. You can download the plan as a text file and use it in the practical assignment.",
+  "debrief": "A plan is good when another person can act on it. Give your text to a colleague and ask two questions: what would you do on Monday, and what is missing? Then compare your plan with the checklist at the end of the course.",
+  "spec": {
+   "sections": [
+    {
+     "id": "problem",
+     "title": "1. Problem and goal",
+     "prompt": "Which decision will become possible or better because of DHIS2? For whom? Describe the present situation in two or three sentences, and then the goal in one sentence with a date.",
+     "min": 50,
+     "example": "District managers in the training country receive immunisation data after six weeks on paper. They cannot react to stock-outs or low coverage. By December 2027, all four district teams see complete monthly data by day 15 of the next month and discuss it in a review meeting."
+    },
+    {
+     "id": "scope",
+     "title": "2. Scope and phases",
+     "prompt": "Which programmes, which facilities and which types of data belong to the first phase? What will you leave out on purpose?",
+     "min": 50,
+     "example": "Phase 1: monthly aggregate reports for 12 facilities in two regions, five programmes. Phase 2: malaria case-based events in one district. Left out: patient records, because the hospitals use an electronic medical record. We will connect it later."
+    },
+    {
+     "id": "people",
+     "title": "3. Roles and team",
+     "prompt": "Name the roles of the core team, how many people you need for each role, and who pays them after the project.",
+     "min": 50,
+     "example": "National core team of five: coordinator, two metadata and training officers, one server administrator, one data analyst. All five are on the ministry's payroll from the second year. Each district has one HMIS officer as first support."
+    },
+    {
+     "id": "metadata",
+     "title": "4. Metadata and governance",
+     "prompt": "Who may create or change metadata? How is a request made, tested and approved? How do you name data elements?",
+     "min": 50,
+     "example": "Requests come with a form to the metadata group, which meets monthly. Changes are built on the test system and approved by the programme and the HMIS unit. Names follow the pattern: disease, service, disaggregation. Nobody edits metadata on production directly."
+    },
+    {
+     "id": "infra",
+     "title": "5. Infrastructure and security",
+     "prompt": "Where will the server be? Who is responsible for backups, updates and access? What happens during a power cut or without internet?",
+     "min": 50,
+     "example": "Two virtual servers in the government data centre: production and test. Daily encrypted backup to a second site, restore test every quarter. Facilities without stable internet use the Android app offline and synchronise every evening."
+    },
+    {
+     "id": "training",
+     "title": "6. Training and support",
+     "prompt": "Who is trained, by whom, for how many days, and what happens afterwards? How do users get help?",
+     "min": 50,
+     "example": "Two trainers per district are trained for five days, then they train facility staff for two days. Follow-up visit after four weeks. Help desk by phone and messaging group. New staff take the self-paced course before they get an account."
+    },
+    {
+     "id": "money",
+     "title": "7. Budget and sustainability",
+     "prompt": "List the costs of the first year and of each later year. Who pays for what after external funding ends?",
+     "min": 50,
+     "example": "First year: devices, training, server set-up, travel. Every later year: internet, server, two refresher trainings, support staff, replacement of 20% of the devices. The ministry includes running costs in its budget line for HMIS from year two."
+    },
+    {
+     "id": "measure",
+     "title": "8. Monitoring the implementation",
+     "prompt": "Choose four to six indicators that show whether the system works and is used. Give a target and a date for each.",
+     "min": 40,
+     "example": "Reporting completeness above 95% by June. Reports on time above 85% by December. Every district holds a monthly data meeting. Less than 1% of days without service. At least 60% of dashboard users log in every month."
+    }
+   ],
+   "checklist": [
+    "Every part names a responsible role",
+    "The plan says what happens after the project money ends",
+    "Risks such as staff turnover, power and internet are covered",
+    "Personal data is protected in every step",
+    "A colleague has read the plan and I have changed at least one point"
+   ]
+  }
+ }
+]

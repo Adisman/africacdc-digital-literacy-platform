@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public/downloads/academy'
 RES = ROOT / 'restricted/academy'
 MEDIA = ROOT / 'content/academy/media/sims'
-GEN = '2026.12-8'  # raise when the layout changes, so that every document is rebuilt
+GEN = '2026.12-9'  # raise when the layout changes, so that every document is rebuilt
 ACADEMY = 'Digital Health Academy'
 E = html.escape
 CAT = json.loads((ROOT / 'public/data/academy/catalog.json').read_text())
@@ -50,6 +50,13 @@ def cover(k, kind, note=''):
 <div class="foot"><b>{E(k['code'])}</b> · {E(a['title'])} · {E(k.get('levelname') or '')}<br>{E(k.get('version') or '')} · Content checked: {E(k.get('reviewed') or '')}<br>{E(note or 'Issued by the Digital Health Academy. Original training material under the Apache License 2.0. This is not an official publication or certification of the software owner.')}</div></div><span class="docname">{E(k['code'])} · {E(kind)}</span>"""
 
 
+def mdi(x): return re.sub(r'`([^`]+)`', r'<code>\1</code>', re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', E(x, quote=False)))
+def sentences(x, n): # whole sentences up to about n characters
+    o = ''
+    for y in re.split(r'(?<=[.!?])\s+', x):
+        if o and len(o) + len(y) > n: break
+        o += (' ' if o else '') + y
+    return o
 def quoted(t): t = t.strip(); return t if t[:1] in '"“' else f'“{t}”'
 def page(body):
     body = re.sub(r'(<table[^>]*>)(<tr>(?:<th[^>]*>(?:(?!</th>).)*</th>)+</tr>)', r'\1<thead>\2</thead>', body, flags=re.S)  # a real header row repeats on the next page and never stands alone
@@ -93,7 +100,9 @@ def lab_html(l, solutions=False, spaces=False):
     for i, t in enumerate(l['tasksH'], 1):
         o.append(f'<div class="box keep"><h4>Task {i}</h4>{t["task"]}' + (f'<p class="small"><b>Hint.</b> {re.sub("^<p>|</p>$", "", t["hint"])}</p>' if t['hint'] else '') + (f'<p class="small"><b>One solution</b></p><pre>{E(t["solution"])}</pre>' if solutions and t['solution'] else lines(3) if spaces else '') + '</div>')
     for s in l['sectionsH']: o.append(f'<div class="box"><h4>{E(s["title"])}</h4>{s["prompt"]}' + (lines(7) if spaces else '') + (f'<div class="small"><b>Example</b>{s["example"]}</div>' if s['example'] and not spaces else '') + '</div>')
-    if l['type'] == 'scenario': o.append(f'<p>{E(re.sub("<[^>]+>", "", l["spec"]["nodes"][l["spec"]["start"]]["text"])[:600])}</p><p class="small muted">Open the lab on the platform to take the decisions step by step.</p>' + (lines(4) if spaces else ''))
+    if l['type'] == 'scenario':
+        N = l['spec']['nodes']; o.append('<p class="small muted">On the platform you take the decisions one after another and see their effect. On paper, discuss each situation in the group, choose an answer and give your reason.</p>')
+        for i, (nid, n) in enumerate([x for x in N.items() if not x[1].get('end')], 1): o.append(f'<div class="box keep"><h4>Situation {i}</h4><p>{mdi(n["text"])}</p>' + ''.join(f'<div class="q o" style="margin:3pt 0"><span class="sq" style="display:inline-block;width:9pt;height:9pt;border:.9pt solid #444;margin-right:6pt"></span>{"<b class=ok>Good choice.</b> " if solutions and x.get("ok", True) else ""}{mdi(x["t"])}' + (f'<br><span class="small muted">{mdi(x["fb"])}</span>' if solutions else '') + '</div>' for x in n['options']) + (lines(2) if spaces else '') + '</div>')
     if l.get('localH'): o.append(l['localH'])
     if solutions and l.get('debriefH'): o.append('<h4>What to remember</h4>' + l['debriefH'])
     return ''.join(o)
@@ -442,7 +451,7 @@ def lab_sheets(LABS):
     o = OUT / 'labs'; o.mkdir(parents=True, exist_ok=True); n = 0; idx = {}
     for l in LABS.values():
         f = o / f'{l["id"]}.pdf'; h = hashlib.sha256((GEN + json.dumps(l, sort_keys=True)).encode()).hexdigest()[:12]; mark = o / 'index.json'; old = json.loads(mark.read_text()) if mark.exists() else {}
-        if old.get(l['id']) != h or not f.exists(): k = dict(title=l['title'], summary=md_text(l['introH'])[:260], code='Lab', academy=l['academy'], levelname='Practice lab', version='Simulated environment with synthetic data' if l['type'] != 'local' else 'For your own computer', reviewed='December 2026'); pdf(page(cover(k, 'Lab instructions') + f'<h1 class="first">{E(l["title"])}</h1>' + lab_html(l, spaces=l['type'] in ('worksheet', 'scenario'))), f); n += 1
+        if old.get(l['id']) != h or not f.exists(): k = dict(title=l['title'], summary=sentences(md_text(l['introH']), 240), code='Lab', academy=l['academy'], levelname='Practice lab', version='Simulated environment with synthetic data' if l['type'] != 'local' else 'For your own computer', reviewed='December 2026'); pdf(page(cover(k, 'Lab instructions') + f'<h1 class="first">{E(l["title"])}</h1>' + lab_html(l, spaces=l['type'] in ('worksheet', 'scenario'))), f); n += 1
         idx[l['id']] = h; (o / 'index.json').write_text(json.dumps({**old, **idx}))
     return n
 

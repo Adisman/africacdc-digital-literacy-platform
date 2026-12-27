@@ -1,0 +1,77 @@
+{
+ "course": "dhis2-401",
+ "hash": "a02e9f945b60f7a6",
+ "slides": "2172c10ece4ac5e6",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "dhis2-401-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 357401,
+   "pages": 60
+  },
+  {
+   "kind": "manual_docx",
+   "file": "dhis2-401-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 375197,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "dhis2-401-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 143444,
+   "pages": 28
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "dhis2-401-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 144162,
+   "pages": 26
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "dhis2-401-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 75309,
+   "pages": 8
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "dhis2-401-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 169159,
+   "pages": 34
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "dhis2-401-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 99694,
+   "pages": 12
+  },
+  {
+   "kind": "config_pdf",
+   "file": "dhis2-401-configuration-guide.pdf",
+   "title": "Technical configuration guide",
+   "size": 83616,
+   "pages": 10
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "dhis2-401-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42936,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "dhis2-401-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 820372,
+   "pages": 141
+  }
+ ]
+}

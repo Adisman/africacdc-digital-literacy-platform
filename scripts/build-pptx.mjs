@@ -9,14 +9,14 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url), Pptx = require('pptxgenjs'), JSZip = require(require.resolve('jszip', { paths: [require.resolve('pptxgenjs')] }));
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'public/downloads/academy'), MEDIA = join(ROOT, 'content/academy/media/sims'), GEN = 'p7';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'public/downloads/academy'), MEDIA = join(ROOT, 'content/academy/media/sims'), GEN = 'p8';
 const [A, ...rest] = process.argv.slice(2), force = rest.includes('--force'), only = rest.includes('--only') ? rest.filter((x) => !x.startsWith('--')) : [];
 const CAT = JSON.parse(readFileSync(join(ROOT, 'public/data/academy/catalog.json'))), ACA = Object.fromEntries(CAT.academies.map((a) => [a.id, a])), SIM = existsSync(join(ROOT, 'content/academy/media/sims.json')) ? JSON.parse(readFileSync(join(ROOT, 'content/academy/media/sims.json'))) : {}, LABS = Object.fromEntries(JSON.parse(readFileSync(join(A, 'labs.json'))).map((l) => [l.id, l]));
 const THEME = { name: 'Digital Health Academy', headFontFace: 'Arial', bodyFontFace: 'Arial', colors: { dk1: '1A1A1A', lt1: 'FFFFFF', dk2: '0F4D26', lt2: 'EEF5EF', accent1: '1B7A3D', accent2: 'C9A227', accent3: '8A1538', accent4: '4C8F60', accent5: '2F5FA8', accent6: '7A5F0A', hlink: '14602F', folHlink: '595959' } };
 
 // ── text helpers ──
 const ent = (s) => s.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-const plain = (h) => ent(String(h ?? '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([.,;:!?)])/g, '$1').replace(/\( /g, '(').trim();
+const plain = (h) => ent(String(h ?? '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([.,;:!?)])(?=\s|$)/g, '$1').replace(/\( /g, '(').trim();
 /** Platform HTML → paragraphs [{kind:'p'|'li'|'ol'|'pre'|'h', level, runs:[{text,b,i,c}]}]; tables are skipped. */
 function paras(h) {
   const out = [], st = []; let cur = null, f = { b: 0, i: 0, c: 0 }, pre = false; const open = (kind, level = 0) => out.push(cur = { kind, level, runs: [] });
@@ -93,7 +93,7 @@ function deck(k, dir) {
       let codes = 0;
       for (const v of visual) {
         if (v.k === 'table') {
-          const [hd, ...R] = v.rows, nc = hd.length, W = (() => { const len = hd.map((_, i) => Math.min(60, Math.max(8, ...v.rows.map((r) => (r[i] ?? '').length)))), t = len.reduce((a, x) => a + x, 0); return len.map((x) => (x / t) * 12.1); })();
+          const [hd, ...R] = v.rows, nc = hd.length, W = (() => { const word = (x) => Math.max(0, ...String(x ?? '').split(/\s+/).map((y) => y.length)), len = hd.map((h, i) => Math.min(60, Math.max(11, ...v.rows.map((r) => word(r[i]) + 5), ...v.rows.map((r) => (r[i] ?? '').length)))), t = len.reduce((a, x) => a + x, 0); return len.map((x) => (x / t) * 12.1); })();
           const rh = (r, z) => Math.max(...r.map((c, i) => (lines(c, W[i] - 0.22, z, 0.52) * z * 1.22) / 72)) + 0.16; let z = 18; while (z > 12 && [hd, ...R].reduce((a, r) => a + rh(r, z), 0) > 5.15) z -= 0.5;
           const pages = [[]]; let y = rh(hd, z); for (const r of R) { const h = rh(r, z); if (y + h > 5.2 && pages.at(-1).length) { pages.push([]); y = rh(hd, z); } pages.at(-1).push(r); y += h; }
           pages.forEach((pg, i) => { s = content(kick, v.title + (pages.length > 1 ? ` (${i + 1} of ${pages.length})` : ''), v.notes || 'Go through the table row by row and ask for an example from the participants for each row.'); const cell = (t, o) => ({ text: t, options: { fontSize: z, valign: 'middle', margin: [0.05, 0.1, 0.05, 0.1], ...o } }); s.addTable([hd.map((t) => cell(t, { bold: true, color: C.background1, fill: { color: C.accent1 } })), ...pg.map((r, ri) => hd.map((_, ci) => cell(r[ci] ?? '', { color: C.text1, bold: ci === 0, fill: { color: ri % 2 ? C.background1 : C.background2 } })))], { x: 0.6, y: 1.62, w: 12.1, colW: W, border: { type: 'solid', pt: 0.75, color: 'C4D6CA' }, rowH: [hd, ...pg].map((r) => rh(r, z)), objectName: `Table ${v.title}`.slice(0, 80) }); });

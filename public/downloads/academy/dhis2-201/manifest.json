@@ -1,0 +1,70 @@
+{
+ "course": "dhis2-201",
+ "hash": "c94f25f9dc5dfd5f",
+ "slides": "01f662eee31176a7",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "dhis2-201-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 520576,
+   "pages": 53
+  },
+  {
+   "kind": "manual_docx",
+   "file": "dhis2-201-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 532890,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "dhis2-201-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 136218,
+   "pages": 28
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "dhis2-201-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 106260,
+   "pages": 17
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "dhis2-201-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 74812,
+   "pages": 8
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "dhis2-201-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 126459,
+   "pages": 22
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "dhis2-201-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 81456,
+   "pages": 9
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "dhis2-201-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 41052,
+   "pages": 2
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "dhis2-201-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 802921,
+   "pages": 117
+  }
+ ]
+}
