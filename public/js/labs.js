@@ -15,7 +15,7 @@ let LABS = null; const ST = {}; // lab id -> state (kept while the page is open)
 export const LAB_ICON = { sim: '🖱️', sql: '🗄️', json: '🧩', api: '🔌', terminal: '⌨️', expr: '🧮', scenario: '🧭', worksheet: '📝', local: '💻' };
 export async function loadLabs() { if (!LABS) { const r = await fetch('data/academy/labs.json', { cache: 'no-cache' }); LABS = await r.json(); } return LABS; }
 export const labById = (id) => (LABS || []).find((l) => l.id === id) || null;
-export const labHost = (id) => raw(`<div class="lab-host" data-lab="${esc(id)}"></div>`);
+export const labHost = (id) => raw(`<div class="lab-host" dir="ltr" data-lab="${esc(id)}"></div>`);
 const stateOf = (lab) => ST[lab.id] || (ST[lab.id] = { i: 0, done: false, hint: false, sol: false, used: 0, msg: null });
 // A control is replaced when its lab is drawn again, so its host is remembered at the first look.
 const host = (el) => el.__host || (el.__host = el.closest('.lab-host')); const labOf = (el) => labById(host(el).dataset.lab);
@@ -33,8 +33,8 @@ const taskScore = (st, n) => Math.max(40, Math.round(100 - (st.used / Math.max(1
 
 // ───────── shell ─────────
 function paint(h) {
-  const lab = labById(h.dataset.lab); if (!lab) { h.innerHTML = `<p class="err">${esc(t('lab.missing'))}</p>`; return; } h.dataset.painted = '1'; const st = stateOf(lab);
-  h.innerHTML = str(html`<section class="lab card" aria-label="${lab.title}"><div class="row between"><h3 style="margin:0">${LAB_ICON[lab.type]} ${lab.title}</h3><span class="row" style="gap:6px"><span class="chip ${lab.type === 'local' ? 'gold' : 'maroon'}">${lab.type === 'local' ? t('lab.local') : t('lab.simulated')}</span><span class="chip">${lab.minutes} min</span>${st.done ? html`<span class="chip green">✔ ${t('lab.done')}</span>` : ''}</span></div>
+  const lab = labById(h.dataset.lab); if (!lab) { h.innerHTML = `<p class="err">${esc(t('lab.missing'))}</p>`; return; } h.dataset.painted = '1'; const st = stateOf(lab), own = location.hash.startsWith('#/lab/'); // on its own page the title is the main heading
+  h.innerHTML = str(html`<section class="lab card" aria-label="${lab.title}"><div class="row between">${raw(own ? '<h1 class="labh">' : '<h3 class="labh">')}${LAB_ICON[lab.type]} ${lab.title}${raw(own ? '</h1>' : '</h3>')}<span class="row" style="gap:6px"><span class="chip ${lab.type === 'local' ? 'gold' : 'maroon'}">${lab.type === 'local' ? t('lab.local') : t('lab.simulated')}</span><span class="chip">${lab.minutes} min</span>${st.done ? html`<span class="chip green">✔ ${t('lab.done')}</span>` : ''}</span></div>
   <div class="small">${md(lab.intro)}</div>${labLinks(lab)}<div class="lab-body"></div></section>`); body(h, lab, st);
 }
 const labLinks = (lab) => html`<p class="small row" style="gap:12px">${lab.sheet ? html`<a href="${lab.sheet}" download>⬇ ${t('lab.sheet')}</a>` : ''}${(lab.files || []).map((f) => html`<a href="${f.url}" download>⬇ ${f.title}</a>`)}</p>`;
@@ -93,7 +93,7 @@ function checkEx(el, lab, st, x) { const r = checkExpr(st.text || '', x), er = r
 
 // ───────── API client ─────────
 function vApi(lab, st) {
-  const x = lab.spec.tasks[st.i]; if (!st.req) st.req = { method: 'GET', url: lab.spec.url || '', headers: lab.spec.headers || '', body: '' }; const q = st.req, r = st.resp;
+  const x = lab.spec.tasks[st.i]; if (!st.req) st.req = { method: 'GET', url: lab.spec.url || '', headers: headLines(lab.spec.headers), body: '' }; const q = st.req, r = st.resp;
   return html`<div class="labgrid wide"><div>${tasks(lab, st)}<p class="small muted">${t('lab.api_note', { h: apiHost(lab.spec.server) })}</p></div><div><div class="row" style="flex-wrap:nowrap;align-items:flex-end"><div><label for="am-${lab.id}">${t('lab.method')}</label><select id="am-${lab.id}" class="f" data-chg="lab-req" data-f="method">${['GET', 'POST', 'PUT', 'DELETE'].map((m) => html`<option ${m === q.method ? 'selected' : ''}>${m}</option>`)}</select></div><div style="flex:1;min-width:0"><label for="au-${lab.id}">URL</label><input id="au-${lab.id}" type="text" class="mono" data-in="lab-req" data-f="url" value="${q.url}" spellcheck="false" autocapitalize="off"></div></div>
   <label for="ah-${lab.id}">${t('lab.headers')}</label><textarea id="ah-${lab.id}" class="mono codearea" data-in="lab-req" data-f="headers" rows="2" spellcheck="false">${q.headers}</textarea>${q.method === 'GET' || q.method === 'DELETE' ? '' : html`<label for="ab-${lab.id}">${t('lab.body')}</label><textarea id="ab-${lab.id}" class="mono codearea" data-in="lab-req" data-f="body" rows="8" spellcheck="false">${q.body}</textarea>`}
   <div class="row" style="margin:6px 0"><button class="btn" data-act="lab-send">➤ ${t('lab.send')}</button></div>${msgBox(st.msg)}${r ? html`<p style="margin:.3em 0"><b>${t('lab.response')}</b> <span class="chip ${r.status < 300 ? 'green' : 'maroon'}">${r.status}</span></p><pre class="code resp"><code>${JSON.stringify(r.body, null, 2).slice(0, 9000)}</code></pre>` : ''}</div></div>`;
@@ -101,6 +101,8 @@ function vApi(lab, st) {
 INPUT['lab-req'] = (el) => { stateOf(labOf(el)).req[el.dataset.f] = el.value; }; CHG['lab-req'] = (el) => { if (el.dataset.f === 'method') { stateOf(labOf(el)).req.method = el.value; refresh(el); } };
 /** Does the exchange satisfy the task? */
 export function apiTaskOk(x, req, resp) { const e = x.expect || {}; const u = decodeURIComponent(String(req.url).replace(/^https?:\/\/[^/]+/, '')); return (!e.method || e.method === req.method) && (!e.path || new RegExp(e.path).test(u)) && (!e.also || e.also.every((p) => new RegExp(p).test(u))) && (!e.status || e.status === resp.status) && (!e.checks || e.checks.every((c) => runCheck(resp.body, c))); }
+// the start headers of a lab are written as an object in the lab file and shown as one line each
+function headLines(h) { return h && typeof h === 'object' ? Object.entries(h).map(([k, v]) => `${k}: ${v}`).join('\n') : h || ''; }
 ACT['lab-send'] = (el) => { const lab = labOf(el), st = stateOf(lab), x = lab.spec.tasks[st.i]; st.srv = st.srv || newApi(); const q = { ...st.req, headers: parseHeaders(st.req.headers) }; if (q.method === 'GET') q.body = ''; st.resp = sendApi(lab.spec.server, st.srv, q); if (x && apiTaskOk(x, st.req, st.resp)) return advance(el, lab, st, x.good); st.msg = x ? { ok: false, text: st.resp.status >= 400 ? t('lab.api_err', { s: st.resp.status }) : t('lab.api_not') } : null; refresh(el); };
 
 // ───────── terminal ─────────

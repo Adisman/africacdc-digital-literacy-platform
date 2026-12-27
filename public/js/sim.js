@@ -79,7 +79,7 @@ export function bindSim({ ACT, INPUT, CHG, hooks, api }) {
 }
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 /** Placeholder for a simulator; mounted after the page renders. mode: guided | check. */
-export const simHost = (id, mode = 'guided', { compact = false } = {}) => raw(`<div class="sim-host${compact ? ' compact' : ''}" data-sim="${id}" data-mode="${mode}" data-key="${id}:${mode}"></div>`);
+export const simHost = (id, mode = 'guided', { compact = false } = {}) => raw(`<div class="sim-host${compact ? ' compact' : ''}" dir="ltr" data-sim="${id}" data-mode="${mode}" data-key="${id}:${mode}"></div>`);
 export function findTarget(root, k, v) {
   if (!root) return null; const ek = CSS.escape(k);
   if (v !== undefined && v !== null) { const ev = CSS.escape(String(v)); const el = root.querySelector(`[data-k="${ek}"][data-v="${ev}"]`) || root.querySelector(`input[type=radio][data-k="${ek}"][value="${ev}"]`); if (el) return el; }

@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { makeWorld } from './helpers.js';
 import { MemStore } from '../public/js/store.js';
 import { parseCourse, courseToText, courseChecks, isComplete, lessonGaps, parseQuestions, questionsToText, parseLessonText, lessonToText, mdToHtml } from '../public/js/academy-parse.js';
-import { gradeQ, presentQ, catalogue, migrate, SCHEMA_VERSION, norm } from '../public/js/academy-core.js';
+import { gradeQ, presentQ, catalogue, migrate, summarize, SCHEMA_VERSION, norm } from '../public/js/academy-core.js';
 import { diagramSvg } from '../public/js/diagram.js';
 
 const C1 = 'dhis2-101', st = (r, s, m) => assert.equal(r.status, s, `${m || ''} ${JSON.stringify(r.body).slice(0, 200)}`);
@@ -66,6 +66,14 @@ test('certification pathway: only after all courses AND a graded practical assig
   const s = w.call(l1, 'POST', '/api/academy/assignment', { course: C1, text: 'The complete assignment text for the foundation course.' }).body.submission; const low = k.assignment.rubric.map((r) => Math.floor(r.pts / 2)); st(w.call(msMR, 'POST', '/api/academy/grading/' + s.id, { scores: low, feedback: 'Not enough evidence yet.' }), 200); st(w.call(l1, 'POST', `/api/academy/pathways/${P}/claim`, {}), 409, 'below 70 %');
   const s2 = w.call(l1, 'POST', '/api/academy/assignment', { course: C1, text: 'The complete assignment text for the foundation course, improved.' }).body.submission; w.call(msMR, 'POST', '/api/academy/grading/' + s2.id, { scores: k.assignment.rubric.map((r) => r.pts), feedback: 'Very good evidence.' }); const c = w.call(l1, 'POST', `/api/academy/pathways/${P}/claim`, {}); st(c, 201); assert.equal(w.call(l1, 'POST', `/api/academy/pathways/${P}/claim`, {}).body.certificate, c.body.certificate, 'one certificate only');
   const x = w.db.get('certs', c.body.certificate); assert.equal(x.type, 'academy'); assert.ok(x.expiresAt > x.issuedAt); const p = w.call(l1, 'GET', '/api/academy/pathways').body.pathways.find((y) => y.id === P); assert.equal(p.state.cert, x.id); assert.equal(p.state.pct, 100);
+});
+
+test('languages: a translated course is a version of the original, keeps its text on export and counts for the pathway', () => {
+  const w = makeWorld(), { l1, msMR } = w.users, A = w.starter.academy, P = 'dhis2-foundation', orig = A.courses[C1], fr = { ...structuredClone(orig), id: C1 + '-fr', language: 'fr', translates: C1, title: 'DHIS2 : les bases' };
+  assert.ok(!('language' in A.catalog.courses.find((k) => k.id === C1)), 'English is the default and is not repeated'); const back = parseCourse(courseToText(fr)); assert.equal(back.language, 'fr'); assert.equal(back.translates, C1);
+  A.courses[fr.id] = fr; A.catalog.courses.push({ ...summarize(fr), docs: [] }); const k = w.call(l1, 'GET', '/api/academy').body.courses.find((x) => x.id === fr.id); assert.equal(k.language, 'fr'); assert.equal(k.translates, C1);
+  st(w.aPass(l1, fr.id), 200); const state = () => w.call(l1, 'GET', '/api/academy/pathways').body.pathways.find((y) => y.id === P).state; assert.equal(state().steps[0].done, true, 'the French version counts'); assert.equal(state().eligible, false, 'the practical work is still needed');
+  const sub = w.call(l1, 'POST', '/api/academy/assignment', { course: fr.id, text: 'Le texte complet du travail pratique pour le cours de base.' }).body.submission; st(w.call(msMR, 'POST', '/api/academy/grading/' + sub.id, { scores: fr.assignment.rubric.map((r) => r.pts), feedback: 'Très bon travail.' }), 200); assert.equal(state().eligible, true); st(w.call(l1, 'POST', `/api/academy/pathways/${P}/claim`, {}), 201);
 });
 
 test('institutions: public request, approval, coordinator sees only the own institution, assignment with due date, overdue reporting', () => {

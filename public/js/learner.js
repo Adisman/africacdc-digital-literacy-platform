@@ -32,8 +32,7 @@ export async function home() {
   const ob = api.outbox().length;
   return html`
   <section class="hero">
-    <div class="card dark"><h1 style="color:#fff">${t('home.hello', { name: S.user.name.split(' ')[0] })}</h1>
-      <p>${S.tenant ? S.tenant.name : ''} ${S.facility ? '· ' + S.facility.name : ''}</p>
+    <div class="card dark"><p>${S.tenant ? S.tenant.name : ''} ${S.facility ? '· ' + S.facility.name : ''}</p>
       ${nextM ? html`<p>${t('home.next')}</p><h2 style="color:var(--gold)">${nextM.n}. ${L(nextM.title)}</h2><p>${L(nextM.summary)}</p><a class="btn gold" href="#/course/${nextM.id}">${next.status === 'in_progress' ? t('home.continue') : t('home.start')} →</a>`
         : s.examStatus !== 'completed' ? html`<h2 style="color:var(--gold)">${t('home.exam_ready')}</h2><a class="btn gold" href="#/exam">${t('home.take_exam')} →</a>` : html`<h2 style="color:var(--gold)">🎓 ${t('home.certified')}</h2><a class="btn gold" href="#/certs">${t('nav.certs')} →</a>`}
     </div>

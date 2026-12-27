@@ -91,7 +91,7 @@ export function lessonToText(l) {
 export { questionsToText };
 
 // ───────── whole course file ─────────
-const HEAD = ['academy', 'code', 'level', 'levelname', 'title', 'difficulty', 'version', 'reviewed', 'tags', 'professions', 'summary', 'description', 'audience', 'prereq', 'status', 'icon'];
+const HEAD = ['academy', 'code', 'level', 'levelname', 'title', 'difficulty', 'version', 'reviewed', 'tags', 'professions', 'summary', 'description', 'audience', 'prereq', 'status', 'icon', 'language', 'translates'];
 export function parseCourse(src) {
   const lines = String(src).replace(/\r/g, '').split('\n'); const c = { modules: [], outcomes: [], competencies: [], exam: [], glossary: [], checklists: [], config: '', trainer: '', assignment: null };
   const secs = []; let cur = null, fence = false;

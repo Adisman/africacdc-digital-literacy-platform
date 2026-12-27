@@ -80,6 +80,8 @@ textarea.codearea{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}.sch
 details.front{margin-top:28px;border-top:2px solid var(--line);padding-top:12px}details.front>summary{cursor:pointer;list-style-position:outside}details.front>summary h2{display:inline;margin-inline-end:8px}
 dialog:has(.picklist),dialog:has(.keydlg){max-width:720px}
 [dir=rtl] .lessonlist li.done::marker{content:" ✔"}
+/* content in another language than the interface keeps its own reading direction */
+div.own{display:contents}h1.labh,h3.labh{margin:0;font-size:1.17rem}.lesson-main :not(pre)>code,.lab-host :not(pre)>code,.lesson-main td,.lab-host td{overflow-wrap:anywhere}span.own{unicode-bidi:isolate}.banner.lang-note{margin:0;border-radius:0;text-align:center;font-size:.86rem}
 @media print{.lesson-nav,.lesson-side,.lesson-end,.pubnav{display:none!important}}
 /* reading view: the lesson player uses the full width, so the application menu is hidden there */
 .layout.focus nav.side{display:none}.layout.focus main{max-width:1440px}

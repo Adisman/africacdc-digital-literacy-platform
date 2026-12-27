@@ -130,7 +130,7 @@ export function makeVideo(id) { const v = videoById(id); if (!v) return null; re
 // ───────── player UI ─────────
 const PLAYERS = new WeakMap(); let manifest = null;
 const loadManifest = () => manifest || (manifest = fetch('media/videos/manifest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
-export const videoHost = (id) => raw(`<div class="vp-host" data-video="${id}"></div>`);
+export const videoHost = (id) => raw(`<div class="vp-host" dir="ltr" data-video="${id}"></div>`);
 const SPEEDS = [1, 1.25, 1.5, 0.75];
 function mountPlayer(host) {
   const id = host.dataset.video, meta = videoById(id), vid = makeVideo(id); if (!vid) { host.innerHTML = '<p class="err">Unknown video</p>'; return; }
@@ -145,7 +145,7 @@ function mountPlayer(host) {
   const fit = () => { const k = screen.clientWidth / W; scale.style.transform = `scale(${k})`; screen.style.height = H * k + 'px'; };
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(screen);
   vid.renderAt(0); sync(P);
-  loadManifest().then((m) => { const f = m && m.files && m.files[`${document.documentElement.lang || 'en'}/${id}.mp4`]; const a = host.querySelector('.vp-dl'); if (f && a) { a.href = `media/videos/${document.documentElement.lang || 'en'}/${id}.mp4`; a.title = `${(f.bytes / 1048576).toFixed(1)} MB`; a.hidden = false; } });
+  loadManifest().then((m) => { const F = (m && m.files) || {}, lg = F[`${document.documentElement.lang}/${id}.mp4`] ? document.documentElement.lang : 'en', f = F[`${lg}/${id}.mp4`]; const a = host.querySelector('.vp-dl'); if (f && a) { a.href = `media/videos/${lg}/${id}.mp4`; a.title = `${(f.bytes / 1048576).toFixed(1)} MB`; a.hidden = false; } });
 }
 function sync(P) {
   const h = P.host; h.querySelector('.vp-seek').value = Math.round(P.t * 10); h.querySelector('.vp-time').textContent = `${fmt(P.t)} / ${fmt(P.vid.dur)}`;
