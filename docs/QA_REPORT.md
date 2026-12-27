@@ -6,9 +6,9 @@ Version 2.0.0, 27 December 2026. This report says what was tested, how, with whi
 
 | Test | Command | Result |
 |---|---|---|
-| Rules, server, content, labs, security | `npm test` | 80 of 80 passed |
+| Rules, server, content, labs, security | `npm test` | 81 of 81 passed |
 | Original platform in a real browser | `test/ui/flows.mjs` | 61 of 61 passed |
-| Academy in a real browser | `test/ui/academy-flows.mjs` | 75 of 75 passed |
+| Academy in a real browser | `test/ui/academy-flows.mjs` | 79 of 79 passed |
 | Every practice lab solved through the screen | `test/ui/labs-flows.mjs` | 91 of 91 solved |
 | Every page and dialog, all roles | `test/ui/crawl.mjs` | 768 pages and 17 dialogs, 0 problems, in each of the five languages (Arabic from right to left) |
 | Real server: first sign-in, two-step verification, new password | `test/ui/server-flow.mjs` | 9 of 9 passed |
@@ -40,8 +40,8 @@ The browser tests use Chromium. The tests of the server and the content also run
 | 14 | Search and filtering | ✅ | Catalogue and library |
 | 15 | Mobile responsiveness | ✅ | Every page at 390 pixels without sideways scrolling. Not tested on real devices |
 | 16 | User permissions | ✅ | All 96 routes called as every role, limits between institutions and countries |
-| 17 | Database migrations | ✅ | Version 1 data upgraded with automatic backup; backup and restore drill |
-| 18 | Major features end to end | ✅ | 236 checks in the browser |
+| 17 | Database migrations | ✅ | Version 1 data upgraded with automatic backup; backup and restore drill. Demonstration data that a browser kept from version 1 is taken over too |
+| 18 | Major features end to end | ✅ | 240 checks in the browser |
 | 19 | Deployment documentation | ✅ | [DEPLOYMENT.md](DEPLOYMENT.md) |
 | 20 | Completeness independently reported | ✅ | Own script with own counting |
 
@@ -65,6 +65,8 @@ The browser tests use Chromium. The tests of the server and the content also run
 | Contrast, names and roles for screen readers | axe-core |
 | Answer keys as PDF were not found with the standard settings | Trial on a server |
 | No button to revoke a certificate | Comparison with the requirements |
+| Visitors of the earlier demonstration would have lost their progress | Upgrade trial with the old version |
+| The health check still gave the version 1.0.0 | Upgrade trial with the old version |
 
 ## 5. What was not tested, and limits
 

@@ -2,7 +2,7 @@
 // opens, course content, practice and videos work offline (MP4 downloads are not pre-cached: they are large).
 // API calls are never cached here (the app keeps its own offline outbox and downloaded course packages).
 // Manuals, slides and MP4 files are left to the browser's own downloads: caching them would fill a small phone.
-const V = 'dlp-v8';
+const V = 'dlp-v9';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/academy.css', 'locales/index.json', 'locales/en.json', 'locales/fr.json', 'locales/pt.json', 'locales/ar.json', 'locales/am.json', 'icons/logo.png', 'icons/logo-sm.png', 'icons/icon-192.png', 'data/curriculum.json', 'data/academy/catalog.json',
   ...['app', 'admin', 'author', 'learner', 'api', 'charts', 'core', 'countries', 'env', 'i18n', 'qr', 'seed', 'sha256', 'state', 'store', 'ui', 'zip', 'tools', 'sim', 'sim-kit', 'sims', 'sims-lit', 'sims-dhis2', 'sims-emr', 'sims-echis', 'sims-opensrp', 'player', 'explainers', 'aexplainers', 'asims', 'asims-openmrs', 'asims-commcare', 'asims-openclinic', 'asims-openclinic2', 'asims-oc-frame', 'academy', 'academy-core', 'academy-parse', 'academy-staff', 'diagram', 'labs', 'labs-core', 'labs-api'].map((n) => `js/${n}.js`)];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

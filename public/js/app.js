@@ -2,6 +2,7 @@
 import { html, raw, str, $, $$, toast, debounce, linkLabels } from './ui.js';
 import { t, L, initI18n, setLang, lang, languages } from './i18n.js';
 import { api } from './api.js';
+import { VERSION } from './env.js';
 import { S, ACT, FORM, INPUT, CHG, hooks, go } from './state.js';
 import { toSvg } from './qr.js';
 import * as learner from './learner.js';
@@ -89,7 +90,7 @@ function shell(user, body, bare) {
   ${nav ? html`<nav class="mob" aria-label="${t('nav.main')}">${nav.filter(Array.isArray).map(([k, p, i]) => html`<button data-act="nav" data-to="${p}" ${cur(p) ? raw('aria-current="page"') : ''}>${i} ${t('nav.' + k)}</button>`)}</nav>` : !user ? html`<nav class="pubnav" aria-label="${t('nav.main')}">${ACA.filter(Array.isArray).slice(0, 5).map(([k, p]) => html`<a href="#${p}" ${cur(p) ? raw('aria-current="page"') : ''}>${t('nav.' + k)}</a>`)}<a href="#/verify/">${t('nav.verify')}</a></nav>` : ''}
   <div class="layout ${/^\/study\//.test(S.route) ? 'focus' : ''}">${nav ? html`<nav class="side" aria-label="${t('nav.main')}"><div class="sep">${t('role.' + user.role)}</div>${nav.map((n) => (Array.isArray(n) ? html`<button data-act="nav" data-to="${n[1]}" ${cur(n[1]) ? raw('aria-current="page"') : ''}>${n[2]} ${t('nav.' + n[0])}</button>` : html`<div class="sep">${t('nav.g_' + n.slice(1))}</div>`))}<div class="sep">${t('nav.verify')}</div><button data-act="nav" data-to="/verify/">🔎 ${t('nav.verify')}</button></nav>` : ''}
   <main id="main" tabindex="-1">${body}</main></div>
-  <footer>${t('app.footer')} · v${'2.0.0'} · ${api.mode === 'server' ? t('app.mode_server') : t('app.mode_demo')} · <a href="https://github.com/" id="gh" rel="noopener" hidden></a></footer>`;
+  <footer>${t('app.footer')} · v${VERSION} · ${api.mode === 'server' ? t('app.mode_server') : t('app.mode_demo')} · <a href="https://github.com/" id="gh" rel="noopener" hidden></a></footer>`;
 }
 ACT.nav = (el) => go(el.dataset.to);
 ACT['toggle-offline'] = async () => { api.forcedOffline = !api.forcedOffline; if (!api.forcedOffline) { const r = await api.flush(); if (r && r.length) { toast(t('sync.synced', { n: r.length })); await hooks.refreshMe(); } } api.emit(); render(); };

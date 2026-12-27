@@ -23,7 +23,7 @@ test.before(async () => {
 test.after(async () => { await app.close(); rmSync(dir, { recursive: true, force: true }); });
 
 test('health + static + security headers + traversal blocked', async () => {
-  const h = await req('GET', '/api/health'); assert.equal(h.body.ok, true); assert.equal(h.body.mode, 'server');
+  const h = await req('GET', '/api/health'); assert.equal(h.body.ok, true); assert.equal(h.body.mode, 'server'); assert.equal(h.body.version, JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version, 'health check and package.json give the same version');
   const idx = await req('GET', '/', undefined, { raw: true }); assert.equal(idx.status, 200); assert.match(idx.headers.get('content-security-policy'), /default-src 'self'/); assert.equal(idx.headers.get('x-frame-options'), 'DENY'); assert.equal(idx.headers.get('x-content-type-options'), 'nosniff');
   assert.equal((await req('GET', '/data/curriculum.json')).body.modules.length, 21);
   for (const p of ['/..%2f..%2fpackage.json', '/%2e%2e/server/index.js', '/.keys.json', '/data-store/.keys.json']) { const r = await req('GET', p, undefined, { raw: true }); assert.ok([404, 400].includes(r.status) || !(await r.clone().text()).includes('"scripts"'), p); }

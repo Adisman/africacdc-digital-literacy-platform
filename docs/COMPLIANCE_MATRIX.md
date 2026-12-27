@@ -25,7 +25,7 @@ Legend: ✅ delivered and tested · 🟡 partly delivered / needs deployment act
 
 ## Verification performed
 
-- 80 automated tests, including the original ones (core logic, secured HTTP server, training tracks, job readiness — every simulator end to end in EN and FR, critical errors, practical sign-off): isolation, scoring, lockout, exam expiry, certificate signing and tamper detection, CEU idempotency, authoring workflow, audit-chain tamper detection, offline sync replay, MFA, session expiry.
+- 81 automated tests, including the original ones (core logic, secured HTTP server, training tracks, job readiness — every simulator end to end in EN and FR, critical errors, practical sign-off): isolation, scoring, lockout, exam expiry, certificate signing and tamper detection, CEU idempotency, authoring workflow, audit-chain tamper detection, offline sync replay, MFA, session expiry.
 - Browser flows (Playwright): learner completes a module and passes the quiz; trainer→admin authoring and sharing across Member States; FR switch; mobile layout; offline mode; public certificate verification; real-server login with MFA enrolment and forced password change.
 - i18n key coverage check (`npm run check:i18n`).
 

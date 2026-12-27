@@ -8,7 +8,7 @@ import { migrate } from './academy-core.js';
 import { zip } from './zip.js';
 
 const json = async (p) => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
-const IDB = 'dlp-demo', KEY = 'snapshot-v6';
+const IDB = 'dlp-demo', KEY = 'snapshot-v6', OLD = 'snapshot-v5'; // OLD: demo data of version 1, taken over once
 const idb = () => new Promise((ok, bad) => { const r = indexedDB.open(IDB, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); });
 const idbGet = async (k) => { try { const d = await idb(); return await new Promise((ok) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); } catch { return null; } };
 const idbPut = async (k, v) => { try { const d = await idb(); d.transaction('kv', 'readwrite').objectStore('kv').put(v, k); } catch {} };
@@ -27,8 +27,14 @@ export const api = {
     const [cur, pool, catalog, labs] = await Promise.all([json('data/curriculum.json'), json('data/exam-pool.json'), json('data/academy/catalog.json'), json('data/academy/labs.json')]);
     const modules = Object.fromEntries((await Promise.all([...cur.modules, ...(cur.trackModules || [])].map((m) => json(`data/modules/${m.id}.json`)))).map((m) => [m.id, m]));
     this.starter = { cur, modules, pool, academy: { catalog, labs, courses: {} } }; this.env = makeEnv({ secret: 'DEMO-ONLY-NOT-A-SECRET', mode: 'demo' });
-    let snap = await idbGet(KEY); this.db = new MemStore(() => this._dirty());
-    if (snap) { this.db.load(snap); migrate(this.db, this.env); } else { const db0 = this.db; db0.onChange = null; seedBase(db0, this.env); seedDemo(db0, this.env, this.starter); migrate(db0, this.env); seedAcademy(db0, this.env, catalog); db0.onChange = () => this._dirty(); this._save(); }
+    const snap = await idbGet(KEY), old = snap ? null : await idbGet(OLD);
+    const open = (data) => { // data: what this browser has stored; without it a new demonstration is made
+      const db = this.db = new MemStore(data && data === snap ? () => this._dirty() : null);
+      if (data) db.load(data); else { seedBase(db, this.env); seedDemo(db, this.env, this.starter); }
+      migrate(db, this.env); seedAcademy(db, this.env, catalog);
+      if (!db.onChange) { db.onChange = () => this._dirty(); this._save(); }
+    };
+    try { open(snap || old); } catch (e) { console.warn('The stored demonstration data could not be used, a new demonstration starts.', e.message); open(null); }
     return this.mode;
   },
   /** Demo only: full course files are fetched the first time a request needs them (the server loads them all at start). */
@@ -41,7 +47,7 @@ export const api = {
   },
   _dirty() { clearTimeout(this._t); this._t = setTimeout(() => this._save(), 600); },
   _save() { idbPut(KEY, this.db.dump()); },
-  async resetDemo() { await idbDel(KEY); sessionStorage.removeItem('dlp-demo-user'); lsSet('dlp-outbox', []); location.reload(); },
+  async resetDemo() { await idbDel(KEY); await idbDel(OLD); sessionStorage.removeItem('dlp-demo-user'); lsSet('dlp-outbox', []); location.reload(); },
 
   // ── session ──
   demoUser() { const id = sessionStorage.getItem('dlp-demo-user'); const u = id && this.db.get('users', id); return u && !u.disabled ? u : null; },

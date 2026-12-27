@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { makeWorld } from './helpers.js';
 import { MemStore } from '../public/js/store.js';
+import { seedBase, seedDemo, seedAcademy } from '../public/js/seed.js';
 import { parseCourse, courseToText, courseChecks, isComplete, lessonGaps, parseQuestions, questionsToText, parseLessonText, lessonToText, mdToHtml } from '../public/js/academy-parse.js';
 import { gradeQ, presentQ, catalogue, migrate, summarize, SCHEMA_VERSION, norm } from '../public/js/academy-core.js';
 import { diagramSvg } from '../public/js/diagram.js';
@@ -136,6 +137,14 @@ test('notes, bookmarks, recommendations and offline sync', () => {
 
 test('migration from version 1 keeps all data and runs once', () => {
   const w = makeWorld(), db = new MemStore(); db.put('users', { id: 'u1', email: 'a@b.c', role: 'learner', tenant: 'MR', name: 'Old user' }); db.put('cohorts', { id: 'c1', name: 'Old', tenant: 'MR', members: ['u1'] }); db.put('enrollments', { id: 'x', user: 'u1', course: 'm1', progress: 3 }); const r = migrate(db, w.env); assert.equal(r.from, 1); assert.equal(r.to, SCHEMA_VERSION); assert.equal(r.changed, 2); assert.equal(db.get('users', 'u1').institution, null); assert.equal(db.get('users', 'u1').name, 'Old user'); assert.equal(db.get('enrollments', 'x').progress, 3); assert.equal(migrate(db, w.env).changed, 0);
+});
+
+test('demonstration data of version 1 is taken over: old progress stays, the new people and institutions are added once', () => {
+  const w = makeWorld(), cat = w.starter.academy.catalog, old = () => { const db = new MemStore(); seedBase(db, w.env); seedDemo(db, w.env, w.starter, { scale: 0.2 }); return db; }, up = (db) => { migrate(db, w.env); seedAcademy(db, w.env, cat); return db; };
+  const db = old(), before = Object.fromEntries(['users', 'enrol', 'certs', 'ceu', 'cohorts'].map((c) => [c, db.all(c)])); up(db);
+  for (const e of [...before.enrol]) assert.deepEqual(db.get('enrol', e.id), e, 'progress is unchanged'); for (const c of [...before.certs]) assert.ok(db.get('certs', c.id), 'certificate is still there'); for (const u of before.users) { const n = db.get('users', u.id); assert.equal(n.email, u.email); assert.equal(n.role, u.role); }
+  for (const r of ['academy_admin', 'course_manager', 'designer', 'coordinator']) assert.ok(db.all('users').some((u) => u.role === r), 'new demo person: ' + r); assert.equal(db.all('institutions').length, 6); assert.ok(db.all('aenrol').length > 10); const n = db.all('users').length; up(db); assert.equal(db.all('users').length, n, 'a second start adds nothing');
+  const d2 = old(); for (const u of d2.all('users').filter((x) => x.role === 'trainer')) d2.del('users', u.id); assert.doesNotThrow(() => up(d2), 'also works when the trainers were removed'); assert.equal(d2.all('institutions').length, 6);
 });
 
 test('resource register: every entry has the fields the register needs and an https address', () => {

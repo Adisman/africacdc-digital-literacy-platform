@@ -13,7 +13,7 @@ An open-source learning platform for the African public health workforce: profes
 | OpenClinic GA | 6 | Hospital staff, hospital administrators, system administrators, implementers |
 | Advanced digital health | 5 | Interoperability, infrastructure, health data, leadership, global goods |
 
-**29 courses, 104 modules, 281 lessons, 91 practice labs, 997 assessment questions, 26 certification pathways, about 545 hours of learning.** Every course has a participant manual (PDF and Word), workbook, exercise book, slides, knowledge assessment, trainer guide, quick reference and checklist: together more than 4,000 pages and 2,800 slides. The numbers are counted independently in the [completeness report](docs/COMPLETENESS_REPORT.md).
+**29 courses, 104 modules, 281 lessons, 91 practice labs, 997 assessment questions, 26 certification pathways, about 545 hours of learning.** Every course has a participant manual (PDF and Word), workbook, exercise book, slides, knowledge assessment, trainer guide, quick reference and checklist: together about 4,000 pages and 2,900 slides. The numbers are counted independently in the [completeness report](docs/COMPLETENESS_REPORT.md).
 
 The original **frontline curriculum** stays complete, in English and French: 21 core modules with a final exam, five tracks with 26 modules (digital literacy, DHIS2, EMR, eCHIS, OpenSRP), 11 simulators with skills checks, and the supervisor's practical sign-off.
 
@@ -79,7 +79,7 @@ test/               rules, security, content, browser tests, load measurement
 
 ```bash
 npm run build                 # checks and builds all content
-npm test                      # 80 tests: rules, server, security, every lab and simulator
+npm test                      # 81 tests: rules, server, security, every lab and simulator
 npm run check:i18n            # languages
 npm run ui:test               # browser tests (needs Playwright and public/ on port 8099)
 node test/load.mjs            # load measurement

@@ -289,7 +289,7 @@ export function handle(ctx, req) {
 }
 
 // ---- public ----
-R('GET', '/api/health', (c) => ok({ ok: true, name: 'Africa CDC Digital Literacy Platform', version: c.env.version || '1.0.0', mode: c.env.mode || 'server' }));
+R('GET', '/api/health', (c) => ok({ ok: true, name: 'Africa CDC Digital Literacy Platform', version: c.env.version, mode: c.env.mode || 'server' }));
 R('GET', '/api/curriculum', (c) => ok(c.starter.cur));
 R('GET', '/api/verify/:code', (c, r) => ok(verifyCert(c, r.params.code)));
 
