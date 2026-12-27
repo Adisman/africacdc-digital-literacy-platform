@@ -1,27 +1,27 @@
 {
  "course": "omrs-101",
- "hash": "8b8941d6fe3c6f07",
- "slides": "5b21e940e8ea4c45",
+ "hash": "6de2f9e7ee22384e",
+ "slides": "eb640b14961a833b",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "omrs-101-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 720363,
+   "size": 723316,
    "pages": 57
   },
   {
    "kind": "manual_docx",
    "file": "omrs-101-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 618003,
+   "size": 638220,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "omrs-101-workbook.pdf",
    "title": "Participant workbook",
-   "size": 127674,
+   "size": 127673,
    "pages": 27
   },
   {
@@ -49,21 +49,21 @@
    "kind": "quickref_pdf",
    "file": "omrs-101-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 71099,
+   "size": 71100,
    "pages": 9
   },
   {
    "kind": "checklist_pdf",
    "file": "omrs-101-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42019,
+   "size": 42020,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "omrs-101-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 1008358,
+   "size": 1028494,
    "pages": 122
   }
  ]

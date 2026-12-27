@@ -102,3 +102,22 @@ main>h2,.card+h2,.grid+h2{margin-top:24px}#st-preview{overflow-x:auto}
 .s-app span{font-size:1.7rem}
 .s-app:hover,.s-app:focus-visible{border-color:#3B5998;box-shadow:0 0 0 2px rgba(59,89,152,.25)}
 @media (max-width:640px){.s-o3{grid-template-columns:1fr}.s-o3nav{flex-direction:row;overflow-x:auto;border-inline-end:0;border-bottom:1px solid #DDE3E3}.s-o3nav button{white-space:nowrap;border-inline-start:0}.s-rail{flex-direction:row;justify-content:center;border-inline-start:0;border-top:1px solid #DDE3E3}}
+
+/* CommCare simulators */
+.s-ccbar{background:#2F4A7D}
+.s-ccmenu{font-size:.78rem;opacity:.9;margin-inline-start:10px}
+.s-cc2{grid-template-columns:172px 1fr}
+.s-ccnav button.on{border-inline-start-color:#2F4A7D;color:#2F4A7D}
+.s-ccnav>span{padding:8px 12px 2px}
+.s-fb{display:grid;grid-template-columns:minmax(190px,1fr) minmax(210px,1.15fr);gap:12px}
+.s-tree,.s-prop{border:1px solid #DDE3EA;border-radius:8px;padding:10px;background:#fff}
+.s-prop{background:#F8FAFD}
+.s-qtypes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;padding:8px;background:#EEF3FA;border-radius:8px}
+.s-qtypes .s-btn{text-align:start;font-size:.82rem;padding:6px 8px}
+.s-q{display:flex;gap:8px;align-items:flex-start;border-top:1px solid #EDF1F5;padding:7px 2px;font-size:.88rem}
+.s-q small,.s-ver small{display:block;color:#5B6B7A}
+.s-ver{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #DDE3EA;border-radius:8px;padding:8px 10px;margin-top:8px;background:#fff}
+.s-plan{width:100%;font-size:.82rem;border-collapse:collapse}.s-plan td,.s-plan th{border-bottom:1px solid #E1E7EC;padding:5px 4px;text-align:start;vertical-align:top}
+.s-tiles{display:grid;gap:8px;margin:10px 0}
+.s-prog{height:4px;background:#E3E8EE}.s-prog i{display:block;height:100%;background:#2F4A7D}
+@media (max-width:640px){.s-cc2,.s-fb{grid-template-columns:1fr}}

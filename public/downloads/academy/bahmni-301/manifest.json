@@ -1,13 +1,13 @@
 {
  "course": "bahmni-301",
- "hash": "18458d4d1d1ca908",
- "slides": "2da2290d015e925e",
+ "hash": "df4986a4fddbc1a6",
+ "slides": "b1f5ffc05741d8dc",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "bahmni-301-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 247751,
+   "size": 247753,
    "pages": 35
   },
   {
@@ -21,42 +21,42 @@
    "kind": "workbook_pdf",
    "file": "bahmni-301-workbook.pdf",
    "title": "Participant workbook",
-   "size": 89149,
+   "size": 89148,
    "pages": 16
   },
   {
    "kind": "exercises_pdf",
    "file": "bahmni-301-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 91263,
+   "size": 91261,
    "pages": 15
   },
   {
    "kind": "assessment_pdf",
    "file": "bahmni-301-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 60836,
+   "size": 60837,
    "pages": 6
   },
   {
    "kind": "trainer_pdf",
    "file": "bahmni-301-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 106651,
+   "size": 106648,
    "pages": 18
   },
   {
    "kind": "quickref_pdf",
    "file": "bahmni-301-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 67919,
+   "size": 67922,
    "pages": 7
   },
   {
    "kind": "checklist_pdf",
    "file": "bahmni-301-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42424,
+   "size": 42427,
    "pages": 3
   },
   {

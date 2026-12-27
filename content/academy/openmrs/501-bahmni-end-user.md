@@ -1088,7 +1088,7 @@ The app **Operation Theatre** shows the plan of the day: patient, procedure, sur
 The next health worker needs one page: reason for admission, main diagnosis, what was done, important results, medicines with doses and duration, what must be checked and when, and warning signs for the family. Write it on the day of discharge. A summary that is written two weeks later is often wrong or never written.
 
 ::diagram flow | An inpatient stay in Bahmni
-Disposition: admit > List To Admit
+Disposition Admit > List To Admit
 List To Admit > Bed chosen: Admit
 Bed chosen > Ward care: vital signs, drug chart, notes
 Ward care > Transfer: other bed or ward

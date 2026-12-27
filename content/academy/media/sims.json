@@ -11,5 +11,7 @@
  "c-sickchild": "eCHIS: sick child visit with a danger sign",
  "o-visit": "OpenSRP 2: complete a due immunisation visit",
  "o3-visit": "OpenMRS 3: one complete outpatient visit",
- "b-consult": "Bahmni: a consultation from the patient list to Save"
+ "b-consult": "Bahmni: a consultation from the patient list to Save",
+ "cc-builder": "CommCare HQ: build, test and release a form",
+ "cc-phone": "CommCare on the phone: one working day"
 }

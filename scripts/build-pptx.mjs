@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url), Pptx = require('pptxgenjs'), JSZip = require(require.resolve('jszip', { paths: [require.resolve('pptxgenjs')] }));
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'public/downloads/academy'), MEDIA = join(ROOT, 'content/academy/media/sims'), GEN = 'p10';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'public/downloads/academy'), MEDIA = join(ROOT, 'content/academy/media/sims'), GEN = 'p11';
 const [A, ...rest] = process.argv.slice(2), force = rest.includes('--force'), only = rest.includes('--only') ? rest.filter((x) => !x.startsWith('--')) : [];
 const CAT = JSON.parse(readFileSync(join(ROOT, 'public/data/academy/catalog.json'))), ACA = Object.fromEntries(CAT.academies.map((a) => [a.id, a])), SIM = existsSync(join(ROOT, 'content/academy/media/sims.json')) ? JSON.parse(readFileSync(join(ROOT, 'content/academy/media/sims.json'))) : {}, LABS = Object.fromEntries(JSON.parse(readFileSync(join(A, 'labs.json'))).map((l) => [l.id, l]));
 const THEME = { name: 'Digital Health Academy', headFontFace: 'Arial', bodyFontFace: 'Arial', colors: { dk1: '1A1A1A', lt1: 'FFFFFF', dk2: '0F4D26', lt2: 'EEF5EF', accent1: '1B7A3D', accent2: 'C9A227', accent3: '8A1538', accent4: '4C8F60', accent5: '2F5FA8', accent6: '7A5F0A', hlink: '14602F', folHlink: '595959' } };

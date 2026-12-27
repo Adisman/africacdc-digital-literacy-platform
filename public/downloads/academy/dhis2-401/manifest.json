@@ -1,13 +1,13 @@
 {
  "course": "dhis2-401",
- "hash": "40cf915b59ce1783",
- "slides": "59fc3907bbfc5024",
+ "hash": "dd619e262f3db152",
+ "slides": "f7b0a0559906e052",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "dhis2-401-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 362262,
+   "size": 362264,
    "pages": 60
   },
   {
@@ -21,21 +21,21 @@
    "kind": "workbook_pdf",
    "file": "dhis2-401-workbook.pdf",
    "title": "Participant workbook",
-   "size": 143443,
+   "size": 143442,
    "pages": 28
   },
   {
    "kind": "exercises_pdf",
    "file": "dhis2-401-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 144162,
+   "size": 144161,
    "pages": 26
   },
   {
    "kind": "assessment_pdf",
    "file": "dhis2-401-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 75309,
+   "size": 75310,
    "pages": 8
   },
   {
@@ -49,14 +49,14 @@
    "kind": "quickref_pdf",
    "file": "dhis2-401-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 99694,
+   "size": 99692,
    "pages": 12
   },
   {
    "kind": "config_pdf",
    "file": "dhis2-401-configuration-guide.pdf",
    "title": "Technical configuration guide",
-   "size": 83608,
+   "size": 83616,
    "pages": 10
   },
   {
@@ -70,7 +70,7 @@
    "kind": "slides_pptx",
    "file": "dhis2-401-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 820374,
+   "size": 820371,
    "pages": 141
   }
  ]

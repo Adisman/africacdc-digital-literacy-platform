@@ -1,0 +1,1808 @@
+[
+ {
+  "id": "commcare-builder-sim",
+  "academy": "commcare",
+  "title": "Build and release a form in the form builder",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "You are the application builder of the training project. You add questions, choose their types, write a display condition, connect the form with a case, test it and release a version. The screens are a simplified copy of the layout of CommCare HQ, so the real menus can look a little different.\n\nUse the guided mode first. In the check mode you get the tasks without hints. One mistake would disturb the work of 200 health workers, and the simulator stops you there.",
+  "debrief": "You worked in the order that protects the users: question, condition, case, preview, version, test, release. In a real project two more steps follow: a second person tests with a test plan, and a pilot group uses the version before everybody gets it.",
+  "spec": {
+   "sim": "cc-builder"
+  }
+ },
+ {
+  "id": "commcare-phone-sim",
+  "academy": "commcare",
+  "title": "A working day with the CommCare phone",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "You are Awa, a community health worker with a new phone. You load the application, sign in, find Mariam, complete a visit without a network and send it in the evening. The screens are a simplified copy of the Android application. All people are invented.\n\nTwo actions in this lab would destroy real work: registering a person a second time, and removing the application while forms are still on the phone.",
+  "debrief": "You synchronised before you registered, you finished the visit offline, and you ended the day with zero unsent forms. If you keep these three habits, you will lose no data, even with a weak network and an old phone.",
+  "spec": {
+   "sim": "cc-phone"
+  }
+ },
+ {
+  "id": "commcare-logic",
+  "academy": "commcare",
+  "title": "Write display and validation conditions",
+  "type": "expr",
+  "minutes": 35,
+  "intro": "You write conditions in the expression language of CommCare. Each expression is tested with several people. It must give the correct result for all of them, also at the limits and with empty answers.\n\nA question is written as `#form/name`, a value of the case as `#case/name`, and the dot `.` is the answer of the question itself. Text stands in quotation marks. Combine with `and`, `or` and `not( )`.",
+  "debrief": "You wrote five rules and tested them with values on both sides of each limit. In a real project the same table of test people belongs into the test plan. When the guideline changes, you change the expression and run the same table again.",
+  "spec": {
+   "tasks": [
+    {
+     "task": "The question \"Are you pregnant?\" is shown only to women from 15 to 49 years. The questions are `sex` (values `female` and `male`) and `age`.",
+     "hint": "Three parts connected with `and`: the sex, the lower limit with `>=`, the upper limit with `<=`.",
+     "dialect": "xpath",
+     "label": "Display Condition",
+     "cases": [
+      {
+       "in": {
+        "sex": "female",
+        "age": 14
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "sex": "female",
+        "age": 15
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "sex": "female",
+        "age": 49
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "sex": "female",
+        "age": 50
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "sex": "male",
+        "age": 30
+       },
+       "out": false
+      }
+     ],
+     "solution": "#form/sex = 'female' and #form/age >= 15 and #form/age <= 49",
+     "good": "Both limits are included. A test with 14, 15, 49 and 50 shows it."
+    },
+    {
+     "task": "The label \"Refer the woman today\" is shown when at least one danger sign was chosen. The checkbox `danger_signs` has several values and the value `none`.",
+     "hint": "Use `count-selected(#form/danger_signs) > 0` and exclude `none` with `not(selected(…))`.",
+     "dialect": "xpath",
+     "label": "Display Condition",
+     "cases": [
+      {
+       "in": {
+        "danger_signs": ""
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "danger_signs": "none"
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "danger_signs": "bleeding"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "danger_signs": "headache fever"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "danger_signs": "convulsions"
+       },
+       "out": true
+      }
+     ],
+     "solution": "count-selected(#form/danger_signs) > 0 and not(selected(#form/danger_signs, 'none'))",
+     "good": "A comparison with = would fail as soon as two signs are chosen."
+    },
+    {
+     "task": "Write the validation for a temperature: 30 to 45 °C, limits included. Use the dot for the answer of this question.",
+     "hint": "`. >= 30 and …`",
+     "dialect": "xpath",
+     "label": "Validation Condition",
+     "cases": [
+      {
+       "in": {
+        ".": 29.9
+       },
+       "out": false
+      },
+      {
+       "in": {
+        ".": 30
+       },
+       "out": true
+      },
+      {
+       "in": {
+        ".": 37.5
+       },
+       "out": true
+      },
+      {
+       "in": {
+        ".": 45
+       },
+       "out": true
+      },
+      {
+       "in": {
+        ".": 386
+       },
+       "out": false
+      }
+     ],
+     "solution": ". >= 30 and . <= 45",
+     "good": "386 is a typing error for 38.6. The message should say: Enter the temperature in °C, between 30 and 45."
+    },
+    {
+     "task": "In a checkbox, the choice `none` may not be combined with other choices. Write the validation condition. An empty answer is allowed.",
+     "hint": "It is wrong if `none` is selected **and** more than one choice is selected. Turn this around with `not( )`.",
+     "dialect": "xpath",
+     "label": "Validation Condition",
+     "cases": [
+      {
+       "in": {
+        ".": "none"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        ".": "fever"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        ".": "fever cough"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        ".": "none fever"
+       },
+       "out": false
+      },
+      {
+       "in": {
+        ".": ""
+       },
+       "out": true
+      }
+     ],
+     "solution": "not(selected(., 'none') and count-selected(.) > 1)",
+     "good": "Without this rule, the report contains people with a danger sign and none at the same time."
+    },
+    {
+     "task": "The question about the vaccination card is shown only for children under 24 months whose card was not seen before. `age_months` is a value of this form, and `card_seen` is a value of the case with `yes` or `no`. It can also be empty.",
+     "hint": "`#form/age_months < 24 and #case/card_seen != 'yes'`",
+     "dialect": "xpath",
+     "label": "Display Condition",
+     "cases": [
+      {
+       "in": {
+        "age_months": 8,
+        "card_seen": "no"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "age_months": 23,
+        "card_seen": ""
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "age_months": 24,
+        "card_seen": "no"
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "age_months": 8,
+        "card_seen": "yes"
+       },
+       "out": false
+      }
+     ],
+     "solution": "#form/age_months < 24 and #case/card_seen != 'yes'",
+     "good": "`!= 'yes'` is also true for an empty value. `= 'no'` would hide the question for new children."
+    },
+    {
+     "task": "The follow-up question about the clinic is shown when the outcome is `referred` **or** when the visit was missed (`met` = `no`) and the last visit had a danger sign (`last_danger` = `yes` in the case).",
+     "hint": "Mix `or` and `and` with brackets: `A or (B and C)`.",
+     "dialect": "xpath",
+     "label": "Display Condition",
+     "cases": [
+      {
+       "in": {
+        "outcome": "referred",
+        "met": "yes",
+        "last_danger": "no"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "outcome": "",
+        "met": "no",
+        "last_danger": "yes"
+       },
+       "out": true
+      },
+      {
+       "in": {
+        "outcome": "",
+        "met": "no",
+        "last_danger": "no"
+       },
+       "out": false
+      },
+      {
+       "in": {
+        "outcome": "home",
+        "met": "yes",
+        "last_danger": "yes"
+       },
+       "out": false
+      }
+     ],
+     "solution": "#form/outcome = 'referred' or (#form/met = 'no' and #case/last_danger = 'yes')",
+     "good": "Brackets make the meaning clear for the next person who reads your expression."
+    }
+   ]
+  }
+ },
+ {
+  "id": "commcare-calculations",
+  "academy": "commcare",
+  "title": "Calculate dates, scores and advice",
+  "type": "expr",
+  "minutes": 35,
+  "intro": "You write the calculations of hidden values. In this lab, the date of today is **2026-12-15**. The division is written `div`, `int( )` cuts off the part after the decimal point, and `date( )` turns a number of days into a date.\n\nAll limits are examples for learning. In your work, a clinician signs the decision table before you build it.",
+  "debrief": "Six short expressions replace adding, counting on a calendar and searching in tables. The phone calculates correctly every time, so the source of the rule becomes the most important question. Write it into the comment of each hidden value.",
+  "spec": {
+   "tasks": [
+    {
+     "task": "Calculate the expected date of delivery `edd`: 280 days after the first day of the last period `lmp`. The result must be a date.",
+     "hint": "`date(#form/lmp + …)`",
+     "dialect": "xpath",
+     "label": "Calculate Condition of edd",
+     "cases": [
+      {
+       "in": {
+        "lmp": "2026-06-01"
+       },
+       "out": "2027-03-08"
+      },
+      {
+       "in": {
+        "lmp": "2026-11-08"
+       },
+       "out": "2027-08-15"
+      },
+      {
+       "in": {
+        "lmp": "2026-03-10"
+       },
+       "out": "2026-12-15"
+      }
+     ],
+     "solution": "date(#form/lmp + 280)",
+     "good": "Show the date to the woman. If it does not fit, the date of the last period is probably wrong."
+    },
+    {
+     "task": "Calculate the completed weeks of pregnancy `weeks` from `lmp`.",
+     "hint": "Days since the last period: `today() - #form/lmp`. Divide by 7 with `div` and cut off the rest with `int( )`.",
+     "dialect": "xpath",
+     "label": "Calculate Condition of weeks",
+     "cases": [
+      {
+       "in": {
+        "lmp": "2026-12-15"
+       },
+       "out": 0
+      },
+      {
+       "in": {
+        "lmp": "2026-10-06"
+       },
+       "out": 10
+      },
+      {
+       "in": {
+        "lmp": "2026-10-01"
+       },
+       "out": 10
+      },
+      {
+       "in": {
+        "lmp": "2026-06-02"
+       },
+       "out": 28
+      }
+     ],
+     "solution": "int((today() - #form/lmp) div 7)",
+     "good": "75 days are 10 completed weeks and 5 days. `round( )` would say 11."
+    },
+    {
+     "task": "Classify the arm measurement `muac` in centimetres: below 11.5 → `refer`, from 11.5 to below 12.5 → `enrol`, 12.5 and more → `ok`. Use `cond`.",
+     "hint": "`cond(condition 1, result 1, condition 2, result 2, other result)`. Begin with the most severe case.",
+     "dialect": "xpath",
+     "label": "Calculate Condition of advice",
+     "cases": [
+      {
+       "in": {
+        "muac": 11.4
+       },
+       "out": "refer"
+      },
+      {
+       "in": {
+        "muac": 11.5
+       },
+       "out": "enrol"
+      },
+      {
+       "in": {
+        "muac": 12.4
+       },
+       "out": "enrol"
+      },
+      {
+       "in": {
+        "muac": 12.5
+       },
+       "out": "ok"
+      },
+      {
+       "in": {
+        "muac": 9.8
+       },
+       "out": "refer"
+      }
+     ],
+     "solution": "cond(#form/muac < 11.5, 'refer', #form/muac < 12.5, 'enrol', 'ok')",
+     "good": "`cond` stops at the first true condition. In the other order, 9.8 would only be enrolled."
+    },
+    {
+     "task": "Calculate a screening score: `cough` = `yes` gives 2 points, `contact` = `yes` gives 2 points, `fever` = `yes` gives 1 point.",
+     "hint": "Add three parts of the form `if(#form/cough = 'yes', 2, 0)`.",
+     "dialect": "xpath",
+     "label": "Calculate Condition of score",
+     "cases": [
+      {
+       "in": {
+        "cough": "no",
+        "contact": "no",
+        "fever": "no"
+       },
+       "out": 0
+      },
+      {
+       "in": {
+        "cough": "yes",
+        "contact": "no",
+        "fever": "no"
+       },
+       "out": 2
+      },
+      {
+       "in": {
+        "cough": "yes",
+        "contact": "no",
+        "fever": "yes"
+       },
+       "out": 3
+      },
+      {
+       "in": {
+        "cough": "yes",
+        "contact": "yes",
+        "fever": "yes"
+       },
+       "out": 5
+      },
+      {
+       "in": {
+        "cough": "",
+        "contact": "",
+        "fever": "yes"
+       },
+       "out": 1
+      }
+     ],
+     "solution": "if(#form/cough = 'yes', 2, 0) + if(#form/contact = 'yes', 2, 0) + if(#form/fever = 'yes', 1, 0)",
+     "good": "On paper, every third sum was wrong. The phone never adds wrongly."
+    },
+    {
+     "task": "Keep the old telephone number. If the question `new_phone` is empty, save the number of the case (`phone`), otherwise the new one.",
+     "hint": "`coalesce(a, b)` returns the first value that is not empty.",
+     "dialect": "xpath",
+     "label": "Calculate Condition of phone_to_save",
+     "cases": [
+      {
+       "in": {
+        "new_phone": "",
+        "phone": "0550100"
+       },
+       "out": "0550100"
+      },
+      {
+       "in": {
+        "new_phone": "0550199",
+        "phone": "0550100"
+       },
+       "out": "0550199"
+      },
+      {
+       "in": {
+        "new_phone": "0550177",
+        "phone": ""
+       },
+       "out": "0550177"
+      }
+     ],
+     "solution": "coalesce(#form/new_phone, #case/phone)",
+     "good": "Save this hidden value to the property `phone`, and not the question itself."
+    },
+    {
+     "task": "Calculate the date of the next visit: tomorrow if there is a danger sign, otherwise in 28 days. The checkbox `danger_signs` has the choice `none` and can be empty.",
+     "hint": "Combine `if( )` with the condition from the lab about logic, and use `date(today() + 1)` and `date(today() + 28)`.",
+     "dialect": "xpath",
+     "label": "Calculate Condition of next_visit",
+     "cases": [
+      {
+       "in": {
+        "danger_signs": "bleeding"
+       },
+       "out": "2026-12-16"
+      },
+      {
+       "in": {
+        "danger_signs": "none"
+       },
+       "out": "2027-01-12"
+      },
+      {
+       "in": {
+        "danger_signs": ""
+       },
+       "out": "2027-01-12"
+      },
+      {
+       "in": {
+        "danger_signs": "fever headache"
+       },
+       "out": "2026-12-16"
+      }
+     ],
+     "solution": "if(count-selected(#form/danger_signs) > 0 and not(selected(#form/danger_signs, 'none')), date(today() + 1), date(today() + 28))",
+     "good": "`next_visit` always gets a value. So nobody disappears from the sorted list."
+    }
+   ]
+  }
+ },
+ {
+  "id": "commcare-case-incident",
+  "academy": "commcare",
+  "title": "Incident: women disappear from the list",
+  "type": "scenario",
+  "minutes": 20,
+  "intro": "On Tuesday at 09:15, three health workers call: \"After my visit, the woman was gone from my list.\" You are the application builder. Version 22 of the application was released yesterday evening. 210 health workers use it.\n\nEvery hour, more women disappear from the lists. Decide step by step what to do, and in which order.",
+  "debrief": "One condition was tested only with \"birth\" and never with a normal visit. The repair needed three things in the right order: stop the damage, save the values, and open the cases again. A test plan with the full life of a case would have found the error in ten minutes.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "What do you do in the first five minutes?",
+     "options": [
+      {
+       "t": "I ask for one name and the time of the visit, and look at this case on the website",
+       "to": "b",
+       "fb": "One concrete case shows more than three descriptions."
+      },
+      {
+       "t": "I tell everybody to register the women again",
+       "to": "z",
+       "fb": "Now each woman has two records, and the history stays with the old one.",
+       "ok": false
+      },
+      {
+       "t": "I write: \"Please restart your phones\"",
+       "to": "a2",
+       "fb": "The women do not come back, and more visits are done with the wrong form.",
+       "ok": false
+      }
+     ]
+    },
+    "a2": {
+     "text": "It is 10:00. The phones were restarted. 40 more women are missing. What now?",
+     "options": [
+      {
+       "t": "I look at one missing case on the website",
+       "to": "b",
+       "fb": "Now you search for the reason instead of guessing."
+      },
+      {
+       "t": "I ask them to restart again",
+       "to": "a2",
+       "fb": "The same action has the same result.",
+       "ok": false
+      }
+     ]
+    },
+    "b": {
+     "text": "The case of Hawa Sesay has the state **closed** since 08:40. The last form is \"Pregnancy visit\", version 22. Hawa is in month six. What does this mean?",
+     "options": [
+      {
+       "t": "The visit form closes the case, although it should only update it",
+       "to": "c",
+       "fb": "Something in the settings of version 22 closes cases."
+      },
+      {
+       "t": "Hawa has given birth",
+       "to": "b",
+       "fb": "The answers of the form say that she is well and in month six.",
+       "ok": false
+      },
+      {
+       "t": "The phone deleted the case",
+       "to": "b",
+       "fb": "A phone cannot delete a case. A form changed its state.",
+       "ok": false
+      }
+     ]
+    },
+    "c": {
+     "text": "210 people are using version 22 right now. What is most urgent?",
+     "options": [
+      {
+       "t": "Release version 21 again, and tell all health workers: update now, and until then do not send visits",
+       "to": "d",
+       "fb": "You stop the damage first. Then you have time to think."
+      },
+      {
+       "t": "Find the error and correct it, this needs only two hours",
+       "to": "c2",
+       "fb": "In two hours, about 150 more cases are closed.",
+       "ok": false
+      },
+      {
+       "t": "Deactivate all accounts",
+       "to": "c",
+       "fb": "Then nobody can work and nobody can update.",
+       "ok": false
+      }
+     ]
+    },
+    "c2": {
+     "text": "It is 12:30. You have found the error, but 170 more cases are closed. What now?",
+     "options": [
+      {
+       "t": "Release the last good version and inform everybody, then continue with the correction",
+       "to": "d",
+       "fb": "This is the step that was missing at 09:30."
+      },
+      {
+       "t": "Release your correction at once without a test",
+       "to": "z2",
+       "fb": "The hurried version contains a new error: the date of the next visit is empty.",
+       "ok": false
+      }
+     ]
+    },
+    "d": {
+     "text": "Version 21 is active. You compare the versions. In the settings of the form stands: *close the case only if* `outcome` *is not* `birth`. What should it be?",
+     "options": [
+      {
+       "t": "Close only if `outcome` is an ending: birth, loss, death or moved away",
+       "to": "e",
+       "fb": "The condition must name the endings. Everything else keeps the case open."
+      },
+      {
+       "t": "Always close",
+       "to": "d",
+       "fb": "Then every visit ends the follow-up.",
+       "ok": false
+      },
+      {
+       "t": "Never close",
+       "to": "d",
+       "fb": "Then the lists become full of old cases, as before.",
+       "ok": false
+      }
+     ]
+    },
+    "e": {
+     "text": "How do you find all cases that were closed by mistake?",
+     "options": [
+      {
+       "t": "Export of all cases closed since yesterday 18:00 with the last form \"Pregnancy visit\", and `outcome` empty",
+       "to": "f",
+       "fb": "You get 236 cases, with names, owners and the values of the visit."
+      },
+      {
+       "t": "I wait until the health workers call",
+       "to": "e",
+       "fb": "Some will not notice it for weeks.",
+       "ok": false
+      }
+     ]
+    },
+    "f": {
+     "text": "The cases can be opened again by archiving the form that closed them. The values of this one visit are then removed from the case. What do you do first?",
+     "options": [
+      {
+       "t": "I save the export with all values of the visits, and I test the way with two cases",
+       "to": "g",
+       "fb": "You can import the values afterwards, and you know that the way works."
+      },
+      {
+       "t": "I archive all 236 forms at once",
+       "to": "f",
+       "fb": "If the way has a mistake, you have made 236 mistakes.",
+       "ok": false
+      },
+      {
+       "t": "I create 236 new cases",
+       "to": "f",
+       "fb": "The history of the women would be lost.",
+       "ok": false
+      }
+     ]
+    },
+    "g": {
+     "text": "Both test cases are open and complete. What comes next?",
+     "options": [
+      {
+       "t": "I open all 236 cases, import the values of the visits, and compare the number of open cases with Monday",
+       "to": "h",
+       "fb": "The number fits: Monday minus the real births, plus the new registrations."
+      },
+      {
+       "t": "I tell the team that everything is fine",
+       "to": "g",
+       "fb": "234 cases are still closed.",
+       "ok": false
+      }
+     ]
+    },
+    "h": {
+     "text": "On Wednesday, version 23 is ready. How do you release it?",
+     "options": [
+      {
+       "t": "After a test plan with registration, normal visit, danger sign, birth, loss and move, and first for ten health workers",
+       "to": "i",
+       "fb": "The test plan contains the full life of a case."
+      },
+      {
+       "t": "At once for all, because the error is known now",
+       "to": "h",
+       "fb": "One known error does not exclude an unknown one.",
+       "ok": false
+      }
+     ]
+    },
+    "i": {
+     "text": "**All women are visible again, no visit is lost, and the next version was tested with the full life of a case.** 236 families never noticed anything.",
+     "end": "good"
+    },
+    "z": {
+     "text": "**190 women have two records now.** Cleaning them takes three weeks, and two danger signs in the old records were overlooked. Start again: look at one concrete case before you give an instruction.",
+     "end": "bad"
+    },
+    "z2": {
+     "text": "**Version 23 has a new error.** The next visits are empty, and the women are at the end of the lists. The health workers no longer trust the application. Start again: first the last good version, then the correction.",
+     "end": "bad"
+    }
+   }
+  }
+ },
+ {
+  "id": "commcare-app-project",
+  "academy": "commcare",
+  "title": "Practical project: a complete community health application",
+  "type": "worksheet",
+  "minutes": 120,
+  "intro": "This is the workbook for the practical project of the course. You design a complete community health application step by step: households, pregnancies, children, tools and supervision. Each part has a question, a minimum length and an example from the invented district Kora.\n\nWork with your real guideline if you can, but use invented people only. You can download your text and build the application from it in CommCare HQ, or with another tool.",
+  "debrief": "Your workbook is now a specification that another builder could use. Build it in the same order, test each part before the next, and change the workbook when the application changes. A specification that is out of date is worse than none.",
+  "spec": {
+   "sections": [
+    {
+     "id": "goal",
+     "title": "1. Goal, users and working day",
+     "prompt": "Write the goal in one sentence with a number and a date. Describe the users and a normal working day. Which three questions must the application answer every morning?",
+     "min": 50,
+     "example": "By December 2027, 80% of the pregnant women in Kora have four contacts. Users: 210 community health workers with one phone each, 18 supervisors. A day has six to eight visits, mostly without a network. Every morning the application answers: Who needs a visit today? Who is overdue? Who was referred and has not arrived?"
+    },
+    {
+     "id": "structure",
+     "title": "2. Menus, forms and case types",
+     "prompt": "List the menus with their case type, and all forms with their job: registers, updates, closes, survey. Draw the relationship between the case types in words.",
+     "min": 70,
+     "example": "Households (household): register, update. Pregnancies (pregnancy, child of the household): new pregnancy registers, visit updates, birth or end closes and opens a child. Children (child, child of the household): child visit updates, sick child updates, end of follow-up closes. Tools: danger signs, monthly stock (survey). Owner of all cases: the location of the village."
+    },
+    {
+     "id": "dictionary",
+     "title": "3. Data dictionary for one form",
+     "prompt": "Write the dictionary for the form \"Pregnancy visit\": at least ten questions with ID, type, choices, required or not, and saved to which property.",
+     "min": 80,
+     "example": "met: multiple choice yes/no, required. reason_not_met: multiple choice, only if met = no. weight_kg: decimal, 30 to 150, saved as last_weight. bp_systolic, bp_diastolic: integer, saved. danger_signs: checkbox with none, bleeding, headache, fever, swelling, convulsions, required. next_visit: hidden value, saved as next_visit. visit_count: hidden value, saved. photo: not used, because nobody needs it."
+    },
+    {
+     "id": "logic",
+     "title": "4. Decision table and expressions",
+     "prompt": "Write a decision table with at least five rows for one clinical topic of your guideline, and the CommCare expressions for display, validation and calculation.",
+     "min": 70,
+     "example": "Row 1: any danger sign → refer today, next visit tomorrow. Row 2: systolic pressure 140 or more → refer today. Row 3: no sign, week below 12 → next visit week 20. Row 4: … Expression for the advice: cond(count-selected(#form/danger_signs) > 0 and not(selected(#form/danger_signs, 'none')), 'refer', #form/bp_systolic >= 140, 'refer', 'routine'). Source: national guideline, page 34, signed by the maternal health adviser."
+    },
+    {
+     "id": "lists",
+     "title": "5. Case lists and case detail",
+     "prompt": "For each menu: columns, order, filter, mark for overdue, and the five facts on the detail page.",
+     "min": 50,
+     "example": "Pregnancies: name, hamlet, next visit. Order: next visit, earliest first. Red mark if the date has passed. Filter: open cases of my village. Detail: age, telephone, expected date, danger signs in the past, last visit with weight and pressure."
+    },
+    {
+     "id": "closing",
+     "title": "6. Endings: birth, loss, death, move",
+     "prompt": "How does each case type end? Which words do you use for loss and death? What stops automatically?",
+     "min": 50,
+     "example": "Pregnancy: live birth, stillbirth, miscarriage, death of the mother, moved, refused. The question begins with \"I am sorry to ask this\". After a loss, no message is sent and no visit is planned, except one visit of care if the woman wishes it. Child: programme completed, moved, died. Household: moved, or no members left."
+    },
+    {
+     "id": "testplan",
+     "title": "7. Test plan",
+     "prompt": "Write at least eight tests with situation, input and expected result. Include offline work, twins, a missed visit and the limits of one number.",
+     "min": 80,
+     "example": "1. New pregnancy, last period 70 days ago: week 10, first in the list on the planned day. 2. Visit with bleeding: red advice, next visit tomorrow. 3. Pressure 139 and 140: routine, refer. 4. Not met: reason, new date, counter unchanged. 5. Twins: two children, pregnancy closed. 6. Stillbirth: no child case, no message. 7. Offline for two days, then synchronise: all forms once. 8. Two people change the same case offline: both changes visible."
+    },
+    {
+     "id": "release",
+     "title": "8. Release, training and support",
+     "prompt": "How do you release the first version? Who tests, who is in the pilot, what is trained in how many days, and who answers questions?",
+     "min": 50,
+     "example": "Tested by a colleague and two health workers on the cheapest phone. Pilot with ten health workers for three weeks. Training: three days, half of the time in the village. Super-user in each health post, phone number of the district for problems, release note of five sentences. Next versions on the first Tuesday of the month, never on Friday."
+    },
+    {
+     "id": "indicators",
+     "title": "9. Indicators and use of the data",
+     "prompt": "Define three indicators with numerator, denominator, source and the decision that depends on them. Who looks at them, and when?",
+     "min": 60,
+     "example": "1. Women with four contacts: closed pregnancies with visit_count of 4 or more, divided by all closed pregnancies with a birth. Decision: which villages get a visit of the supervisor. 2. Referrals that arrived within 7 days. Decision: transport. 3. Children with penta 3 at 6 months. Decision: extra vaccination day. The supervisor looks at them in the meeting on the first Monday."
+    }
+   ],
+   "checklist": [
+    "Every person who must be followed has an own case",
+    "Every case type has an ending with a reason and a date",
+    "next_visit gets a value in every situation",
+    "The decision table has a source and a signature",
+    "The test plan covers the full life of one mother and her child",
+    "Two health workers have seen the design and changed something",
+    "No question is included that nobody uses"
+   ]
+  }
+ },
+ {
+  "id": "commcare-export-tool",
+  "academy": "commcare",
+  "title": "Export CommCare data into a database every night",
+  "type": "terminal",
+  "minutes": 35,
+  "intro": "You are the data manager of Healthy Villages. You set up the CommCare Data Export Tool on a small Linux server: first a test on the screen, then the export into PostgreSQL, then a check of the numbers, and finally a nightly job.\n\nThe terminal is simulated. The project, the user and the key are invented. You can read files with `cat`.",
+  "debrief": "You tested with a small output, you protected the key, you compared the numbers, and you let the computer do the work at night. The most important line is the last one: a job that nobody checks will stop one day, and the dashboard will show old numbers with a friendly face.",
+  "spec": {
+   "host": "data-1",
+   "user": "etl",
+   "cwd": "~/export",
+   "banner": "Ubuntu 24.04 LTS · training server (simulated)",
+   "files": {
+    "README.md": "Nightly export of the project space training-chw\nQuery file: visits.xlsx (created in CommCare HQ)\nKey: /etc/commcare/export.env (service user export@example.org)\nDatabase: healthy_villages on localhost\n",
+    "/etc/commcare/export.env": "# readable only for the user etl\nCC_USER=export@example.org\nCC_KEY=********\n",
+    "run_export.sh": "#!/bin/sh\nset -a; . /etc/commcare/export.env; set +a\ncommcare-export --project training-chw --username \"$CC_USER\" --password \"$CC_KEY\" --auth-mode apikey \\\n  --query visits.xlsx --output-format sql --output postgresql://etl@localhost/healthy_villages --log-dir logs\n"
+   },
+   "tasks": [
+    {
+     "task": "Check that the tool is installed. Ask for its version.",
+     "hint": "`commcare-export --version`",
+     "accept": [
+      "commcare-export --version"
+     ],
+     "solution": "commcare-export --version",
+     "out": "commcare-export version 1.12.0 (simulated)\n"
+    },
+    {
+     "task": "Look at the rights of the file with the key: `/etc/commcare/export.env`.",
+     "hint": "`ls -l` followed by the path.",
+     "accept": [
+      "ls -l(a|h)* /etc/commcare/export.env",
+      "stat /etc/commcare/export.env"
+     ],
+     "solution": "ls -l /etc/commcare/export.env",
+     "out": "-rw-r--r-- 1 etl etl 74 Dec 15 08:02 /etc/commcare/export.env\n"
+    },
+    {
+     "task": "Everybody on this server can read the key. Change it, so that only the owner can read and write.",
+     "hint": "`chmod 600` followed by the path.",
+     "accept": [
+      "(sudo )?chmod (600|u=rw,go=|go-rwx|og-rwx|go-r|go=) /etc/commcare/export.env"
+     ],
+     "solution": "chmod 600 /etc/commcare/export.env",
+     "out": ""
+    },
+    {
+     "task": "Make a first test: export the query `visits.xlsx` of the project `training-chw` as `markdown`, so that you see the rows on the screen. Use the user `export@example.org` and the sign-in with an API key (`--auth-mode apikey`). The tool will ask for the key.",
+     "hint": "`commcare-export --project … --username … --auth-mode apikey --query … --output-format markdown`",
+     "accept": [
+      "commcare-export (?=.*--project[= ]training-chw)(?=.*--username[= ]export@example\\.org)(?=.*--auth-mode[= ]apikey)(?=.*--query[= ]visits\\.xlsx)(?=.*--output-format[= ]markdown).*"
+     ],
+     "solution": "commcare-export --project training-chw --username export@example.org --auth-mode apikey --query visits.xlsx --output-format markdown",
+     "out": "API key: ********\n| form_id  | received_on          | username   | village | danger_signs | next_visit |\n| -------- | -------------------- | ---------- | ------- | ------------ | ---------- |\n| f-000121 | 2026-12-14T16:40:11Z | awa.kora   | Kora    | none         | 2027-01-11 |\n| f-000122 | 2026-12-14T17:02:54Z | grace.mandi| Mandi   | headache     | 2026-12-15 |\n2 of 2 rows shown (test limit)\n",
+     "near": [
+      [
+       "--password",
+       "Do not write the key into the command. It would be stored in the history of the terminal. Leave the option out, and the tool will ask you."
+      ],
+      [
+       "commcare-export",
+       "Something is missing. You need --project, --username, --auth-mode apikey, --query and --output-format markdown."
+      ]
+     ]
+    },
+    {
+     "task": "The script `run_export.sh` reads the key from the protected file and writes into PostgreSQL. Read it, and then run it with `sh`.",
+     "hint": "`cat run_export.sh` shows it. Then `sh run_export.sh`.",
+     "accept": [
+      "(sh|bash) (\\./)?run_export\\.sh",
+      "\\./run_export\\.sh"
+     ],
+     "solution": "sh run_export.sh",
+     "out": "INFO  No previous checkpoint found: full export\nINFO  Received 1000 of 12480 …\nINFO  Received 12480 of 12480\nINFO  Table visits: 12480 rows written\nINFO  Checkpoint saved: 2026-12-15T08:41:07\n"
+    },
+    {
+     "task": "Compare the number of rows. Ask the database `healthy_villages` for the number of rows in the table `visits` with `psql`.",
+     "hint": "`psql -d healthy_villages -c \"SELECT COUNT(*) FROM visits;\"`",
+     "accept": [
+      "psql (-U etl )?(-d )?healthy_villages (-U etl )?-c [\"'][Ss][Ee][Ll][Ee][Cc][Tt] [Cc][Oo][Uu][Nn][Tt]\\(\\*\\)( [Aa][Ss] \\w+)? [Ff][Rr][Oo][Mm] visits;?[\"']"
+     ],
+     "solution": "psql -d healthy_villages -c \"SELECT COUNT(*) FROM visits;\"",
+     "out": " count \n-------\n 12480\n(1 row)\n"
+    },
+    {
+     "task": "Run the script a second time. How many rows are fetched now?",
+     "hint": "The same command as before.",
+     "accept": [
+      "(sh|bash) (\\./)?run_export\\.sh",
+      "\\./run_export\\.sh"
+     ],
+     "solution": "sh run_export.sh",
+     "out": "INFO  Last checkpoint: 2026-12-15T08:41:07\nINFO  Received 14 of 14\nINFO  Table visits: 14 rows written (new or changed)\nINFO  Checkpoint saved: 2026-12-15T09:12:30\n"
+    },
+    {
+     "task": "Plan the export for every night at 02:15. Open the table of planned jobs.",
+     "hint": "`crontab -e` opens it. The line to add is `15 2 * * * cd ~/export && sh run_export.sh`.",
+     "accept": [
+      "crontab -e"
+     ],
+     "solution": "crontab -e",
+     "out": "(editor opens, you add the line)\n15 2 * * * cd ~/export && sh run_export.sh\ncrontab: installing new crontab\n"
+    },
+    {
+     "task": "Show the planned jobs, to be sure that the line was saved.",
+     "hint": "`crontab -l`",
+     "accept": [
+      "crontab -l"
+     ],
+     "solution": "crontab -l",
+     "out": "15 2 * * * cd ~/export && sh run_export.sh\n30 6 * * * cd ~/export && sh check_counts.sh   # sends a message if the numbers differ or the last run is too old\n"
+    }
+   ],
+   "danger": [
+    [
+     "--start-over",
+     "This would fetch and write everything again. It is only needed after a change of the query, and never in the nightly job."
+    ],
+    [
+     "chmod (644|666|777)",
+     "Then every user of this server could read the key and with it all patients."
+    ],
+    [
+     "DROP TABLE|TRUNCATE",
+     "This would delete the exported data. Every dashboard would be empty in the morning."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "commcare-case-api",
+  "academy": "commcare",
+  "title": "Read and change cases with the Case API",
+  "type": "api",
+  "minutes": 35,
+  "intro": "You connect a program to the CommCare project space `training-chw`. You sign in with an API key, search open pregnancies, read one case, create a new one, correct an error and close a case.\n\nThe server is simulated in your browser and answers like the Case API v2. The people are invented. A real key is a secret: never paste it into a website or a chat.",
+  "debrief": "You used filters, wrote strings, and saw which errors the server explains and which it does not. Remember the owner: the server accepts every text, but only the correct ID makes the case visible on a phone. So the last test always happens on a phone.",
+  "spec": {
+   "server": "commcare",
+   "url": "/a/training-chw/api/case/v2/",
+   "headers": {
+    "Authorization": "ApiKey export@example.org:training-key-123"
+   },
+   "tasks": [
+    {
+     "task": "Ask for all cases **without** the key: `GET /a/training-chw/api/case/v2/`. Which status do you get?",
+     "hint": "Delete the header Authorization and send the request.",
+     "req": {
+      "method": "GET",
+      "url": "/a/training-chw/api/case/v2/",
+      "headers": {}
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/api/case/v2/$",
+      "status": 401
+     },
+     "good": "401: without a key the server says nothing about the project."
+    },
+    {
+     "task": "Search the **open pregnancy** cases. Use the header `Authorization: ApiKey export@example.org:training-key-123` and the filters `case_type=pregnancy` and `closed=false`.",
+     "hint": "`GET /a/training-chw/api/case/v2/?case_type=pregnancy&closed=false`",
+     "req": {
+      "method": "GET",
+      "url": "/a/training-chw/api/case/v2/?case_type=pregnancy&closed=false",
+      "headers": {
+       "Authorization": "ApiKey export@example.org:training-key-123"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/api/case/v2/",
+      "also": [
+       "case_type=pregnancy",
+       "closed=false"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "matching_records",
+        "is": 2
+       }
+      ]
+     },
+     "good": "Two cases: Awa Kamara and Grace Banda. `matching_records` tells you how many exist, also when the page shows fewer."
+    },
+    {
+     "task": "Which of them has a danger sign? Add a filter for the property: `properties.danger_sign=yes`.",
+     "hint": "Filters for own properties begin with `properties.`",
+     "req": {
+      "method": "GET",
+      "url": "/a/training-chw/api/case/v2/?case_type=pregnancy&closed=false&properties.danger_sign=yes",
+      "headers": {
+       "Authorization": "ApiKey export@example.org:training-key-123"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/api/case/v2/",
+      "also": [
+       "properties\\.danger_sign=yes"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "matching_records",
+        "is": 1
+       },
+       {
+        "p": "cases[0].case_name",
+        "is": "Grace Banda"
+       }
+      ]
+     },
+     "good": "Grace Banda in Mandi. A program could now send a message to the clinic."
+    },
+    {
+     "task": "Create a case for Mariam Diallo: type `pregnancy`, owner `chw-north`, properties `village` = Kora and `edd` = 2027-03-08. Send `POST /a/training-chw/api/case/v2/`.",
+     "hint": "Header `Content-Type: application/json`. The body has `case_type`, `case_name`, `owner_id` and `properties`.",
+     "req": {
+      "method": "POST",
+      "url": "/a/training-chw/api/case/v2/",
+      "headers": {
+       "Authorization": "ApiKey export@example.org:training-key-123",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "case_type": "pregnancy",
+       "case_name": "Mariam Diallo",
+       "owner_id": "chw-north",
+       "properties": {
+        "village": "Kora",
+        "edd": "2027-03-08"
+       }
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/api/case/v2/$",
+      "status": 200,
+      "checks": [
+       {
+        "p": "case.case_name",
+        "is": "Mariam Diallo"
+       },
+       {
+        "p": "case.properties.edd",
+        "is": "2027-03-08"
+       }
+      ]
+     },
+     "good": "The answer contains the new `case_id`. Store it together with your own number."
+    },
+    {
+     "task": "Grace has had her third contact. Change the case `case-0002`: send `anc_visits` first as the **number** 3 and read the error.",
+     "hint": "`PUT /a/training-chw/api/case/v2/case-0002` with the body `{ \"properties\": { \"anc_visits\": 3 } }`",
+     "req": {
+      "method": "PUT",
+      "url": "/a/training-chw/api/case/v2/case-0002",
+      "headers": {
+       "Authorization": "ApiKey export@example.org:training-key-123",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "properties": {
+        "anc_visits": 3
+       }
+      }
+     },
+     "expect": {
+      "method": "PUT",
+      "path": "/api/case/v2/case-0002$",
+      "status": 400
+     },
+     "good": "All property values must be strings. The server explains it, so write the text of the answer into your log."
+    },
+    {
+     "task": "Correct the request: `anc_visits` as the text `\"3\"`, and `danger_sign` as `\"no\"`.",
+     "hint": "Put the values into quotation marks.",
+     "req": {
+      "method": "PUT",
+      "url": "/a/training-chw/api/case/v2/case-0002",
+      "headers": {
+       "Authorization": "ApiKey export@example.org:training-key-123",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "properties": {
+        "anc_visits": "3",
+        "danger_sign": "no"
+       }
+      }
+     },
+     "expect": {
+      "method": "PUT",
+      "path": "/api/case/v2/case-0002$",
+      "status": 200,
+      "checks": [
+       {
+        "p": "case.properties.anc_visits",
+        "is": "3"
+       },
+       {
+        "p": "case.properties.danger_sign",
+        "is": "no"
+       }
+      ]
+     },
+     "good": "Only the properties that you send are changed. The others stay."
+    },
+    {
+     "task": "Awa Kamara (`case-0001`) has given birth. Set `outcome` to `live_birth` and close the case with `\"close\": true`.",
+     "hint": "`close` is a boolean and stands beside `properties`, not inside.",
+     "req": {
+      "method": "PUT",
+      "url": "/a/training-chw/api/case/v2/case-0001",
+      "headers": {
+       "Authorization": "ApiKey export@example.org:training-key-123",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "properties": {
+        "outcome": "live_birth"
+       },
+       "close": true
+      }
+     },
+     "expect": {
+      "method": "PUT",
+      "path": "/api/case/v2/case-0001$",
+      "status": 200,
+      "checks": [
+       {
+        "p": "case.closed",
+        "is": true
+       },
+       {
+        "p": "case.properties.outcome",
+        "is": "live_birth"
+       }
+      ]
+     },
+     "good": "The case disappears from the phone at the next synchronisation. The baby now needs an own case with an index to its parent."
+    }
+   ]
+  }
+ },
+ {
+  "id": "commcare-fhir-map",
+  "academy": "commcare",
+  "title": "Map CommCare cases to FHIR and DHIS2",
+  "type": "json",
+  "minutes": 40,
+  "intro": "You write the documents of two integrations. First you define where each value of a FHIR Patient comes from. Then you write the resources that belong to one home visit, and at the end the monthly value for DHIS2.\n\nThe mapping uses the form of the integration layer of CommCare: a `jsonpath` for the target, and a `case_property` or a constant `value` as the source. The person and all identifiers are invented.",
+  "debrief": "You used three forms for the same visit: a mapping, clinical resources and a number for the statistics. In each of them you answered the same questions: who, what, when, with which code and unit. If one of these answers is missing, no interface can repair it later.",
+  "spec": {
+   "label": "mapping.json",
+   "rows": 22,
+   "tasks": [
+    {
+     "task": "Complete the mapping for the patient. Family name from `family_name`, given name from `given_name`, date of birth from `dob`, telephone number from `phone`. The system of the telephone is the constant `phone`.",
+     "hint": "The paths are `$.name[0].family`, `$.name[0].given[0]`, `$.birthDate`, `$.telecom[0].value`. A constant uses `value` instead of `case_property`.",
+     "start": {
+      "resource": "Patient",
+      "mapping": [
+       {
+        "jsonpath": "$.name[0].family",
+        "case_property": ""
+       },
+       {
+        "jsonpath": "$.name[0].given[0]",
+        "case_property": ""
+       },
+       {
+        "jsonpath": "$.birthDate",
+        "case_property": ""
+       },
+       {
+        "jsonpath": "$.telecom[0].system",
+        "value": ""
+       },
+       {
+        "jsonpath": "",
+        "case_property": "phone"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "mapping[0].case_property",
+       "is": "family_name",
+       "msg": "The family name comes from family_name"
+      },
+      {
+       "p": "mapping[1].case_property",
+       "is": "given_name",
+       "msg": "The given name comes from given_name"
+      },
+      {
+       "p": "mapping[2].case_property",
+       "is": "dob",
+       "msg": "The date of birth comes from dob"
+      },
+      {
+       "p": "mapping[3].value",
+       "is": "phone",
+       "msg": "The system of the contact is the constant phone"
+      },
+      {
+       "p": "mapping[4].jsonpath",
+       "is": "$.telecom[0].value",
+       "msg": "The number goes to $.telecom[0].value"
+      }
+     ],
+     "solution": {
+      "resource": "Patient",
+      "mapping": [
+       {
+        "jsonpath": "$.name[0].family",
+        "case_property": "family_name"
+       },
+       {
+        "jsonpath": "$.name[0].given[0]",
+        "case_property": "given_name"
+       },
+       {
+        "jsonpath": "$.birthDate",
+        "case_property": "dob"
+       },
+       {
+        "jsonpath": "$.telecom[0].system",
+        "value": "phone"
+       },
+       {
+        "jsonpath": "$.telecom[0].value",
+        "case_property": "phone"
+       }
+      ]
+     },
+     "good": "The path says where, and the property says what. Keep this table with an example value for each row."
+    },
+    {
+     "task": "Write the FHIR `Patient` that this mapping should produce for: Mariam Diallo, female, born on 1998-04-12, telephone +000 555 0142, card number `ANC-2026-0412`. The system of the identifier is `https://health.example/anc-card`.",
+     "hint": "`gender` needs the FHIR code `female`. `identifier`, `name` and `telecom` are lists.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Patient",
+      "identifier": [],
+      "name": [],
+      "gender": "f",
+      "birthDate": "12/04/1998",
+      "telecom": []
+     },
+     "checks": [
+      {
+       "p": "identifier[0].system",
+       "is": "https://health.example/anc-card",
+       "msg": "The identifier has its system"
+      },
+      {
+       "p": "identifier[0].value",
+       "is": "ANC-2026-0412",
+       "msg": "The identifier has the card number"
+      },
+      {
+       "p": "name[0].family",
+       "is": "Diallo",
+       "msg": "The family name is Diallo"
+      },
+      {
+       "p": "name[0].given[0]",
+       "is": "Mariam",
+       "msg": "The given name is a list with Mariam"
+      },
+      {
+       "p": "gender",
+       "is": "female",
+       "msg": "The gender is the code female"
+      },
+      {
+       "p": "birthDate",
+       "is": "1998-04-12",
+       "msg": "The date has the format year-month-day"
+      },
+      {
+       "p": "telecom[0].system",
+       "is": "phone",
+       "msg": "The contact is a phone"
+      },
+      {
+       "p": "telecom[0].value",
+       "re": "555 ?0142",
+       "msg": "The number is complete"
+      }
+     ],
+     "solution": {
+      "resourceType": "Patient",
+      "identifier": [
+       {
+        "system": "https://health.example/anc-card",
+        "value": "ANC-2026-0412"
+       }
+      ],
+      "name": [
+       {
+        "family": "Diallo",
+        "given": [
+         "Mariam"
+        ]
+       }
+      ],
+      "gender": "female",
+      "birthDate": "1998-04-12",
+      "telecom": [
+       {
+        "system": "phone",
+        "value": "+000 555 0142"
+       }
+      ]
+     },
+     "good": "The identifier with its system connects the two worlds. A name alone would find the wrong Mariam one day."
+    },
+    {
+     "task": "Write the blood pressure of the visit as one `Observation` with two components: 145 and 95 mmHg, measured on 2026-12-14, for `Patient/mariam-1`. The LOINC code of the panel is `85354-9`, systolic is `8480-6`, diastolic is `8462-4`. The code of the unit is `mm[Hg]`.",
+     "hint": "`component` is a list. Each entry has `code.coding[0]` and `valueQuantity` with `value`, `unit`, `system` and `code`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Observation",
+      "status": "",
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "85354-9",
+         "display": "Blood pressure panel"
+        }
+       ]
+      },
+      "subject": {
+       "reference": ""
+      },
+      "effectiveDateTime": "",
+      "component": [
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://loinc.org",
+           "code": "8480-6"
+          }
+         ]
+        },
+        "valueQuantity": {
+         "value": 0,
+         "unit": "mmHg",
+         "system": "http://unitsofmeasure.org",
+         "code": ""
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "status",
+       "is": "final",
+       "msg": "The status is final"
+      },
+      {
+       "p": "subject.reference",
+       "is": "Patient/mariam-1",
+       "msg": "The observation belongs to Mariam"
+      },
+      {
+       "p": "effectiveDateTime",
+       "re": "^2026-12-14",
+       "msg": "The date of the measurement is set"
+      },
+      {
+       "p": "component[0].valueQuantity.value",
+       "is": 145,
+       "msg": "The systolic value is the number 145"
+      },
+      {
+       "p": "component[0].valueQuantity.code",
+       "is": "mm[Hg]",
+       "msg": "The unit has the code mm[Hg]"
+      },
+      {
+       "p": "component[1].code.coding[0].code",
+       "is": "8462-4",
+       "msg": "The second component is diastolic"
+      },
+      {
+       "p": "component[1].valueQuantity.value",
+       "is": 95,
+       "msg": "The diastolic value is the number 95"
+      },
+      {
+       "p": "component[1].valueQuantity.code",
+       "is": "mm[Hg]",
+       "msg": "The second unit has the code mm[Hg]"
+      }
+     ],
+     "solution": {
+      "resourceType": "Observation",
+      "status": "final",
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "85354-9",
+         "display": "Blood pressure panel"
+        }
+       ]
+      },
+      "subject": {
+       "reference": "Patient/mariam-1"
+      },
+      "effectiveDateTime": "2026-12-14",
+      "component": [
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://loinc.org",
+           "code": "8480-6",
+           "display": "Systolic blood pressure"
+          }
+         ]
+        },
+        "valueQuantity": {
+         "value": 145,
+         "unit": "mmHg",
+         "system": "http://unitsofmeasure.org",
+         "code": "mm[Hg]"
+        }
+       },
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://loinc.org",
+           "code": "8462-4",
+           "display": "Diastolic blood pressure"
+          }
+         ]
+        },
+        "valueQuantity": {
+         "value": 95,
+         "unit": "mmHg",
+         "system": "http://unitsofmeasure.org",
+         "code": "mm[Hg]"
+        }
+       }
+      ]
+     },
+     "good": "CommCare stores strings, and FHIR needs numbers. The conversion belongs into the mapping. A property with the text 145/95 would be much harder."
+    },
+    {
+     "task": "The DHIS2 team needs the number of home visits of November 2026 for the health post Mandi: 87. Write the payload for `dataValueSets`: data set `chwMonthly1`, period November 2026, organisation unit `cMandiHP001`, data element `chwHomeVis1`.",
+     "hint": "The period of a month is written as year and month without a separator: 202611. The value is a text.",
+     "start": {
+      "dataSet": "",
+      "period": "2026-11",
+      "orgUnit": "Mandi",
+      "dataValues": [
+       {
+        "dataElement": "",
+        "value": ""
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "dataSet",
+       "is": "chwMonthly1",
+       "msg": "The data set is chwMonthly1"
+      },
+      {
+       "p": "period",
+       "is": "202611",
+       "msg": "The period is 202611"
+      },
+      {
+       "p": "orgUnit",
+       "is": "cMandiHP001",
+       "msg": "The organisation unit is the ID and not the name"
+      },
+      {
+       "p": "dataValues[0].dataElement",
+       "is": "chwHomeVis1",
+       "msg": "The data element is chwHomeVis1"
+      },
+      {
+       "p": "dataValues[0].value",
+       "is": "87",
+       "msg": "The value is the text \"87\""
+      }
+     ],
+     "solution": {
+      "dataSet": "chwMonthly1",
+      "period": "202611",
+      "orgUnit": "cMandiHP001",
+      "dataValues": [
+       {
+        "dataElement": "chwHomeVis1",
+        "value": "87"
+       }
+      ]
+     },
+     "good": "No names, only a number with a place and a month. The ID of the place comes from the field dhis_id of the CommCare location."
+    }
+   ]
+  }
+ },
+ {
+  "id": "commcare-rollout",
+  "academy": "commcare",
+  "title": "Decide about hosting and rollout for 5,000 users",
+  "type": "scenario",
+  "minutes": 25,
+  "intro": "You are the technical lead of Healthy Villages. The pilot with 60 health workers was a success. The minister wants all 5,000 health workers in the system before the elections in seven months. The donor pays the phones, a partner offers its servers, and your team has six people.\n\nYou advise the steering group. Each decision has consequences for the next months.",
+  "debrief": "You could not fulfil the wish of the minister as it was said, but you offered a way that protects his success: visible results in seven months, and all health workers after eighteen. The numbers of each wave were your strongest argument.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "The minister asks: \"Can we have all 5,000 in seven months?\" What do you answer?",
+     "options": [
+      {
+       "t": "\"We can reach 1,800 in seven months with good quality, and all in eighteen. Here is the plan with the reasons and the decision points\"",
+       "to": "b",
+       "fb": "You give a clear alternative with numbers. The minister can work with it."
+      },
+      {
+       "t": "\"Yes, of course\"",
+       "to": "a2",
+       "fb": "You will need 210 training days per month with six people. The promise will be broken in public.",
+       "ok": false
+      },
+      {
+       "t": "\"No, impossible\"",
+       "to": "a",
+       "fb": "A no without an alternative ends the conversation, and somebody else will say yes.",
+       "ok": false
+      }
+     ]
+    },
+    "a2": {
+     "text": "Three weeks later you see: with six people you can train 90 users per month. The press has reported about 5,000. What now?",
+     "options": [
+      {
+       "t": "I go to the minister with a corrected plan, the calculation and a proposal for a visible first result",
+       "to": "b",
+       "fb": "Uncomfortable, but the earlier the better."
+      },
+      {
+       "t": "I shorten the training to two hours, so that the number fits",
+       "to": "z",
+       "fb": "4,000 people get a phone and nobody can use it.",
+       "ok": false
+      }
+     ]
+    },
+    "b": {
+     "text": "The steering group discusses the hosting. A partner says: \"Take our server in the office, it is free.\" The law demands that health data is processed under the responsibility of the ministry. What do you propose?",
+     "options": [
+      {
+       "t": "A written comparison: cloud service with a contract, national data centre, office server, each with cost, people, risk and legal opinion",
+       "to": "c",
+       "fb": "The group can decide with facts, and the reasons are documented."
+      },
+      {
+       "t": "We take the free server, we save money",
+       "to": "b2",
+       "fb": "After two months, there are power cuts, no backup and nobody who is responsible at night.",
+       "ok": false
+      },
+      {
+       "t": "We build an own cluster with 15 servers next month",
+       "to": "b",
+       "fb": "Your team has no administrator for it. The project would stop for half a year.",
+       "ok": false
+      }
+     ]
+    },
+    "b2": {
+     "text": "The office server stops for three days. 300 users cannot synchronise. The partner says that the technician is on leave. What do you do?",
+     "options": [
+      {
+       "t": "I ask for a quick decision between two professional options, with a plan for moving the data",
+       "to": "c",
+       "fb": "You use the shock to get a real decision."
+      },
+      {
+       "t": "I buy a stronger battery",
+       "to": "b2",
+       "fb": "The problem is not only the power. Nobody operates the server.",
+       "ok": false
+      }
+     ]
+    },
+    "c": {
+     "text": "The group chooses the cloud service for two years, with a yearly test of a complete export, and it plans two own administrators. Now the phones: the donor offers 5,000 phones of the cheapest model at once. What do you say?",
+     "options": [
+      {
+       "t": "First 400 phones for the first wave. We test the model for four weeks, and the rest comes in parts",
+       "to": "d",
+       "fb": "After four weeks you know whether the battery and the camera are good enough."
+      },
+      {
+       "t": "All at once, otherwise the money is gone",
+       "to": "c2",
+       "fb": "The model has a weak battery. 5,000 phones are in the store room, and their warranty has started.",
+       "ok": false
+      }
+     ]
+    },
+    "c2": {
+     "text": "After six weeks, 30% of the batteries do not last a day. 4,600 phones are still in boxes. What now?",
+     "options": [
+      {
+       "t": "I negotiate an exchange for the unopened phones, and I test the next model with 40 people first",
+       "to": "d",
+       "fb": "You save a part. The test should have been first."
+      },
+      {
+       "t": "I give out the phones anyway",
+       "to": "c2",
+       "fb": "Health workers without a battery write on paper again.",
+       "ok": false
+      }
+     ]
+    },
+    "d": {
+     "text": "The first wave with 280 people is trained. After three weeks: 91% are active, but the help desk gets 70 calls per day, and most ask the same question about the referral form. What do you do before the next wave?",
+     "options": [
+      {
+       "t": "I improve the referral form and the training of this part, and I start the next wave two weeks later",
+       "to": "e",
+       "fb": "The calls fall to 15 per day. Two weeks of delay save months."
+      },
+      {
+       "t": "I start wave 2 as planned and hire five people for the help desk",
+       "to": "d",
+       "fb": "The same question will now come from 560 people.",
+       "ok": false
+      },
+      {
+       "t": "I switch off the telephone of the help desk",
+       "to": "d",
+       "fb": "The problem becomes invisible, and people stop using the form.",
+       "ok": false
+      }
+     ]
+    },
+    "e": {
+     "text": "Month six: 1,700 people are active. A second donor wants its own application for nutrition in the same villages, on its own phones. What do you propose?",
+     "options": [
+      {
+       "t": "One phone and one application for the health worker. The nutrition questions become a menu in it, and the donor gets its indicators",
+       "to": "f",
+       "fb": "The health worker has one tool, and the data belongs together."
+      },
+      {
+       "t": "The donor may do what it wants",
+       "to": "e2",
+       "fb": "1,700 people now carry two phones and register each child twice.",
+       "ok": false
+      }
+     ]
+    },
+    "e2": {
+     "text": "After two months the use of both applications falls. Health workers ask which phone is the important one. What now?",
+     "options": [
+      {
+       "t": "I invite both donors and the programme owner, and we agree on one application with a common plan",
+       "to": "f",
+       "fb": "The visits of the health workers show the problem better than each report."
+      },
+      {
+       "t": "I ask the health workers to work faster",
+       "to": "e2",
+       "fb": "They already have the longest day of all.",
+       "ok": false
+      }
+     ]
+    },
+    "f": {
+     "text": "The minister visits a village. What do you show him?",
+     "options": [
+      {
+       "t": "A health worker who shows her morning list, a woman who was referred in time, and one page with the numbers and the next decision",
+       "to": "g",
+       "fb": "He sees the benefit and understands why the next money is needed."
+      },
+      {
+       "t": "A presentation about the server architecture with 40 slides",
+       "to": "f",
+       "fb": "Nobody will remember it.",
+       "ok": false
+      }
+     ]
+    },
+    "g": {
+     "text": "**1,800 health workers use the system after seven months, 88% of them every week.** The ministry puts the subscription and two posts into its budget. The last wave starts in month seventeen.",
+     "end": "good"
+    },
+    "z": {
+     "text": "**5,000 phones are distributed, and 11% are used after three months.** The newspapers write about it. Start again, and give the minister a plan that you can keep.",
+     "end": "bad"
+    }
+   }
+  }
+ },
+ {
+  "id": "commcare-scale-plan",
+  "academy": "commcare",
+  "title": "Sustainability and scale plan for five years",
+  "type": "worksheet",
+  "minutes": 75,
+  "intro": "You write a short plan that shows how a CommCare programme grows and who pays for it after the project. Use a real programme if you have the permission, or the invented programme Healthy Villages with 5,000 health workers.\n\nEach part has a minimum length and an example. The text stays in your browser, and you can download it at the end. Do not enter confidential contracts or prices.",
+  "debrief": "Read your plan once more as the director of finance. Is the cost per person clear? Do you know what happens if one source of money stops? Then read it as a health worker. Is there anything in the plan that makes the day easier? Both readers must say yes.",
+  "spec": {
+   "sections": [
+    {
+     "id": "value",
+     "title": "1. The value",
+     "prompt": "What becomes better for people, health workers and the ministry? Give one number for each. What would stop if the programme ended tomorrow?",
+     "min": 50,
+     "example": "People: 9 of 10 referred women arrive, before it was 5. Health workers: 40 kilometres less walking per month for reports. Ministry: complete numbers on day 5 instead of day 35. If it ended tomorrow, 5,000 people would go back to four paper books."
+    },
+    {
+     "id": "cost",
+     "title": "2. Cost for five years",
+     "prompt": "List the cost items for year 1 to 5: subscription or servers, phones and replacement, data and electricity, team, training, support, changes, reserve. Calculate the cost per user and per person served.",
+     "min": 60,
+     "example": "Per year: subscription 60,000, phones 170,000, data and electricity 240,000, team 260,000, training and support 180,000, reserve 90,000, together 1.0 million dollars. 16.70 dollars per user and month. 0.29 dollars per person and year."
+    },
+    {
+     "id": "money",
+     "title": "3. Who pays when",
+     "prompt": "Name the source for each item and each year. Which part is promised, which is only hoped for? When does the budget process begin?",
+     "min": 50,
+     "example": "Year 1 and 2: donor 80%, ministry 20% (team). Year 3: ministry 45%, districts 15% (phones). Year 5: ministry 70%, districts 30%. Promised: years 1 and 2. The request for year 3 must be with the finance ministry in February of year 2."
+    },
+    {
+     "id": "people",
+     "title": "4. People and knowledge",
+     "prompt": "Who can change, release, export and train today? Who will do it in three years? How do you train deputies?",
+     "min": 50,
+     "example": "Today: one builder of the partner. Goal: three builders and two administrators of the ministry by the end of year 2, each with a deputy. Every release is made by a ministry builder from month 18. Own trainers give the refresher training from year 2."
+    },
+    {
+     "id": "governance",
+     "title": "5. Governance and data protection",
+     "prompt": "Which group decides, how often, with which numbers? Who is responsible for data protection? Which contracts and agreements are missing?",
+     "min": 50,
+     "example": "Steering group every quarter, chaired by the director of community health. Five numbers: active users, visits, referrals that arrived, errors, cost. Data protection officer named in the decree. Missing: agreement with the hospitals about referrals."
+    },
+    {
+     "id": "growth",
+     "title": "6. Growth in waves",
+     "prompt": "How many people in each wave, how long is the pause, which criteria decide? What do you stop doing if the capacity is not enough?",
+     "min": 50,
+     "example": "Waves of 300 with a pause of three weeks. Criteria: 85% active in week 4, fewer than 20 calls per day, no open critical error. If the trainers are missing, the wave waits. We never shorten the practical days."
+    },
+    {
+     "id": "exit",
+     "title": "7. Dependence and exit",
+     "prompt": "What are you dependent on (company, person, server, licence)? How could you leave the platform in six months? When did you last test a complete export?",
+     "min": 50,
+     "example": "Dependent on the cloud service and on one integration developer. Exit: nightly export into our own database since month 3, data dictionary in Git, yearly test in which a student rebuilds three reports from the export. The next test is in June."
+    },
+    {
+     "id": "risks",
+     "title": "8. Five risks",
+     "prompt": "Name the five largest risks with a measure and an owner for each.",
+     "min": 50,
+     "example": "1. Late payment of health workers: agreement with the districts, director. 2. Loss of the builder: two deputies, project manager. 3. New guideline: decision tables in one place, clinical lead. 4. Second application of another donor: one-phone rule, steering group. 5. Theft of phones: device management, administrator."
+    }
+   ],
+   "checklist": [
+    "The cost per person served is calculated and can be explained in one sentence",
+    "For each year, promised and hoped money are separated",
+    "At least three people of the institution can release a version, or there is a date for it",
+    "A complete export was tested, or the date of the test is fixed",
+    "The plan contains one advantage for the daily work of health workers",
+    "A person from finance and a health worker have read it"
+   ]
+  }
+ }
+]

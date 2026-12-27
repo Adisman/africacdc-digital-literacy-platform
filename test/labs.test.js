@@ -67,3 +67,8 @@ test('user interface: no event handler is defined twice (a second one would sile
   // every action named in a template has a handler
   const names = new Set([...seen.keys()].map((k) => k.split(':').slice(1).join(':'))); assert.ok(names.size > 100); for (const f of ['academy', 'academy-staff', 'labs']) { const s = readFileSync(new URL(`../public/js/${f}.js`, import.meta.url), 'utf8'); for (const m of s.matchAll(/data-(?:act|chg|in|form)="([\w-]+)"/g)) assert.ok(names.has(m[1]), `${f}.js uses "${m[1]}" but nothing handles it`); }
 });
+
+test('offline: the service worker stores every script that the app loads', async () => {
+  const { readdirSync } = await import('node:fs'); const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8'), list = [...sw.matchAll(/'([\w-]+)'(?=[,\]])/g)].map((m) => m[1]);
+  for (const f of readdirSync(new URL('../public/js/', import.meta.url))) if (f !== 'render.js') assert.ok(list.includes(f.replace(/\.js$/, '')), `${f} is missing in the file list of public/sw.js`);
+});

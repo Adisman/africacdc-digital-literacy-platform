@@ -3,7 +3,7 @@
 import { fhirIssues } from './labs-core.js';
 
 const J = (status, body, headers = {}) => ({ status, body, headers: { 'content-type': 'application/json', ...headers } });
-const HOSTS = { dhis2: 'https://dhis2.training.example', openmrs: 'https://emr.training.example', fhir: 'https://fhir.training.example', commcare: 'https://www.commcarehq.org', gateway: 'https://gateway.training.example' };
+const HOSTS = { dhis2: 'https://dhis2.training.example', openmrs: 'https://emr.training.example', fhir: 'https://fhir.training.example', commcare: 'https://commcare.training.example', gateway: 'https://gateway.training.example' };
 export const apiHost = (k) => HOSTS[k];
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const b64 = (s) => { try { return typeof atob === 'function' ? atob(s) : Buffer.from(s, 'base64').toString('utf8'); } catch { return ''; } };

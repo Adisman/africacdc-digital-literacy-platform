@@ -1,7 +1,7 @@
 {
  "course": "dhis2-101",
- "hash": "5176e3c730d8f587",
- "slides": "0c7143567c25dadd",
+ "hash": "591ff1dbeac9a2e9",
+ "slides": "d8f099b410518080",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -28,42 +28,42 @@
    "kind": "exercises_pdf",
    "file": "dhis2-101-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 85253,
+   "size": 85251,
    "pages": 13
   },
   {
    "kind": "assessment_pdf",
    "file": "dhis2-101-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 68652,
+   "size": 68649,
    "pages": 8
   },
   {
    "kind": "trainer_pdf",
    "file": "dhis2-101-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 110243,
+   "size": 110250,
    "pages": 20
   },
   {
    "kind": "quickref_pdf",
    "file": "dhis2-101-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 70700,
+   "size": 70701,
    "pages": 8
   },
   {
    "kind": "checklist_pdf",
    "file": "dhis2-101-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 40930,
+   "size": 40933,
    "pages": 2
   },
   {
    "kind": "slides_pptx",
    "file": "dhis2-101-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 866332,
+   "size": 866331,
    "pages": 111
   }
  ]

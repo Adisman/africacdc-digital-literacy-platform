@@ -317,6 +317,7 @@ Validation rule analysis == Find values that break a rule, such as Penta 3 above
 Outlier detection == Find values far away from the usual level
 Follow-up analysis == List values that somebody marked for checking
 Data verification visit == Compare DHIS2 with the register
+> The first three work inside DHIS2, and only the visit compares the numbers with the source.
 
 ? You run outlier detection with a threshold of 1.5 instead of 3. What will happen?
 * You get more results, including many normal values
@@ -739,6 +740,7 @@ Which children missed Penta 2? == Line list
 How did deliveries change over two years? == Line chart
 Where is coverage below 60%? == Choropleth map
 What are the exact values for 15 facilities? == Pivot table
+> Choose the output after the question: names in a line list, change over time in a line chart, places on a map, exact values in a table.
 
 ? A choropleth map is a good way to show the number of births in each district.
 = false
@@ -1035,6 +1037,7 @@ Late reports == The last month falls, and half of the facilities have not report
 Small numbers == Deaths rise by 100%, from 1 to 2
 Average == The region has 80%, one district has 45%
 Changed definition == Fever cases became confirmed malaria cases in January
+> Check completeness, the size of the numbers, the differences behind an average, and the definition before you speak about a trend.
 
 ? The best place for the reporting rate is on a separate dashboard for data clerks only.
 = false
@@ -1258,6 +1261,7 @@ It reads the identifiers and names of all organisation units at level 3, without
 401 == Login is missing or wrong
 404 == The address or object was not found
 409 == The content of the request conflicts with the rules
+> 2xx means success, and 4xx means that something in the request must be corrected. For 409, read the import summary.
 
 ? Which request reads the last three months of a data element for one district?
 * `GET /api/analytics?dimension=dx:UID1&dimension=pe:LAST_3_MONTHS&dimension=ou:UID2`

@@ -314,6 +314,7 @@ Nginx == Receives HTTPS traffic from users
 Tomcat == Runs the DHIS2 application
 PostgreSQL == Stores data and metadata
 File store == Keeps documents, images and app packages
+> If you know the task of each part, an error message tells you where to look first.
 
 ? DHIS2 2.42 shall be installed. Which combination is correct?
 * Java 17, Tomcat 10, Ubuntu 24.04
@@ -649,6 +650,7 @@ server.base.url == Address used in e-mails and redirects
 server.https == Makes cookies secure
 encryption.password == Protects encrypted values
 connection.password == Login to the database
+> If the encryption password is lost, encrypted values cannot be read any more. Store it in the vault.
 
 ? A patch release can wait for three years, because it contains no new functions.
 = false
@@ -1046,6 +1048,7 @@ DHIS2 stopped every few days with "Out of memory". Each time somebody restarted 
 Empty charts == Did the analytics job finish?
 No space left on device == `df -h`
 Too many connections == `max_connections` and the pool
+> Start with the part that the message names, and change nothing before you have looked.
 
 ? A backup file exists for each night. This proves that the data can be restored.
 = false
@@ -1428,6 +1431,7 @@ Teams register 35 persons per day and are without a connection for up to 6 days.
 /api/tracker == Send individual data
 /api/analytics == Read aggregated results
 /api/metadata == Import metadata
+> Aggregate values, individual data, analytics and metadata have separate addresses and separate rights.
 
 ? A POST to `/api/dataValueSets` returns 990 imported and 10 conflicts. The transfer was complete.
 = false

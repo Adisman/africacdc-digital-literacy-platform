@@ -1,0 +1,70 @@
+{
+ "course": "opensrp-301",
+ "hash": "b5b9d6618c3f17f4",
+ "slides": "9951d5a77f8f23e1",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "opensrp-301-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 503869,
+   "pages": 74
+  },
+  {
+   "kind": "manual_docx",
+   "file": "opensrp-301-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 693951,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "opensrp-301-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 144163,
+   "pages": 30
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "opensrp-301-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 184074,
+   "pages": 39
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "opensrp-301-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 71115,
+   "pages": 8
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "opensrp-301-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 208072,
+   "pages": 45
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "opensrp-301-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 93789,
+   "pages": 12
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "opensrp-301-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42828,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "opensrp-301-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 1155147,
+   "pages": 147
+  }
+ ]
+}

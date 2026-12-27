@@ -1,0 +1,1747 @@
+[
+ {
+  "id": "opensrp-household-sim",
+  "academy": "opensrp",
+  "title": "Register a household and its members",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "You are the community health worker of a small village. You visit a house for the first time, ask for consent, and register the household and its members on the phone. The screens are a simplified community health application, so the exercise is useful for every tool of this kind. All names are invented.\n\nWork first in the guided mode. Then repeat the visit in the check mode, without hints.",
+  "debrief": "You asked for consent before you wrote anything, you searched before you registered, and you recorded an estimated age as an estimate. These three habits decide whether the list of your area is useful in a year. Repeat the exercise until you need no hint.",
+  "spec": {
+   "sim": "c-household"
+  }
+ },
+ {
+  "id": "opensrp-visit-sim",
+  "academy": "opensrp",
+  "title": "Antenatal home visit from the task to the referral",
+  "type": "sim",
+  "minutes": 15,
+  "intro": "A task in your list tells you which pregnant woman needs a visit today. You open her profile, ask the questions of the antenatal form, notice a danger sign and refer her. The screens follow the general layout of an OpenSRP application: list, profile, form, task. The woman is invented.\n\nA wrong step at the danger sign would harm a real mother. The simulator stops you there and explains why.",
+  "debrief": "The form did not make the decision for you. You heard the danger sign, you acted at once, and the referral with the follow-up task makes sure that nobody forgets her. In real work, use the danger signs and the referral rules of your national guideline.",
+  "spec": {
+   "sim": "o-visit"
+  }
+ },
+ {
+  "id": "opensrp-child-sim",
+  "academy": "opensrp",
+  "title": "Assess a sick child at home",
+  "type": "sim",
+  "minutes": 15,
+  "intro": "A mother calls you because her child has a fever and a cough. You count the breaths for a full minute, look for danger signs, measure the arm and choose the correct action. The application guides you with the same logic as an integrated community case management form. The child is invented.\n\nRead each question aloud, as you would do it in a real house.",
+  "debrief": "You counted for one minute, and you compared the number with the limit for the age of the child. You also checked the danger signs before you thought about treatment. The limits and doses in your work come from the national guideline and from the job aid of your programme.",
+  "spec": {
+   "sim": "c-sickchild"
+  }
+ },
+ {
+  "id": "opensrp-sync-incident",
+  "academy": "opensrp",
+  "title": "Incident: twelve phones do not synchronise",
+  "type": "scenario",
+  "minutes": 20,
+  "intro": "It is Thursday morning. You are the district supervisor of 60 community health workers. The dashboard shows that twelve of them have not synchronised for six days. The monthly report closes in three days, and somebody has already suggested to delete the app and to install it again.\n\nDecide step by step. The data of six days exists only on these twelve phones, so one wrong decision cannot be repaired.",
+  "debrief": "The reason was simple, but the way to it mattered: protect the data first, look for what the twelve phones have in common, solve the cause, and count the records afterwards. The list of devices that did not synchronise for three days would have shown the problem on Monday.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "A colleague writes to the group: \"Just uninstall and install the app again, that always helps.\" What do you do first?",
+     "options": [
+      {
+       "t": "Write at once: do not uninstall, do not clear the data, do not sign out. Wait for my call",
+       "to": "b",
+       "fb": "The records of six days exist only on the phones. You protect them before you look for the reason."
+      },
+      {
+       "t": "Agree, because the report closes in three days",
+       "to": "z",
+       "fb": "Removing the app deletes the local database. Six days of visits would be gone.",
+       "ok": false
+      },
+      {
+       "t": "Wait until the afternoon to see whether the problem disappears",
+       "to": "a2",
+       "fb": "The advice is already in the group. Each hour somebody may follow it.",
+       "ok": false
+      }
+     ]
+    },
+    "a2": {
+     "text": "At noon one health worker has uninstalled the app. 23 visits are lost. Eleven phones are left. What now?",
+     "options": [
+      {
+       "t": "Forbid it clearly by message and by phone call, and start with the remaining eleven",
+       "to": "b",
+       "fb": "You stop the damage. The lost visits must be written again from the notebook."
+      },
+      {
+       "t": "Wait one more hour, because most people read messages in the evening",
+       "to": "a2",
+       "fb": "The risk is the same, and time passes.",
+       "ok": false
+      }
+     ]
+    },
+    "b": {
+     "text": "All twelve have confirmed the message. How do you search for the reason?",
+     "options": [
+      {
+       "t": "Ask what the twelve have in common: place, phone model, version of the app, last action",
+       "to": "c",
+       "fb": "A common point leads to the reason faster than twelve single repairs."
+      },
+      {
+       "t": "Repair one phone after the other in the order of the list",
+       "to": "b2",
+       "fb": "It can work, but you will need two days, and you will not know why it happened.",
+       "ok": false
+      },
+      {
+       "t": "Tell the national team that the server is broken",
+       "to": "b",
+       "fb": "48 other phones synchronise without a problem. The server works.",
+       "ok": false
+      }
+     ]
+    },
+    "b2": {
+     "text": "After two hours you have looked at two phones. Both show the same message: \"Sign in again\". What do you conclude?",
+     "options": [
+      {
+       "t": "There is probably one common reason. I compare all twelve before I continue",
+       "to": "c",
+       "fb": "Two equal messages are a pattern."
+      },
+      {
+       "t": "Nothing. I continue with the third phone",
+       "to": "b2",
+       "fb": "You repeat the same work and lose the morning.",
+       "ok": false
+      }
+     ]
+    },
+    "c": {
+     "text": "Your table shows: different villages, three phone models, the same version of the app. All twelve were trained on the same day last month, and all of them were in an area without a network for five days. The phones show \"Sign in again\". What is the most probable reason?",
+     "options": [
+      {
+       "t": "Their session has expired, because they were offline for longer than the allowed time",
+       "to": "d",
+       "fb": "The refresh token has a limited life. After it, the app needs a new sign-in with a network."
+      },
+      {
+       "t": "The phones have a virus",
+       "to": "c",
+       "fb": "A virus would not choose twelve people from one training group.",
+       "ok": false
+      },
+      {
+       "t": "They have forgotten to charge the phones",
+       "to": "c",
+       "fb": "Then the phones would show nothing at all.",
+       "ok": false
+      }
+     ]
+    },
+    "d": {
+     "text": "They must sign in again with a network. Four of them do not remember the password. What do you do?",
+     "options": [
+      {
+       "t": "Ask the administrator to set new passwords for exactly these four accounts, and give each one only to the person who owns it",
+       "to": "e",
+       "fb": "The account stays the same, so the local records stay connected with it."
+      },
+      {
+       "t": "Let them sign in with the account of a colleague who has a password",
+       "to": "d2",
+       "fb": "The records of two people would be mixed, and the data of the owner may stay on the phone.",
+       "ok": false
+      },
+      {
+       "t": "Create new accounts for them",
+       "to": "d",
+       "fb": "The local records belong to the old account. A new account does not solve it and creates a second identity.",
+       "ok": false
+      }
+     ]
+    },
+    "d2": {
+     "text": "One health worker has signed in with another account. The app shows other households, and her own visits are not visible. What now?",
+     "options": [
+      {
+       "t": "Sign out of the other account, do not delete anything, and sign in again with her own account and a new password",
+       "to": "e",
+       "fb": "Her local records become visible again. You check them before the synchronisation."
+      },
+      {
+       "t": "Let her enter all visits again under the other name",
+       "to": "d2",
+       "fb": "This creates duplicates and false reports.",
+       "ok": false
+      }
+     ]
+    },
+    "e": {
+     "text": "All have a password. Where and how do they synchronise the first time?",
+     "options": [
+      {
+       "t": "At the health centre with a good network and a full battery. The app stays open until the message \"synchronised\" appears",
+       "to": "f",
+       "fb": "Six days with photos and forms need a stable connection and some minutes."
+      },
+      {
+       "t": "On the way home, with one bar of network",
+       "to": "e",
+       "fb": "The transfer can stop in the middle, and people think that it is finished.",
+       "ok": false
+      }
+     ]
+    },
+    "f": {
+     "text": "At 15:00 all twelve show \"synchronised\". Is the work finished?",
+     "options": [
+      {
+       "t": "No. I compare the number of visits in the notebook with the number on the dashboard for each person",
+       "to": "g",
+       "fb": "Only the comparison shows that nothing is missing."
+      },
+      {
+       "t": "Yes, the message is enough",
+       "to": "f",
+       "fb": "The message says that the last transfer ended. It does not say that the numbers are right.",
+       "ok": false
+      }
+     ]
+    },
+    "g": {
+     "text": "Eleven are equal. One has 19 visits in the notebook and 16 on the dashboard. What do you do?",
+     "options": [
+      {
+       "t": "Look for the three visits on her phone together with her. If they were never saved, enter them with the correct date and a note",
+       "to": "h",
+       "fb": "You find three forms that were started and never finished."
+      },
+      {
+       "t": "Correct the number in the report by hand",
+       "to": "g",
+       "fb": "Then nobody can explain the difference later.",
+       "ok": false
+      }
+     ]
+    },
+    "h": {
+     "text": "The report is correct. What do you change, so that it does not happen again?",
+     "options": [
+      {
+       "t": "Three things: ask for a longer session for areas without a network, look at the list \"not synchronised for 3 days\" every Monday, and practise the new sign-in at the next meeting",
+       "to": "i",
+       "fb": "You change the setting, the supervision and the skill."
+      },
+      {
+       "t": "Forbid visits in areas without a network",
+       "to": "h",
+       "fb": "These areas need the health workers most.",
+       "ok": false
+      }
+     ]
+    },
+    "i": {
+     "text": "**All records are safe, the report is complete, and the reason is solved for the whole district.**",
+     "end": "good"
+    },
+    "z": {
+     "text": "**Twelve people uninstall the app. 214 visits exist only in notebooks, and some not even there.** Start again: protect the data on the device before anything else.",
+     "end": "bad"
+    }
+   }
+  }
+ },
+ {
+  "id": "opensrp-register-config",
+  "academy": "opensrp",
+  "title": "Configure an application, a register and its actions",
+  "type": "json",
+  "minutes": 40,
+  "intro": "You write four parts of the configuration for the application \"Mother and Child\". The files follow the structure of the OpenSRP 2 documentation: the application, a register of children, a rule for the card, and the Composition that connects all parts.\n\nThe checks look at the attributes that decide the behaviour. On a real system you would upload the files to a test server and look at the result on a phone.",
+  "debrief": "You described who is shown, what is shown and which form opens, without a line of Kotlin. Keep the pattern: change one thing, check the file, upload, synchronise, look at the phone. And remember that a file that is not listed in the Composition does not exist for the app.",
+  "spec": {
+   "label": "mch-config.json",
+   "rows": 20,
+   "tasks": [
+    {
+     "task": "Complete the application configuration. The id of the application is `mch`, the type is `application`, the title is `Mother and Child`. The languages are English and French. The phone synchronises every 15 minutes, the data is filtered by location, and the PIN is switched on.",
+     "hint": "The languages are a list with the codes `en` and `fr`. `syncStrategies` is a list with the value `Location`. The PIN is `loginConfig.enablePin`.",
+     "start": {
+      "appId": "",
+      "configType": "application",
+      "appTitle": "",
+      "languages": [
+       "en"
+      ],
+      "syncInterval": 0,
+      "syncStrategies": [],
+      "loginConfig": {
+       "showLogo": true,
+       "enablePin": false
+      }
+     },
+     "checks": [
+      {
+       "p": "appId",
+       "is": "mch",
+       "msg": "`appId` is mch"
+      },
+      {
+       "p": "configType",
+       "is": "application",
+       "msg": "`configType` is application"
+      },
+      {
+       "p": "appTitle",
+       "is": "Mother and Child",
+       "msg": "The title is Mother and Child"
+      },
+      {
+       "p": "languages[1]",
+       "is": "fr",
+       "msg": "French is the second language"
+      },
+      {
+       "p": "syncInterval",
+       "is": 15,
+       "msg": "The interval is the number 15"
+      },
+      {
+       "p": "syncStrategies[0]",
+       "is": "Location",
+       "msg": "The sync strategy is Location"
+      },
+      {
+       "p": "loginConfig.enablePin",
+       "is": true,
+       "msg": "The PIN is switched on"
+      }
+     ],
+     "solution": {
+      "appId": "mch",
+      "configType": "application",
+      "appTitle": "Mother and Child",
+      "languages": [
+       "en",
+       "fr"
+      ],
+      "syncInterval": 15,
+      "syncStrategies": [
+       "Location"
+      ],
+      "loginConfig": {
+       "showLogo": true,
+       "enablePin": true
+      }
+     },
+     "good": "The sync strategy is a decision of the programme and not only of the developer. A later change needs data with the matching tags."
+    },
+    {
+     "task": "Write the query of the register \"Children under 5\". The base resource is `Patient`. The parameter is `birthdate`. The computed rule is `under5`, and the prefix selects birth dates that are **on or after** this date.",
+     "hint": "In `filterCriteria` you need `dataType` DATE, `computedRule` and `prefix`. The prefix is written in capital letters: GREATERTHAN_OR_EQUALS.",
+     "start": {
+      "appId": "mch",
+      "configType": "register",
+      "id": "childRegister",
+      "registerTitle": "Children under 5",
+      "configRules": [
+       {
+        "name": "under5",
+        "condition": "true",
+        "actions": [
+         "data.put('under5', dateService.addOrSubtractTimeUnitFromCurrentDate(5,'-','YEAR'))"
+        ]
+       }
+      ],
+      "fhirResource": {
+       "baseResource": {
+        "resource": "",
+        "dataQueries": [
+         {
+          "paramName": "",
+          "filterCriteria": [
+           {
+            "dataType": "DATE",
+            "computedRule": "",
+            "prefix": "LESSTHAN"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "checks": [
+      {
+       "p": "fhirResource.baseResource.resource",
+       "is": "Patient",
+       "msg": "Each line of the list is a Patient"
+      },
+      {
+       "p": "fhirResource.baseResource.dataQueries[0].paramName",
+       "is": "birthdate",
+       "msg": "The query uses the search parameter birthdate"
+      },
+      {
+       "p": "fhirResource.baseResource.dataQueries[0].filterCriteria[0].computedRule",
+       "is": "under5",
+       "msg": "The date comes from the rule under5"
+      },
+      {
+       "p": "fhirResource.baseResource.dataQueries[0].filterCriteria[0].prefix",
+       "is": "GREATERTHAN_OR_EQUALS",
+       "msg": "The prefix selects dates on or after the limit"
+      },
+      {
+       "p": "configRules[0].name",
+       "is": "under5",
+       "msg": "The rule under5 stays in the file"
+      }
+     ],
+     "solution": {
+      "appId": "mch",
+      "configType": "register",
+      "id": "childRegister",
+      "registerTitle": "Children under 5",
+      "configRules": [
+       {
+        "name": "under5",
+        "condition": "true",
+        "actions": [
+         "data.put('under5', dateService.addOrSubtractTimeUnitFromCurrentDate(5,'-','YEAR'))"
+        ]
+       }
+      ],
+      "fhirResource": {
+       "baseResource": {
+        "resource": "Patient",
+        "dataQueries": [
+         {
+          "paramName": "birthdate",
+          "filterCriteria": [
+           {
+            "dataType": "DATE",
+            "computedRule": "under5",
+            "prefix": "GREATERTHAN_OR_EQUALS"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "good": "With LESSTHAN the list would show everybody who is older than five years. Test persons on both sides of the limit find this at once."
+    },
+    {
+     "task": "The card of the child shows the first name, and a button opens the form for a sick child. Write the rule `childName` with `fhirPath.extractValue`, and complete the action of the button: trigger `ON_CLICK`, workflow `LAUNCH_QUESTIONNAIRE`, questionnaire id `sick-child`, and the patient from the placeholder `patientId`.",
+     "hint": "The rule is `data.put('childName', fhirPath.extractValue(Patient, 'Patient.name.first().given.first()'))`. A placeholder is written as `@{patientId}`.",
+     "start": {
+      "registerCard": {
+       "rules": [
+        {
+         "name": "childName",
+         "condition": "true",
+         "actions": [
+          ""
+         ]
+        }
+       ],
+       "views": [
+        {
+         "viewType": "BUTTON",
+         "text": "Sick child",
+         "status": "DUE",
+         "actions": [
+          {
+           "trigger": "",
+           "workflow": "",
+           "questionnaire": {
+            "id": "",
+            "title": "Sick child",
+            "resourceIdentifier": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "checks": [
+      {
+       "p": "registerCard.rules[0].actions[0]",
+       "re": "data\\.put\\(\\s*['\"]childName['\"]\\s*,\\s*fhirPath\\.extractValue\\(\\s*Patient\\s*,\\s*['\"]Patient\\.name(\\.first\\(\\)|\\[0\\])?\\.given(\\.first\\(\\)|\\[0\\])?['\"]",
+       "msg": "The rule stores the given name under childName"
+      },
+      {
+       "p": "registerCard.views[0].actions[0].trigger",
+       "is": "ON_CLICK",
+       "msg": "The action starts with a click"
+      },
+      {
+       "p": "registerCard.views[0].actions[0].workflow",
+       "is": "LAUNCH_QUESTIONNAIRE",
+       "msg": "The workflow opens a form"
+      },
+      {
+       "p": "registerCard.views[0].actions[0].questionnaire.id",
+       "is": "sick-child",
+       "msg": "The form is sick-child"
+      },
+      {
+       "p": "registerCard.views[0].actions[0].questionnaire.resourceIdentifier",
+       "is": "@{patientId}",
+       "msg": "The patient comes from the placeholder @{patientId}"
+      }
+     ],
+     "solution": {
+      "registerCard": {
+       "rules": [
+        {
+         "name": "childName",
+         "condition": "true",
+         "actions": [
+          "data.put('childName', fhirPath.extractValue(Patient, 'Patient.name.first().given.first()'))"
+         ]
+        }
+       ],
+       "views": [
+        {
+         "viewType": "BUTTON",
+         "text": "Sick child",
+         "status": "DUE",
+         "actions": [
+          {
+           "trigger": "ON_CLICK",
+           "workflow": "LAUNCH_QUESTIONNAIRE",
+           "questionnaire": {
+            "id": "sick-child",
+            "title": "Sick child",
+            "resourceIdentifier": "@{patientId}"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "good": "Without the identifier, the form would open for nobody, and the answers would belong to no child."
+    },
+    {
+     "task": "Complete the Composition. Its identifier is `mch`, the status is `final`, and the date is `2026-12-15`. Add two sections: the application (`Binary/mch-application`) and the register of children (`Binary/mch-child-register`). Each section has a `title` and a `focus` with a `reference`.",
+     "hint": "FHIR requires `status`, `type`, `date`, `author` and `title` in a Composition. The sections are a list: `{ \"title\": \"…\", \"focus\": { \"reference\": \"Binary/…\", \"identifier\": { \"value\": \"…\" } } }`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Composition",
+      "id": "mch",
+      "identifier": {
+       "use": "official",
+       "value": ""
+      },
+      "status": "",
+      "type": {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "1156600005"
+        }
+       ]
+      },
+      "date": "",
+      "author": [
+       {
+        "reference": "Practitioner/content-team"
+       }
+      ],
+      "title": "Mother and Child configuration",
+      "section": []
+     },
+     "checks": [
+      {
+       "p": "identifier.value",
+       "is": "mch",
+       "msg": "The identifier is the application id"
+      },
+      {
+       "p": "status",
+       "is": "final",
+       "msg": "The status is final"
+      },
+      {
+       "p": "date",
+       "re": "^2026-12-15",
+       "msg": "The date is set"
+      },
+      {
+       "p": "section[0].focus.reference",
+       "is": "Binary/mch-application",
+       "msg": "The first section points to the application"
+      },
+      {
+       "p": "section[1].focus.reference",
+       "is": "Binary/mch-child-register",
+       "msg": "The second section points to the register"
+      },
+      {
+       "p": "section[1].title",
+       "msg": "Each section has a title"
+      }
+     ],
+     "solution": {
+      "resourceType": "Composition",
+      "id": "mch",
+      "identifier": {
+       "use": "official",
+       "value": "mch"
+      },
+      "status": "final",
+      "type": {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "1156600005"
+        }
+       ]
+      },
+      "date": "2026-12-15",
+      "author": [
+       {
+        "reference": "Practitioner/content-team"
+       }
+      ],
+      "title": "Mother and Child configuration",
+      "section": [
+       {
+        "title": "Application",
+        "focus": {
+         "reference": "Binary/mch-application",
+         "identifier": {
+          "value": "application"
+         }
+        }
+       },
+       {
+        "title": "Register of children",
+        "focus": {
+         "reference": "Binary/mch-child-register",
+         "identifier": {
+          "value": "childRegister"
+         }
+        }
+       }
+      ]
+     },
+     "good": "A script should check for every release that each of these references exists on the server."
+    }
+   ]
+  }
+ },
+ {
+  "id": "opensrp-questionnaire",
+  "academy": "opensrp",
+  "title": "Build the sick child form as a FHIR Questionnaire",
+  "type": "json",
+  "minutes": 45,
+  "intro": "You build the first part of a form for sick children as a FHIR R4 Questionnaire. The editor contains a simplified FHIR validator. It checks required elements, item types, conditions and references to other questions. In addition, the task checks compare the content with the paper form.\n\nThe clinical limits in this lab are examples for learning. A real form uses the limits of the national guideline, signed by the responsible clinicians.",
+  "debrief": "You used types, limits, conditions with one and with two rules, and a coded choice. The same file can be opened by every program that reads FHIR questionnaires, for example the catalog app of the Android FHIR SDK. The next step on a real project is the extraction into Observation and Condition resources.",
+  "spec": {
+   "label": "sick-child.json",
+   "rows": 24,
+   "tasks": [
+    {
+     "task": "Start the form. The id is `sick-child`, the status is `draft`, and the subject is a `Patient`. Add the first question: `linkId` **cough**, the text \"Does the child have a cough?\", a yes/no answer, required.",
+     "hint": "A yes/no question has the type `boolean`. `subjectType` is a list.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Questionnaire",
+      "id": "",
+      "status": "",
+      "subjectType": [],
+      "title": "Sick child",
+      "item": []
+     },
+     "checks": [
+      {
+       "p": "id",
+       "is": "sick-child",
+       "msg": "The id is sick-child"
+      },
+      {
+       "p": "status",
+       "is": "draft",
+       "msg": "The status is draft"
+      },
+      {
+       "p": "subjectType[0]",
+       "is": "Patient",
+       "msg": "The form is about a Patient"
+      },
+      {
+       "p": "item[0].linkId",
+       "is": "cough",
+       "msg": "The first question has the linkId cough"
+      },
+      {
+       "p": "item[0].type",
+       "is": "boolean",
+       "msg": "The type is boolean"
+      },
+      {
+       "p": "item[0].required",
+       "is": true,
+       "msg": "The question is required"
+      }
+     ],
+     "solution": {
+      "resourceType": "Questionnaire",
+      "id": "sick-child",
+      "status": "draft",
+      "subjectType": [
+       "Patient"
+      ],
+      "title": "Sick child",
+      "item": [
+       {
+        "linkId": "cough",
+        "text": "Does the child have a cough?",
+        "type": "boolean",
+        "required": true
+       }
+      ]
+     },
+     "good": "Draft means: this form may not be used for real patients yet."
+    },
+    {
+     "task": "Add the question **breaths** (\"Breaths in one minute\"): a whole number, required, only shown when the answer to `cough` is yes, with the limits 10 and 120.",
+     "hint": "Use `enableWhen` with `question`, `operator` and `answerBoolean`. The limits are two extensions with the addresses `http://hl7.org/fhir/StructureDefinition/minValue` and `…/maxValue` and the attribute `valueInteger`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Questionnaire",
+      "id": "sick-child",
+      "status": "draft",
+      "subjectType": [
+       "Patient"
+      ],
+      "item": [
+       {
+        "linkId": "cough",
+        "text": "Does the child have a cough?",
+        "type": "boolean",
+        "required": true
+       },
+       {
+        "linkId": "breaths",
+        "text": "Breaths in one minute",
+        "type": "string"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "item[1].type",
+       "is": "integer",
+       "msg": "The type is integer"
+      },
+      {
+       "p": "item[1].required",
+       "is": true,
+       "msg": "The question is required"
+      },
+      {
+       "p": "item[1].enableWhen[0].question",
+       "is": "cough",
+       "msg": "The condition looks at the question cough"
+      },
+      {
+       "p": "item[1].enableWhen[0].answerBoolean",
+       "is": true,
+       "msg": "The question appears when the answer is yes"
+      },
+      {
+       "p": "item[1].extension[0].url",
+       "re": "minValue$",
+       "msg": "The first extension is minValue"
+      },
+      {
+       "p": "item[1].extension[0].valueInteger",
+       "is": 10,
+       "msg": "The lowest value is 10"
+      },
+      {
+       "p": "item[1].extension[1].url",
+       "re": "maxValue$",
+       "msg": "The second extension is maxValue"
+      },
+      {
+       "p": "item[1].extension[1].valueInteger",
+       "is": 120,
+       "msg": "The highest value is 120"
+      }
+     ],
+     "solution": {
+      "resourceType": "Questionnaire",
+      "id": "sick-child",
+      "status": "draft",
+      "subjectType": [
+       "Patient"
+      ],
+      "item": [
+       {
+        "linkId": "cough",
+        "text": "Does the child have a cough?",
+        "type": "boolean",
+        "required": true
+       },
+       {
+        "linkId": "breaths",
+        "text": "Breaths in one minute",
+        "type": "integer",
+        "required": true,
+        "enableWhen": [
+         {
+          "question": "cough",
+          "operator": "=",
+          "answerBoolean": true
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+          "valueInteger": 10
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+          "valueInteger": 120
+         }
+        ]
+       }
+      ]
+     },
+     "good": "The limits stop typing errors. They are not clinical limits: 65 breaths per minute is possible, and it is dangerous."
+    },
+    {
+     "task": "Add the question **urgent** of the type `display` with the text \"Danger sign: refer the child today\". It appears when **cannotDrink** is yes **or** **convulsions** is yes.",
+     "hint": "Two entries in `enableWhen` need `enableBehavior`. One condition is enough here, so the value is `any`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Questionnaire",
+      "id": "sick-child",
+      "status": "draft",
+      "item": [
+       {
+        "linkId": "cannotDrink",
+        "text": "Is the child unable to drink or breastfeed?",
+        "type": "boolean",
+        "required": true
+       },
+       {
+        "linkId": "convulsions",
+        "text": "Did the child have convulsions during this illness?",
+        "type": "boolean",
+        "required": true
+       },
+       {
+        "linkId": "urgent",
+        "text": "Danger sign: refer the child today",
+        "type": "display"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "item[2].type",
+       "is": "display",
+       "msg": "The item only shows a text"
+      },
+      {
+       "p": "item[2].enableWhen[0].question",
+       "is": "cannotDrink",
+       "msg": "The first condition looks at cannotDrink"
+      },
+      {
+       "p": "item[2].enableWhen[0].answerBoolean",
+       "is": true,
+       "msg": "The first condition is true for yes"
+      },
+      {
+       "p": "item[2].enableWhen[1].question",
+       "is": "convulsions",
+       "msg": "The second condition looks at convulsions"
+      },
+      {
+       "p": "item[2].enableWhen[1].answerBoolean",
+       "is": true,
+       "msg": "The second condition is true for yes"
+      },
+      {
+       "p": "item[2].enableBehavior",
+       "is": "any",
+       "msg": "One of the two conditions is enough: any"
+      }
+     ],
+     "solution": {
+      "resourceType": "Questionnaire",
+      "id": "sick-child",
+      "status": "draft",
+      "item": [
+       {
+        "linkId": "cannotDrink",
+        "text": "Is the child unable to drink or breastfeed?",
+        "type": "boolean",
+        "required": true
+       },
+       {
+        "linkId": "convulsions",
+        "text": "Did the child have convulsions during this illness?",
+        "type": "boolean",
+        "required": true
+       },
+       {
+        "linkId": "urgent",
+        "text": "Danger sign: refer the child today",
+        "type": "display",
+        "enableWhen": [
+         {
+          "question": "cannotDrink",
+          "operator": "=",
+          "answerBoolean": true
+         },
+         {
+          "question": "convulsions",
+          "operator": "=",
+          "answerBoolean": true
+         }
+        ],
+        "enableBehavior": "any"
+       }
+      ]
+     },
+     "good": "With `all`, a child with only one danger sign would not be referred. One word in a file decides about this."
+    },
+    {
+     "task": "Add the question **action** as a coded choice, required: \"What did you do?\" with the answers `refer` (\"Referred to the health centre\"), `treat` (\"Treated at home\") and `advice` (\"Advice only\"). The code system is `https://mch.example/CodeSystem/chw-action`.",
+     "hint": "The type is `choice`. Each entry of `answerOption` contains `valueCoding` with `system`, `code` and `display`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Questionnaire",
+      "id": "sick-child",
+      "status": "draft",
+      "item": [
+       {
+        "linkId": "action",
+        "text": "What did you do?",
+        "type": "choice",
+        "required": false
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "item[0].required",
+       "is": true,
+       "msg": "The question is required"
+      },
+      {
+       "p": "item[0].answerOption[0].valueCoding.code",
+       "is": "refer",
+       "msg": "The first code is refer"
+      },
+      {
+       "p": "item[0].answerOption[1].valueCoding.code",
+       "is": "treat",
+       "msg": "The second code is treat"
+      },
+      {
+       "p": "item[0].answerOption[2].valueCoding.code",
+       "is": "advice",
+       "msg": "The third code is advice"
+      },
+      {
+       "p": "item[0].answerOption[0].valueCoding.system",
+       "is": "https://mch.example/CodeSystem/chw-action",
+       "msg": "The code system is written with its address"
+      },
+      {
+       "p": "item[0].answerOption[2].valueCoding.display",
+       "re": "[Aa]dvice",
+       "msg": "Each code has a text for people"
+      }
+     ],
+     "solution": {
+      "resourceType": "Questionnaire",
+      "id": "sick-child",
+      "status": "draft",
+      "item": [
+       {
+        "linkId": "action",
+        "text": "What did you do?",
+        "type": "choice",
+        "required": true,
+        "answerOption": [
+         {
+          "valueCoding": {
+           "system": "https://mch.example/CodeSystem/chw-action",
+           "code": "refer",
+           "display": "Referred to the health centre"
+          }
+         },
+         {
+          "valueCoding": {
+           "system": "https://mch.example/CodeSystem/chw-action",
+           "code": "treat",
+           "display": "Treated at home"
+          }
+         },
+         {
+          "valueCoding": {
+           "system": "https://mch.example/CodeSystem/chw-action",
+           "code": "advice",
+           "display": "Advice only"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "good": "The text can be translated into every language, and the report still counts the same code."
+    },
+    {
+     "task": "A health worker has completed the form. Write the `QuestionnaireResponse`: status `completed`, the questionnaire `Questionnaire/sick-child`, the subject `Patient/kadi-01`, and the answers cough = yes and breaths = 47.",
+     "hint": "Each item has a `linkId` and a list `answer`. The values are `valueBoolean` and `valueInteger`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "QuestionnaireResponse",
+      "questionnaire": "",
+      "status": "",
+      "subject": {
+       "reference": ""
+      },
+      "item": [
+       {
+        "linkId": "cough",
+        "answer": []
+       },
+       {
+        "linkId": "breaths",
+        "answer": []
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "questionnaire",
+       "is": "Questionnaire/sick-child",
+       "msg": "The response names its questionnaire"
+      },
+      {
+       "p": "status",
+       "is": "completed",
+       "msg": "The status is completed"
+      },
+      {
+       "p": "subject.reference",
+       "is": "Patient/kadi-01",
+       "msg": "The response belongs to the child"
+      },
+      {
+       "p": "item[0].answer[0].valueBoolean",
+       "is": true,
+       "msg": "Cough is yes"
+      },
+      {
+       "p": "item[1].answer[0].valueInteger",
+       "is": 47,
+       "msg": "The number of breaths is 47"
+      }
+     ],
+     "solution": {
+      "resourceType": "QuestionnaireResponse",
+      "questionnaire": "Questionnaire/sick-child",
+      "status": "completed",
+      "subject": {
+       "reference": "Patient/kadi-01"
+      },
+      "item": [
+       {
+        "linkId": "cough",
+        "answer": [
+         {
+          "valueBoolean": true
+         }
+        ]
+       },
+       {
+        "linkId": "breaths",
+        "answer": [
+         {
+          "valueInteger": 47
+         }
+        ]
+       }
+      ]
+     },
+     "good": "No other system will read this form. The extraction now turns the answers into Observation resources with codes and units."
+    }
+   ]
+  }
+ },
+ {
+  "id": "opensrp-careplan",
+  "academy": "opensrp",
+  "title": "Turn a schedule into a PlanDefinition and tasks",
+  "type": "json",
+  "minutes": 40,
+  "intro": "A nutrition programme wants a monthly visit for every child from 6 to 59 months. You write the condition, the schedule and the task as FHIR resources, and you check the dates by hand.\n\nThe editor validates the basic FHIR structure and compares your values with the decision table: *six visits, one each month, each visit can be done during 14 days*.",
+  "debrief": "The PlanDefinition contains the rule once, and the application creates tasks for each child. The most frequent errors are conditions at the limits, and tasks that stay open when the child moves away or becomes too old. So test the first day, the last day and the end of the plan.",
+  "spec": {
+   "label": "nutrition-plan.json",
+   "rows": 24,
+   "tasks": [
+    {
+     "task": "Write the condition of the action: the child is **at least 6 months** old and **younger than 60 months**. The kind is `applicability`, and the language is `text/fhirpath`. Use `$this.birthDate` and `today()`.",
+     "hint": "A child who is at least 6 months old was born on or before today minus 6 months: `$this.birthDate <= today() - 6 'months'`. Connect the second part with `and`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "PlanDefinition",
+      "id": "nutrition-visits",
+      "status": "active",
+      "title": "Monthly nutrition visits",
+      "action": [
+       {
+        "prefix": "1",
+        "priority": "routine",
+        "condition": [
+         {
+          "kind": "applicability",
+          "expression": {
+           "language": "text/fhirpath",
+           "expression": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "action[0].condition[0].kind",
+       "is": "applicability",
+       "msg": "The kind is applicability"
+      },
+      {
+       "p": "action[0].condition[0].expression.expression",
+       "re": "\\$this\\.birthDate\\s*<=\\s*\\(?\\s*today\\(\\)\\s*-\\s*6\\s*'months?'|\\(?\\s*today\\(\\)\\s*-\\s*6\\s*'months?'\\s*\\)?\\s*>=\\s*\\$this\\.birthDate",
+       "msg": "The child is at least 6 months old (<= today() - 6 'months')"
+      },
+      {
+       "p": "action[0].condition[0].expression.expression",
+       "re": "\\$this\\.birthDate\\s*>\\s*\\(?\\s*today\\(\\)\\s*-\\s*60\\s*'months?'|\\(?\\s*today\\(\\)\\s*-\\s*60\\s*'months?'\\s*\\)?\\s*<\\s*\\$this\\.birthDate",
+       "msg": "The child is younger than 60 months (> today() - 60 'months')"
+      },
+      {
+       "p": "action[0].condition[0].expression.expression",
+       "re": "\\band\\b",
+       "msg": "Both parts must be true: and"
+      }
+     ],
+     "solution": {
+      "resourceType": "PlanDefinition",
+      "id": "nutrition-visits",
+      "status": "active",
+      "title": "Monthly nutrition visits",
+      "action": [
+       {
+        "prefix": "1",
+        "priority": "routine",
+        "condition": [
+         {
+          "kind": "applicability",
+          "expression": {
+           "language": "text/fhirpath",
+           "expression": "$this.birthDate <= today() - 6 'months' and $this.birthDate > today() - 60 'months'"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "good": "Dates turn the direction around: an older child has a smaller birth date. This is the most frequent mistake in such rules."
+    },
+    {
+     "task": "Add the ActivityDefinition for the visit in `contained`: id `muac-visit`, status `active`, kind `Task`. The schedule in `timingTiming.repeat` has 6 visits (`count`), one each month (`period` 1, `periodUnit` `mo`), and each task is open for 14 days (`duration` 14, `durationUnit` `d`). The action refers to it with `definitionCanonical`.",
+     "hint": "A reference to a contained resource begins with `#`: `#muac-visit`. The units are `mo` and `d`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "PlanDefinition",
+      "id": "nutrition-visits",
+      "status": "active",
+      "contained": [
+       {
+        "resourceType": "ActivityDefinition",
+        "id": "muac-visit",
+        "status": "active",
+        "kind": "",
+        "description": "Monthly MUAC visit",
+        "timingTiming": {
+         "repeat": {}
+        }
+       }
+      ],
+      "action": [
+       {
+        "prefix": "1",
+        "definitionCanonical": ""
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "contained[0].kind",
+       "is": "Task",
+       "msg": "The kind is Task"
+      },
+      {
+       "p": "contained[0].timingTiming.repeat.count",
+       "is": 6,
+       "msg": "There are 6 visits"
+      },
+      {
+       "p": "contained[0].timingTiming.repeat.period",
+       "is": 1,
+       "msg": "The period is 1"
+      },
+      {
+       "p": "contained[0].timingTiming.repeat.periodUnit",
+       "is": "mo",
+       "msg": "The unit of the period is mo (month)"
+      },
+      {
+       "p": "contained[0].timingTiming.repeat.duration",
+       "is": 14,
+       "msg": "Each task is open for 14"
+      },
+      {
+       "p": "contained[0].timingTiming.repeat.durationUnit",
+       "is": "d",
+       "msg": "The unit of the duration is d (day)"
+      },
+      {
+       "p": "action[0].definitionCanonical",
+       "is": "#muac-visit",
+       "msg": "The action points to #muac-visit"
+      }
+     ],
+     "solution": {
+      "resourceType": "PlanDefinition",
+      "id": "nutrition-visits",
+      "status": "active",
+      "contained": [
+       {
+        "resourceType": "ActivityDefinition",
+        "id": "muac-visit",
+        "status": "active",
+        "kind": "Task",
+        "description": "Monthly MUAC visit",
+        "timingTiming": {
+         "repeat": {
+          "count": 6,
+          "frequency": 1,
+          "period": 1,
+          "periodUnit": "mo",
+          "duration": 14,
+          "durationUnit": "d"
+         }
+        }
+       }
+      ],
+      "action": [
+       {
+        "prefix": "1",
+        "definitionCanonical": "#muac-visit"
+       }
+      ]
+     },
+     "good": "The `duration` answers the question \"When is it too late?\". Without it, a task would stay open for ever."
+    },
+    {
+     "task": "Write the second task of the child Kadi (`Patient/kadi-01`). The plan started on 2026-11-10. The task becomes due one month later and stays open for 14 days. Today it is ready to be done. The intent is `plan`, and it belongs to `CarePlan/kadi-nutrition`.",
+     "hint": "Start: 2026-12-10. End: 14 days later. Use `for`, `basedOn` (a list) and `executionPeriod`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Task",
+      "id": "kadi-visit-2",
+      "status": "",
+      "intent": "",
+      "description": "Monthly MUAC visit",
+      "for": {
+       "reference": ""
+      },
+      "basedOn": [],
+      "executionPeriod": {
+       "start": "",
+       "end": ""
+      }
+     },
+     "checks": [
+      {
+       "p": "status",
+       "is": "ready",
+       "msg": "The status is ready"
+      },
+      {
+       "p": "intent",
+       "is": "plan",
+       "msg": "The intent is plan"
+      },
+      {
+       "p": "for.reference",
+       "is": "Patient/kadi-01",
+       "msg": "The task is for Kadi"
+      },
+      {
+       "p": "basedOn[0].reference",
+       "is": "CarePlan/kadi-nutrition",
+       "msg": "The task belongs to the care plan"
+      },
+      {
+       "p": "executionPeriod.start",
+       "re": "^2026-12-10",
+       "msg": "The task starts on 2026-12-10"
+      },
+      {
+       "p": "executionPeriod.end",
+       "re": "^2026-12-24",
+       "msg": "The task ends on 2026-12-24"
+      }
+     ],
+     "solution": {
+      "resourceType": "Task",
+      "id": "kadi-visit-2",
+      "status": "ready",
+      "intent": "plan",
+      "description": "Monthly MUAC visit",
+      "for": {
+       "reference": "Patient/kadi-01"
+      },
+      "basedOn": [
+       {
+        "reference": "CarePlan/kadi-nutrition"
+       }
+      ],
+      "executionPeriod": {
+       "start": "2026-12-10",
+       "end": "2026-12-24"
+      }
+     },
+     "good": "Always calculate two or three dates by hand and compare them with the phone."
+    },
+    {
+     "task": "Kadi has moved to another district. Close her plan and the open task: the CarePlan gets the status `revoked` with an end date of 2026-12-15, and the Task gets the status `cancelled` with a reason. Send both as a `transaction` Bundle with PUT requests.",
+     "hint": "Each entry needs `resource` and `request` with `method` and `url`, for example `CarePlan/kadi-nutrition`. The reason of the task is `statusReason.text`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Bundle",
+      "type": "transaction",
+      "entry": [
+       {
+        "resource": {
+         "resourceType": "CarePlan",
+         "id": "kadi-nutrition",
+         "status": "active",
+         "intent": "plan",
+         "subject": {
+          "reference": "Patient/kadi-01"
+         },
+         "period": {
+          "start": "2026-11-10"
+         }
+        },
+        "request": {
+         "method": "",
+         "url": ""
+        }
+       },
+       {
+        "resource": {
+         "resourceType": "Task",
+         "id": "kadi-visit-2",
+         "status": "ready",
+         "intent": "plan",
+         "for": {
+          "reference": "Patient/kadi-01"
+         }
+        },
+        "request": {
+         "method": "",
+         "url": ""
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "entry[0].resource.status",
+       "is": "revoked",
+       "msg": "The care plan is revoked"
+      },
+      {
+       "p": "entry[0].resource.period.end",
+       "re": "^2026-12-15",
+       "msg": "The care plan has an end date"
+      },
+      {
+       "p": "entry[0].request.method",
+       "is": "PUT",
+       "msg": "The first request is a PUT"
+      },
+      {
+       "p": "entry[0].request.url",
+       "is": "CarePlan/kadi-nutrition",
+       "msg": "The first address is CarePlan/kadi-nutrition"
+      },
+      {
+       "p": "entry[1].resource.status",
+       "is": "cancelled",
+       "msg": "The task is cancelled"
+      },
+      {
+       "p": "entry[1].resource.statusReason.text",
+       "msg": "The task has a reason in statusReason.text"
+      },
+      {
+       "p": "entry[1].request.method",
+       "is": "PUT",
+       "msg": "The second request is a PUT"
+      },
+      {
+       "p": "entry[1].request.url",
+       "is": "Task/kadi-visit-2",
+       "msg": "The second address is Task/kadi-visit-2"
+      }
+     ],
+     "solution": {
+      "resourceType": "Bundle",
+      "type": "transaction",
+      "entry": [
+       {
+        "resource": {
+         "resourceType": "CarePlan",
+         "id": "kadi-nutrition",
+         "status": "revoked",
+         "intent": "plan",
+         "subject": {
+          "reference": "Patient/kadi-01"
+         },
+         "period": {
+          "start": "2026-11-10",
+          "end": "2026-12-15"
+         }
+        },
+        "request": {
+         "method": "PUT",
+         "url": "CarePlan/kadi-nutrition"
+        }
+       },
+       {
+        "resource": {
+         "resourceType": "Task",
+         "id": "kadi-visit-2",
+         "status": "cancelled",
+         "statusReason": {
+          "text": "Moved to another district"
+         },
+         "intent": "plan",
+         "for": {
+          "reference": "Patient/kadi-01"
+         }
+        },
+        "request": {
+         "method": "PUT",
+         "url": "Task/kadi-visit-2"
+        }
+       }
+      ]
+     },
+     "good": "Both changes succeed together or not at all. The health worker no longer sees a task for a child who does not live there."
+    }
+   ]
+  }
+ },
+ {
+  "id": "opensrp-gateway",
+  "academy": "opensrp",
+  "title": "Sign in with a token and read data through the FHIR Gateway",
+  "type": "api",
+  "minutes": 30,
+  "intro": "You play the role of the Android app. First you ask the identity service for a token. Then you use the token to read data through the gateway. You also see what the gateway answers without a token, with an old token and with a request that goes too far.\n\nThe servers are simulated in your browser. They behave like Keycloak and a FHIR gateway, but in a simplified form. The user and the patients are invented.",
+  "debrief": "401 means that the token is missing, wrong or too old. 403 means that the token is valid, but this user may not do this. If you know the difference, you find most access problems within minutes. In a real installation the password is typed by the user and never stored in a script.",
+  "spec": {
+   "server": "gateway",
+   "url": "/fhir/Patient",
+   "headers": {},
+   "tasks": [
+    {
+     "task": "Ask for the patients **without** a token: `GET /fhir/Patient`. Which status do you get?",
+     "hint": "Send the request without the header Authorization.",
+     "req": {
+      "method": "GET",
+      "url": "/fhir/Patient",
+      "headers": {}
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/fhir/Patient$",
+      "status": 401,
+      "checks": [
+       {
+        "p": "resourceType",
+        "is": "OperationOutcome"
+       }
+      ]
+     },
+     "good": "401: the gateway does not know who you are. The FHIR server itself did not even see this request."
+    },
+    {
+     "task": "Get a token: `POST /realms/mch/protocol/openid-connect/token` with the header `Content-Type: application/x-www-form-urlencoded` and the body `grant_type=password&client_id=chw-app&username=chw1&password=Training-2026`.",
+     "hint": "The body is not JSON. It is a list of pairs with `=` and `&`, as in a web form.",
+     "req": {
+      "method": "POST",
+      "url": "/realms/mch/protocol/openid-connect/token",
+      "headers": {
+       "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "body": "grant_type=password&client_id=chw-app&username=chw1&password=Training-2026"
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/protocol/openid-connect/token$",
+      "status": 200,
+      "checks": [
+       {
+        "p": "access_token"
+       },
+       {
+        "p": "expires_in",
+        "is": 300
+       }
+      ]
+     },
+     "good": "The access token lives for 300 seconds. The refresh token lives longer and gets a new access token without a new sign-in. (Real apps use the browser-based sign-in or this simple form, depending on the setup.)"
+    },
+    {
+     "task": "Read the patients again, now with the token. Add the header `Authorization: Bearer training-token-chw1`.",
+     "hint": "The header has the word `Bearer`, a space and the value of `access_token`.",
+     "req": {
+      "method": "GET",
+      "url": "/fhir/Patient",
+      "headers": {
+       "Authorization": "Bearer training-token-chw1"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/fhir/Patient$",
+      "status": 200,
+      "checks": [
+       {
+        "p": "resourceType",
+        "is": "Bundle"
+       },
+       {
+        "p": "entry",
+        "min": 1
+       }
+      ]
+     },
+     "good": "The gateway checked the token and forwarded the request. On a real system you would now see only the patients of your team or location."
+    },
+    {
+     "task": "Read **all** observations: `GET /fhir/Observation` with the token. What does the gateway say?",
+     "hint": "Keep the header Authorization. Do not name a patient.",
+     "req": {
+      "method": "GET",
+      "url": "/fhir/Observation",
+      "headers": {
+       "Authorization": "Bearer training-token-chw1"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/fhir/Observation$",
+      "status": 403,
+      "checks": [
+       {
+        "p": "issue[0].code",
+        "is": "forbidden"
+       }
+      ]
+     },
+     "good": "403: the gateway knows you, but it does not allow a search over all patients."
+    },
+    {
+     "task": "Ask for the temperatures of Mariam Diallo only: patient `7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01`, code `8310-5`.",
+     "hint": "`GET /fhir/Observation?patient=…&code=8310-5` with the token.",
+     "req": {
+      "method": "GET",
+      "url": "/fhir/Observation?patient=7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01&code=8310-5",
+      "headers": {
+       "Authorization": "Bearer training-token-chw1"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/fhir/Observation",
+      "also": [
+       "patient=",
+       "8310-5"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "total",
+        "is": 2
+       }
+      ]
+     },
+     "good": "Two values. A precise question is allowed, it is faster, and it moves less personal data."
+    },
+    {
+     "task": "Use a token that is not valid: change one letter of the token and read the patients again. Compare the answer with task 1.",
+     "hint": "For example `Authorization: Bearer training-token-chwX`.",
+     "req": {
+      "method": "GET",
+      "url": "/fhir/Patient",
+      "headers": {
+       "Authorization": "Bearer training-token-chwX"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "^/fhir/Patient",
+      "status": 401,
+      "checks": [
+       {
+        "p": "issue[0].diagnostics",
+        "re": "not valid|expired"
+       }
+      ]
+     },
+     "good": "Again 401, but with another text. The app now has to use the refresh token, or ask the user to sign in."
+    }
+   ]
+  }
+ },
+ {
+  "id": "opensrp-local-backend",
+  "academy": "opensrp",
+  "title": "Run HAPI FHIR, Keycloak and the FHIR Gateway on your own computer",
+  "type": "local",
+  "minutes": 90,
+  "intro": "You build a small version of the backend: a database, a FHIR server, an identity service and a gateway. You need a computer with at least 12 GB of memory, 15 GB of free disk space, Docker with Docker Compose, and `curl`. The commands for the gateway use the network of the host, so Linux is the easiest system. On Windows, use the Windows Subsystem for Linux, or switch on host networking in the settings of Docker Desktop.\n\nThis lab runs on your own computer, so the platform cannot check it. The passwords are for learning only. Use invented data.",
+  "debrief": "You saw the most important idea of the architecture: the FHIR server trusts everybody, so nobody may reach it directly. The gateway asks for a token first. For a real OpenSRP installation you use the versions of the compatibility matrix, the gateway with the OpenSRP plugins, HTTPS and a closed network.",
+  "spec": {
+   "md": "### What you will build\nPostgreSQL → HAPI FHIR (port 8080) → FHIR Gateway (port 8081), and Keycloak (port 9080) for the sign-in.\n\n### Step 1. Write the file `docker-compose.yml`\n```\nservices:\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_DB: hapi\n      POSTGRES_USER: hapi\n      POSTGRES_PASSWORD: Local-Training-2026\n    volumes:\n      - db-data:/var/lib/postgresql/data\n  fhir:\n    image: hapiproject/hapi:latest\n    depends_on: [db]\n    ports: [\"8080:8080\"]\n    environment:\n      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/hapi\n      SPRING_DATASOURCE_USERNAME: hapi\n      SPRING_DATASOURCE_PASSWORD: Local-Training-2026\n      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver\n      HIBERNATE_DIALECT: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect\n  keycloak:\n    image: quay.io/keycloak/keycloak:22.0.5\n    command: start-dev\n    ports: [\"9080:8080\"]\n    environment:\n      KEYCLOAK_ADMIN: admin\n      KEYCLOAK_ADMIN_PASSWORD: Local-Training-2026\nvolumes:\n  db-data:\n```\n`latest` is good enough for learning. For a real system, write the exact version of the compatibility matrix.\n\n### Step 2. Start and check the FHIR server\n```\ndocker compose up -d\ndocker compose logs -f fhir\ncurl http://localhost:8080/fhir/metadata | head -c 400\n```\nThe first start needs one to three minutes. The answer begins with `\"resourceType\": \"CapabilityStatement\"`.\n\n### Step 3. Create an invented patient\n```\ncurl -X PUT http://localhost:8080/fhir/Patient/kadi-01 \\\n  -H 'Content-Type: application/fhir+json' \\\n  -d '{\"resourceType\":\"Patient\",\"id\":\"kadi-01\",\"name\":[{\"family\":\"Kamara\",\"given\":[\"Kadi\"]}],\"gender\":\"female\",\"birthDate\":\"2026-03-01\"}'\n```\nYou did not need a password. This is exactly why this port must never be open to the internet.\n\n### Step 4. Create a realm, a client and a user in Keycloak\n```\nKC=\"docker compose exec keycloak /opt/keycloak/bin/kcadm.sh\"\n$KC config credentials --server http://localhost:8080 --realm master --user admin --password Local-Training-2026\n$KC create realms -s realm=mch -s enabled=true\n$KC create clients -r mch -s clientId=chw-app -s publicClient=true -s directAccessGrantsEnabled=true\n$KC create users -r mch -s username=chw1 -s enabled=true -s firstName=Test -s lastName=Worker -s email=chw1@example.org -s emailVerified=true\n$KC set-password -r mch --username chw1 --new-password Training-2026\n```\nYou can do the same with the mouse at `http://localhost:9080`.\n\n### Step 5. Start the gateway\n```\ndocker run -d --name gateway --network=host \\\n  -e PROXY_PORT=8081 \\\n  -e TOKEN_ISSUER=http://localhost:9080/realms/mch \\\n  -e PROXY_TO=http://localhost:8080/fhir \\\n  -e BACKEND_TYPE=HAPI \\\n  -e ACCESS_CHECKER= \\\n  us-docker.pkg.dev/fhir-proxy-build/stable/fhir-gateway:latest\n```\nWith an empty `ACCESS_CHECKER` the gateway checks only the token. OpenSRP uses its own version of the gateway with the value `permission`, which also checks roles and assignments.\n\n### Step 6. Try it without and with a token\n```\ncurl -i http://localhost:8081/fhir/Patient/kadi-01\n\nTOKEN=$(curl -s -X POST http://localhost:9080/realms/mch/protocol/openid-connect/token \\\n  -d grant_type=password -d client_id=chw-app -d username=chw1 -d password=Training-2026 \\\n  | python3 -c 'import sys,json; print(json.load(sys.stdin)[\"access_token\"])')\n\ncurl -i -H \"Authorization: Bearer $TOKEN\" http://localhost:8081/fhir/Patient/kadi-01\n```\nThe first answer is 401. The second is 200 with the resource.\n\n### Step 7. Look into the token\nCopy the token into a small script and decode the middle part with base64. You find the user name, the realm and the time of expiry. Never paste a token of a real system into a website.\n\n### Step 8. Close the direct way\nRemove the line `ports` from the service `fhir`, start again with `docker compose up -d`, and try step 3 again. It fails now. In this simple setup the gateway cannot reach the server either, because it uses the host network. In a real deployment both stand in the same closed network. Put the gateway into the Compose file as a service, and use `http://fhir:8080/fhir` as `PROXY_TO`.\n\n### Step 9. Clean up\n```\ndocker rm -f gateway\ndocker compose down -v\n```\n\n### If it does not work\n| Problem | Check |\n|---|---|\n| `fhir` stops after some seconds | Is the database ready? Start `docker compose up -d` again and read the log |\n| Token request: `unauthorized_client` | Is `directAccessGrantsEnabled` true for the client? |\n| Token request: `invalid_grant`, account not fully set up | Give the user an email, first and last name, and no required actions |\n| Gateway answers 401 with a new token | `TOKEN_ISSUER` must be exactly the value `iss` in the token |\n| Port in use | Change the first number in `ports`, and use the same number in the commands |"
+  }
+ },
+ {
+  "id": "opensrp-android-build",
+  "academy": "opensrp",
+  "title": "Practical Android: from the catalog app to your own OpenSRP build",
+  "type": "local",
+  "minutes": 150,
+  "intro": "You install the Android tools, run your own Questionnaire in the catalog app of the Android FHIR SDK, write a small Kotlin function with a test, and build the OpenSRP app from its source code. You need a computer with at least 16 GB of memory, 40 GB of free disk space, a good internet connection for the first build, and an Android phone or an emulator.\n\nThis lab runs on your own computer, so the platform cannot check it. The versions change often. If a number here is different from the documentation of the project, use the documentation.",
+  "debrief": "You have seen the way from a form to an installed app. Keep three things for your real project: the exact release that you used, the build settings of the test environment without passwords in Git, and the notes about every problem. The next person will need them.",
+  "spec": {
+   "md": "### Part A. Prepare (30 minutes)\n1. Install Android Studio from the official site and start it once, so that it loads the Android SDK.\n2. Create an emulator with a small screen and 2 GB of memory, similar to the phones of your programme. Or connect a phone and switch on *USB debugging* in the developer options.\n3. Check the connection:\n```\nadb devices\n```\n\n### Part B. Your form in the catalog app (40 minutes)\n```\ngit clone https://github.com/google/android-fhir.git\ncd android-fhir\n./gradlew :catalog:installDebug\n```\n1. Open the app *catalog* on the phone, and look at the different types of questions.\n2. Take the Questionnaire from the lab *Build the sick child form*. Save it as `catalog/src/main/assets/my_sick_child.json`.\n3. Replace the content of one of the example files in this folder with your form, or add your file to the list of components in the code.\n4. Install the app again and open the form. Answer *cough = yes* and watch whether the next question appears.\n5. Enter 9 and 121 for the breaths. Both must be refused.\n\n### Part C. A function with a test (30 minutes)\nCreate a small Kotlin file in a new test class of any project, or use <https://play.kotlinlang.org> in the browser. Do not enter real data.\n```\nenum class Muac { REFER, ENROL, OK, NOT_MEASURED, CHECK }\n\nfun muac(mm: Int?): Muac = when {\n  mm == null -> Muac.NOT_MEASURED\n  mm !in 60..300 -> Muac.CHECK\n  mm < 115 -> Muac.REFER\n  mm < 125 -> Muac.ENROL\n  else -> Muac.OK\n}\n\nfun main() {\n  check(muac(114) == Muac.REFER)\n  check(muac(115) == Muac.ENROL)\n  check(muac(124) == Muac.ENROL)\n  check(muac(125) == Muac.OK)\n  check(muac(null) == Muac.NOT_MEASURED)\n  check(muac(12) == Muac.CHECK)\n  println(\"All tests passed\")\n}\n```\nChange `<` into `<=` in one line and run it again. Which test finds the error? Add the oedema as a second parameter: with oedema, the answer is always `REFER`.\n\n### Part D. Build OpenSRP (50 minutes)\n```\ngit clone https://github.com/opensrp/fhircore.git\ncd fhircore\ngit tag --sort=-creatordate | head      # choose a release, not the newest development state\ngit checkout <release>\n```\n1. Create `android/local.properties` with the addresses of a **test** backend:\n```\nsdk.dir=/path/to/Android/Sdk\nOAUTH_BASE_URL=https://keycloak.test.example/realms/mch/\nOAUTH_CLIENT_ID=mch-android\nOAUTH_SCOPE=openid\nFHIR_BASE_URL=https://gateway.test.example/fhir/\nSENTRY_DSN=\nOPENSRP_APP_ID=mch\n```\n2. Open the folder `android` in Android Studio, and wait until the synchronisation with Gradle is finished.\n3. Look at the menu *Build Variants*. Find the flavors and the build types `debug` and `release`.\n4. Add your own flavor. Copy an existing entry in the build file, and change the name, the application id suffix and the label.\n5. Run the debug variant on the phone.\n6. Without a backend, you can use the debug configuration that is stored inside the app. The documentation describes this in the page about the debug mode.\n\n### Part E. A signed release (optional)\n```\nkeytool -genkey -v -keystore training.keystore.jks -alias training -keyalg RSA -keysize 4096 -validity 1000\n```\nWrite the path and the passwords into `keystore.properties`, and never put this file into Git. Build the release variant of your flavor with the parameters that the documentation names. Compare the size of the debug and the release file.\n\n### Write down\n| Question | Your answer |\n|---|---|\n| Release of OpenSRP and of the SDK | |\n| Java version and Gradle version | |\n| Time for the first and for the second build | |\n| Size of the release file | |\n| Time from the start of the app to the first list on your slowest phone | |\n\n### If it does not work\n| Problem | Check |\n|---|---|\n| Gradle cannot download files | Proxy settings, date of the computer, free disk space |\n| \"Unsupported class file major version\" | Select the Java version that the project names in *Gradle JDK* |\n| The app starts, but sign-in fails | Address of the realm, client id, public client, network of the phone |\n| `adb` shows no device | Cable, USB debugging, permission on the screen of the phone |"
+  }
+ },
+ {
+  "id": "opensrp-project-plan",
+  "academy": "opensrp",
+  "title": "End-to-end project: plan an OpenSRP implementation",
+  "type": "worksheet",
+  "minutes": 75,
+  "intro": "You write the plan for a complete OpenSRP 2 project, from the health problem to the operation. Each part has a question, a minimum length and an example from the invented programme of this course. Use your own programme if you can, but do not enter confidential information.\n\nYour text stays in this browser. You can download it as a file and use it as the first part of the practical assignment.",
+  "debrief": "A plan is finished when three people can say yes: the clinician agrees with the logic, the health worker believes that it helps, and the administrator can operate it. Show your plan to one person of each group before you build anything.",
+  "spec": {
+   "sections": [
+    {
+     "id": "problem",
+     "title": "1. The problem and the decision",
+     "prompt": "Which health problem do you address? Which decision of the health worker or the supervisor will become better? Give one number that describes the situation today.",
+     "min": 45,
+     "example": "In the four districts, 38% of the pregnant women have fewer than four contacts. Health workers do not know who is missing, because the list is in a paper book. The app will show every morning which women need a contact this week. Goal: 60% with four contacts after one year."
+    },
+    {
+     "id": "users",
+     "title": "2. Users and working conditions",
+     "prompt": "Who uses the app? How many people, which languages, which phones, how often is there a network and electricity?",
+     "min": 45,
+     "example": "1,200 community health workers, 80 supervisors. Languages: English, French and one local language. Phones with Android 12 and 2 GB of memory. A network at the health post once a week, solar chargers for 60%. Half of the health workers have never used a smartphone at work."
+    },
+    {
+     "id": "workflow",
+     "title": "3. Workflow and decision table",
+     "prompt": "Describe one workflow from the first contact to the end. Write at least four rows of the decision table: event, condition, service, start, end.",
+     "min": 70,
+     "example": "Event: pregnancy registered, condition: last period known, service: contact 2, start: week 20, end: week 24. Event: danger sign recorded, condition: any of five signs, service: urgent referral and follow-up visit, start: same day, end: next day. Event: birth recorded, service: close the pregnancy plan and start visits on day 1, 3 and 7. Event: moved away, service: close all plans with the reason."
+    },
+    {
+     "id": "content",
+     "title": "4. FHIR content",
+     "prompt": "Which registers, profiles, Questionnaires, StructureMaps and PlanDefinitions do you need? Which codes and units? Who writes them, and who signs them?",
+     "min": 60,
+     "example": "Registers: households, pregnant women, children under 5, tasks of today. Questionnaires: registration, antenatal contact, birth, home visit, referral. Codes from LOINC for measurements, national list for vaccines. One FHIR author writes, the maternal health adviser signs, a second author reviews in Git."
+    },
+    {
+     "id": "tech",
+     "title": "5. Architecture and security",
+     "prompt": "Where do the servers stand? Which versions? How do you separate training and production? What happens when a phone is lost?",
+     "min": 60,
+     "example": "Two virtual servers in the government data centre, versions from the compatibility matrix, only gateway and Keycloak reachable through HTTPS. Staging, training and production have different addresses, and the training app has another colour. Lost phone: call within one hour, account blocked, erased with the device management, incident written down."
+    },
+    {
+     "id": "integration",
+     "title": "6. Integration and reports",
+     "prompt": "Which numbers go to DHIS2, how often, and who checks them? Is an exchange with an electronic medical record planned? How will the systems recognise the same person?",
+     "min": 50,
+     "example": "Three indicators go to DHIS2 on the 3rd of each month: contacts by month of pregnancy, referrals, home births. The HMIS officer compares them with the paper report for three months. Referrals to the hospital start on paper. An exchange with the medical record follows in year 2 with the number on the maternal card."
+    },
+    {
+     "id": "test",
+     "title": "7. Test, pilot and gates",
+     "prompt": "How do you test logic, speed and usability? Where is the pilot? Which numbers must be reached before the next district starts?",
+     "min": 50,
+     "example": "Ten test persons for each rule, the cheapest phone, 300 synthetic households. Pilot in Kora (good network) and Duma (weak network) for four months. Gates: 85% synchronise weekly, fewer than 5 support cases per 100 users per month, difference to paper below 5%."
+    },
+    {
+     "id": "people",
+     "title": "8. Training, support and ownership",
+     "prompt": "Who trains whom, for how long, and what happens after four weeks? Who answers questions? Who owns the data, the content and the key store?",
+     "min": 50,
+     "example": "Four days for each group, half of the time with the phone in a village, and a visit after four weeks. One super-user for each health post, a help desk in each district, the national team for difficult cases. The ministry owns data, content, addresses and key store, written in the contract."
+    },
+    {
+     "id": "money",
+     "title": "9. Cost for five years and risks",
+     "prompt": "Write the main cost items for year 1 and for each later year. Name your three largest risks, and one measure for each.",
+     "min": 50,
+     "example": "Year 1: phones 144,000, data and electricity 57,600, team 162,000, servers 21,600, training 42,000 dollars. Later years: about 324,000 dollars, with 28% new phones. Risks: end of the donor money (budget line of the ministry from year 3), loss of trained staff (deputy for each role), double work with paper (letter with the end date)."
+    }
+   ],
+   "checklist": [
+    "A clinician has read and signed the decision table",
+    "A community health worker has read the plan, and I changed something after the conversation",
+    "The training environment looks different from production",
+    "The gates have numbers and dates",
+    "The cost of five years includes people, replacement of phones and connectivity",
+    "I wrote down what version 1 will not do"
+   ]
+  }
+ }
+]

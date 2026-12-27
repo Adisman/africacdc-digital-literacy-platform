@@ -296,6 +296,7 @@ Laboratory system == What is the result of this sample?
 Logistics system == What is in stock?
 Facility registry == Which facilities exist?
 DHIS2 == What happens over time and place?
+> Each system answers its own question. DHIS2 receives the totals and compares them over time and place.
 
 ? Which statement about offline servers in each district is correct?
 * They are hard to update and secure, and recommended only in exceptional cases
@@ -524,6 +525,7 @@ Data owner == Decides on access
 Data steward == Cares for definitions and quality
 Data processor == Operates the system as instructed
 Data user == Uses data for an agreed purpose
+> The owner decides, the steward cares, the processor operates and the user analyses. One person should not hold all four roles.
 
 ? A new form has 40 more cells. 700 facilities need one minute per cell and month. How many hours of work does it cost per year?
 * About 5,600 hours
@@ -911,6 +913,7 @@ Operational lead == First
 Implementer == Second
 Trainer == Third
 Server administrator == Fourth
+> Start with a person who leads and a person who builds. Trainer and server administrator follow before the rollout.
 
 ? A district types the reports of 30 facilities. What is the main advantage of moving to facility reporting?
 * Errors are seen by the people who know the register

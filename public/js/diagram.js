@@ -4,7 +4,8 @@
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const C = { dark: '#0F4D26', green: '#1B7A3D', gold: '#C9A227', maroon: '#8A1538', tint: '#EEF5EF', mid: '#A9C9B0', line: '#7FA98B', ink: '#1A1A1A', cream: '#FFFBEA' };
 const CW = 7; // average character width at 13px Arial
-const wrap = (s, w, cw = CW) => { const max = Math.max(4, Math.floor(w / cw)), out = []; let l = ''; for (let word of String(s).split(/\s+/)) { while (word.length > max) { if (l) { out.push(l); l = ''; } out.push(word.slice(0, max)); word = word.slice(max); } if ((l + ' ' + word).trim().length > max) { out.push(l); l = word; } else l = (l + ' ' + word).trim(); } if (l) out.push(l); return out; };
+const cutAt = (w, max) => { for (let i = max; i > 3; i--) if (/[_\-/.]/.test(w[i - 1]) || (/[a-z0-9]/.test(w[i - 1]) && /[A-Z]/.test(w[i] || ''))) return i; return max; }; // break long names such as QuestionnaireResponse between their parts
+const wrap = (s, w, cw = CW) => { const max = Math.max(4, Math.floor(w / cw)), out = []; let l = ''; for (let word of String(s).split(/\s+/)) { while (word.length > max) { if (l) { out.push(l); l = ''; } const k = cutAt(word, max); out.push(word.slice(0, k)); word = word.slice(k); } if ((l + ' ' + word).trim().length > max) { out.push(l); l = word; } else l = (l + ' ' + word).trim(); } if (l) out.push(l); return out; };
 const tspans = (lines, x, y, lh = 16) => lines.map((l, i) => `<tspan x="${x}" y="${y + i * lh}">${esc(l)}</tspan>`).join('');
 const txt = (lines, cx, cy, { size = 13, fill = C.ink, weight = 400, anchor = 'middle', lh = 16 } = {}) => `<text font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${tspans(lines, cx, cy - ((lines.length - 1) * lh) / 2 + size * 0.35, lh)}</text>`;
 
@@ -12,8 +13,10 @@ export function parseDiagram(kind, spec) {
   const notes = {}, body = []; for (const l of String(spec || '').split('\n')) { const m = /^\* (.+?): (.+)$/.exec(l); if (m) notes[m[1].trim()] = m[2].trim(); else if (l.trim()) body.push(l); }
   return { kind, notes, body };
 }
+/** The note of a box. A note for "Location" also belongs to the boxes "Location: Mandi" and "Location: Kora". */
+export const noteOf = (notes, name) => notes[name] || notes[String(name).split(':')[0].trim()];
 const node = (name, x, y, w, h, notes, i, { fill = C.tint, stroke = C.green, color = C.dark, weight = 700, r = 10, statik } = {}) => {
-  const lines = wrap(name, w - 16), has = notes[name];
+  const lines = wrap(name, w - 16), has = noteOf(notes, name);
   const attrs = !statik && has ? ` class="dgn has" data-act="dg" data-k="${esc(name)}" tabindex="0" role="button" aria-label="${esc(name)}"` : ' class="dgn"';
   return `<g${attrs}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${txt(lines, x + w / 2, y + h / 2, { fill: color, weight })}${!statik && has ? `<circle cx="${x + w - 9}" cy="${y + 9}" r="5" fill="${C.gold}"/>` : ''}</g>`;
 };
@@ -85,7 +88,7 @@ function tree(d, o) {
   root.kids.forEach((k) => draw(k, 0)); return [maxX + 10, y + 2, s];
 }
 function cycle(d, o) {
-  const it = d.body.map((x) => x.trim()), n = it.length, W = 150, R = Math.max(135, n * 27), RX = R * 1.45; const H = Math.max(...it.map((x) => wrap(x, W - 16).length)) * 16 + 24, cx = RX + W / 2 + 14, cy = R + H / 2 + 12, id = 'ar' + ++seq; let s = arrowDefs(id);
+  const it = d.body.flatMap((x) => x.split(/\s+>\s+/)).map((x) => x.trim()).filter(Boolean), n = it.length, W = 150, R = Math.max(135, n * 27), RX = R * 1.45; const H = Math.max(...it.map((x) => wrap(x, W - 16).length)) * 16 + 24, cx = RX + W / 2 + 14, cy = R + H / 2 + 12, id = 'ar' + ++seq; let s = arrowDefs(id);
   const P = it.map((_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [cx + RX * Math.cos(a), cy + R * Math.sin(a), a]; });
   // each arrow starts and ends just outside the boxes it joins
   const at = (a) => [cx + RX * Math.cos(a), cy + R * Math.sin(a)], clear = (i, dir) => { let a = P[i][2]; for (let k = 0; k < 200; k++) { a += dir * 0.01; const [x, y] = at(a); if (Math.abs(x - P[i][0]) > W / 2 + 7 || Math.abs(y - P[i][1]) > H / 2 + 7) break; } return a; };
@@ -105,3 +108,10 @@ const KINDS = { flow, layers, tree, cycle, sequence };
 export const DIAGRAM_KINDS = Object.keys(KINDS);
 export function diagramSvg(kind, spec, caption = '', o = {}) { const d = parseDiagram(kind, spec), f = KINDS[kind]; if (!f || !d.body.length) return ''; const [w, h, s] = f(d, o); return svg(w, h, s, caption); }
 export const diagramNotes = (kind, spec) => parseDiagram(kind, spec).notes;
+/** Names of all boxes of a diagram (used by the build to check the notes and the names). */
+export function diagramBoxes(kind, spec) {
+  const b = parseDiagram(kind, spec).body, cut = (l) => l.split(/\s+>\s+/);
+  if (kind === 'flow') return [...new Set(b.flatMap((l) => { const p = cut(l); return p.map((x, k) => (k && k === p.length - 1 ? (/^(.+?):\s+(.+)$/.exec(x) || [0, x])[1] : x).trim()); }))];
+  if (kind === 'cycle') return b.flatMap(cut).map((x) => x.trim()); if (kind === 'layers') return b.flatMap((l) => { const i = l.indexOf(': '); return i < 0 ? [l.trim()] : [l.slice(0, i).trim(), ...l.slice(i + 2).split('|').map((x) => x.trim())]; });
+  if (kind === 'sequence') return (b[0] || '').replace(/^actors:/i, '').split('|').map((x) => x.trim()); return b.map((x) => x.trim());
+}

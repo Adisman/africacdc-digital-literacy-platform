@@ -310,6 +310,7 @@ Code == Stable identifier for integrations
 Short name == Text for charts and tables
 Description == Definition of what is counted
 Group set == Extra dimension such as facility type
+> Each field has its own reader: the code is for machines, the short name for charts, and the description for people.
 
 ? A form has a cell "Total outpatients". The parts are collected by age and sex. What do you do?
 * No data element for the total, because DHIS2 calculates it
@@ -610,6 +611,7 @@ Expiry days == The form closes this number of days after the period
 On-time days == Decides whether a report counts as timely
 Assigned organisation units == Decides who is expected to report
 Open future periods == Allows entry before the period ends
+> Expiry closes the form, and on-time days only judge the date. The assigned units are the denominator of the reporting rate.
 
 ? A country uses many phones for reporting. Which form type do you choose?
 * Section form
@@ -990,6 +992,7 @@ Tracked entity attribute == Date of birth
 Program stage == Follow-up visit
 Tracker data element == Blood pressure at this visit
 Option set == Yes, no, unknown
+> An attribute describes the person and is asked once. A data element belongs to one event in a stage.
 
 ? For which program do you leave "Only enrol once" switched off?
 * Antenatal care
@@ -1210,6 +1213,7 @@ A user has too many rights == User role
 A data element has no group == Data integrity check
 A change must go to production == Metadata export with dependencies
 Charts are not up to date == Scheduler
+> Look first for the tool that was made for the problem. A quick change by hand often returns with the next import.
 
 ? An import file from last year can be used again without checking.
 = false

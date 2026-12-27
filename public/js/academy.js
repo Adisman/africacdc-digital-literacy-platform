@@ -108,7 +108,7 @@ const blockHtml = (b, c, l, i) => {
     default: return '';
   }
 };
-ACT.dg = (el) => { const f = el.closest('figure'), svg = f.querySelector('svg'), k = el.dataset.k, note = f.querySelector('.dg-note'), dt = [...f.querySelectorAll('dt')].find((x) => x.textContent === k); svg.querySelectorAll('.sel').forEach((x) => x.classList.remove('sel')); el.classList.add('sel'); note.hidden = false; note.innerHTML = `<b>${esc(k)}</b> — ${esc(dt ? dt.nextElementSibling.textContent : '')}`; };
+ACT.dg = (el) => { const f = el.closest('figure'), svg = f.querySelector('svg'), k = el.dataset.k, note = f.querySelector('.dg-note'), D = [...f.querySelectorAll('dt')], dt = D.find((x) => x.textContent === k) || D.find((x) => x.textContent === k.split(':')[0].trim()); svg.querySelectorAll('.sel').forEach((x) => x.classList.remove('sel')); el.classList.add('sel'); note.hidden = false; note.innerHTML = `<b>${esc(k)}</b> — ${esc(dt ? dt.nextElementSibling.textContent : '')}`; };
 document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('g[data-act="dg"]')) { e.preventDefault(); ACT.dg(e.target.closest('g[data-act="dg"]')); } });
 // knowledge checks (formative: answered in the page, the score is recorded with the lesson)
 const ckKey = (l, i) => `${P.cid}/${l.id}/${i}`;

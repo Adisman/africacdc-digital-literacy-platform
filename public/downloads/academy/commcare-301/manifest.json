@@ -1,0 +1,70 @@
+{
+ "course": "commcare-301",
+ "hash": "65cd9500becba354",
+ "slides": "538a7155c138c6e2",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "commcare-301-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 365784,
+   "pages": 52
+  },
+  {
+   "kind": "manual_docx",
+   "file": "commcare-301-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 476187,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "commcare-301-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 115708,
+   "pages": 23
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "commcare-301-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 141334,
+   "pages": 28
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "commcare-301-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 68269,
+   "pages": 7
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "commcare-301-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 161160,
+   "pages": 32
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "commcare-301-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 74705,
+   "pages": 8
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "commcare-301-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42894,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "commcare-301-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 802583,
+   "pages": 105
+  }
+ ]
+}
