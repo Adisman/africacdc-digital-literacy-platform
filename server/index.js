@@ -7,7 +7,7 @@ import { join, resolve, relative, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { SqliteStore } from './store-sqlite.js';
-import { hashPassword, verifyPassword, DUMMY_HASH, passwordProblems, sign, unsign, newTotpSecret, totpCheck, otpauth, RateLimiter } from './auth.js';
+import { hashPassword, verifyPassword, DUMMY_HASH, passwordProblems, sign, unsign, newTotpSecret, totpCheck, otpauth, RateLimiter, WindowCounter } from './auth.js';
 import { makeEnv } from '../public/js/env.js';
 import { handle, audit, createUser, canManage, verifyAudit } from '../public/js/core.js';
 import { seedBase, seedDemo, seedAcademy } from '../public/js/seed.js';
@@ -33,7 +33,7 @@ export function loadConfig(e = process.env) {
   const production = e.NODE_ENV === 'production';
   const cfg = { port: +(e.PORT || 8080), host: e.HOST || '0.0.0.0', dataDir: resolve(e.DATA_DIR || join(ROOT, 'data-store')), production,
     secret: e.SESSION_SECRET || '', encKey: e.DB_ENCRYPTION_KEY || '', adminEmail: e.ADMIN_EMAIL || '', adminPassword: e.ADMIN_PASSWORD || '', demo: e.DEMO_DATA === '1',
-    baseUrl: e.BASE_URL || '', trustProxy: e.TRUST_PROXY === '1', mfaRoles: (e.MFA_REQUIRED_ROLES === undefined ? 'super_admin,academy_admin,ms_admin,facility_admin,coordinator,course_manager' : e.MFA_REQUIRED_ROLES).split(',').filter(Boolean), allowLocalKeys: e.ALLOW_LOCAL_KEYS === '1', quiet: e.QUIET === '1', restrictedDir: e.RESTRICTED_DIR ? resolve(e.RESTRICTED_DIR) : '' };
+    baseUrl: e.BASE_URL || '', trustProxy: Math.max(0, parseInt(e.TRUST_PROXY || '0', 10) || 0), perAddress: +(e.REQUESTS_PER_MINUTE_PER_ADDRESS || 6000), perUser: +(e.REQUESTS_PER_MINUTE_PER_USER || 600), loginFails: +(e.LOGIN_FAILURES_PER_ADDRESS || 100), mfaRoles: (e.MFA_REQUIRED_ROLES === undefined ? 'super_admin,academy_admin,ms_admin,facility_admin,coordinator,course_manager' : e.MFA_REQUIRED_ROLES).split(',').filter(Boolean), allowLocalKeys: e.ALLOW_LOCAL_KEYS === '1', quiet: e.QUIET === '1', restrictedDir: e.RESTRICTED_DIR ? resolve(e.RESTRICTED_DIR) : '' };
   return cfg;
 }
 function resolveKeys(cfg) {
@@ -48,21 +48,24 @@ function resolveKeys(cfg) {
 export function createApp(cfg) {
   resolveKeys(cfg); if (!/^[0-9a-f]{64}$/i.test(cfg.encKey)) throw new Error('DB_ENCRYPTION_KEY must be 64 hex characters');
   const starter = loadStarter(), db = new SqliteStore(join(cfg.dataDir, 'dlp.sqlite'), { key: Buffer.from(cfg.encKey, 'hex') });
+  try { chmodSync(join(cfg.dataDir, 'dlp.sqlite'), 0o600); } catch {} // readable by the service account only
   const env = makeEnv({ secret: cfg.secret, mode: 'server', baseUrl: cfg.baseUrl, hashPassword, verifyPassword: (p, h) => verifyPassword(p, h), version: JSON.parse(readFileSync(join(ROOT, 'package.json'))).version });
   const mfaOn = (u) => cfg.mfaRoles.includes(u.role);
   // structural data migrations run once per schema version; an encrypted copy of the database is written first
   const have = (db.get('meta', 'schema') || { version: 1 }).version; if (have < SCHEMA_VERSION && db.count('users') > 0) { const f = join(cfg.dataDir, `pre-migration-v${have}-${Date.now()}.sqlite`); db.backup(f); if (!cfg.quiet) console.warn(`[migrate] schema v${have} -> v${SCHEMA_VERSION}; backup written to ${f}`); }
   db.batch(() => {
     seedBase(db, env, cfg.adminEmail && cfg.adminPassword ? { admin: { email: cfg.adminEmail, password: cfg.adminPassword, name: 'Africa CDC Administrator', mustChange: true } } : {});
-    if (cfg.demo) { if (cfg.production && process.env.ALLOW_DEMO_IN_PRODUCTION !== '1') throw new Error('DEMO_DATA=1 refused in production (demo accounts share a public password).'); if (!db.all('users').some(u => u.demo)) seedDemo(db, env, starter); }
+    if (cfg.demo) { if (cfg.production && process.env.ALLOW_DEMO_IN_PRODUCTION !== '1') throw new Error('DEMO_DATA=1 refused in production (demo accounts share a public password).'); if (!db.some('users', u => u.demo)) seedDemo(db, env, starter); }
     migrate(db, env); if (cfg.demo) seedAcademy(db, env, starter.academy.catalog);
   });
-  const loginIp = new RateLimiter(30, 15 * 60000), loginFail = new RateLimiter(5, 15 * 60000), apiIp = new RateLimiter(600, 60000), mfaFail = new RateLimiter(6, 15 * 60000);
+  // Limits. A whole class often shares one internet address, so the limits per address are high and only FAILED sign-ins count; the strict limits are per account.
+  const loginIp = new RateLimiter(cfg.loginFails, 15 * 60000), loginFail = new RateLimiter(5, 15 * 60000), apiIp = new WindowCounter(cfg.perAddress, 60000), apiUser = new WindowCounter(cfg.perUser, 60000), mfaFail = new RateLimiter(6, 15 * 60000);
   const ctx = (user = null) => ({ db, env, starter, user });
   const log = (o) => { if (!cfg.quiet) console.log(JSON.stringify({ t: new Date().toISOString(), ...o })); };
   const H = (https) => ({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'", ...(https ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}) });
   const isHttps = (req) => !!req.socket.encrypted || (cfg.trustProxy && req.headers['x-forwarded-proto'] === 'https');
-  const ipOf = (req) => (cfg.trustProxy && req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.socket.remoteAddress) || '?';
+  // TRUST_PROXY = number of proxies in front of the server. The address is the one that the outermost trusted proxy saw; anything further left can be invented by the client.
+  const ipOf = (req) => { const L = cfg.trustProxy && req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',').map((x) => x.trim()).filter(Boolean) : []; return L[Math.max(0, L.length - cfg.trustProxy)] || req.socket.remoteAddress || '?'; };
 
   // Sessions: 8 h absolute lifetime (never extended), 30 min idle timeout (refreshed on activity).
   const sessionCookie = (req, user, prev) => { const now = Date.now(), exp = prev ? prev.exp : now + 8 * 3600000; const tok = sign(cfg.secret, { k: 's', uid: user.id, sv: user.sv || 0, iat: prev ? prev.iat : now, la: now, exp }); return `acdc_s=${tok}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.max(1, Math.floor((exp - now) / 1000))}${isHttps(req) ? '; Secure' : ''}`; };
@@ -76,7 +79,7 @@ export function createApp(cfg) {
   const anon = { id: 'anon', role: '-', tenant: '-' };
   const readBody = (req, max = 2 * 1024 * 1024) => new Promise((ok, bad) => { const ch = []; let n = 0; req.on('data', (c) => { n += c.length; if (n > max) { bad(Object.assign(new Error('too_large'), { status: 413 })); req.destroy(); } else ch.push(c); }); req.on('end', () => { if (!n) return ok({}); try { ok(JSON.parse(Buffer.concat(ch).toString('utf8'))); } catch { bad(Object.assign(new Error('invalid_json'), { status: 400 })); } }); req.on('error', bad); });
   const emailKey = (e) => createHash('sha256').update(String(e).toLowerCase()).digest('hex').slice(0, 12);
-  const findByEmail = (e) => db.all('users').find((u) => u.email === String(e || '').toLowerCase().trim());
+  const findByEmail = (e) => db.find('users', (u) => u.email === String(e || '').toLowerCase().trim());
   const publicUser = (u) => { const { pw, mfaSecret, mfaPending, recovery, mfaStep, ...r } = u; return { ...r, mfa: !!u.mfaEnabled }; };
 
   async function api(req, res, url) {
@@ -92,9 +95,9 @@ export function createApp(cfg) {
     const query = Object.fromEntries(url.searchParams);
     // ── authentication endpoints (server-only) ──
     if (path === '/api/login' && method === 'POST') {
-      const email = String(body.email || '').toLowerCase().trim(), key = 'e:' + email; if (loginIp.hit(ip) || loginFail.count(key) >= 5) return send(res, req, 429, { error: 'too_many_attempts' }, { 'Retry-After': '900' });
+      const email = String(body.email || '').toLowerCase().trim(), key = 'e:' + email; if (loginIp.count(ip) >= cfg.loginFails || loginFail.count(key) >= 5) return send(res, req, 429, { error: 'too_many_attempts' }, { 'Retry-After': '900' });
       const u = findByEmail(email), okpw = verifyPassword(String(body.password || ''), u ? u.pw : DUMMY_HASH);
-      if (!u || !okpw || u.disabled) { loginFail.hit(key); audit(ctx(anon), 'auth.login_failed', emailKey(email), { ip: createHash('sha256').update(ip).digest('hex').slice(0, 8) }, anon); return send(res, req, 401, { error: 'invalid_credentials' }); }
+      if (!u || !okpw || u.disabled) { loginFail.hit(key); loginIp.hit(ip); audit(ctx(anon), 'auth.login_failed', emailKey(email), { ip: createHash('sha256').update(ip).digest('hex').slice(0, 8) }, anon); return send(res, req, 401, { error: 'invalid_credentials' }); }
       loginFail.reset(key);
       if (u.mfaEnabled) return send(res, req, 200, { mfaRequired: true, mfaToken: sign(cfg.secret, { k: 'mfa', uid: u.id, exp: Date.now() + 5 * 60000 }) });
       if (mfaOn(u)) return send(res, req, 200, { mfaSetupRequired: true, setupToken: sign(cfg.secret, { k: 'setup', uid: u.id, exp: Date.now() + 15 * 60000 }) });
@@ -121,7 +124,7 @@ export function createApp(cfg) {
     const sess = sessionUser(req);
     if (path === '/api/logout' && method === 'POST') { if (sess) audit(ctx(sess.user), 'auth.logout', sess.user.id, {}); return send(res, req, 200, { ok: true }, { 'Set-Cookie': clearCookie(req) }); }
     if (!sess) { const r = handle(ctx(null), { method, path, query, body }); return send(res, req, r.status, r.body); }
-    const user = sess.user;
+    const user = sess.user; if (apiUser.hit(user.id)) return send(res, req, 429, { error: 'rate_limited' }, { 'Retry-After': '60' });
     if (path === '/api/password' && method === 'POST') {
       if (!verifyPassword(String(body.current || ''), user.pw)) return send(res, req, 403, { error: 'wrong_password' }); const pr = passwordProblems(body.password, user); if (pr.length) return send(res, req, 422, { error: 'weak_password', problems: pr });
       user.pw = hashPassword(body.password); user.mustChange = false; user.sv = (user.sv || 0) + 1; db.put('users', user); audit(ctx(user), 'auth.password_changed', user.id, {}); return send(res, req, 200, { ok: true }, { 'Set-Cookie': sessionCookie(req, user) });
@@ -134,7 +137,7 @@ export function createApp(cfg) {
       t.mfaEnabled = false; delete t.mfaSecret; delete t.mfaPending; t.recovery = []; t.sv = (t.sv || 0) + 1; db.put('users', t); audit(ctx(user), 'user.reset_mfa', t.id, {}); return send(res, req, 200, { ok: true });
     }
     if (path === '/api/admin/backup' && method === 'POST' && user.role === 'super_admin') { const f = join(cfg.dataDir, `backup-${Date.now()}.sqlite`); db.backup(f); audit(ctx(user), 'system.backup', f.split(sep).pop(), {}); return send(res, req, 200, { file: f.split(sep).pop(), note: 'Encrypted-at-rest copy written to DATA_DIR; move it off-site.' }); }
-    if (path === '/api/admin/system' && method === 'GET' && user.role === 'super_admin') { const a = verifyAudit(db); return send(res, req, 200, { node: process.version, uptimeSec: Math.round(process.uptime()), docs: Object.fromEntries(Object.keys(db.c).map((k) => [k, db.count(k)])), auditChain: a, encryptionAtRest: 'AES-256-GCM (PII fields)', mfaRoles: cfg.mfaRoles, tls: isHttps(req) }); }
+    if (path === '/api/admin/system' && method === 'GET' && user.role === 'super_admin') { const a = verifyAudit(db); return send(res, req, 200, { node: process.version, uptimeSec: Math.round(process.uptime()), docs: { ...Object.fromEntries(Object.keys(db.c).map((k) => [k, db.count(k)])), blobs: db.count('blobs') }, auditChain: a, encryptionAtRest: 'AES-256-GCM (PII fields)', mfaRoles: cfg.mfaRoles, tls: isHttps(req) }); }
     // printed answer keys live outside the public folder (restricted/, not in the repository) and are for staff only
     if ((m = /^\/api\/academy\/keyfile\/([\w-]+)$/.exec(path)) && method === 'GET') { if (![...STAFF_ROLES, ...CONTENT_ROLES].includes(user.role)) return send(res, req, 403, { error: 'forbidden' }); const f = join(cfg.restrictedDir || join(ROOT, 'restricted'), m[1], 'answer-key.pdf'); if (!existsSync(f)) return send(res, req, 404, { error: 'not_found' }); audit(ctx(user), 'academy.answer_key_file', m[1], {}); const buf = readFileSync(f); res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${m[1]}-answer-key.pdf"`, 'Cache-Control': 'no-store', ...H(isHttps(req)) }); return res.end(buf); }
     // refresh idle timer
@@ -177,6 +180,6 @@ export function createApp(cfg) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cfg = loadConfig(); const app = createApp(cfg);
-  app.server.listen(cfg.port, cfg.host, () => { console.log(`Africa CDC Digital Literacy Platform listening on http://${cfg.host}:${cfg.port}  (data: ${cfg.dataDir})`); if (!app.db.all('users').some((u) => u.role === 'super_admin')) console.warn('[warn] No super administrator exists. Set ADMIN_EMAIL and ADMIN_PASSWORD (or DEMO_DATA=1 for a demo) and restart.'); });
+  app.server.listen(cfg.port, cfg.host, () => { console.log(`Africa CDC Digital Literacy Platform listening on http://${cfg.host}:${cfg.port}  (data: ${cfg.dataDir})`); if (!app.db.some('users', (u) => u.role === 'super_admin')) console.warn('[warn] No super administrator exists. Set ADMIN_EMAIL and ADMIN_PASSWORD (or DEMO_DATA=1 for a demo) and restart.'); });
   for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => app.close().then(() => process.exit(0)));
 }

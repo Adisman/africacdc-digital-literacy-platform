@@ -66,6 +66,12 @@ test('admin MFA: password → TOTP enrolment → login with code; replay and bad
   const l4 = await req('POST', '/api/login', { email, password: 'Demo#2026' }, { cookie: 'adm4' }); assert.equal((await req('POST', '/api/login/mfa', { mfaToken: l4.body.mfaToken, recovery: rc }, { cookie: 'adm4' })).status, 401, 'recovery code is single-use');
 });
 
+test('a whole class behind one internet address can sign in; invented addresses in the header do not help an attacker', async () => {
+  const email = app.db.all('users').find((u) => u.demo && u.role === 'learner').email; for (let i = 0; i < 40; i++) assert.equal((await req('POST', '/api/login', { email, password: 'Demo#2026' }, { cookie: 'class' })).status, 200, `sign-in ${i + 1}`);
+  const dir2 = mkdtempSync(join(tmpdir(), 'dlp-')), b = createApp(loadConfig({ DATA_DIR: dir2, QUIET: '1', DEMO_DATA: '1', PORT: '0', ALLOW_LOCAL_KEYS: '1', TRUST_PROXY: '1', LOGIN_FAILURES_PER_ADDRESS: '3' })); await new Promise((r) => b.server.listen(0, '127.0.0.1', r)); const go = (e, xff) => fetch(`http://127.0.0.1:${b.server.address().port}/api/login`, { method: 'POST', headers: { 'X-Requested-With': 'acdc-dlp', 'Content-Type': 'application/json', 'X-Forwarded-For': xff }, body: JSON.stringify({ email: e, password: 'wrong' }) }).then((r) => r.status);
+  try { assert.deepEqual([await go('a@x.org', '1.1.1.1, 9.9.9.9'), await go('b@x.org', '2.2.2.2, 9.9.9.9'), await go('c@x.org', '3.3.3.3, 9.9.9.9'), await go('d@x.org', '4.4.4.4, 9.9.9.9'), await go('e@x.org', '9.9.9.8')], [401, 401, 401, 429, 401]); } finally { await b.close(); rmSync(dir2, { recursive: true, force: true }); }
+});
+
 test('login lockout after 5 failures; generic error; failures are audited without raw email', async () => {
   const email = 'trainer.cf@demo.africacdc.example'; for (let i = 0; i < 5; i++) assert.equal((await req('POST', '/api/login', { email, password: 'x' + i }, { cookie: 'x' })).status, 401);
   assert.equal((await req('POST', '/api/login', { email, password: 'Demo#2026' }, { cookie: 'x' })).status, 429, 'locked even with the right password');

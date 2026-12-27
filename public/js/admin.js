@@ -4,13 +4,13 @@ import { t, L, lang } from './i18n.js';
 import { api } from './api.js';
 import { S, ACT, FORM, CHG, hooks, go } from './state.js';
 import { tileMap, regionMap, hbars, columns } from './charts.js';
-import { FACILITY_TYPES, PROFESSIONS, AGE_BANDS } from './core.js';
+import { FACILITY_TYPES, PROFESSIONS, AGE_BANDS, cell } from './core.js';
 import { COUNTRIES } from './countries.js';
 
 const errText = (c) => (t('err.' + c) !== 'err.' + c ? t('err.' + c) : t('err.generic'));
 const D = { tab: 'rank', metric: 'coverage', sort: 'index', country: '' };
 const cn = (id) => (COUNTRIES.find((c) => c[0] === id) || [])[1] || id;
-const csv = (rows) => rows.map((r) => r.map((v) => (/[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v)).join(',')).join('\n');
+const csv = (rows) => rows.map((r) => r.map(cell).map((v) => (/[",\n\r]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v)).join(',')).join('\n');
 
 // ───────── dashboard ─────────
 export async function dash() {

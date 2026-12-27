@@ -23,6 +23,11 @@ export function totp(secret, step) { const buf = Buffer.alloc(8); buf.writeBigUI
 export function totpCheck(secret, code, now = Date.now(), lastStep = 0) { const c = String(code || '').replace(/\s/g, ''); if (!/^\d{6}$/.test(c)) return null; const s = Math.floor(now / 30000); for (const d of [0, -1, 1]) { const st = s + d; if (st > lastStep && timingSafeEqual(Buffer.from(totp(secret, st)), Buffer.from(c))) return st; } return null; }
 export const otpauth = (secret, label, issuer = 'Africa CDC DLP') => `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(label)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 
+/** Counter per fixed time window, for large limits (constant cost per request). */
+export class WindowCounter {
+  constructor(max, windowMs) { this.max = max; this.win = windowMs; this.m = new Map(); }
+  hit(key, now = Date.now()) { let e = this.m.get(key); if (!e || now - e.t >= this.win) { e = { t: now, n: 0 }; this.m.set(key, e); if (this.m.size > 20000) for (const [k, v] of this.m) if (now - v.t >= this.win) this.m.delete(k); } e.n++; return e.n > this.max; }
+}
 export class RateLimiter {
   constructor(max, windowMs) { this.max = max; this.win = windowMs; this.m = new Map(); }
   hit(key, now = Date.now()) { const a = (this.m.get(key) || []).filter((t) => now - t < this.win); a.push(now); this.m.set(key, a); if (this.m.size > 20000) for (const [k, v] of this.m) if (!v.length || now - v[v.length - 1] > this.win) this.m.delete(k); return a.length > this.max; }

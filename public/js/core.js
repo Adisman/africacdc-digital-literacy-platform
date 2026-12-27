@@ -94,7 +94,7 @@ function awardCompletion(ctx, user, course, score) {
 // ───────────────────────── skills checks (simulators) & track readiness ─────────────────────────
 // Skills-check results live on the enrolment of the module the simulator belongs to: enrol.skills[sim].
 export function skillsOf(ctx, userId) {
-  const out = {}; for (const e of ctx.db.all('enrol').filter(x => x.user === userId)) for (const [sim, r] of Object.entries(e.skills || {})) out[sim] = { ...r, module: e.course };
+  const out = {}; for (const e of ctx.db.ofUser('enrol', userId)) for (const [sim, r] of Object.entries(e.skills || {})) out[sim] = { ...r, module: e.course };
   return out;
 }
 /** Online part of a track is done: every module completed and every skills check of the track passed. */
@@ -112,7 +112,7 @@ const CODE_ALPHA = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const mkCode = (env) => { const h = env.randHex(12); let s = ''; for (let i = 0; i < 12; i++) s += CODE_ALPHA[parseInt(h.slice(i * 2, i * 2 + 2), 16) % 32]; return 'ACDC-' + [s.slice(0, 4), s.slice(4, 8), s.slice(8, 12)].join('-'); };
 const certPayload = (c) => [c.id, c.user, c.holder, c.type, c.scope, c.issuer, c.issuedAt, c.expiresAt].join('|');
 export function issueCert(ctx, user, { scope, type, title, ceu }) {
-  const { db, env } = ctx; const existing = db.all('certs').find(c => c.user === user.id && c.scope === scope && !c.revoked && c.expiresAt > env.now());
+  const { db, env } = ctx; const existing = db.ofUser('certs', user.id).find((c) => c.scope === scope && !c.revoked && c.expiresAt > env.now());
   if (existing) return null;
   const tenant = db.get('tenants', user.tenant); const issued = env.now();
   const c = { id: mkCode(env), user: user.id, tenant: user.tenant, holder: user.name, type, scope, title, ceu, issuer: type === 'accredited' ? 'Africa CDC' : type === 'academy' || type === 'academy_course' ? ACADEMY_NAME : (tenant ? tenant.name : user.tenant), issuedAt: issued, expiresAt: issued + 2 * 365 * DAY, revoked: false };
@@ -145,7 +145,7 @@ function startAttempt(ctx, user, course, kind, offline = false) {
   if (en.status === 'completed') fail(409, 'already_passed');
   if (en.fails >= MAX_ATTEMPTS) fail(423, 'locked_contact_trainer', { fails: en.fails });
   // reuse an open attempt so refresh/offline package doesn't burn attempts
-  const open = db.all('attempts').find(a => a.user === user.id && a.course === key.split(':')[1] && a.state === 'open' && a.kind === kind);
+  const open = db.ofUser('attempts', user.id).find((a) => a.course === key.split(':')[1] && a.state === 'open' && a.kind === kind);
   let att = open;
   if (!att) {
     const seed = env.randHex(8); const items = kind === 'exam' ? drawExam(ctx, seed).map(q => q.id) : course.quiz.map((_, i) => i);
@@ -180,14 +180,14 @@ export const needRole = (ctx, ...roles) => { if (!ctx.user) fail(401, 'auth_requ
 const cnt = (o, k) => { o[k] = (o[k] || 0) + 1; };
 export function analytics(ctx, tenantFilter) {
   const { db, env } = ctx, u = ctx.user, now = env.now();
-  const tenants = db.all('tenants').filter(t => t.id !== CONTINENTAL && (u.role === 'super_admin' ? (!tenantFilter || t.id === tenantFilter) : t.id === u.tenant));
+  const tenants = db.where('tenants', t => t.id !== CONTINENTAL && (u.role === 'super_admin' ? (!tenantFilter || t.id === tenantFilter) : t.id === u.tenant));
   const tset = new Set(tenants.map(t => t.id));
-  const fac = db.all('facilities').filter(f => tset.has(f.tenant) && (u.role !== 'facility_admin' || f.id === u.facility));
-  const users = db.all('users').filter(x => tset.has(x.tenant) && x.role === 'learner' && !x.disabled && (u.role !== 'facility_admin' || x.facility === u.facility));
-  const uset = new Set(users.map(x => x.id)), enrol = db.all('enrol').filter(e => uset.has(e.user));
+  const fac = db.where('facilities', f => tset.has(f.tenant) && (u.role !== 'facility_admin' || f.id === u.facility));
+  const users = db.where('users', x => tset.has(x.tenant) && x.role === 'learner' && !x.disabled && (u.role !== 'facility_admin' || x.facility === u.facility));
+  const uset = new Set(users.map(x => x.id)), enrol = db.where('enrol', e => uset.has(e.user));
   const modEnrol = enrol.filter(e => e.course !== 'final');
-  const certs = db.all('certs').filter(c => uset.has(c.user) && !c.revoked && c.type === 'accredited');
-  const ceuRows = db.all('ceu').filter(c => uset.has(c.user) && c.status === 'approved');
+  const certs = db.where('certs', c => uset.has(c.user) && !c.revoked && c.type === 'accredited');
+  const ceuRows = db.where('ceu', c => uset.has(c.user) && c.status === 'approved');
   const byUserEn = {}; modEnrol.forEach(e => { (byUserEn[e.user] = byUserEn[e.user] || []).push(e); });
   const facById = Object.fromEntries(fac.map(f => [f.id, f]));
   const rows = tenants.map(t => {
@@ -267,13 +267,18 @@ if(api){api.LMSSetValue("cmi.core.score.raw",String(s));api.LMSSetValue("cmi.cor
 
 // ───────────────────────── router ─────────────────────────
 const routes = [];
-export const R = (method, pattern, fn) => routes.push({ method, re: new RegExp('^' + pattern.replace(/:([a-z]+)/g, '(?<$1>[^/]+)') + '$'), fn });
+export const R = (method, pattern, fn) => routes.push({ method, pattern, re: new RegExp('^' + pattern.replace(/:([a-z]+)/g, '(?<$1>[^/]+)') + '$'), fn });
 export const ok = (body, status = 200) => ({ status, body });
+/** All registered routes, for the security test. */
+export const routeList = () => routes.map(({ method, pattern }) => ({ method, pattern }));
 
+// a name such as "constructor" would find a built-in function instead of a course in a dictionary
+const builtIn = (v) => typeof v === 'string' && v in Object.prototype;
 export function handle(ctx, req) {
   try {
     const url = req.path.split('?')[0]; const q = req.query || {};
-    for (const r of routes) { if (r.method !== req.method) continue; const m = r.re.exec(url); if (m) return r.fn(ctx, { ...req, params: m.groups || {}, query: q, body: req.body || {} }); }
+    for (const r of routes) { if (r.method !== req.method) continue; const m = r.re.exec(url); if (!m) continue; const body = req.body || {}, params = m.groups || {};
+      if ([...Object.values(params), ...Object.values(q), body.course, body.module, body.lesson].some(builtIn)) fail(404, 'not_found'); return r.fn(ctx, { ...req, params, query: q, body }); }
     return { status: 404, body: { error: 'not_found' } };
   } catch (e) {
     if (e instanceof HttpError) return { status: e.status, body: { error: e.message, ...(e.extra || {}) } };
@@ -288,25 +293,25 @@ R('GET', '/api/verify/:code', (c, r) => ok(verifyCert(c, r.params.code)));
 
 // ---- me ----
 function summary(ctx, u) {
-  const { db, starter, env } = ctx; const en = db.all('enrol').filter(e => e.user === u.id), by = Object.fromEntries(en.map(e => [e.course, e]));
+  const { db, starter, env } = ctx; const en = db.ofUser('enrol', u.id), by = Object.fromEntries(en.map(e => [e.course, e]));
   const modules = starter.cur.modules.map(m => { const e = by[m.id]; return { id: m.id, n: m.n, level: m.level, ceu: m.ceu, status: e ? e.status : 'new', lessons: e ? e.lessons.length : 0, best: e ? e.best : null, fails: e ? e.fails : 0, locked: !!(e && e.fails >= MAX_ATTEMPTS) }; });
   const done = modules.filter(m => m.status === 'completed').length, ex = by.final;
-  const ceu = db.all('ceu').filter(x => x.user === u.id && x.status === 'approved'), total = Math.round(ceu.reduce((a, x) => a + x.ceu, 0) * 100) / 100;
+  const ceu = db.ofUser('ceu', u.id).filter((x) => x.status === 'approved'), total = Math.round(ceu.reduce((a, x) => a + x.ceu, 0) * 100) / 100;
   const window = env.now() - 2 * 365 * DAY, recent = Math.round(ceu.filter(x => x.at >= window).reduce((a, x) => a + x.ceu, 0) * 100) / 100;
   // training tracks: progress per track (core exam eligibility above counts the 21 core modules only)
-  const skills = skillsOf(ctx, u.id), practicals = db.all('practicals').filter(p => p.user === u.id).map(p => ({ track: p.track, passed: p.passed, items: p.items, at: p.at }));
+  const skills = skillsOf(ctx, u.id), practicals = db.ofUser('practicals', u.id).map(p => ({ track: p.track, passed: p.passed, items: p.items, at: p.at }));
   const tracks = (starter.cur.tracks || []).map(tr => { const st = tr.modules.map(id => (by[id] ? by[id].status : 'new')); const sk = tr.skills || []; return { id: tr.id, total: tr.modules.length, done: st.filter(s => s === 'completed').length, started: st.filter(s => s !== 'new').length, next: tr.modules.find((id, i) => st[i] !== 'completed') || null, skillsTotal: sk.length, skillsDone: sk.filter(sim => skills[sim] && skills[sim].passed).length, practical: !!practicals.find(p => p.track === tr.id && p.passed) }; });
-  return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, tracks, skills, practicals, certs: db.all('certs').filter(x => x.user === u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
+  return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, tracks, skills, practicals, certs: db.ofUser('certs', u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
 }
 R('GET', '/api/me', (c) => { needRole(c); const t = c.db.get('tenants', c.user.tenant), f = c.user.facility ? c.db.get('facilities', c.user.facility) : null; const inst = c.user.institution ? c.db.get('institutions', c.user.institution) : null; return ok({ user: pubUser(c.user), tenant: t, facility: f, institution: inst, summary: summary(c, c.user) }); });
 R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en', 'fr', 'pt', 'ar', 'am'].includes(r.body.lang)) u.lang = r.body.lang; if (r.body.name) u.name = clean(r.body.name, 80) || u.name; c.db.put('users', u); return ok({ user: pubUser(u) }); });
 
 // ---- catalog & content ----
 R('GET', '/api/courses', (c) => {
-  needRole(c); const en = Object.fromEntries(c.db.all('enrol').filter(e => e.user === c.user.id).map(e => [e.course, e]));
+  needRole(c); const en = Object.fromEntries(c.db.ofUser('enrol', c.user.id).map(e => [e.course, e]));
   const starter = c.starter.cur.modules.map(m => ({ ...m, source: 'starter', status: en[m.id] ? en[m.id].status : 'new' }));
   const tracks = (c.starter.cur.trackModules || []).map(m => ({ ...m, source: 'starter', status: en[m.id] ? en[m.id].status : 'new' }));
-  const lib = c.db.all('courses').filter(x => x.status === 'published' && visibleTo({ ...x, source: 'authored' }, c.user)).map(x => ({ id: x.id, title: x.title, summary: x.summary, minutes: x.minutes, ceu: x.ceu, level: x.level, source: 'authored', visibility: x.visibility, tenant: x.tenant, owner: c.db.get('tenants', x.tenant)?.name, status: en[x.id] ? en[x.id].status : 'new' }));
+  const lib = c.db.where('courses', x => x.status === 'published' && visibleTo({ ...x, source: 'authored' }, c.user)).map(x => ({ id: x.id, title: x.title, summary: x.summary, minutes: x.minutes, ceu: x.ceu, level: x.level, source: 'authored', visibility: x.visibility, tenant: x.tenant, owner: c.db.get('tenants', x.tenant)?.name, status: en[x.id] ? en[x.id].status : 'new' }));
   return ok({ starter, tracks, library: lib });
 });
 R('GET', '/api/courses/:id', (c, r) => { needRole(c); const k = getCourse(c, r.params.id); if (!k || !visibleTo(k, c.user)) fail(404, 'not_found'); const e = c.db.get('enrol', eid(c.user.id, k.id)); return ok({ course: learnerView(k), enrol: e || null }); });
@@ -365,7 +370,7 @@ R('POST', '/api/offline/package', (c, r) => {
   return ok({ generatedAt: c.env.now(), packages: pk });
 });
 R('POST', '/api/sync', (c, r) => {
-  needRole(c); const evs = (Array.isArray(r.body.events) ? r.body.events : []).slice(0, 200); const out = [];
+  needRole(c); const evs = (Array.isArray(r.body.events) ? r.body.events : []).filter((x) => x && typeof x === 'object').slice(0, 200); const out = [];
   for (const ev of evs) {
     const id = clean(ev.id, 60); if (!id) continue; const seen = c.db.get('sync', c.user.id + ':' + id); if (seen) { out.push({ id, status: 'duplicate', result: seen.result }); continue; }
     let result, status = 'ok';
@@ -382,7 +387,7 @@ R('POST', '/api/sync', (c, r) => {
 
 // ---- CEU ledger & certificates ----
 R('GET', '/api/me/ceu', (c) => {
-  needRole(c); const rows = c.db.all('ceu').filter(x => x.user === c.user.id).sort((a, b) => b.at - a.at); const s = summary(c, c.user);
+  needRole(c); const rows = c.db.ofUser('ceu', c.user.id).sort((a, b) => b.at - a.at); const s = summary(c, c.user);
   return ok({ entries: rows, total: s.ceuTotal, recent24m: s.ceuRecent, renewalTarget: s.renewalTarget, certValidityYears: 2 });
 });
 R('POST', '/api/me/ceu', (c, r) => {
@@ -393,13 +398,13 @@ R('POST', '/api/admin/ceu/:id/decision', (c, r) => {
   needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const e = c.db.get('ceu', r.params.id); if (!e || e.kind !== 'external') fail(404, 'not_found'); const target = c.db.get('users', e.user); if (!target || !inScope(c.user, target) || c.user.id === e.user) fail(403, 'forbidden');
   e.status = r.body.approve ? 'approved' : 'rejected'; e.decidedBy = c.user.id; c.db.put('ceu', e); audit(c, 'ceu.decision', e.id, { status: e.status }); return ok({ entry: e });
 });
-R('GET', '/api/admin/ceu/pending', (c) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const us = Object.fromEntries(c.db.all('users').map(u => [u.id, u])); return ok({ items: c.db.all('ceu').filter(e => e.status === 'pending' && us[e.user] && inScope(c.user, us[e.user])).map(e => ({ ...e, holder: us[e.user].name })) }); });
-R('GET', '/api/me/certificates', (c) => { needRole(c); return ok({ certificates: c.db.all('certs').filter(x => x.user === c.user.id) }); });
+R('GET', '/api/admin/ceu/pending', (c) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const us = Object.fromEntries(c.db.all('users').map(u => [u.id, u])); return ok({ items: c.db.where('ceu', e => e.status === 'pending' && us[e.user] && inScope(c.user, us[e.user])).map(e => ({ ...e, holder: us[e.user].name })) }); });
+R('GET', '/api/me/certificates', (c) => { needRole(c); return ok({ certificates: c.db.ofUser('certs', c.user.id) }); });
 R('GET', '/api/certificates/:code', (c, r) => { needRole(c); const x = c.db.get('certs', r.params.code); if (!x) fail(404, 'not_found'); const holder = c.db.get('users', x.user); if (x.user !== c.user.id && !(holder && inScope(c.user, holder))) fail(403, 'forbidden'); return ok({ certificate: x, verification: verifyCert(c, x.id) }); });
 R('POST', '/api/admin/certificates/:code/revoke', (c, r) => { needRole(c, 'super_admin', 'ms_admin'); const x = c.db.get('certs', r.params.code); if (!x) fail(404, 'not_found'); if (c.user.role !== 'super_admin' && (x.tenant !== c.user.tenant || x.type === 'accredited')) fail(403, 'forbidden'); x.revoked = true; x.revokedReason = clean(r.body.reason, 200); c.db.put('certs', x); audit(c, 'cert.revoke', x.id, { reason: x.revokedReason }); return ok({ certificate: x }); });
 
 // ---- tenants, facilities, users, cohorts ----
-R('GET', '/api/admin/tenants', (c) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); return ok({ tenants: c.db.all('tenants').filter(t => isGlobal(c.user) || t.id === c.user.tenant) }); });
+R('GET', '/api/admin/tenants', (c) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); return ok({ tenants: c.db.where('tenants', t => isGlobal(c.user) || t.id === c.user.tenant) }); });
 R('POST', '/api/admin/tenants', (c, r) => {
   needRole(c, 'super_admin'); const id = clean(r.body.id, 8).toUpperCase().replace(/[^A-Z0-9]/g, ''), name = clean(r.body.name, 80); if (!id || !name) fail(400, 'id_and_name_required'); if (c.db.get('tenants', id)) fail(409, 'tenant_exists');
   const t = { id, name, status: 'provisioned', pilot: !!r.body.pilot, languages: ['en', 'fr'], createdAt: c.env.now() }; c.db.put('tenants', t); audit(c, 'tenant.create', id, { name });
@@ -407,13 +412,13 @@ R('POST', '/api/admin/tenants', (c, r) => {
   return ok({ tenant: t, admin: admin && { user: pubUser(admin.user), tempPassword: admin.tempPassword } }, 201);
 });
 R('PATCH', '/api/admin/tenants/:id', (c, r) => { needRole(c, 'super_admin'); const t = c.db.get('tenants', r.params.id); if (!t) fail(404, 'not_found'); if (['provisioned', 'pilot', 'live', 'suspended'].includes(r.body.status)) t.status = r.body.status; if (typeof r.body.pilot === 'boolean') t.pilot = r.body.pilot; c.db.put('tenants', t); audit(c, 'tenant.update', t.id, { status: t.status }); return ok({ tenant: t }); });
-R('GET', '/api/admin/facilities', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const t = isGlobal(c.user) ? r.query.tenant : c.user.tenant; return ok({ facilities: c.db.all('facilities').filter(f => (!t || f.tenant === t) && (c.user.role !== 'facility_admin' || f.id === c.user.facility)) }); });
+R('GET', '/api/admin/facilities', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const t = isGlobal(c.user) ? r.query.tenant : c.user.tenant; return ok({ facilities: c.db.where('facilities', f => (!t || f.tenant === t) && (c.user.role !== 'facility_admin' || f.id === c.user.facility)) }); });
 R('POST', '/api/admin/facilities', (c, r) => {
   needRole(c, 'super_admin', 'ms_admin'); const tenant = c.user.role === 'super_admin' ? clean(r.body.tenant, 8) : c.user.tenant; if (!c.db.get('tenants', tenant)) fail(400, 'invalid_tenant'); const type = FACILITY_TYPES.includes(r.body.type) ? r.body.type : 'health_centre'; const name = clean(r.body.name, 100); if (!name) fail(400, 'name_required');
   const f = { id: c.env.uid('f'), tenant, name, type, region: clean(r.body.region, 80), lat: Number.isFinite(+r.body.lat) ? +r.body.lat : null, lon: Number.isFinite(+r.body.lon) ? +r.body.lon : null, createdAt: c.env.now() }; c.db.put('facilities', f); audit(c, 'facility.create', f.id, { tenant }); return ok({ facility: f }, 201);
 });
 export function createUser(c, b) {
-  const email = clean(b.email, 200).toLowerCase(); if (!isEmail(email)) fail(400, 'invalid_email'); if (c.db.all('users').some(u => u.email === email)) fail(409, 'email_exists');
+  const email = clean(b.email, 200).toLowerCase(); if (!isEmail(email)) fail(400, 'invalid_email'); if (c.db.some('users', u => u.email === email)) fail(409, 'email_exists');
   const tenant = c.db.get('tenants', b.tenant); if (!tenant) fail(400, 'invalid_tenant'); if (!ROLES.includes(b.role)) fail(400, 'invalid_role');
   if (b.facility) { const f = c.db.get('facilities', b.facility); if (!f || f.tenant !== b.tenant) fail(400, 'invalid_facility'); }
   if (b.institution) { const x = c.db.get('institutions', b.institution); if (!x || x.tenant !== b.tenant) fail(400, 'invalid_institution'); }
@@ -423,8 +428,8 @@ export function createUser(c, b) {
 }
 R('GET', '/api/admin/users', (c, r) => {
   needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const q = clean(r.query.q, 60).toLowerCase(), tenant = isGlobal(c.user) ? r.query.tenant : c.user.tenant;
-  let list = c.db.all('users').filter(u => (!tenant || u.tenant === tenant) && (c.user.role !== 'facility_admin' || u.facility === c.user.facility) && (c.user.role !== 'coordinator' || (!!c.user.institution && u.institution === c.user.institution)) && (!r.query.institution || u.institution === r.query.institution) && (!r.query.role || u.role === r.query.role) && (!r.query.facility || u.facility === r.query.facility) && (!q || u.name.toLowerCase().includes(q) || u.email.includes(q)));
-  if (c.user.role === 'trainer') { const mine = new Set(c.db.all('cohorts').filter(h => h.trainer === c.user.id).flatMap(h => h.members)); list = list.filter(u => mine.has(u.id)); }
+  let list = c.db.where('users', u => (!tenant || u.tenant === tenant) && (c.user.role !== 'facility_admin' || u.facility === c.user.facility) && (c.user.role !== 'coordinator' || (!!c.user.institution && u.institution === c.user.institution)) && (!r.query.institution || u.institution === r.query.institution) && (!r.query.role || u.role === r.query.role) && (!r.query.facility || u.facility === r.query.facility) && (!q || u.name.toLowerCase().includes(q) || u.email.includes(q)));
+  if (c.user.role === 'trainer') { const mine = new Set(c.db.where('cohorts', h => h.trainer === c.user.id).flatMap(h => h.members)); list = list.filter(u => mine.has(u.id)); }
   const total = list.length, off = Math.max(0, parseInt(r.query.offset) || 0), lim = Math.min(200, parseInt(r.query.limit) || 50); const en = c.db.all('enrol');
   const prog = {}; en.forEach(e => { if (e.course !== 'final') { const p = prog[e.user] = prog[e.user] || { started: 0, completed: 0 }; p.started++; if (e.status === 'completed') p.completed++; } });
   return ok({ total, users: list.sort((a, b) => a.name.localeCompare(b.name)).slice(off, off + lim).map(u => ({ ...pubUser(u), progress: prog[u.id] || { started: 0, completed: 0 } })) });
@@ -437,7 +442,7 @@ R('POST', '/api/admin/users', (c, r) => {
 });
 R('POST', '/api/admin/users/import', (c, r) => {
   needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const rows = (Array.isArray(r.body.rows) ? r.body.rows : []).slice(0, 500); const created = [], errors = [];
-  const tenant = isGlobal(c.user) ? r.body.tenant : c.user.tenant, inst = c.user.role === 'coordinator' ? c.user.institution : r.body.institution || null; if (c.user.role === 'coordinator' && !inst) fail(403, 'forbidden'); const facs = Object.fromEntries(c.db.all('facilities').filter(f => f.tenant === tenant).map(f => [f.name.toLowerCase(), f.id]));
+  const tenant = isGlobal(c.user) ? r.body.tenant : c.user.tenant, inst = c.user.role === 'coordinator' ? c.user.institution : r.body.institution || null; if (c.user.role === 'coordinator' && !inst) fail(403, 'forbidden'); const facs = Object.fromEntries(c.db.where('facilities', f => f.tenant === tenant).map(f => [f.name.toLowerCase(), f.id]));
   rows.forEach((row, i) => { try { const role = creatableRoles(c.user).includes(row.role) ? row.role : 'learner'; const facility = c.user.role === 'facility_admin' ? c.user.facility : (facs[String(row.facility || '').toLowerCase()] || null); const x = createUser(c, { ...row, tenant, facility, institution: inst, role, password: undefined }); created.push({ id: x.user.id, email: x.user.email, name: x.user.name, tempPassword: x.tempPassword }); } catch (e) { errors.push({ row: i + 1, error: e instanceof HttpError ? e.message : 'error' }); } });
   audit(c, 'user.import', tenant, { created: created.length, errors: errors.length }); return ok({ created, errors });
 });
@@ -451,20 +456,20 @@ R('PATCH', '/api/admin/users/:id', (c, r) => {
   for (const k of ['sex', 'ageBand', 'profession']) if (r.body[k] !== undefined) u[k] = r.body[k]; if (r.body.name) u.name = clean(r.body.name, 80);
   c.db.put('users', u); audit(c, 'user.update', u.id, { before, after: { role: u.role, disabled: u.disabled, facility: u.facility } }); return ok({ user: pubUser(u) });
 });
-R('GET', '/api/admin/cohorts', (c) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); return ok({ cohorts: c.db.all('cohorts').filter(h => (isGlobal(c.user) || h.tenant === c.user.tenant) && (c.user.role !== 'coordinator' || (!!c.user.institution && h.institution === c.user.institution)) && (c.user.role !== 'trainer' || h.trainer === c.user.id) && (c.user.role !== 'facility_admin' || h.facility === c.user.facility)) }); });
+R('GET', '/api/admin/cohorts', (c) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); return ok({ cohorts: c.db.where('cohorts', h => (isGlobal(c.user) || h.tenant === c.user.tenant) && (c.user.role !== 'coordinator' || (!!c.user.institution && h.institution === c.user.institution)) && (c.user.role !== 'trainer' || h.trainer === c.user.id) && (c.user.role !== 'facility_admin' || h.facility === c.user.facility)) }); });
 R('POST', '/api/admin/cohorts', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const tenant = isGlobal(c.user) ? r.body.tenant : c.user.tenant; const name = clean(r.body.name, 80); if (!name || !c.db.get('tenants', tenant)) fail(400, 'invalid'); const institution = c.user.role === 'coordinator' ? c.user.institution : r.body.institution || null; if (institution) { const x = c.db.get('institutions', institution); if (!x || x.tenant !== tenant) fail(400, 'invalid_institution'); } else if (c.user.role === 'coordinator') fail(403, 'forbidden'); if (r.body.trainer) { const tr = c.db.get('users', r.body.trainer); if (!tr || tr.tenant !== tenant || tr.role !== 'trainer') fail(400, 'invalid_trainer'); } const h = { id: c.env.uid('h'), tenant, institution, start: clean(r.body.start, 10) || null, end: clean(r.body.end, 10) || null, facility: c.user.role === 'facility_admin' ? c.user.facility : (r.body.facility || null), name, trainer: r.body.trainer || null, members: [], createdAt: c.env.now() }; c.db.put('cohorts', h); audit(c, 'cohort.create', h.id); return ok({ cohort: h }, 201); });
 R('PATCH', '/api/admin/cohorts/:id', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const h = c.db.get('cohorts', r.params.id); if (!h || (!isGlobal(c.user) && h.tenant !== c.user.tenant) || (c.user.role === 'facility_admin' && h.facility !== c.user.facility) || (c.user.role === 'coordinator' && (!c.user.institution || h.institution !== c.user.institution))) fail(404, 'not_found'); if (r.body.name) h.name = clean(r.body.name, 80); if (r.body.trainer !== undefined) { if (r.body.trainer) { const tr = c.db.get('users', r.body.trainer); if (!tr || tr.tenant !== h.tenant || tr.role !== 'trainer') fail(400, 'invalid_trainer'); } h.trainer = r.body.trainer || null; } for (const k of ['start', 'end']) if (r.body[k] !== undefined) h[k] = clean(r.body[k], 10) || null; if (Array.isArray(r.body.remove)) h.members = h.members.filter((id) => !r.body.remove.includes(id)); c.db.put('cohorts', h); audit(c, 'cohort.update', h.id, { trainer: h.trainer }); return ok({ cohort: h }); });
 R('POST', '/api/admin/cohorts/:id/members', (c, r) => {
   needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); const h = c.db.get('cohorts', r.params.id); if (!h || (!isGlobal(c.user) && h.tenant !== c.user.tenant) || (c.user.role === 'coordinator' && (!c.user.institution || h.institution !== c.user.institution))) fail(404, 'not_found'); const add = (Array.isArray(r.body.users) ? r.body.users : []).filter(id => { const u = c.db.get('users', id); return u && u.tenant === h.tenant && inScope(c.user, u); });
   h.members = [...new Set([...h.members, ...add])]; c.db.put('cohorts', h); if (r.body.course) { const k = getCourse(c, r.body.course); if (k && visibleTo(k, { tenant: h.tenant, role: 'learner' })) h.members.forEach(id => { const u = c.db.get('users', id); if (u) ensureEnrol(c, u, k); }); } audit(c, 'cohort.members', h.id, { added: add.length }); return ok({ cohort: h });
 });
-R('POST', '/api/admin/unlock', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const u = c.db.get('users', r.body.user); if (!u || (c.user.role === 'trainer' ? !c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : !inScope(c.user, u))) fail(403, 'forbidden'); const e = c.db.get('enrol', eid(u.id, r.body.course)); if (!e) fail(404, 'not_found'); e.fails = 0; c.db.put('enrol', e); audit(c, 'attempts.unlock', e.id, { by: c.user.id }); return ok({ enrol: e }); });
+R('POST', '/api/admin/unlock', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'trainer', 'coordinator'); const u = c.db.get('users', r.body.user); if (!u || (c.user.role === 'trainer' ? !c.db.some('cohorts', h => h.trainer === c.user.id && h.members.includes(u.id)) : !inScope(c.user, u))) fail(403, 'forbidden'); const e = c.db.get('enrol', eid(u.id, r.body.course)); if (!e) fail(404, 'not_found'); e.fails = 0; c.db.put('enrol', e); audit(c, 'attempts.unlock', e.id, { by: c.user.id }); return ok({ enrol: e }); });
 
 // ---- practical sign-off: a supervisor observes the learner on the real system and signs the track checklist ----
-export const canSupervise = (c, u) => (c.user.role === 'trainer' ? c.db.all('cohorts').some(h => h.trainer === c.user.id && h.members.includes(u.id)) : inScope(c.user, u));
+export const canSupervise = (c, u) => (c.user.role === 'trainer' ? c.db.some('cohorts', h => h.trainer === c.user.id && h.members.includes(u.id)) : inScope(c.user, u));
 R('GET', '/api/admin/practical/:user', (c, r) => {
   needRole(c, 'super_admin', 'ms_admin', 'facility_admin', 'trainer'); const u = c.db.get('users', r.params.user); if (!u || !canSupervise(c, u)) fail(403, 'forbidden');
-  const tracks = (c.starter.cur.tracks || []).map(tr => ({ id: tr.id, ready: trackReady(c, u.id, tr.id), record: c.db.all('practicals').filter(p => p.user === u.id && p.track === tr.id).sort((a, b) => b.at - a.at)[0] || null }));
+  const tracks = (c.starter.cur.tracks || []).map(tr => ({ id: tr.id, ready: trackReady(c, u.id, tr.id), record: c.db.ofUser('practicals', u.id).filter((p) => p.track === tr.id).sort((a, b) => b.at - a.at)[0] || null }));
   return ok({ user: { id: u.id, name: u.name }, tracks });
 });
 R('POST', '/api/admin/practical', (c, r) => {
@@ -485,23 +490,25 @@ R('GET', '/api/admin/analytics', (c, r) => { needRole(c, 'super_admin', 'ms_admi
 R('GET', '/api/admin/audit', (c, r) => { needRole(c, 'super_admin', 'ms_admin'); let rows = c.db.all('audit'); if (c.user.role !== 'super_admin') rows = rows.filter(a => a.tenant === c.user.tenant); rows.sort((a, b) => b.seq - a.seq); const lim = Math.min(500, parseInt(r.query.limit) || 100); return ok({ total: rows.length, rows: rows.slice(0, lim) }); });
 R('GET', '/api/admin/audit/verify', (c) => { needRole(c, 'super_admin'); return ok(verifyAudit(c.db)); });
 R('GET', '/api/admin/export', (c, r) => {
-  needRole(c, 'super_admin', 'ms_admin'); const tenant = c.user.role === 'super_admin' ? (r.query.tenant || null) : c.user.tenant; const keep = (x) => !tenant || x.tenant === tenant; const users = c.db.all('users').filter(keep);
-  const data = { format: 'africacdc-dlp-export/1', exportedAt: c.env.now(), scope: tenant || 'all', tenants: c.db.all('tenants').filter(t => !tenant || t.id === tenant), facilities: c.db.all('facilities').filter(keep), users: users.map(pubUser), cohorts: c.db.all('cohorts').filter(keep), enrolments: c.db.all('enrol').filter(keep), ceuLedger: c.db.all('ceu').filter(keep), certificates: c.db.all('certs').filter(keep), courses: c.db.all('courses').filter(keep), attempts: c.db.all('attempts').filter(keep).map(({ answers, seed, ...a }) => a), xapi: c.db.all('xapi').filter(keep).map(x => x.statement) };
+  needRole(c, 'super_admin', 'ms_admin'); const tenant = c.user.role === 'super_admin' ? (r.query.tenant || null) : c.user.tenant; const keep = (x) => !tenant || x.tenant === tenant; const users = c.db.where('users', keep);
+  const data = { format: 'africacdc-dlp-export/1', exportedAt: c.env.now(), scope: tenant || 'all', tenants: c.db.where('tenants', t => !tenant || t.id === tenant), facilities: c.db.where('facilities', keep), users: users.map(pubUser), cohorts: c.db.where('cohorts', keep), enrolments: c.db.where('enrol', keep), ceuLedger: c.db.where('ceu', keep), certificates: c.db.where('certs', keep), courses: c.db.where('courses', keep), attempts: c.db.where('attempts', keep).map(({ answers, seed, ...a }) => a), xapi: c.db.where('xapi', keep).map(x => x.statement) };
   audit(c, 'export', data.scope, { users: users.length }); return ok(data);
 });
-export const toCsv = (rows) => { if (!rows.length) return ''; const cols = [...new Set(rows.flatMap(Object.keys))]; const q = (v) => { v = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return [cols.join(','), ...rows.map(r => cols.map(k => q(r[k])).join(','))].join('\n'); };
+/** Text that a spreadsheet would run as a formula gets an apostrophe in front (names come from users). Numbers and telephone numbers stay as they are. */
+export const cell = (v) => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) && !/^[+-]?[\d\s().,-]+$/.test(v) ? "'" + v : v);
+export const toCsv = (rows) => { if (!rows.length) return ''; const cols = [...new Set(rows.flatMap(Object.keys))]; const q = (v) => { v = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(cell(v)); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return [cols.join(','), ...rows.map(r => cols.map(k => q(r[k])).join(','))].join('\n'); };
 R('GET', '/api/admin/export.csv', (c, r) => { const res = handle(c, { method: 'GET', path: '/api/admin/export', query: { tenant: r.query.tenant } }); if (res.status !== 200) return res; const key = { users: 'users', ceu: 'ceuLedger', enrolments: 'enrolments', certificates: 'certificates' }[r.query.collection] || 'users'; return { status: 200, body: { kind: 'text', filename: `${key}.csv`, contentType: 'text/csv; charset=utf-8', text: toCsv(res.body[key]) } }; });
 R('POST', '/api/xapi/statements', (c, r) => {
-  needRole(c); const arr = Array.isArray(r.body) ? r.body : r.body && r.body.statements ? r.body.statements : [r.body]; const ids = [];
+  needRole(c); const arr = Array.isArray(r.body) ? r.body : r.body && r.body.statements ? r.body.statements : [r.body]; if (!Array.isArray(arr)) fail(400, 'invalid_statement'); const ids = [];
   for (const s of arr.slice(0, 50)) { if (!s || !s.actor || !s.verb || !s.verb.id || !s.object || !s.object.id) fail(400, 'invalid_statement'); const rec = { id: c.env.uid('x'), at: c.env.now(), tenant: c.user.tenant, statement: { ...s, id: s.id || c.env.uid('s'), timestamp: s.timestamp || new Date(c.env.now()).toISOString() }, external: true }; c.db.put('xapi', rec); ids.push(rec.statement.id); }
   return ok(ids, 200);
 });
-R('GET', '/api/xapi/statements', (c, r) => { needRole(c, 'super_admin', 'ms_admin'); const rows = c.db.all('xapi').filter(x => c.user.role === 'super_admin' || x.tenant === c.user.tenant).sort((a, b) => b.at - a.at); const lim = Math.min(500, parseInt(r.query.limit) || 50); return ok({ statements: rows.slice(0, lim).map(x => x.statement), more: rows.length > lim }); });
+R('GET', '/api/xapi/statements', (c, r) => { needRole(c, 'super_admin', 'ms_admin'); const rows = c.db.where('xapi', x => c.user.role === 'super_admin' || x.tenant === c.user.tenant).sort((a, b) => b.at - a.at); const lim = Math.min(500, parseInt(r.query.limit) || 50); return ok({ statements: rows.slice(0, lim).map(x => x.statement), more: rows.length > lim }); });
 
 // ---- authoring & federation ----
-const myTenantCourses = (c) => c.db.all('courses').filter(x => c.user.role === 'super_admin' || x.tenant === c.user.tenant);
+const myTenantCourses = (c) => c.db.where('courses', x => c.user.role === 'super_admin' || x.tenant === c.user.tenant);
 const histo = (c, x, action, extra = {}) => { x.history = [...(x.history || []), { at: c.env.now(), by: c.user.id, byName: c.user.name, action, ...extra }]; };
-R('GET', '/api/authoring/courses', (c, r) => { needRole(c, 'super_admin', 'ms_admin', 'trainer'); let list = myTenantCourses(c); if (c.user.role === 'trainer') list = list.filter(x => x.owner === c.user.id || x.status === 'published'); const tn = Object.fromEntries(c.db.all('tenants').map(t => [t.id, t.name])); return ok({ courses: list.map(({ lessons, quiz, ...m }) => ({ ...m, tenantName: tn[m.tenant], lessons: lessons.length, quiz: quiz.length })), tenants: c.db.all('tenants').filter(t => t.id !== CONTINENTAL && t.id !== c.user.tenant).map(t => ({ id: t.id, name: t.name })) }); });
+R('GET', '/api/authoring/courses', (c, r) => { needRole(c, 'super_admin', 'ms_admin', 'trainer'); let list = myTenantCourses(c); if (c.user.role === 'trainer') list = list.filter(x => x.owner === c.user.id || x.status === 'published'); const tn = Object.fromEntries(c.db.all('tenants').map(t => [t.id, t.name])); return ok({ courses: list.map(({ lessons, quiz, ...m }) => ({ ...m, tenantName: tn[m.tenant], lessons: lessons.length, quiz: quiz.length })), tenants: c.db.where('tenants', t => t.id !== CONTINENTAL && t.id !== c.user.tenant).map(t => ({ id: t.id, name: t.name })) }); });
 R('POST', '/api/authoring/courses', (c, r) => {
   needRole(c, 'ms_admin', 'trainer'); let base = {}; if (r.body.from) { const s = getCourse(c, r.body.from); if (!s || !visibleTo(s, c.user)) fail(404, 'source_not_found'); const { id, source, tenant, status, visibility, n, level, ...rest } = s; base = JSON.parse(JSON.stringify(rest)); base.title = { en: base.title.en + ' (adapted)', fr: base.title.fr + ' (adapté)' }; base.ceu = 0; }
   else base = { title: tl(r.body.title), summary: tl(r.body.summary), minutes: 30, ceu: 0, lessons: [{ title: { en: '', fr: '' }, body: { en: '', fr: '' }, key: [] }], quiz: [], outcomes: [], job: null };

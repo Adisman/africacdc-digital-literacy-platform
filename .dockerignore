@@ -1,0 +1,8 @@
+.git
+.github
+.env
+data-store
+docs
+node_modules
+restricted
+test
