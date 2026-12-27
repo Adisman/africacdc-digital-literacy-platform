@@ -8,7 +8,7 @@ difficulty: Advanced
 version: Method applies to all supported DHIS2 versions; examples refer to 2.41 to 2.43
 reviewed: December 2026
 tags: national architecture, governance, metadata governance, data protection, interoperability, data warehouse, readiness, rollout, capacity building, monitoring and evaluation, sustainability
-professions: public_health, data_officer, other
+professions: data_officer, public_health, other
 summary: Plan, govern, roll out and sustain a DHIS2 system at national or regional scale.
 description: Technology is the smaller half of a national system. This course covers the larger half: the architecture that connects programmes and systems, the readiness of institutions, rules for metadata and data, a rollout that reaches every facility, a team that stays, and money for the years after the project. You leave with a written implementation plan.
 audience: HMIS managers, digital health directors, implementation leads, programme managers and technical partners.

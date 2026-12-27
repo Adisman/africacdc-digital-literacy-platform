@@ -18,11 +18,15 @@ export const mdHtml = (src) => {
   }).join('');
 };
 export const md = (src) => raw(mdHtml(src));
-export const fmtDate = (ms, lang = 'en') => (ms ? new Date(ms).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : '—');
+const DATES = { fr: 'fr-FR', pt: 'pt-PT', ar: 'ar-u-nu-latn', am: 'am-ET-u-ca-gregory' };
+export const fmtDate = (ms, lang = 'en') => (ms ? new Date(ms).toLocaleDateString(DATES[lang] || 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : '—');
 export const pct = (x) => Math.round((x || 0) * 100) + '%';
 export const num = (x) => (typeof x === 'number' ? x.toLocaleString('en-US') : x);
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+/** Connects every label that stands before its field with this field, so that screen readers and a click on the label find it. */
+let fieldNo = 0;
+export const linkLabels = (root) => root && root.querySelectorAll('label:not([for])').forEach((l) => { if (l.querySelector('input,select,textarea')) return; const n = l.nextElementSibling, f = n && (n.matches('input,select,textarea') ? n : n.querySelector('input,select,textarea')); if (f) { f.id = f.id || 'field-' + ++fieldNo; l.htmlFor = f.id; } });
 let toastBox;
 export function toast(msg, kind = 'ok') {
   toastBox = toastBox || Object.assign(document.body.appendChild(document.createElement('div')), { className: 'toasts', role: 'status' }); toastBox.setAttribute('aria-live', 'polite');

@@ -118,6 +118,8 @@ export function issueCert(ctx, user, { scope, type, title, ceu }) {
   const c = { id: mkCode(env), user: user.id, tenant: user.tenant, holder: user.name, type, scope, title, ceu, issuer: type === 'accredited' ? 'Africa CDC' : type === 'academy' || type === 'academy_course' ? ACADEMY_NAME : (tenant ? tenant.name : user.tenant), issuedAt: issued, expiresAt: issued + 2 * 365 * DAY, revoked: false };
   c.sig = hmac(env.secret, certPayload(c)); db.put('certs', c); audit(ctx, 'cert.issue', c.id, { scope, type }, user); return c;
 }
+/** Africa CDC: every certificate. Academy administrator: academy certificates. National administrator: the own country, except accredited ones. */
+export const mayRevoke = (u, x) => !!u && (u.role === 'super_admin' || (u.role === 'academy_admin' && /^academy/.test(x.type)) || (u.role === 'ms_admin' && x.tenant === u.tenant && x.type !== 'accredited'));
 export function verifyCert(ctx, code) {
   const c = ctx.db.get('certs', String(code || '').toUpperCase().trim()); if (!c) return { status: 'unknown' };
   const sigOk = hmac(ctx.env.secret, certPayload(c)) === c.sig; const t = ctx.db.get('tenants', c.tenant);
@@ -401,7 +403,7 @@ R('POST', '/api/admin/ceu/:id/decision', (c, r) => {
 R('GET', '/api/admin/ceu/pending', (c) => { needRole(c, 'super_admin', 'ms_admin', 'facility_admin'); const us = Object.fromEntries(c.db.all('users').map(u => [u.id, u])); return ok({ items: c.db.where('ceu', e => e.status === 'pending' && us[e.user] && inScope(c.user, us[e.user])).map(e => ({ ...e, holder: us[e.user].name })) }); });
 R('GET', '/api/me/certificates', (c) => { needRole(c); return ok({ certificates: c.db.ofUser('certs', c.user.id) }); });
 R('GET', '/api/certificates/:code', (c, r) => { needRole(c); const x = c.db.get('certs', r.params.code); if (!x) fail(404, 'not_found'); const holder = c.db.get('users', x.user); if (x.user !== c.user.id && !(holder && inScope(c.user, holder))) fail(403, 'forbidden'); return ok({ certificate: x, verification: verifyCert(c, x.id) }); });
-R('POST', '/api/admin/certificates/:code/revoke', (c, r) => { needRole(c, 'super_admin', 'ms_admin'); const x = c.db.get('certs', r.params.code); if (!x) fail(404, 'not_found'); if (c.user.role !== 'super_admin' && (x.tenant !== c.user.tenant || x.type === 'accredited')) fail(403, 'forbidden'); x.revoked = true; x.revokedReason = clean(r.body.reason, 200); c.db.put('certs', x); audit(c, 'cert.revoke', x.id, { reason: x.revokedReason }); return ok({ certificate: x }); });
+R('POST', '/api/admin/certificates/:code/revoke', (c, r) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin'); const x = c.db.get('certs', r.params.code); if (!x) fail(404, 'not_found'); if (!mayRevoke(c.user, x)) fail(403, 'forbidden'); const reason = clean(r.body.reason, 200); if (!reason) fail(400, 'reason_required'); x.revoked = true; x.revokedReason = reason; c.db.put('certs', x); audit(c, 'cert.revoke', x.id, { reason: x.revokedReason }); return ok({ certificate: x }); });
 
 // ---- tenants, facilities, users, cohorts ----
 R('GET', '/api/admin/tenants', (c) => { needRole(c, 'super_admin', 'academy_admin', 'ms_admin', 'facility_admin', 'coordinator'); return ok({ tenants: c.db.where('tenants', t => isGlobal(c.user) || t.id === c.user.tenant) }); });

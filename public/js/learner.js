@@ -1,6 +1,7 @@
 // Learner experience: dashboard, catalogue, course player, exam, CEU ledger, certificates, offline, verification.
 import { html, raw, md, fmtDate, pct, toast, download } from './ui.js';
 import { t, L, lang } from './i18n.js';
+import { mayRevoke } from './core.js';
 import { api } from './api.js';
 import { S, ACT, FORM, INPUT, CHG, go, hooks } from './state.js';
 import { ring } from './charts.js';
@@ -33,8 +34,8 @@ export async function home() {
   return html`
   <section class="hero">
     <div class="card dark"><p>${S.tenant ? S.tenant.name : ''} ${S.facility ? '· ' + S.facility.name : ''}</p>
-      ${nextM ? html`<p>${t('home.next')}</p><h2 style="color:var(--gold)">${nextM.n}. ${L(nextM.title)}</h2><p>${L(nextM.summary)}</p><a class="btn gold" href="#/course/${nextM.id}">${next.status === 'in_progress' ? t('home.continue') : t('home.start')} →</a>`
-        : s.examStatus !== 'completed' ? html`<h2 style="color:var(--gold)">${t('home.exam_ready')}</h2><a class="btn gold" href="#/exam">${t('home.take_exam')} →</a>` : html`<h2 style="color:var(--gold)">🎓 ${t('home.certified')}</h2><a class="btn gold" href="#/certs">${t('nav.certs')} →</a>`}
+      ${nextM ? html`<p>${t('home.next')}</p><h2 style="color:var(--gold-text)">${nextM.n}. ${L(nextM.title)}</h2><p>${L(nextM.summary)}</p><a class="btn gold" href="#/course/${nextM.id}">${next.status === 'in_progress' ? t('home.continue') : t('home.start')} →</a>`
+        : s.examStatus !== 'completed' ? html`<h2 style="color:var(--gold-text)">${t('home.exam_ready')}</h2><a class="btn gold" href="#/exam">${t('home.take_exam')} →</a>` : html`<h2 style="color:var(--gold-text)">🎓 ${t('home.certified')}</h2><a class="btn gold" href="#/certs">${t('nav.certs')} →</a>`}
     </div>
     <div class="card"><div class="row" style="flex-wrap:nowrap">${ring(Math.min(100, (s.ceuTotal / tot) * 100), raw(`<span style="font-size:1.5rem">${s.ceuTotal}</span><small>/ ${tot} CEU</small>`))}
       <div><h3>${t('home.ceu_title')}</h3><p class="small muted">${t('home.renewal', { n: s.renewalTarget })}</p><div class="bar gold" aria-label="${t('home.renewal_progress')}"><i style="width:${Math.min(100, (s.ceuRecent / s.renewalTarget) * 100)}%"></i></div><p class="small">${s.ceuRecent} / ${s.renewalTarget} CEU (24 ${t('common.months')})</p></div></div>
@@ -212,7 +213,7 @@ export async function certs() {
 export const verifyUrl = (code) => `${location.origin}${location.pathname}#/verify/${code}`;
 export async function cert(code) {
   const r = await api.call('GET', '/api/certificates/' + code); if (r.status !== 200) return html`<div class="card"><h2>${t('err.not_found')}</h2></div>`; const c = r.body.certificate, v = r.body.verification, acc = c.type === 'accredited', aca = /^academy/.test(c.type);
-  return html`<div class="cert-wrap"><div class="row noprint" style="margin-bottom:10px"><button class="btn" data-act="print">🖨 ${t('common.print')}</button><a class="btn ghost" href="#/certs">← ${t('nav.certs')}</a><span class="sbadge ${v.status === 'valid' ? 'valid' : 'bad'}">${t('verify.' + v.status)}</span></div>
+  return html`<div class="cert-wrap"><div class="row noprint" style="margin-bottom:10px"><button class="btn" data-act="print">🖨 ${t('common.print')}</button><a class="btn ghost" href="#/certs">← ${t('nav.certs')}</a><span class="sbadge ${v.status === 'valid' ? 'valid' : 'bad'}">${t('verify.' + v.status)}</span>${v.status !== 'revoked' && mayRevoke(S.user, c) ? html`<button class="btn ghost" data-act="cert-revoke" data-id="${c.id}">⛔ ${t('cert.revoke')}</button>` : ''}</div>${c.revoked && c.revokedReason && mayRevoke(S.user, c) ? html`<p class="small noprint"><b>${t('cert.reason')}:</b> ${c.revokedReason}</p>` : ''}
   <div class="cert ${acc || aca ? 'accredited' : 'ms'}"><img class="lg" src="icons/logo.png" alt="Africa CDC"><div class="tier">${acc ? t('cert.accredited') : aca ? html`${c.issuer} · ${t('cert.' + c.type)}` : t('cert.ms_by', { x: c.issuer })}</div><h2>${L(c.title)}</h2><p>${t('cert.awarded')}</p><div class="nm">${c.holder}</div>${c.ceu ? html`<p>${t('cert.ceu_line', { n: c.ceu })}</p>` : ''}
   <div class="foot"><div style="text-align:start">${t('cert.issued')}: ${fmtDate(c.issuedAt, lang())}<br>${t('cert.expires')}: ${fmtDate(c.expiresAt, lang())}<br>${t('cert.issuer')}: <b>${c.issuer}</b><br><span class="mono">${c.id}</span></div><div class="qrbox" aria-label="${t('cert.qr')}">${raw(toSvg(verifyUrl(c.id), { ecc: 'M', scale: 4, title: t('cert.qr') }))}</div></div>${aca ? html`<p class="small" style="margin-top:8px">${t('cert.academy_note')}</p>` : ''}<p class="small muted" style="margin-top:8px">${t('cert.scan')}</p></div></div>`;
 }
@@ -270,7 +271,7 @@ export async function programme() {
   const cur = S.cur, P0 = cur.programme; if (!P0) return html`<div class="card"><h2>${t('err.not_found')}</h2></div>`;
   const byId = Object.fromEntries(allMods().map((m) => [m.id, m])), prog = (S.summary && S.summary.tracks) || [];
   return html`<h1>🌍 ${t('prog.title')}</h1>
-  <div class="card dark"><h2 style="color:var(--gold);margin-top:0">${L(P0.title)}</h2><p>${L(P0.intro)}</p></div>
+  <div class="card dark"><h2 style="color:var(--gold-text);margin-top:0">${L(P0.title)}</h2><p>${L(P0.intro)}</p></div>
   <h2 style="margin-top:22px">${t('learn.tracks')}</h2><div class="grid g3">${(cur.tracks || []).map((tr) => trackCard(tr, prog.find((x) => x.id === tr.id)))}</div>
   <h2 style="margin-top:22px">${t('prog.phases')}</h2><div class="grid g3">${P0.phases.map((p) => html`<div class="card"><h3>${L(p.title)}</h3><p class="small">${L(p.text)}</p></div>`)}</div>
   <h2 style="margin-top:22px">${t('prog.countries')}</h2><div class="grid g3">${P0.countries.map((c) => html`<div class="card"><h3>${c.flag} ${L(c.name)}</h3><p class="small"><b>${t('prog.languages')}:</b> ${L(c.languages)}</p><p class="small">${L(c.context)}</p><p class="small"><b>${t('prog.focus')}:</b></p><div class="row" style="gap:6px">${c.focus.map((f) => { const tr = trackOf(f); return tr ? html`<a class="chip" href="#/track/${f}">${tr.icon} ${L(tr.title)}</a>` : ''; })}</div></div>`)}</div>

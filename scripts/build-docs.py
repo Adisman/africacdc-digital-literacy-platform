@@ -135,6 +135,7 @@ def lesson_html(k, l, A, LABS):
 
 
 def all_lessons(k): return [(m, l) for m in k['modules'] for l in m['lessons']]
+def printed(k): return {a: b for a, b in k.items() if a != 'professions'}  # this field is used for recommendations only, a change needs no new documents
 def labs_of(k, LABS): return [LABS[i] for i in dict.fromkeys(b['id'] for _, l in all_lessons(k) for b in l['blocks'] if b['t'] == 'lab') if i in LABS]
 def criteria(k, LABS):
     n = len([x for x in labs_of(k, LABS) if x['type'] != 'local']); return '<ul>' + ''.join(f'<li>{x}</li>' for x in [f'Finish all {len(all_lessons(k))} lessons.', f'Score at least 70% in the {len(k["modules"])} module quizzes.'] + ([f'Complete the {n} practice labs on the platform.'] if n else []) + ['Score at least 75% in the final assessment.', 'For a certification pathway: pass the practical assignment with at least 70%.']) + '</ul>'
@@ -447,7 +448,7 @@ def pdf(src, path):
 
 
 def build(cid, A, LABS, force):
-    k = json.loads((A / cid / 'course.json').read_text()); o = OUT / cid; o.mkdir(parents=True, exist_ok=True); r = RES / cid; r.mkdir(parents=True, exist_ok=True); used = [LABS[x['id']] for x in labs_of(k, LABS)]; h = hashlib.sha256((GEN + json.dumps(k, sort_keys=True) + json.dumps(used, sort_keys=True)).encode()).hexdigest()[:16]; mf = o / 'manifest.json'; old = json.loads(mf.read_text()) if mf.exists() else {}
+    k = json.loads((A / cid / 'course.json').read_text()); o = OUT / cid; o.mkdir(parents=True, exist_ok=True); r = RES / cid; r.mkdir(parents=True, exist_ok=True); used = [LABS[x['id']] for x in labs_of(k, LABS)]; h = hashlib.sha256((GEN + json.dumps(printed(k), sort_keys=True) + json.dumps(used, sort_keys=True)).encode()).hexdigest()[:16]; mf = o / 'manifest.json'; old = json.loads(mf.read_text()) if mf.exists() else {}
     if not force and old.get('hash') == h and all((o / x['file']).exists() for x in old['docs']): return 'unchanged'
     docs = []; b = cid; add = lambda kind, f, title, pages=None: docs.append(dict(kind=kind, file=f, title=title, size=(o / f).stat().st_size, pages=pages))
     n = pdf(manual(k, A, LABS), o / f'{b}-participant-manual.pdf'); add('manual_pdf', f'{b}-participant-manual.pdf', 'Participant manual (PDF)', n)

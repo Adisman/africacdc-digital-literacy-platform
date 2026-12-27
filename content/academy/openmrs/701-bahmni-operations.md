@@ -8,7 +8,7 @@ difficulty: Advanced
 version: Bahmni Standard and Lite 1.x with Docker Compose (bahmni-docker repository, December 2026)
 reviewed: December 2026
 tags: Bahmni, Docker Compose, profiles, deployment, MySQL, PostgreSQL, security, backup, upgrade, troubleshooting
-professions: ict, other
+professions: other
 summary: Install Bahmni with Docker Compose, prepare it for production, look after its databases, secure it, upgrade it and repair it.
 description: Bahmni connects several systems, so it needs more care than a single application. In this course you install Bahmni Lite or Standard with Docker Compose, choose the right profiles, prepare a production server, and look after MySQL and PostgreSQL databases. You learn to secure the services, to save all data and files, to upgrade in a safe order, and to find the reason when one of fifteen services does not answer.
 audience: System administrators and technical implementers who install and operate Bahmni.

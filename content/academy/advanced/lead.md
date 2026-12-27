@@ -8,7 +8,7 @@ difficulty: Expert
 version: International and continental documents as of December 2026. Laws differ between countries, so always check your national law
 reviewed: December 2026
 tags: strategy, governance, maturity, enterprise architecture, investment, workforce, data protection, privacy, cybersecurity, monitoring, change, sustainability
-professions: manager, admin, hmis
+professions: data_officer, public_health, other
 summary: Lead digital health for a country, a region or a large programme, from the strategy to a budget, a skilled workforce, protected data and results that last.
 description: This course is for people who decide, sign and are asked in public. You write a strategy that is used, build governance with clear decisions, assess maturity, read an enterprise architecture, plan investments for five years, develop the workforce, protect data and systems, and follow the implementation with honest numbers. The examples are invented, and the methods are based on public guidance of the World Health Organization, the International Telecommunication Union, Africa CDC and the digital health community. Two worksheets and two scenarios lead to a real plan.
 audience: Directors of digital health, planning and HMIS, programme managers, hospital managers, advisers, and partners who support ministries.

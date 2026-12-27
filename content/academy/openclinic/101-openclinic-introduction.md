@@ -8,7 +8,7 @@ difficulty: Beginner
 version: OpenClinic GA 5 (release 5.367.19 of October 2026; menus checked against the source code of release 5.213). Your hospital can use other forms and labels
 reviewed: December 2026
 tags: OpenClinic GA, hospital information system, registration, patient identification, patient record, reports
-professions: hmis, nurse, midwife, clinical, lab, pharm, manager, ict
+professions: nurse, midwife, clinical_officer, physician, pharmacist, lab_tech, data_officer, other
 summary: Understand hospital information systems and OpenClinic GA, sign in and navigate, register and identify patients, read the record and use simple reports.
 description: OpenClinic GA is an open-source hospital information system that was made for hospitals with limited resources. In this course you learn what such a system does, which parts OpenClinic GA has, how you sign in and move around, how you register and identify patients without creating duplicates, how the patient record is organised, and how the first reports are made. Two simulators let you practise with invented patients before you touch a real system.
 audience: All new users of OpenClinic GA: registration clerks, nurses, clinicians, laboratory and pharmacy staff, managers and ICT staff.

@@ -8,7 +8,7 @@ difficulty: Expert
 version: OpenMRS 3 with Core v11 framework, openmrs-core 2.8, REST Web Services and FHIR2 modules
 reviewed: December 2026
 tags: REST API, FHIR R4, backend module, Java, Spring, React, TypeScript, routes.json, extensions, workspaces, testing
-professions: ict, other
+professions: other
 summary: Read and write clinical data through REST and FHIR, build a backend module and an O3 frontend module, and contribute tested code.
 description: This course teaches software developers to extend OpenMRS without breaking it. You call the REST and FHIR interfaces, understand how the backend is built from services and modules, and write a small backend module. Then you create an O3 frontend module with TypeScript and React, place it in the patient chart as an extension, open it as a workspace, make it configurable and test it. The last lesson shows how to choose a supported way of integration and how to work with the community.
 audience: Software developers and technical implementers who build integrations, modules or screens for OpenMRS 3.

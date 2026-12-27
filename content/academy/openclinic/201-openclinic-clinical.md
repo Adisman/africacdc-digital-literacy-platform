@@ -8,7 +8,7 @@ difficulty: Intermediate
 version: OpenClinic GA 5 (menus and terms checked against the source code of release 5.213). Forms can differ between hospitals
 reviewed: December 2026
 tags: encounter, outpatient, inpatient, diagnosis, ICD-10, prescription, laboratory, pharmacy, nursing, discharge, referral, appointment
-professions: nurse, midwife, clinical, lab, pharm, hmis, manager
+professions: nurse, midwife, clinical_officer, physician, pharmacist, lab_tech, data_officer, other
 summary: Document outpatient and inpatient care in OpenClinic GA, from the encounter to the diagnosis, the laboratory, the medicines, the discharge and the follow-up.
 description: This course follows real work in a hospital. You open encounters and manage queues, document a consultation, code diagnoses, prescribe safely, request and validate laboratory tests, deliver medicines from batches, admit and transfer patients, plan nursing care, write discharge summaries and referrals, and use appointments and clinical reports. Four simulators show the workflows of the outpatient department, the ward, the laboratory and the pharmacy with invented patients.
 audience: Clinicians, nurses, midwives, laboratory and pharmacy staff, records officers and ward managers.

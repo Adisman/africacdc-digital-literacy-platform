@@ -8,7 +8,7 @@ difficulty: Beginner
 version: OpenMRS 3 (O3) Reference Application 3.x, labels checked in December 2026
 reviewed: December 2026
 tags: EMR, O3, registration, visits, vitals, clinical forms, prescriptions, laboratory, appointments, wards
-professions: nurse, midwife, clinical_officer, physician, lab, pharmacist, data_officer, other
+professions: nurse, midwife, clinical_officer, physician, pharmacist, lab_tech, data_officer, other
 summary: Register and find patients, run a complete outpatient visit, order medicines and tests, book appointments and work with wards in OpenMRS 3.
 description: This course prepares front-desk staff, nurses, clinicians, laboratory and pharmacy staff to work with OpenMRS 3 in a real facility. You learn what an electronic medical record changes in daily work, how to identify the right patient, how to run a visit from arrival to closing, and how to write safe orders. You practise on simulators with training patients before you touch a real system.
 audience: Registration clerks, nurses, midwives, clinical officers, doctors, laboratory staff, pharmacy staff and ward staff who use or will use OpenMRS 3.

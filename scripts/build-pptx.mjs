@@ -160,7 +160,7 @@ async function theme(buf) {
 
 for (const id of readdirSync(A).filter((d) => existsSync(join(A, d, 'course.json')) && (!only.length || only.includes(d))).sort()) {
   const k = JSON.parse(readFileSync(join(A, id, 'course.json'))), o = join(OUT, id), mf = join(o, 'manifest.json'); mkdirSync(o, { recursive: true });
-  const used = k.modules.flatMap((m) => m.lessons.flatMap((l) => l.blocks.filter((b) => b.t === 'lab').map((b) => LABS[b.id]))), hash = createHash('sha256').update(GEN + JSON.stringify(k) + JSON.stringify(used)).digest('hex').slice(0, 16), man = existsSync(mf) ? JSON.parse(readFileSync(mf)) : { course: id, docs: [] }, file = `${id}-presentation.pptx`;
+  const used = k.modules.flatMap((m) => m.lessons.flatMap((l) => l.blocks.filter((b) => b.t === 'lab').map((b) => LABS[b.id]))), { professions, ...printed } = k, hash = createHash('sha256').update(GEN + JSON.stringify(printed) + JSON.stringify(used)).digest('hex').slice(0, 16), man = existsSync(mf) ? JSON.parse(readFileSync(mf)) : { course: id, docs: [] }, file = `${id}-presentation.pptx`;
   if (!force && man.slides === hash && existsSync(join(o, file))) { console.log(`${id}: unchanged`); continue; }
   const [p, n] = deck(k, join(A, id)); writeFileSync(join(o, file), await theme(await p.write({ outputType: 'nodebuffer' })));
   man.slides = hash; man.docs = [...man.docs.filter((d) => d.kind !== 'slides_pptx'), { kind: 'slides_pptx', file, title: 'Training presentation (PowerPoint)', size: statSync(join(o, file)).size, pages: n }]; writeFileSync(mf, JSON.stringify(man, null, 1)); console.log(`${id}: ${n} slides`);

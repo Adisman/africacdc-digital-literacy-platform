@@ -8,7 +8,7 @@ difficulty: Intermediate
 version: DHIS2 2.40 to 2.43 (screens described for 2.42 and 2.43)
 reviewed: December 2026
 tags: data quality, data visualizer, pivot tables, maps, dashboards, indicators, interpretation, Android, export, API
-professions: data_officer, public_health, nurse, midwife, clinical_officer, other
+professions: nurse, midwife, clinical_officer, data_officer, public_health, other
 summary: Check routine data, analyse it with tables, charts, maps and dashboards, and turn the result into decisions.
 description: This course takes you from entering data to using it. You check the quality of a data set, build pivot tables, charts and maps, choose correct indicators and denominators, and design a dashboard that answers real questions. You also learn how Android devices collect data offline, how to export data, and how another system can read DHIS2 through its API.
 audience: District and national HMIS officers, programme managers, monitoring and evaluation staff and facility managers who analyse data.

@@ -8,7 +8,7 @@ difficulty: Advanced
 version: ODK Central and Collect 2025 and 2026 releases, KoboToolbox help centre of December 2026, OpenELIS Global 3, OpenHIM Core 8.5, Android FHIR SDK and WHO SMART Guidelines as published in December 2026
 reviewed: December 2026
 tags: global goods, open source, ODK, KoboToolbox, XLSForm, RapidPro, OpenELIS, OpenConceptLab, OpenHIM, Open Health Stack, Android FHIR SDK, SMART Guidelines
-professions: hmis, manager, developer, itsupport, lab, admin
+professions: lab_tech, data_officer, other
 summary: Choose, test and use the open-source tools around the big platforms: forms, text messages, laboratory, terminology, exchange, and the building blocks of WHO SMART Guidelines.
 description: The large platforms of this academy do not do everything. A survey team needs a form tomorrow. A programme wants to send reminders by text message. A reference laboratory needs its own system. A developer wants to build an app that works without a network. For each of these needs there is an open-source tool with an active community. In this course you learn what each tool does well, where it stops, how you test it in two weeks, and how it exchanges data with the systems that you already have.
 audience: HMIS and programme officers, laboratory managers, developers, implementers, and people who decide about tools.

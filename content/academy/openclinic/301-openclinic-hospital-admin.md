@@ -8,7 +8,7 @@ difficulty: Intermediate
 version: OpenClinic GA 5 (pages and fields checked against the source code of release 5.213). Newer releases can add fields
 reviewed: December 2026
 tags: administration, users, permissions, services, beds, catalogue, insurance, laboratory catalogue, reports, audit
-professions: admin, manager, hmis, itsupport
+professions: data_officer, other
 summary: Configure OpenClinic GA for a hospital, from user accounts and permissions to departments, beds, catalogues, prices, insurance, reports and audit trails.
 description: This course prepares the person who runs OpenClinic GA in a hospital from the inside, without touching the server. You create users and profiles with least privilege, build the tree of departments with beds, maintain the catalogues of services, medicines, laboratory tests and clinical terms, define prices and insurance plans, produce reports, look after data quality, and read the logs of the system. Two simulators and a database laboratory let you practise with an invented hospital.
 audience: Hospital administrators, application administrators, HMIS officers, heads of finance and laboratory who maintain catalogues, and implementation partners.

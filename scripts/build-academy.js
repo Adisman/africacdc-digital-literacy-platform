@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { parseCourse, courseChecks } from '../public/js/academy-parse.js';
 import { diagramSvg, diagramBoxes, diagramNotes, diagramBody, DIAGRAM_KINDS } from '../public/js/diagram.js';
 import { summarize, ceuOf } from '../public/js/academy-core.js';
+import { PROFESSIONS } from '../public/js/core.js';
 import { SIMS } from '../public/js/sims.js';
 import { ASIMS } from '../public/js/asims.js';
 import { VIDEOS, AVIDEOS } from '../public/js/player.js';
@@ -28,7 +29,7 @@ for (const a of base.academies) {
   const dir = join(SRC, a.id); if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.md')).sort()) {
     const at = `${a.id}/${f}`; let k; try { k = parseCourse(readFileSync(join(dir, f), 'utf8')); } catch (e) { problems.push(`${at}: ${e.message}`); continue; }
-    if (k.academy !== a.id) problems.push(`${at}: academy "${k.academy}" does not match its folder`); if (ids.has(k.id)) problems.push(`${at}: duplicate course id ${k.id}`); ids.add(k.id); if (k.language && k.language !== 'en') { const d = readdirSync(dir).filter((x) => x.endsWith('.md')).some((x) => new RegExp(`^@course ${k.translates}\\s*$`, 'm').test(readFileSync(join(dir, x), 'utf8'))); if (!d) problems.push(`${at}: language "${k.language}" needs "translates: <id of the English course in the same folder>"`); }
+    for (const x of k.professions) if (!PROFESSIONS.includes(x)) problems.push(`${at}: unknown profession "${x}" (known: ${PROFESSIONS.join(', ')})`); if (k.academy !== a.id) problems.push(`${at}: academy "${k.academy}" does not match its folder`); if (ids.has(k.id)) problems.push(`${at}: duplicate course id ${k.id}`); ids.add(k.id); if (k.language && k.language !== 'en') { const d = readdirSync(dir).filter((x) => x.endsWith('.md')).some((x) => new RegExp(`^@course ${k.translates}\\s*$`, 'm').test(readFileSync(join(dir, x), 'utf8'))); if (!d) problems.push(`${at}: language "${k.language}" needs "translates: <id of the English course in the same folder>"`); }
     for (const m of k.modules) for (const l of m.lessons) for (const b of l.blocks) {
       const w = `${at} › ${l.title}`; if (b.t === 'read') b.keys.forEach((x) => { if (!resKeys.has(x)) problems.push(`${w}: unknown resource "${x}"`); });
       if (b.t === 'lab' && !labIds.has(b.id)) problems.push(`${w}: unknown lab "${b.id}"`); if (b.t === 'sim' && !simIds.has(b.id)) problems.push(`${w}: unknown simulator "${b.id}"`); if (b.t === 'video' && !videoIds.has(b.id)) problems.push(`${w}: unknown video "${b.id}"`);

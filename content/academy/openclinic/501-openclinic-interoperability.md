@@ -8,7 +8,7 @@ difficulty: Expert
 version: Tables, interfaces and settings read in the source code of release 5.213. Check each interface in your own release before you build on it
 reviewed: December 2026
 tags: SQL, database, data model, data quality, import, export, HL7, FHIR, DHIS2, OpenMRS, LOINC, integration
-professions: developer, itsupport, hmis, admin
+professions: data_officer, other
 summary: Read the database of OpenClinic GA, improve data quality, exchange data safely, and plan honest integrations with laboratories, DHIS2, FHIR systems and OpenMRS.
 description: This course is for people who connect OpenClinic GA with other systems or build reports on its data. You learn the data model with persons, encounters, documents and items, write SQL, find and repair quality problems, and plan imports and exports. Then you study the interfaces: what is built in, what needs an integration, and what would be custom development. You send requests to a simulated FHIR interface that behaves like the release that we studied, map a laboratory result to FHIR, read an HL7 message, and design an architecture for a district.
 audience: Developers, database administrators, interoperability specialists, HMIS officers with SQL experience, and technical partners.

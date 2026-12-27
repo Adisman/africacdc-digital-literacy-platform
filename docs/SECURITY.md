@@ -1,26 +1,47 @@
 # Security notes
 
+## Controls
+
 | Control | Implementation |
 |---|---|
-| Passwords | scrypt (per-user salt), min 10 chars, common-password and email-substring checks, forced change for admin-issued passwords |
-| MFA | TOTP (RFC 6238) + 8 single-use recovery codes. **Required by default** for super admin, Member State admin and facility admin (`MFA_REQUIRED_ROLES`) |
-| Sessions | HMAC-signed `HttpOnly; SameSite=Strict; Secure` cookie, 8 h absolute and 30 min idle lifetime, invalidated on password change |
-| Brute force | Per-IP and per-account throttling and lockout on login and MFA |
-| CSRF / XSS | Custom `X-Requested-With` header + Origin check; strict CSP (`script-src 'self'`, no inline scripts); all templates auto-escape |
-| Encryption in transit | The app speaks HTTP to a reverse proxy; the supplied Caddy config terminates **TLS 1.3 only** with HSTS |
-| Encryption at rest | AES-256-GCM field-level encryption of personal data (name, email, phone, certificate holder). Also enable full-disk/volume encryption on the host |
-| Least privilege | RBAC enforced server-side on every route; tenant isolation is checked on every read and write; trainers see only their own drafts |
-| Audit | Append-only, hash-chained log of authentication, administration, authoring and CEU events; `Audit & system` page verifies the chain |
-| Privacy | Dashboards suppress groups under 5; public certificate verification shows a masked name |
-| Quiz integrity | Marking is server-side; answer order is a seeded permutation; correct answers are never sent before submission |
-| Data ownership | Per-tenant JSON/CSV export and learner self-export; SCORM 1.2 and xAPI for content/activity portability |
+| Passwords | scrypt with a salt per user, at least 10 characters, check against common passwords, change enforced after an administrator sets one |
+| Two-step verification | TOTP (RFC 6238) and eight recovery codes that work once. Required for all administrators, coordinators and course managers (`MFA_REQUIRED_ROLES`) |
+| Sessions | Signed cookie `HttpOnly; SameSite=Strict; Secure`, at most 8 hours, 30 minutes without activity, invalid after a password change |
+| Guessing passwords | Five failures lock an account for 15 minutes; limit of failures per address; same answer for an unknown person and a wrong password |
+| Overload | Limits of requests per address and per account; limits for the size of a request |
+| Forged requests, foreign scripts | Own header and origin check for every change; strict content security policy without inline scripts; all texts are escaped by the templates |
+| Transport | TLS 1.3 only in the supplied Caddy configuration, HSTS |
+| Data at rest | AES-256-GCM for names, email, telephone, certificate holders, notes, assignment texts, comments, contacts of institutions and uploaded files. Encrypt the disk as well |
+| Rights | Checked on the server for every route. People see only their country, institution, facility or cohort |
+| Audit | Log with a chain of hashes for sign-ins, administration, grading, publishing, answer keys and reports. *Audit & system* checks the chain |
+| Privacy | Groups below five people are hidden in statistics; the public certificate check shows a shortened name |
 
-## Not included — decide before production
+## The academy
 
-- **Web Application Firewall:** the ToR requires a WAF. None is bundled. Place the platform behind your data-centre WAF or add Coraza/ModSecurity (Caddy plugin) or a cloud WAF.
-- **Penetration test and dependency review** by an independent party.
-- **Secrets management:** use a vault or orchestrator secrets rather than a `.env` file; back up `DB_ENCRYPTION_KEY` separately from the database.
-- **Email delivery:** there is no outbound email; administrators hand over temporary passwords securely. Add SMTP-based reset if required.
-- **Monitoring/alerting** and log shipping (the server writes JSON access logs to stdout).
+| Risk | Control |
+|---|---|
+| Learners get the answers | On the server, course files, exam pools and answer keys are never delivered as files. Learners receive questions without answers. After a failed final assessment they see the modules to revise, not the answers |
+| Printed answer keys | Not in the public folder and not in the repository. Trainers and content staff only; every opening is logged |
+| A course is changed without control | Drafts, checks, a second person for approval, archived versions, log |
+| Dangerous text in a course | The text format has no HTML. Everything is escaped; links must be http, https or internal |
+| Dangerous uploads | List of allowed types, 4 MB per file, delivery as download with `nosniff`. There is no virus scanner: add one on the server or in the firewall if your rules ask for it |
+| Formulas in exported tables | Text that begins like a formula gets an apostrophe |
+| Real patient data in assignments | Warning on the screen, rule for trainers, synthetic data everywhere |
 
-Report vulnerabilities privately to the maintainers of your deployment; do not open public issues for security problems.
+**The demonstration site and the public repository contain the answers.** The site runs only in the browser, so the questions with their answers must be there, and anybody can read the course files on GitHub. This is fine for demonstrations. For certificates that count, use the server, and decide whether you keep an own private set of final questions: write them in the content studio of your server.
+
+## Tests
+
+- `test/security.test.js`: every route without a session, every staff route as a learner, limits between institutions and countries, and more than 20,000 requests with strange content. The server must never fail.
+- `test/server.test.js`, `test/server-academy.test.js`: headers, cookies, forged requests, lockout, two-step verification, files with answers, disguised paths, encryption in the database file, backup and restore, migration.
+
+## Not included: decide before real use
+
+- **Web application firewall.** None is included. Use the one of your data centre.
+- **Independent penetration test** and review of the configuration.
+- **Data protection assessment** with the authority of each country, including where the server stands.
+- **Storage of secrets.** `.env` is simple. A vault is better.
+- **Email.** There is none; temporary passwords must be handed over safely.
+- **Monitoring and alarms.** The server writes logs, somebody must read them.
+
+Report a weakness to the people who run your server, not in a public issue.

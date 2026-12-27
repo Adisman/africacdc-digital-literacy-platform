@@ -8,7 +8,7 @@ difficulty: Expert
 version: OpenSRP 2 (FHIR Core), FHIR R4, HAPI FHIR, Keycloak 22, FHIR Gateway, Android FHIR SDK. Always compare with the compatibility matrix of the documentation
 reviewed: December 2026
 tags: FHIR, Questionnaire, StructureMap, PlanDefinition, HAPI FHIR, Keycloak, FHIR Gateway, Kotlin, Android FHIR SDK, encryption, DHIS2, OpenMRS
-professions: ict, other
+professions: other
 summary: Configure an OpenSRP 2 application with FHIR resources, build and test the Android app, deploy and secure the backend, and integrate DHIS2 and OpenMRS.
 description: This course is for the technical team behind an OpenSRP 2 programme. You learn how an application is described by configuration files, how forms, extraction and care plans work in FHIR, and how HAPI FHIR, Keycloak and the FHIR Gateway protect and deliver the data. You build the Android app from the source code, use the Android FHIR SDK in Kotlin, test every layer, deploy the backend, and connect the community data with DHIS2 and OpenMRS.
 audience: FHIR implementers, Android developers, backend engineers, system administrators and technical leads.

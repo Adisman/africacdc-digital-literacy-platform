@@ -8,7 +8,7 @@ difficulty: Intermediate
 version: OpenMRS 3 Reference Application 3.x (checked with the documentation of release 3.8), Initializer 2.x
 reviewed: December 2026
 tags: O3 configuration, concepts, CIEL, Open Concept Lab, Initializer, form builder, roles, reporting, content packages
-professions: ict, data_officer, clinical_officer, nurse, other
+professions: nurse, clinical_officer, data_officer, other
 summary: Turn the needs of a facility into an OpenMRS 3 configuration with concepts, metadata, screens, forms, roles and reports.
 description: This course teaches the work of an OpenMRS implementer. You learn how the backend, the frontend modules and the distribution fit together. Then you build the content of a system. You choose concepts, load metadata with Initializer, configure the O3 screens with JSON, design clinical forms with logic, define roles, and plan reports. Everything you do is kept in files, so that a change can be reviewed, repeated and undone.
 audience: Implementers, health informatics officers, clinical super-users and ICT staff who configure OpenMRS for a facility, a programme or a country.

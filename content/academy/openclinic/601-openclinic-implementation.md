@@ -8,7 +8,7 @@ difficulty: Expert
 version: Methods are independent of the release. Product details refer to OpenClinic GA 5
 reviewed: December 2026
 tags: implementation, readiness, workflow, requirements, migration, training, change management, UAT, go-live, sustainability
-professions: manager, itsupport, admin, hmis
+professions: data_officer, other
 summary: Lead the introduction of OpenClinic GA in a hospital, from the readiness assessment to a stable and paid operation three years later.
 description: This course gives you the method and the tools for the introduction of a hospital information system. You assess readiness and infrastructure, map the workflows, write requirements with priorities, plan the deployment by waves, decide about the migration of old data, train people, lead the change, run the acceptance test and the first days, and organise support, evaluation and money for the years after the project. A scenario and a planning workbook let you lead the project of an invented district hospital.
 audience: Project managers, implementation partners, hospital managers, digital health officers of ministries, and senior administrators.

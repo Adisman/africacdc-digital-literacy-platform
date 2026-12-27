@@ -8,7 +8,7 @@ difficulty: Advanced
 version: OpenClinic GA 5 on Ubuntu 22.04 and 24.04 (installation steps from the project page of October 2026) and the source code of release 5.213. Folder names can differ in your release
 reviewed: December 2026
 tags: installation, Linux, Tomcat, MariaDB, MySQL, backup, restore, upgrade, security, disaster recovery
-professions: itsupport, admin
+professions: other
 summary: Plan, install, deploy, configure, back up, upgrade, protect and repair an OpenClinic GA server for a hospital.
 description: This course is for the person who looks after the server. You learn the architecture with Tomcat, Java and MySQL or MariaDB, plan the hardware, install the Linux package, put the application behind a secure web address, understand the databases and the configuration table, build a backup that has been restored at least once, upgrade in a safe way, and work through failures from a slow report to a burnt server room. Commands are practised in a simulated terminal and then on an own test server.
 audience: System administrators, IT officers of hospitals, regional technical support, and implementation partners.

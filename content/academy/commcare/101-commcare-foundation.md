@@ -8,7 +8,7 @@ difficulty: Beginner
 version: CommCare HQ and CommCare for Android, checked against the public documentation and the open-source code in December 2026. Menus and plans can change
 reviewed: December 2026
 tags: CommCare, CommCare HQ, project space, mobile worker, form builder, offline, synchronisation
-professions: chw, chew, hmis, nurse, midwife, ict, manager, other
+professions: nurse, midwife, chw, data_officer, other
 summary: Understand CommCare, create a project and a first application, install it on a phone and collect data safely, also without a network.
 description: This course introduces CommCare for people who will use it, support it or build with it. You learn what CommCare is, how the website CommCare HQ and the phone work together, how an application is made of menus and forms, how users are created, how the app reaches the phone, and how data is collected and sent. Two simulators let you practise the phone and the form builder before you work with a real project.
 audience: Community health workers, supervisors, programme officers, data staff and new application builders.

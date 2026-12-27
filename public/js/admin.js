@@ -1,5 +1,5 @@
 // Administration: dashboards (ranking · coverage map · demographics), users, facilities, cohorts, tenants, audit, exports.
-import { html, raw, fmtDate, pct, num, toast, download, $ } from './ui.js';
+import { html, raw, fmtDate, pct, num, toast, download, linkLabels, $ } from './ui.js';
 import { t, L, lang } from './i18n.js';
 import { api } from './api.js';
 import { S, ACT, FORM, CHG, hooks, go } from './state.js';
@@ -87,10 +87,12 @@ export async function users() {
 }
 FORM['user-filter'] = (f, d) => { Object.assign(U, { q: d.get('q'), role: d.get('role'), tenant: d.get('tenant') || '', off: 0 }); hooks.render(); };
 ACT['user-page'] = (el) => { U.off = Math.max(0, U.off + +el.dataset.d); hooks.render(); };
-const dlg = (inner) => { let d = $('#dlg'); if (!d) { d = document.createElement('dialog'); d.id = 'dlg'; document.body.appendChild(d); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); d.addEventListener('submit', (e) => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); const h = FORM[f.dataset.form]; Promise.resolve(h(f, new FormData(f))).catch((x) => toast(String(x.message || x), 'bad')); } }); d.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) { e.preventDefault(); ACT[el.dataset.act](el, e); } }); } d.innerHTML = inner.__raw; if (!d.open) d.showModal(); return d; };
+const dlg = (inner) => { let d = $('#dlg'); if (!d) { d = document.createElement('dialog'); d.id = 'dlg'; document.body.appendChild(d); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); d.addEventListener('submit', (e) => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); const h = FORM[f.dataset.form]; Promise.resolve(h(f, new FormData(f))).catch((x) => toast(String(x.message || x), 'bad')); } }); d.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) { e.preventDefault(); ACT[el.dataset.act](el, e); } }); } d.innerHTML = inner.__raw; linkLabels(d); const h = d.querySelector('h1,h2,h3'); if (h) { h.id = 'dlg-title'; d.setAttribute('aria-labelledby', 'dlg-title'); } if (!d.open) d.showModal(); return d; };
 export { dlg };
 export const closeDlg = () => { const d = $('#dlg'); if (d && d.open) d.close(); };
 ACT['dlg-close'] = closeDlg;
+ACT['cert-revoke'] = (el) => dlg(html`<div><h2>⛔ ${t('cert.revoke')}</h2><p class="small">${t('cert.revoke_t')}</p><form data-form="cert-revoke" data-id="${el.dataset.id}"><label>${t('cert.reason')} *</label><textarea name="reason" rows="3" maxlength="200" required></textarea><div class="row" style="margin-top:12px"><button class="btn">${t('cert.revoke')}</button><button class="btn ghost" type="button" data-act="dlg-close">${t('common.cancel')}</button></div></form></div>`);
+FORM['cert-revoke'] = async (f, d) => { const r = await api.call('POST', `/api/admin/certificates/${f.dataset.id}/revoke`, { reason: d.get('reason') }); if (r.status !== 200) return toast(errText(r.body.error), 'bad'); closeDlg(); toast(t('cert.revoked_ok')); hooks.render(); };
 const rolesFor = () => ({ super_admin: ['academy_admin', 'course_manager', 'designer', 'ms_admin', 'coordinator', 'facility_admin', 'trainer', 'learner'], academy_admin: ['course_manager', 'designer', 'coordinator', 'trainer', 'learner'], ms_admin: ['coordinator', 'facility_admin', 'trainer', 'learner'], facility_admin: ['trainer', 'learner'], coordinator: ['trainer', 'learner'] }[S.user.role]);
 const instSelect = (val = '') => (S.insts && S.insts.length ? html`<div><label>${t('inst.one')}</label><select class="f" name="institution"><option value="">—</option>${S.insts.map((x) => html`<option value="${x.id}" ${val === x.id ? 'selected' : ''}>${x.name}</option>`)}</select></div>` : '');
 const facSelect = (facs, val = '') => html`<select class="f" name="facility"><option value="">—</option>${facs.map((f) => html`<option value="${f.id}" ${val === f.id ? 'selected' : ''}>${f.name}</option>`)}</select>`;

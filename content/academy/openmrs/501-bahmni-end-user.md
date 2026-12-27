@@ -8,7 +8,7 @@ difficulty: Beginner
 version: Bahmni Standard and Bahmni Lite 1.x (labels from the standard configuration, December 2026)
 reviewed: December 2026
 tags: Bahmni, hospital information system, registration, consultation, pharmacy, laboratory, radiology, inpatient, billing, stock
-professions: nurse, midwife, clinical_officer, physician, lab, pharmacist, data_officer, other
+professions: nurse, midwife, clinical_officer, physician, pharmacist, lab_tech, data_officer, other
 summary: Use the Bahmni apps for registration, appointments, consultation, medicines, laboratory, radiology, billing, stock and inpatient care.
 description: This course trains the teams of a hospital that uses Bahmni. You learn how Bahmni combines an electronic medical record with laboratory, radiology and billing systems. You then follow the patient from the registration desk to the consultation, the laboratory, the cashier, the pharmacy and the ward. Each lesson explains the work of one role and what the next role needs from it.
 audience: Registration clerks, nurses, clinicians, laboratory, radiology and pharmacy staff, cashiers, store keepers and ward staff in facilities that use Bahmni.

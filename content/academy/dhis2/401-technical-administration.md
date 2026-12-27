@@ -8,7 +8,7 @@ difficulty: Advanced
 version: DHIS2 2.41 to 2.43 on Ubuntu 22.04 and 24.04; version differences are marked
 reviewed: December 2026
 tags: Linux, PostgreSQL, Tomcat, installation, upgrade, backup, monitoring, security, Web API, metadata API, analytics API, integration, Android, troubleshooting
-professions: other, data_officer
+professions: data_officer, other
 summary: Install, secure, monitor, back up and upgrade a DHIS2 server, and connect other systems through the Web API.
 description: This course prepares you to run DHIS2 as a reliable service. You learn how the parts of a server work together, how to install DHIS2 with the official tools, how to protect it, and how to prove that a backup can be restored. The last module covers the Web API, analytics, data exchange, custom apps and the management of Android devices.
 audience: System administrators, DevOps engineers and technical staff of ministries, partners and hosting providers.

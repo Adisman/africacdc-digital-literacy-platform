@@ -8,7 +8,7 @@ difficulty: Expert
 version: Ubuntu Server 24.04 LTS, PostgreSQL, MySQL or MariaDB, Nginx, Docker and Kubernetes. Commands are written for current stable releases. Check the notes of your version
 reviewed: December 2026
 tags: Linux, Ubuntu, PostgreSQL, MySQL, Docker, Kubernetes, Nginx, TLS, DNS, cloud, backup, monitoring, security, DevOps, CI/CD
-professions: itsupport, developer, admin
+professions: other
 summary: Build, protect, deploy, observe and recover the servers that carry health information systems, from one Ubuntu machine to containers and the cloud.
 description: This course is for people who are responsible when a health system does not answer at three o'clock in the morning. You work with Ubuntu Server, harden it, run PostgreSQL and MySQL, publish an application with a domain, Nginx and TLS, package it with Docker, understand when Kubernetes helps and when it does not, automate changes with a pipeline, choose between a data centre and the cloud, and practise backup, monitoring and incidents. Four terminal laboratories and one incident scenario let you make mistakes without damage.
 audience: System administrators, DevOps engineers, developers, and technical staff of ministries and hospitals.

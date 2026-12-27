@@ -21,7 +21,7 @@ const node = (name, x, y, w, h, notes, i, { fill = C.tint, stroke = C.green, col
   return `<g${attrs}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${txt(lines, x + w / 2, y + h / 2, { fill: color, weight })}${!statik && has ? `<circle cx="${x + w - 9}" cy="${y + 9}" r="5" fill="${C.gold}"/>` : ''}</g>`;
 };
 const arrowDefs = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${C.line}"/></marker></defs>`;
-const svg = (w, h, body, title) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(w)} ${Math.ceil(h)}" width="${Math.ceil(w)}" height="${Math.ceil(h)}" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="${esc(title || 'Diagram')}">${body}</svg>`;
+const svg = (w, h, body, title) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(w)} ${Math.ceil(h)}" width="${Math.ceil(w)}" height="${Math.ceil(h)}" font-family="Arial, Helvetica, sans-serif" role="${/tabindex=/.test(body) ? 'group' : 'img'}" aria-label="${esc(title || 'Diagram')}">${body}</svg>`; // boxes with notes are buttons, so such a drawing is a group and not one picture
 let seq = 0;
 
 function flow(d, o) {

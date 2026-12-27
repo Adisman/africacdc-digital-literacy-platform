@@ -8,7 +8,7 @@ difficulty: Advanced
 version: Bahmni Standard and Lite 1.x with the standard configuration repository, December 2026
 reviewed: December 2026
 tags: Bahmni configuration, extension points, Initializer, forms, dashboards, privileges, reports, OpenELIS, Odoo, AtomFeed
-professions: ict, data_officer, clinical_officer, other
+professions: clinical_officer, data_officer, other
 summary: Configure Bahmni apps, master data, forms, dashboards, roles, reports and the connection between OpenMRS, OpenELIS and Odoo.
 description: This course is for the person who shapes Bahmni for a hospital. You learn how the parts exchange data, how the configuration repository is built, and how to change apps, patient lists, forms, dashboards, print templates and reports without programming. You design roles, load master data from files, and connect laboratory, billing and imaging so that codes and prices stay the same in all systems.
 audience: Implementers, hospital information officers and ICT staff who configure and administer Bahmni.

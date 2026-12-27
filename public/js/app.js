@@ -1,5 +1,5 @@
 // Application shell: bootstrap, router, role navigation, login (demo personas · password + MFA), account, sync status.
-import { html, raw, str, $, $$, toast, debounce } from './ui.js';
+import { html, raw, str, $, $$, toast, debounce, linkLabels } from './ui.js';
 import { t, L, initI18n, setLang, lang, languages } from './i18n.js';
 import { api } from './api.js';
 import { S, ACT, FORM, INPUT, CHG, hooks, go } from './state.js';
@@ -68,7 +68,7 @@ async function render() {
   const main = $('#main'); if (main) { main.innerHTML = str(view); } else app.innerHTML = shell(S.user, view).__raw;
   after();
 }
-const after = () => { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); if (!S.keep) h.focus({ preventScroll: true }); } S.keep = false; document.dispatchEvent(new CustomEvent('dlp:rendered')); };
+const after = () => { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); if (!S.keep) h.focus({ preventScroll: true }); } S.keep = false; linkLabels($('#main')); document.dispatchEvent(new CustomEvent('dlp:rendered')); };
 hooks.render = () => { S.keep = true; return render(); };
 hooks.refreshMe = async () => { const r = await api.call('GET', '/api/me'); if (r.status === 200) { Object.assign(S, { user: r.body.user, tenant: r.body.tenant, facility: r.body.facility, institution: r.body.institution, summary: r.body.summary }); } return r; };
 window.addEventListener('hashchange', () => { S.keep = false; window.scrollTo(0, 0); render(); });
@@ -82,9 +82,9 @@ function langSelect() { return html`<label class="ctl"><span class="sr">${t('com
 function shell(user, body, bare) {
   const nav = user && !bare ? NAV[user.role] : null, cur = (p) => S.route === p || S.route.startsWith(p + '/') || (p === '/catalogue' && /^\/(acourse|study)\//.test(S.route)) || (p === '/labs' && S.route.startsWith('/lab/'));
   return html`<a class="skip" href="#main">${t('common.skip')}</a>
-  <header class="top"><a class="brand" href="#/" aria-label="${t('app.name')}"><span class="logo"><img src="icons/logo-sm.png" alt="" width="40" height="40"></span><b>${t('app.short')}<small style="display:block;font-weight:400;font-size:.7rem;opacity:.8">${t('app.sub')}</small></b></a><span style="flex:1"></span>
-    ${syncPill()}${user ? html`<label class="row small" style="margin:0;color:#fff;gap:6px">${t('sync.simulate')} <button class="switch" role="switch" aria-pressed="${api.forcedOffline}" aria-label="${t('sync.simulate')}" data-act="toggle-offline"></button></label>` : ''}
-    ${langSelect()}${user ? html`<a class="pill" href="#/account" aria-label="${t('nav.account')}"><span class="avatar" style="width:26px;height:26px;font-size:.75rem">${user.name.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>${user.name.split(' ')[0]}</a><button class="pill gold" data-act="logout">${t('auth.logout')}</button>` : html`<a class="pill gold" href="#/">${t('auth.login')}</a>`}</header>
+  <header class="top"><a class="brand" href="#/"><span class="logo"><img src="icons/logo-sm.png" alt="" width="40" height="40"></span><b>${t('app.short')}<small style="display:block;font-weight:400;font-size:.7rem;opacity:.8">${t('app.sub')}</small></b></a><span style="flex:1"></span>
+    ${syncPill()}${user ? html`<label class="row small" style="margin:0;color:#fff;gap:6px">${t('sync.simulate')} <button class="switch" role="switch" aria-checked="${String(!!api.forcedOffline)}" aria-label="${t('sync.simulate')}" data-act="toggle-offline"></button></label>` : ''}
+    ${langSelect()}${user ? html`<a class="pill" href="#/account"><span class="sr">${t('nav.account')}: </span><span class="avatar" style="width:26px;height:26px;font-size:.75rem">${user.name.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>${user.name.split(' ')[0]}</a><button class="pill gold" data-act="logout">${t('auth.logout')}</button>` : html`<a class="pill gold" href="#/">${t('auth.login')}</a>`}</header>
   ${api.mode === 'demo' ? html`<div class="banner" style="margin:0;border-radius:0;text-align:center">🧪 ${t('demo.banner')} <button class="btn sm ghost" data-act="demo-reset" style="margin-inline-start:8px">${t('demo.reset')}</button></div>` : ''}${languages()[lang()] && languages()[lang()].partial ? html`<div class="banner lang-note">🌐 ${t('common.partial')}</div>` : ''}
   ${nav ? html`<nav class="mob" aria-label="${t('nav.main')}">${nav.filter(Array.isArray).map(([k, p, i]) => html`<button data-act="nav" data-to="${p}" ${cur(p) ? raw('aria-current="page"') : ''}>${i} ${t('nav.' + k)}</button>`)}</nav>` : !user ? html`<nav class="pubnav" aria-label="${t('nav.main')}">${ACA.filter(Array.isArray).slice(0, 5).map(([k, p]) => html`<a href="#${p}" ${cur(p) ? raw('aria-current="page"') : ''}>${t('nav.' + k)}</a>`)}<a href="#/verify/">${t('nav.verify')}</a></nav>` : ''}
   <div class="layout ${/^\/study\//.test(S.route) ? 'focus' : ''}">${nav ? html`<nav class="side" aria-label="${t('nav.main')}"><div class="sep">${t('role.' + user.role)}</div>${nav.map((n) => (Array.isArray(n) ? html`<button data-act="nav" data-to="${n[1]}" ${cur(n[1]) ? raw('aria-current="page"') : ''}>${n[2]} ${t('nav.' + n[0])}</button>` : html`<div class="sep">${t('nav.g_' + n.slice(1))}</div>`))}<div class="sep">${t('nav.verify')}</div><button data-act="nav" data-to="/verify/">🔎 ${t('nav.verify')}</button></nav>` : ''}

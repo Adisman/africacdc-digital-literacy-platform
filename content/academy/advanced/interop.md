@@ -8,7 +8,7 @@ difficulty: Expert
 version: HL7 FHIR R4 (4.0.1), OpenHIE Architecture Specification, OpenHIM 8. Check newer versions of profiles and guides before you build
 reviewed: December 2026
 tags: FHIR, HL7, OpenHIE, IHE, OpenHIM, terminology, API, OAuth, integration, health information exchange
-professions: developer, itsupport, hmis, admin
+professions: data_officer, other
 summary: Connect health information systems with HL7 FHIR R4, terminology, secure APIs and the OpenHIE architecture, and run the exchange safely.
 description: This course teaches you to connect health information systems so that a person can use the data on the other side. You model patients, encounters, observations, conditions, medicines and questionnaires in FHIR R4, use the FHIR API, work with code systems and value sets, protect an API with OAuth 2, read the OpenHIE architecture with its IHE profiles, configure an integration engine, and plan the operation of an exchange. Four laboratories work with a simulated FHIR server, a gateway and an integration engine.
 audience: Developers, system architects, interoperability specialists, HMIS and EMR administrators, and technical staff of ministries.

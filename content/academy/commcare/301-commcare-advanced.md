@@ -8,7 +8,7 @@ difficulty: Advanced
 version: CommCare HQ, Case API v2, MOTECH data forwarding, CommCare Cloud. Checked against the public documentation and the open-source code in December 2026
 reviewed: December 2026
 tags: CommCare, architecture, API, data export tool, MOTECH, DHIS2, OpenMRS, FHIR, administration, security, CommCare Cloud, scale, sustainability
-professions: ict, hmis, manager, other
+professions: data_officer, other
 summary: Design large CommCare applications, exchange data with other systems, administer and secure a programme, and plan national scale with a realistic budget.
 description: This course is for the people who are responsible when a CommCare programme grows from fifty to five thousand users. You learn how to structure large applications and cases, how to export data continuously, how to use the interfaces, how to forward data to DHIS2, OpenMRS and FHIR servers, how to administer and secure project spaces, how to choose between the cloud service and an own server, and how to plan a programme that survives the end of a project.
 audience: Technical leads, system administrators, integration developers, monitoring and evaluation managers and programme managers.

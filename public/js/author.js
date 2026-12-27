@@ -3,7 +3,7 @@ import { html, fmtDate, toast, download, $ } from './ui.js';
 import { t, L } from './i18n.js';
 import { api } from './api.js';
 import { S, ACT, FORM, INPUT, CHG, hooks, go } from './state.js';
-import { closeDlg } from './admin.js';
+import { dlg, closeDlg } from './admin.js';
 
 const errText = (c) => (t('err.' + c) !== 'err.' + c ? t('err.' + c) : t('err.generic'));
 const A = { c: null, problems: [], dirty: false, tab: 'mine' };
@@ -22,13 +22,12 @@ export async function list() {
   ${inRev.length ? html`<div class="card tint" style="margin-top:12px"><h3>⏳ ${t('author.review_queue')} (${inRev.length})</h3>${inRev.map((c) => html`<div class="rowline"><span class="grow"><b>${L(c.title)}</b></span><a class="btn sm" href="#/author/${c.id}">${t('author.review')}</a></div>`)}</div>` : ''}
   <div class="grid g2" style="margin-top:14px">${cs.map(card)}${!cs.length ? html`<div class="card"><p>${t('author.empty')}</p></div>` : ''}</div>`;
 }
-ACT['au-new'] = () => { const d = document.createElement('dialog'); d.id = 'dlg'; document.getElementById('dlg')?.remove(); document.body.appendChild(d); d.innerHTML = html`<div><h2>${t('author.new')}</h2><form data-form="au-new"><label for="at">${t('author.title_en')}</label><input id="at" name="title_en" required maxlength="120"><label for="af">${t('author.title_fr')}</label><input id="af" name="title_fr" maxlength="120"><div class="row" style="margin-top:14px"><button class="btn">${t('common.save')}</button><button class="btn ghost" type="button" data-act="au-close">${t('common.cancel')}</button></div></form></div>`.__raw; wire(d); d.showModal(); };
-const wire = (d) => { d.addEventListener('submit', (e) => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); Promise.resolve(FORM[f.dataset.form](f, new FormData(f))).catch((x) => toast(String(x.message || x), 'bad')); } }); d.addEventListener('click', (e) => { if (e.target === d) d.close(); const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) { e.preventDefault(); ACT[el.dataset.act](el, e); } }); };
-ACT['au-close'] = () => { const d = $('#dlg'); if (d) d.close(); };
+ACT['au-new'] = () => dlg(html`<div><h2>${t('author.new')}</h2><form data-form="au-new"><label for="at">${t('author.title_en')}</label><input id="at" name="title_en" required maxlength="120"><label for="af">${t('author.title_fr')}</label><input id="af" name="title_fr" maxlength="120"><div class="row" style="margin-top:14px"><button class="btn">${t('common.save')}</button><button class="btn ghost" type="button" data-act="au-close">${t('common.cancel')}</button></div></form></div>`);
+ACT['au-close'] = closeDlg;
 FORM['au-new'] = async (f, d) => { const r = await api.call('POST', '/api/authoring/courses', { title: { en: d.get('title_en'), fr: d.get('title_fr') } }); if (r.status !== 201) return toast(errText(r.body.error), 'bad'); ACT['au-close'](); go('/author/' + r.body.course.id); };
 ACT['au-adapt'] = async () => {
-  const r = await api.call('GET', '/api/courses'); const all = [...r.body.starter, ...r.body.library]; const d = document.createElement('dialog'); document.getElementById('dlg')?.remove(); d.id = 'dlg'; document.body.appendChild(d);
-  d.innerHTML = html`<div><h2>${t('author.adapt')}</h2><p class="small">${t('author.adapt_help')}</p><form data-form="au-adapt"><select class="f" name="from">${all.map((c) => html`<option value="${c.id}">${c.n ? c.n + '. ' : ''}${L(c.title)}</option>`)}</select><div class="row" style="margin-top:14px"><button class="btn">${t('author.adapt')}</button><button class="btn ghost" type="button" data-act="au-close">${t('common.cancel')}</button></div></form></div>`.__raw; wire(d); d.showModal();
+  const r = await api.call('GET', '/api/courses'); const all = [...r.body.starter, ...r.body.library];
+  dlg(html`<div><h2>${t('author.adapt')}</h2><p class="small">${t('author.adapt_help')}</p><form data-form="au-adapt"><select class="f" name="from" aria-label="${t('author.adapt')}">${all.map((c) => html`<option value="${c.id}">${c.n ? c.n + '. ' : ''}${L(c.title)}</option>`)}</select><div class="row" style="margin-top:14px"><button class="btn">${t('author.adapt')}</button><button class="btn ghost" type="button" data-act="au-close">${t('common.cancel')}</button></div></form></div>`);
 };
 FORM['au-adapt'] = async (f, d) => { const r = await api.call('POST', '/api/authoring/courses', { from: d.get('from') }); if (r.status !== 201) return toast(errText(r.body.error), 'bad'); ACT['au-close'](); go('/author/' + r.body.course.id); };
 

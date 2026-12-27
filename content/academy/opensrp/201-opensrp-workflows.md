@@ -8,7 +8,7 @@ difficulty: Intermediate
 version: OpenSRP 2 (FHIR Core). Clinical examples follow WHO recommendations, and the national guideline always comes first
 reviewed: December 2026
 tags: antenatal care, postnatal care, immunization, child health, care plan, tasks, forms, offline, synchronisation, reporting
-professions: chw, nurse, midwife, public_health, data_officer, other
+professions: nurse, midwife, chw, data_officer, public_health, other
 summary: Follow mothers and children with OpenSRP through pregnancy, birth, vaccination and illness, manage tasks, work offline and report.
 description: This course connects clinical workflows with the functions of OpenSRP. You follow one woman and her child from the first pregnancy contact to the second birthday, and you learn which forms, tasks and alerts support each step. You also learn how care plans produce tasks, how dynamic forms react to answers, how to work offline for days, how to solve synchronisation problems, and how to use reports for the next month.
 audience: Community health workers, nurses, midwives, supervisors and programme staff who use OpenSRP for maternal and child health, and implementers who design the workflows.

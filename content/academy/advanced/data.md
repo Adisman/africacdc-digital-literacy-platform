@@ -8,7 +8,7 @@ difficulty: Expert
 version: Python 3 with pandas and scikit-learn, SQL, Power BI, QGIS and DHIS2 analytics. The Python examples were run with pandas 3.0 and scikit-learn 1.9
 reviewed: December 2026
 tags: Python, SQL, Power BI, DHIS2, data cleaning, statistics, machine learning, AI, surveillance, GIS, visualization
-professions: hmis, manager, developer, epi
+professions: data_officer, public_health, other
 summary: Turn health data into decisions with Python, SQL, statistics, maps, surveillance methods, predictive models and a careful use of artificial intelligence.
 description: This course follows one invented outbreak and one set of routine data from the raw file to the decision. You clean data with Python, analyse it with SQL, use rates and confidence intervals, build dashboards with DHIS2 and Power BI, draw honest charts and maps, detect an outbreak early, train and judge a predictive model, and decide when artificial intelligence helps and when it harms. All numbers in the examples come from the training data of the academy, so you can repeat each step.
 audience: Data managers, epidemiologists, HMIS officers, analysts, researchers, and developers who work with health data.

@@ -8,7 +8,7 @@ difficulty: Beginner
 version: OpenSRP 2 (FHIR Core). Differences to OpenSRP 1 are explained
 reviewed: December 2026
 tags: OpenSRP, community health, Android app, register, household, patient, admin dashboard, analytics dashboard, supervision
-professions: chw, nurse, midwife, public_health, data_officer, other
+professions: nurse, midwife, chw, data_officer, public_health, other
 summary: Understand the OpenSRP system, use the Android app to register households and people, and manage health workers with the web dashboards.
 description: This course introduces OpenSRP 2, an open-source system for community health and primary care. You learn what the Android app, the Admin Dashboard and the Analytics Dashboard do, and how they work together. You practise the daily work of a community health worker, from the sign-in to the registration of a household and its members. Supervisors learn to create user accounts, teams and locations, and to use the data for supportive supervision.
 audience: Community health workers, nurses, supervisors, programme managers and administrators who use OpenSRP or plan to introduce it.

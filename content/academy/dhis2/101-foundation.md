@@ -8,7 +8,7 @@ difficulty: Beginner
 version: DHIS2 2.40 to 2.43 (screens described for 2.42 and 2.43)
 reviewed: December 2026
 tags: HMIS, routine data, data entry, metadata, organisation units, data elements, validation, dashboards
-professions: nurse, midwife, data_officer, public_health, clinical_officer, lab_tech, pharmacist, other
+professions: nurse, midwife, clinical_officer, pharmacist, lab_tech, data_officer, public_health, other
 summary: What DHIS2 is, how its data model works, and how to enter, check and read routine health data with confidence.
 description: This course gives you the shared vocabulary that every DHIS2 user needs. You learn what a routine health information system does, how DHIS2 stores the "what, where and when" of each number, how a paper form becomes a data set, and how to enter, validate and read data. You practise in a simulated DHIS2 and with a small synthetic database, so mistakes are safe.
 audience: Data clerks, health workers who report data, new HMIS officers, programme staff and anyone who will take a higher DHIS2 course.

@@ -68,6 +68,11 @@ test('certification pathway: only after all courses AND a graded practical assig
   const x = w.db.get('certs', c.body.certificate); assert.equal(x.type, 'academy'); assert.ok(x.expiresAt > x.issuedAt); const p = w.call(l1, 'GET', '/api/academy/pathways').body.pathways.find((y) => y.id === P); assert.equal(p.state.cert, x.id); assert.equal(p.state.pct, 100);
 });
 
+test('certificates: administrators in charge can revoke with a reason; the public check shows it; others cannot', () => {
+  const w = makeWorld(), { l1, msMR, msCF, trMR } = w.users, aa = staff(w).ca; st(w.aPass(l1, C1), 200); const id = w.db.ofUser('certs', l1.id).find((x) => x.scope === 'academy:' + C1).id, go = (u, b) => w.call(u, 'POST', `/api/admin/certificates/${id}/revoke`, b);
+  st(go(l1, { reason: 'x' }), 403); st(go(trMR, { reason: 'x' }), 403); st(go(msCF, { reason: 'x' }), 403, 'another country'); st(go(aa, {}), 400, 'a reason is needed'); assert.equal(w.call(null, 'GET', '/api/verify/' + id).body.status, 'valid'); st(go(aa, { reason: 'Issued to the wrong person' }), 200); assert.equal(w.call(null, 'GET', '/api/verify/' + id).body.status, 'revoked'); assert.ok(!/wrong person/.test(JSON.stringify(w.call(null, 'GET', '/api/verify/' + id).body)), 'the reason is not public'); assert.equal(w.db.where('audit', (a) => a.action === 'cert.revoke').length, 1); st(go(msMR, { reason: 'again' }), 200);
+});
+
 test('languages: a translated course is a version of the original, keeps its text on export and counts for the pathway', () => {
   const w = makeWorld(), { l1, msMR } = w.users, A = w.starter.academy, P = 'dhis2-foundation', orig = A.courses[C1], fr = { ...structuredClone(orig), id: C1 + '-fr', language: 'fr', translates: C1, title: 'DHIS2 : les bases' };
   assert.ok(!('language' in A.catalog.courses.find((k) => k.id === C1)), 'English is the default and is not repeated'); const back = parseCourse(courseToText(fr)); assert.equal(back.language, 'fr'); assert.equal(back.translates, C1);
@@ -104,6 +109,12 @@ test('studio: a designer edits a draft, incomplete work cannot move on, a second
   // four eyes: the editor cannot approve the own change
   st(w.call(cm, 'PUT', '/api/academy/studio/' + C1, { op: 'meta', summary: 'Edited by the course manager.' }), 200); st(w.call(cm, 'POST', `/api/academy/studio/${C1}/submit`, {}), 200); st(w.call(cm, 'POST', `/api/academy/studio/${C1}/approve`, {}), 403); st(w.call(ca, 'POST', `/api/academy/studio/${C1}/approve`, {}), 200); st(w.call(cm, 'POST', `/api/academy/studio/${C1}/publish`, {}), 200); assert.equal(w.db.all('aversions').length, 1, 'the earlier version is kept');
   st(w.call(cm, 'POST', `/api/academy/studio/${C1}/withdraw`, { note: 'x' }), 200); st(w.call(l1, 'GET', '/api/academy/courses/' + C1), 404); st(w.call(cm, 'POST', `/api/academy/studio/${C1}/restore`, {}), 200); st(w.call(l1, 'GET', '/api/academy/courses/' + C1), 200);
+});
+
+test('studio: professions and level of a course are kept, unknown professions are ignored, and recommendations use them', () => {
+  const w = makeWorld(), { de } = staff(w), id = 'omrs-401', orig = w.starter.academy.courses[id]; assert.equal(orig.difficulty, 'Expert'); const r = w.call(de, 'PUT', '/api/academy/studio/' + id, { op: 'meta', summary: orig.summary, difficulty: 'Expert', professions: ['nurse', 'pilot'] }); st(r, 200); const d = w.db.get('acontent', id).draft; assert.deepEqual(d.professions, ['nurse']); assert.equal(d.difficulty, 'Expert');
+  const known = new Set(['nurse', 'midwife', 'clinical_officer', 'physician', 'chw', 'pharmacist', 'lab_tech', 'data_officer', 'public_health', 'other']); for (const k of Object.values(w.starter.academy.courses)) assert.ok(k.professions.length && k.professions.every((x) => known.has(x)), k.id);
+  const lab = w.mkUser({ tenant: 'MR', role: 'learner', email: 'lab@x.org', name: 'Lab Person', profession: 'lab_tech' }), rec = w.call(lab, 'GET', '/api/academy/me').body.recommended; assert.ok(rec.length >= 3 && rec.every((x) => x.why === 'profession')); w.call(lab, 'POST', '/api/academy/enrol', { course: C1 }); assert.ok(!w.call(lab, 'GET', '/api/academy/me').body.recommended.some((x) => x.id === 'dhis2-401'), 'no jump from level 1 to server administration');
 });
 
 test('studio: a new course can be created, imported from a file and exported; files can be restricted to trainers', () => {

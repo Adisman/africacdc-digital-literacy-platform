@@ -8,7 +8,7 @@ difficulty: Intermediate
 version: CommCare HQ form builder and case management, checked against the public documentation and the open-source code in December 2026
 reviewed: December 2026
 tags: CommCare, form logic, calculations, repeat group, case management, case list, multimedia, testing, release, reports, community health application
-professions: hmis, ict, chw, nurse, manager, other
+professions: nurse, chw, data_officer, other
 summary: Build a complete community health application with form logic, calculations, cases, several languages, careful testing and useful reports.
 description: This course turns a user of CommCare into an application builder. You write conditions and calculations, work with repeat groups and lookup tables, register, update and close cases, add pictures, sound and translations, test and release versions, manage the data, and use reports. At the end you complete a practical project: a community health application for mothers and children, with all documents that a real programme needs.
 audience: Application builders, digital health officers, data managers, programme staff and nurses who design forms.

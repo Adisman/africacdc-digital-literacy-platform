@@ -1,12 +1,26 @@
-# Adding a language (e.g. Portuguese or Arabic)
+# Adding or completing a language
 
-The UI and content are language-agnostic; English is the fallback for anything untranslated.
+| Language | Interface | Frontline courses | Academy courses |
+|---|---|---|---|
+| English | complete | complete | complete |
+| French | complete | complete | in English, interface in French |
+| Portuguese, Arabic, Amharic | draft: 500 of 1,300 texts (all screens of a learner in the academy). Marked as *beta* | in English | in English |
 
-1. Copy `public/locales/en.json` to `public/locales/pt.json` (or `ar.json`) and translate the values. Keep `{placeholders}` unchanged.
-2. Register it in `public/locales/index.json`: `"pt": { "name": "Português", "dir": "ltr" }` — use `"dir": "rtl"` for Arabic; the layout uses logical CSS properties and flips automatically.
-3. Run `npm run check:i18n` — it fails on missing keys, extra keys or placeholder mismatches.
-4. Add `'pt'` to the allowed list in `PATCH /api/me` in `public/js/core.js` (already accepts `en, fr, pt, ar`).
-5. Translate content: in `content/`, each text is an object `{ en, fr }`. Add a `pt` key to lessons, quizzes, activities and job aids (the `L()` helper falls back to English per field, so partial translation works). Extend the parity check in `scripts/build-content.js` to require the new language.
-6. Add the file to the `SHELL` list in `public/sw.js` so it is available offline.
+The three drafts were written without a native speaker. **Let a native speaker check them before you use them in a training.** Missing texts appear in English, and the page says so.
 
-Status: EN and FR are complete. PT and AR are **not** included (ToR: later phase).
+## Interface
+
+1. Copy `public/locales/en.json` to `public/locales/<code>.json`, or open the draft. Translate the values, not the keys. Keep parts in braces such as `{n}`.
+2. Add the language to `public/locales/index.json`: `"sw": { "name": "Kiswahili", "dir": "ltr", "partial": true }`. Use `"dir": "rtl"` for languages that are written from right to left. The layout turns around by itself.
+3. Run `npm run check:i18n`. It finds wrong keys and wrong parts in braces. Without `"partial": true` it also asks for every missing text. Remove `partial` when the language is complete: the word *beta* and the notice disappear.
+4. Add the file to the list `SHELL` in `public/sw.js` and raise the version there, so that the language works offline.
+5. Add the code to the list in `PATCH /api/me` in `public/js/core.js` (en, fr, pt, ar and am are there).
+6. Look at every page: `node test/ui/crawl.mjs http://127.0.0.1:8099/ <code>`.
+
+## Frontline courses
+
+The texts in `content/` are objects such as `{ "en": "…", "fr": "…" }`. Add a key for the new language. Missing texts fall back to English.
+
+## Academy courses
+
+A translation is a course file of its own with `language:` and `translates:` in the head. See [ACADEMY_AUTHORING.md](ACADEMY_AUTHORING.md), section 6. On screens in another language, course text keeps its own language mark and reading direction, so screen readers pronounce it correctly.

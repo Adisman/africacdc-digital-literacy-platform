@@ -8,7 +8,7 @@ difficulty: Advanced
 version: OpenMRS 3 Reference Application 3.x with Docker Compose, MariaDB 10.11, Ubuntu LTS
 reviewed: December 2026
 tags: installation, Docker, distribution, MariaDB, backup, security, HTTPS, monitoring, troubleshooting, go-live
-professions: ict, other
+professions: other
 summary: Install OpenMRS 3 with containers, protect and back up the database, monitor and repair the system, and take a facility live.
 description: This course is for the person who gets the call when the electronic record does not open. You plan a server, install OpenMRS 3 with Docker Compose, release your own distribution, look after the MariaDB database, and prove that a backup can be restored. You learn to secure the system, to read logs, to solve typical incidents in a calm order, and to prepare a facility for the first day of real use.
 audience: System administrators, ICT officers and technical implementers who are responsible for an OpenMRS 3 installation.
