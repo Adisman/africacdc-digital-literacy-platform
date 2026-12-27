@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { diagramSvg } from '../public/js/diagram.js';
 import { mdToHtml, mdInline } from '../public/js/academy-parse.js';
 import { SIMS, ASIMS } from '../public/js/sims.js';
+// The PDF engine ignores paint-order and would draw the white halo over the label: draw the halo as its own text first.
+const halo = (svg) => svg.replace(/<text ([^>]*?) paint-order="stroke" stroke="#fff" stroke-width="(\d+)"([^>]*)>([^<]*)<\/text>/g, (_, a, w, b, t) => `<text ${a}${b} stroke="#fff" stroke-width="${w}">${t}</text><text ${a}${b}>${t}</text>`);
 const req = createRequire((process.env.NODE_PATH || '/usr/lib/node_modules') + '/'), sharp = req('sharp'); const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const [out, ...only] = process.argv.slice(2); if (!out) { console.error('usage: doc-assets.mjs <outDir> [courseId...]'); process.exit(1); }
 const dir = join(ROOT, 'public/data/academy/courses'), sims = new Set(); let n = 0;
@@ -17,7 +19,7 @@ for (const f of readdirSync(dir)) {
   const c = JSON.parse(readFileSync(join(dir, f))); if (only.length && !only.includes(c.id)) continue; const o = join(out, c.id); mkdirSync(o, { recursive: true });
   for (const m of c.modules) for (const l of m.lessons) for (const [i, b] of l.blocks.entries()) {
     if (b.t === 'sim') sims.add(b.id); if (b.t === 'lab') { const L = labs.find((x) => x.id === b.id); if (L && L.type === 'sim') sims.add(L.spec.sim); }
-    if (b.t === 'diagram') { const svg = diagramSvg(b.kind, b.spec, b.caption, { statik: true }), base = join(o, `${l.id}-${i}`); writeFileSync(base + '.svg', svg); await sharp(Buffer.from(svg), { density: 190 }).flatten({ background: '#ffffff' }).png({ palette: true, colours: 64 }).toFile(base + '.png'); n++; }
+    if (b.t === 'diagram') { const svg = halo(diagramSvg(b.kind, b.spec, b.caption, { statik: true })), base = join(o, `${l.id}-${i}`); writeFileSync(base + '.svg', svg); await sharp(Buffer.from(svg), { density: 190 }).flatten({ background: '#ffffff' }).png({ palette: true, colours: 64 }).toFile(base + '.png'); n++; }
   }
   // the same course with every Markdown field rendered to HTML, so the document builder uses the platform's own renderer
   const H = mdToHtml, q = (x) => ({ ...x, qh: mdInline(x.q), okh: (x.ok || []).map(mdInline), noh: (x.no || []).map(mdInline), whyh: mdInline(x.why || '') });

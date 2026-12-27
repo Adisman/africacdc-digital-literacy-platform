@@ -1,20 +1,20 @@
 {
  "course": "dhis2-501",
- "hash": "4957c365b38a5faa",
- "slides": "32d97448d4711311",
+ "hash": "a9da1091830d499f",
+ "slides": "288b13567076d354",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "dhis2-501-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 246177,
-   "pages": 41
+   "size": 247434,
+   "pages": 42
   },
   {
    "kind": "manual_docx",
    "file": "dhis2-501-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 331647,
+   "size": 337348,
    "pages": null
   },
   {
@@ -28,14 +28,14 @@
    "kind": "exercises_pdf",
    "file": "dhis2-501-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 85938,
+   "size": 85939,
    "pages": 15
   },
   {
    "kind": "assessment_pdf",
    "file": "dhis2-501-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 65817,
+   "size": 65814,
    "pages": 7
   },
   {
@@ -49,21 +49,21 @@
    "kind": "quickref_pdf",
    "file": "dhis2-501-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 69634,
+   "size": 69635,
    "pages": 8
   },
   {
    "kind": "checklist_pdf",
    "file": "dhis2-501-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42556,
+   "size": 42552,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "dhis2-501-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 603976,
+   "size": 609800,
    "pages": 89
   }
  ]

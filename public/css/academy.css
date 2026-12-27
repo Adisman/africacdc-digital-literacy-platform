@@ -85,3 +85,20 @@ dialog:has(.picklist),dialog:has(.keydlg){max-width:720px}
 .layout.focus nav.side{display:none}.layout.focus main{max-width:1440px}
 .g3{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}.acard .btn{align-self:flex-start}
 main>h2,.card+h2,.grid+h2{margin-top:24px}#st-preview{overflow-x:auto}
+
+/* academy simulators: OpenMRS 3 and Bahmni frames */
+.s-o3bar{background:#005D5D}
+.s-bah{background:#3B5998}
+.s-o3{display:grid;grid-template-columns:150px 1fr 48px;min-height:400px}
+.s-o3nav{background:#F4F6F6;border-inline-end:1px solid #DDE3E3;padding:6px 0;display:flex;flex-direction:column}
+.s-o3nav button{border:0;background:none;text-align:start;padding:8px 12px;font-size:.85rem;color:#37474F;border-inline-start:3px solid transparent}
+.s-o3nav button.on{background:#fff;border-inline-start-color:#005D5D;color:#005D5D;font-weight:700}
+.s-rail{background:#F4F6F6;border-inline-start:1px solid #DDE3E3;padding:8px 4px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.s-rail .s-btn.icon{font-size:1.1rem}
+.s-ws{border:1px solid #B9CFCF;border-radius:8px;background:#FBFDFD;padding:8px 12px 12px;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.s-wsh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #DDE8E8;margin-bottom:8px;padding-bottom:4px}
+.s-apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:14px 4px}
+.s-app{border:1px solid #D5DCE8;border-radius:10px;background:#fff;padding:16px 8px;font-weight:600;color:#2B3E63;display:flex;flex-direction:column;gap:6px;align-items:center}
+.s-app span{font-size:1.7rem}
+.s-app:hover,.s-app:focus-visible{border-color:#3B5998;box-shadow:0 0 0 2px rgba(59,89,152,.25)}
+@media (max-width:640px){.s-o3{grid-template-columns:1fr}.s-o3nav{flex-direction:row;overflow-x:auto;border-inline-end:0;border-bottom:1px solid #DDE3E3}.s-o3nav button{white-space:nowrap;border-inline-start:0}.s-rail{flex-direction:row;justify-content:center;border-inline-start:0;border-top:1px solid #DDE3E3}}

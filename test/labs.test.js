@@ -45,8 +45,18 @@ test('worksheet labs: sections with a clear task and an example, and a self-revi
 
 test('simulator labs point to an existing simulator', () => { const ids = new Set([...SIMS, ...ASIMS].map((s) => s.id)); for (const l of of('sim')) assert.ok(ids.has(l.spec.sim), `${l.id}: ${l.spec.sim}`); });
 
+test('every academy simulator can be solved without an error, and its harmful actions are caught', async () => {
+  const { newRun, act, resultOf } = await import('../public/js/sim.js'), { str } = await import('../public/js/ui.js');
+  for (const d of ASIMS) {
+    const r = newRun(d, 'check'); str(d.view(r.s, {})); assert.ok(d.steps.length >= 4 && d.title.fr && d.intro.fr && d.debrief.fr, d.id);
+    for (const st of d.steps) { const i0 = r.i; for (const [k, v] of st.demo) { const x = act(r, k, v); str(d.view(r.s, { mode: 'check' })); assert.ok(!x.err && !x.harm && !x.ignored, `${d.id}.${st.id}: ${k} ${JSON.stringify(x)}`); } assert.ok(r.i > i0 || r.done, `${d.id}.${st.id} finishes`); assert.ok(st.task.fr && st.hint.fr && st.say.fr, `${d.id}.${st.id} French`); }
+    assert.ok(resultOf(r).passed, d.id);
+    for (const t of d.traps || []) { const q = newRun(d, 'check'); for (const st of d.steps) { if (st.id === t.before) break; for (const [k, v] of st.demo) act(q, k, v); } assert.ok(t.do.map(([k, v]) => act(q, k, v)).some((x) => x.harm), `${d.id}: trap before ${t.before}`); }
+  }
+});
+
 test('engines: JSON paths, FHIR rules, expressions and API security behave as documented', () => {
-  const o = { a: { b: [{ c: 1 }, { c: 2 }] } }; assert.deepEqual(getPath(o, 'a.b[*].c'), [1, 2]); assert.ok(runCheck(o, { p: 'a.b', min: 2 }) && runCheck(o, { p: 'a.x', absent: true }) && !runCheck(o, { p: 'a.b[0].c', is: 2 }));
+  const o = { a: { b: [{ c: 1 }, { c: 2 }] } }; assert.deepEqual(getPath(o, 'a.b[*].c'), [1, 2]); assert.deepEqual(getPath({ '@x/y.z': { q: [5] } }, '["@x/y.z"].q[0]'), [5]); assert.ok(runCheck(o, { p: 'a.b', min: 2 }) && runCheck(o, { p: 'a.x', absent: true }) && !runCheck(o, { p: 'a.b[0].c', is: 2 }));
   assert.equal(checkJson('{"a": 1,}', { checks: [] }).ok, false); assert.equal(checkJson('{"a": 1,}', { checks: [] }).error.line, 1); assert.equal(fhirIssues({ resourceType: 'Patient', gender: 'F' }).length, 1); assert.equal(fhirIssues({ resourceType: 'Observation', status: 'final', code: { text: 'x' }, subject: { reference: 'wrong' } }).length, 1); assert.equal(fhirIssues({}).length, 1);
   assert.equal(evalExpr("#form/age < 5 and selected(#form/signs, 'fever')", { age: 3, signs: 'cough fever' }, 'xpath'), true); assert.equal(evalExpr('#{muac} < 11.5', { muac: 11 }, 'dhis2'), true); assert.equal(evalExpr("sex === 'F' ? 1 : 0", { sex: 'M' }, 'js'), 0); assert.throws(() => evalExpr('#form/a && 1', { a: 1 }, 'xpath'), /and/); assert.throws(() => evalExpr('process.exit()', {}, 'js')); assert.throws(() => evalExpr('unknown > 2', {}, 'js'), /Unknown/);
   const st = newApi(); assert.equal(sendApi('dhis2', st, { url: '/api/me' }).status, 401); assert.equal(sendApi('fhir', st, { url: 'https://real-server.example/fhir/Patient' }).status, 0, 'requests never leave the training host'); assert.equal(sendApi('gateway', st, { url: '/fhir/Patient' }).status, 401); assert.equal(sendApi('openmrs', st, { url: '/openmrs/ws/rest/v1/patient?q=ma' }).status, 401); assert.equal(sendApi('commcare', st, { url: '/a/training-chw/api/case/v2/' }).status, 401);

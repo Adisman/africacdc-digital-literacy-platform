@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public/downloads/academy'
 RES = ROOT / 'restricted/academy'
 MEDIA = ROOT / 'content/academy/media/sims'
-GEN = '2026.12-9'  # raise when the layout changes, so that every document is rebuilt
+GEN = '2026.12-11'  # raise when the layout changes, so that every document is rebuilt
 ACADEMY = 'Digital Health Academy'
 E = html.escape
 CAT = json.loads((ROOT / 'public/data/academy/catalog.json').read_text())
@@ -50,7 +50,7 @@ def cover(k, kind, note=''):
 <div class="foot"><b>{E(k['code'])}</b> · {E(a['title'])} · {E(k.get('levelname') or '')}<br>{E(k.get('version') or '')} · Content checked: {E(k.get('reviewed') or '')}<br>{E(note or 'Issued by the Digital Health Academy. Original training material under the Apache License 2.0. This is not an official publication or certification of the software owner.')}</div></div><span class="docname">{E(k['code'])} · {E(kind)}</span>"""
 
 
-def mdi(x): return re.sub(r'`([^`]+)`', r'<code>\1</code>', re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', E(x, quote=False)))
+def mdi(x): return re.sub(r'`([^`]+)`', r'<code>\1</code>', re.sub(r'(^|[\s("])\*([^\s*][^*\n]*?)\*(?=[\s).,;:!?"]|$)', r'\1<i>\2</i>', re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', E(x, quote=False))))
 def sentences(x, n): # whole sentences up to about n characters
     o = ''
     for y in re.split(r'(?<=[.!?])\s+', x):

@@ -1,34 +1,34 @@
 {
  "course": "dhis2-201",
- "hash": "c94f25f9dc5dfd5f",
- "slides": "01f662eee31176a7",
+ "hash": "0a8044acfd52e67d",
+ "slides": "8153bd36d5baf74b",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "dhis2-201-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 520576,
+   "size": 530653,
    "pages": 53
   },
   {
    "kind": "manual_docx",
    "file": "dhis2-201-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 532890,
+   "size": 536517,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "dhis2-201-workbook.pdf",
    "title": "Participant workbook",
-   "size": 136218,
+   "size": 136217,
    "pages": 28
   },
   {
    "kind": "exercises_pdf",
    "file": "dhis2-201-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 106260,
+   "size": 106264,
    "pages": 17
   },
   {
@@ -49,21 +49,21 @@
    "kind": "quickref_pdf",
    "file": "dhis2-201-quick-reference.pdf",
    "title": "Quick reference guide",
-   "size": 81456,
+   "size": 81452,
    "pages": 9
   },
   {
    "kind": "checklist_pdf",
    "file": "dhis2-201-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 41052,
+   "size": 41051,
    "pages": 2
   },
   {
    "kind": "slides_pptx",
    "file": "dhis2-201-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 802921,
+   "size": 806531,
    "pages": 117
   }
  ]

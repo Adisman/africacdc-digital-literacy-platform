@@ -22,34 +22,48 @@ const svg = (w, h, body, title) => `<svg xmlns="http://www.w3.org/2000/svg" view
 let seq = 0;
 
 function flow(d, o) {
-  // "A > B: label" edges. Nodes are ranked left to right by the longest path that reaches them; long chains wrap.
+  // "A > B: label" edges. The first box is the start. Edges that return to an earlier box are drawn as return lines and do not
+  // change the order. Boxes are ranked by the longest path; long flows continue in the next band, in snake order.
   const nodes = [], edges = []; const add = (n) => { n = n.trim(); let i = nodes.indexOf(n); if (i < 0) { nodes.push(n); i = nodes.length - 1; } return i; };
   for (const l of d.body) { const parts = l.split(/\s+>\s+/); if (parts.length === 1) { add(parts[0]); continue; } let prev = null; parts.forEach((p, k) => { const m = k === parts.length - 1 ? /^(.+?):\s+(.+)$/.exec(p) : null; const i = add(m ? m[1] : p); if (prev != null) edges.push([prev, i, m ? m[2] : '']); prev = i; }); }
-  const n = nodes.length, rank = Array(n).fill(0); for (let k = 0; k < n; k++) for (const [a, b] of edges) if (a !== b && rank[b] < rank[a] + 1 && rank[a] + 1 < n) { if (k > n - 2) continue; rank[b] = rank[a] + 1; }
-  const maxRank = Math.max(...rank), linear = maxRank === n - 1; const W = 158, GX = edges.some((e) => e[2]) ? 92 : 54, perRow = 4;
-  const H = Math.max(...nodes.map((x) => wrap(x, W - 16).length)) * 16 + 26; const pos = [];
-  if (linear && n > perRow) { // snake layout for long chains
-    const GY = 56; const order = rank.map((r, i) => [r, i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-    order.forEach((i, k) => { const row = Math.floor(k / perRow), col = k % perRow, c = row % 2 ? perRow - 1 - col : col; pos[i] = [10 + c * (W + GX), 10 + row * (H + GY)]; });
-    const rows = Math.ceil(n / perRow), w = 20 + perRow * W + (perRow - 1) * GX, h = 20 + rows * H + (rows - 1) * GY; return draw(w, h);
-  }
-  const cols = []; rank.forEach((r, i) => (cols[r] = cols[r] || []).push(i)); const GY = 30, mh = Math.max(...cols.map((c) => c.length)); const h = 20 + mh * H + (mh - 1) * GY;
-  cols.forEach((c, r) => { const ch = c.length * H + (c.length - 1) * GY; c.forEach((i, k) => { pos[i] = [10 + r * (W + GX), (h - ch) / 2 + k * (H + GY)]; }); });
-  return draw(20 + cols.length * W + (cols.length - 1) * GX, h);
-  function draw(w, hh) {
-    const id = 'ar' + ++seq; let e = '', lab = '';
-    for (const [a, b, t] of edges) {
-      const [ax, ay] = pos[a], [bx, by] = pos[b]; let x1, y1, x2, y2, path;
-      if (Math.abs(ay - by) < 2 && bx > ax) { x1 = ax + W; y1 = ay + H / 2; x2 = bx; y2 = y1; path = `M${x1} ${y1} L${x2 - 3} ${y2}`; }
-      else if (Math.abs(ay - by) < 2) { x1 = ax; y1 = ay + H / 2; x2 = bx + W; y2 = y1; if (bx + W + GX + 4 >= ax) path = `M${x1} ${y1} L${x2 + 3} ${y2}`; else { path = `M${ax + W / 2} ${ay + H} C${ax + W / 2} ${ay + H + 34}, ${bx + W / 2} ${by + H + 34}, ${bx + W / 2} ${by + H + 3}`; hh = Math.max(hh, ay + H + 34); y1 = y2 = ay + H + 30; } }
-      else if (Math.abs(ax - bx) < 2) { x1 = x2 = ax + W / 2; y1 = by > ay ? ay + H : ay; y2 = by > ay ? by : by + H; path = `M${x1} ${y1} L${x2} ${by > ay ? y2 - 3 : y2 + 3}`; }
-      else { const f = bx > ax; x1 = f ? ax + W : ax; y1 = ay + H / 2; x2 = f ? bx : bx + W; y2 = by + H / 2; const mx = (x1 + x2) / 2; path = `M${x1} ${y1} C${mx} ${y1}, ${mx} ${y2}, ${f ? x2 - 3 : x2 + 3} ${y2}`; }
-      e += `<path d="${path}" fill="none" stroke="${C.line}" stroke-width="2" marker-end="url(#${id})"/>`;
-      if (t) { const vertical = Math.abs(x1 - x2) < 2, lw = vertical ? 150 : GX - 8, ls = wrap(t, lw, 5.6), lx = (x1 + x2) / 2 + (vertical ? 6 : 0), ly = vertical ? (y1 + y2) / 2 : (y1 + y2) / 2 - 8 - (ls.length - 1) * 6; lab += `<g>${ls.map((s, i) => `<text x="${lx}" y="${ly + i * 12 + (vertical ? 4 : 0)}" font-size="10.5" fill="${C.maroon}" text-anchor="${vertical ? 'start' : 'middle'}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(s)}</text>`).join('')}</g>`; }
+  const n = nodes.length, out = nodes.map(() => []), state = Array(n).fill(0), back = new Set(), topo = []; edges.forEach(([a], k) => out[a].push(k));
+  const visit = (i) => { state[i] = 1; for (const k of out[i]) { const j = edges[k][1]; if (state[j] === 1) back.add(k); else if (!state[j]) visit(j); } state[i] = 2; topo.unshift(i); };
+  const into = new Set(edges.map((e) => e[1])); [...nodes.keys()].sort((x, y) => (into.has(x) && x ? 1 : 0) - (into.has(y) && y ? 1 : 0) || x - y).forEach((i) => { if (!state[i]) visit(i); });
+  const rank = Array(n).fill(0); for (const i of topo) for (const k of out[i]) if (!back.has(k)) rank[edges[k][1]] = Math.max(rank[edges[k][1]], rank[i] + 1);
+  const R = Math.max(...rank) + 1, per = Math.ceil(R / Math.ceil(R / 4)), W = 158, GX = edges.some((e) => e[2]) ? 92 : 54, GY = 30, BY = edges.some((e) => e[2]) ? 66 : 48;
+  const H = Math.max(...nodes.map((x) => wrap(x, W - 16).length)) * 16 + 26, cols = Array.from({ length: R }, () => []); rank.forEach((r, i) => cols[r].push(i));
+  const at = Array(n).fill(0); cols.forEach((c) => { const key = (i) => { const P = edges.filter((e, k) => e[1] === i && !back.has(k)).map((e) => at[e[0]]); return P.length ? P.reduce((x, y) => x + y, 0) / P.length : 0; }; c.sort((x, y) => key(x) - key(y) || x - y); c.forEach((i, k) => (at[i] = k - (c.length - 1) / 2)); });
+  const pos = [], band = (i) => Math.floor(rank[i] / per); let y0 = 0;
+  for (let q = 0; q * per < R; q++) { const g = cols.slice(q * per, (q + 1) * per), mh = Math.max(...g.map((c) => c.length)), h = mh * H + (mh - 1) * GY; g.forEach((c, k) => { const col = q % 2 ? per - 1 - k : k, ch = c.length * H + (c.length - 1) * GY; c.forEach((i, m) => { pos[i] = [col * (W + GX), y0 + (h - ch) / 2 + m * (H + GY)]; }); }); y0 += h + BY; }
+  const id = 'ar' + ++seq; let e = '', lab = '', x0 = 0, x1 = 0, yb = 0, yt = 0; const boxes = nodes.map((_, i) => [pos[i][0], pos[i][1], W, H]), placed = [];
+  boxes.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x + W); yb = Math.max(yb, y + H); yt = Math.min(yt, y); });
+  const hit = (r, L, pad = 0) => L.reduce((s, b) => { const w = Math.min(r[0] + r[2], b[0] + b[2] + pad) - Math.max(r[0], b[0] - pad), h = Math.min(r[1] + r[3], b[1] + b[3] + pad) - Math.max(r[1], b[1] - pad); return s + (w > 0 && h > 0 ? w * h : 0); }, 0);
+  const bez = (P, t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]); };
+  // every line may leave and enter a box at any side; the route with the lowest cost wins (no box in the way, few overlaps, short, simple)
+  const SIDE = { r: [1, 0], l: [-1, 0], b: [0, 1], t: [0, -1] }, drawn = [], used = {}, TS = Array.from({ length: 23 }, (_, i) => (i + 1) / 24);
+  const port = (i, sd, off, gap) => { const [x, y] = pos[i], [nx, ny] = SIDE[sd]; return [x + W / 2 + nx * (W / 2 + gap) + (ny ? off : 0), y + H / 2 + ny * (H / 2 + gap) + (nx ? off * 0.55 : 0)]; };
+  const route = (a, b, bk) => { let best = null; const off = bk ? 20 : 0;
+    for (const sa of 'rlbt') for (const sb of 'rlbt') {
+      const p0 = port(a, sa, off, 0), p3 = port(b, sb, off, 3), D = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]), na = SIDE[sa], nb = SIDE[sb], op = na[0] === -nb[0] && na[1] === -nb[1], same = sa === sb, k = same ? 40 + D * 0.07 : Math.max(24, Math.min(80, D * 0.5));
+      const P = [p0, [p0[0] + na[0] * k, p0[1] + na[1] * k], [p3[0] + nb[0] * k, p3[1] + nb[1] * k], p3], S = TS.map((t) => bez(P, t)); let c = D * 0.5 + (op ? 0 : same ? 46 : 62) + (bk && !same ? 24 : 0); let q = p0;
+      for (const [x, y] of S) { c += Math.hypot(x - q[0], y - q[1]) * 0.35; q = [x, y]; boxes.forEach((z, i) => { const m = i === a || i === b ? -1.5 : 7; if (x > z[0] - m && x < z[0] + W + m && y > z[1] - m && y < z[1] + H + m) c += 260; }); if (drawn.some((r) => r[2] !== a && r[3] !== b && Math.abs(r[0] - x) < 7 && Math.abs(r[1] - y) < 7)) c += 13; }
+      if (!bk && used[a + sa] === 'in') c += 70; if (!bk && used[b + sb] === 'out') c += 70; // a line that arrives and a line that leaves should not share one point
+      if (!best || c < best.c) best = { c, P, S, sa, sb };
     }
-    const start = new Set(edges.map((x) => x[1])); const ns = nodes.map((x, i) => node(x, pos[i][0], pos[i][1], W, H, d.notes, i, { statik: o.statik, ...(start.has(i) || !edges.length ? {} : { fill: C.dark, stroke: C.dark, color: '#fff' }) })).join('');
-    return [w, hh, arrowDefs(id) + e + lab + ns];
-  }
+    if (!bk) { used[a + best.sa] = used[a + best.sa] || 'out'; used[b + best.sb] = used[b + best.sb] || 'in'; } drawn.push(...best.S.slice(2, -2).map((q) => [...q, a, b])); return best.P;
+  };
+  const order = edges.map((_, k) => k).sort((x, y) => (back.has(x) ? 1 : 0) - (back.has(y) ? 1 : 0) || Math.abs(rank[edges[x][1]] - rank[edges[x][0]]) - Math.abs(rank[edges[y][1]] - rank[edges[y][0]]) || x - y), ROUTE = []; order.forEach((k) => (ROUTE[k] = route(edges[k][0], edges[k][1], back.has(k))));
+  edges.forEach(([a, b, t], k) => {
+    const bk = back.has(k), P = ROUTE[k];
+    P.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }); for (let z = 0; z <= 1; z += 0.1) { const y = bez(P, z)[1]; yb = Math.max(yb, y + 4); yt = Math.min(yt, y - 4); }
+    e += `<path d="M${P[0].map((v) => +v.toFixed(1)).join(' ')} C${P.slice(1).map((q) => q.map((v) => +v.toFixed(1)).join(' ')).join(', ')}" fill="none" stroke="${C.line}" stroke-width="2"${bk ? ' stroke-dasharray="6 4"' : ''} marker-end="url(#${id})"/>`;
+    if (!t) return; const steep = Math.abs(P[0][0] - P[3][0]) < 30, ls = wrap(t, steep ? 150 : GX - 6, 5.6), lw = Math.max(...ls.map((x) => x.length)) * 5.5, lh = ls.length * 12; let best = null;
+    for (const [z, sx, sy] of [[0.5, 0, -1], [0.5, 0, 1], [0.6, 0, -1], [0.4, 0, -1], [0.68, 0, -1], [0.32, 0, -1], [0.68, 0, 1], [0.32, 0, 1], [0.5, 1, 0], [0.5, -1, 0], [0.75, 1, 0], [0.25, 1, 0], [0.75, -1, 0], [0.25, -1, 0]]) { const [px, py] = bez(P, z), x = px + sx * (lw / 2 + 7) - (steep && !sx ? -(lw / 2 + 7) : 0), y = py + (sy < 0 ? -lh / 2 - 5 : sy > 0 ? lh / 2 + 6 : 0), r = [x - lw / 2, y - lh / 2, lw, lh], cost = hit(r, boxes, 3) * 6 + hit(r, placed, 1) * 4 + (best ? 1 : 0); if (!best || cost < best.cost - 0.5) best = { cost, x, y, r }; if (cost < 2) break; }
+    placed.push(best.r); x0 = Math.min(x0, best.r[0]); x1 = Math.max(x1, best.r[0] + lw); yt = Math.min(yt, best.r[1]); yb = Math.max(yb, best.r[1] + lh);
+    lab += `<g>${ls.map((s, i) => `<text x="${+best.x.toFixed(1)}" y="${+(best.r[1] + 9.5 + i * 12).toFixed(1)}" font-size="10.5" fill="${C.maroon}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(s)}</text>`).join('')}</g>`;
+  });
+  const ns = nodes.map((x, i) => node(x, pos[i][0], pos[i][1], W, H, d.notes, i, { statik: o.statik, ...((into.has(i) && i) || !edges.length ? {} : { fill: C.dark, stroke: C.dark, color: '#fff' }) })).join('');
+  return [x1 - x0 + 20, yb - yt + 20, `${arrowDefs(id)}<g transform="translate(${+(10 - x0).toFixed(1)} ${+(10 - yt).toFixed(1)})">${e}${lab}${ns}</g>`];
 }
 function layers(d, o) {
   const W = 760, LW = 150, rows = d.body.map((l) => { const k = l.indexOf(':'); return k < 0 ? [l.trim(), []] : [l.slice(0, k).trim(), l.slice(k + 1).split('|').map((x) => x.trim()).filter(Boolean)]; }); let y = 10, s = '';

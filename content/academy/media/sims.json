@@ -9,5 +9,7 @@
  "e-consult": "EMR consultation: vitals, lab, diagnosis and safe prescribing",
  "c-household": "eCHIS: register a household and its members",
  "c-sickchild": "eCHIS: sick child visit with a danger sign",
- "o-visit": "OpenSRP 2: complete a due immunisation visit"
+ "o-visit": "OpenSRP 2: complete a due immunisation visit",
+ "o3-visit": "OpenMRS 3: one complete outpatient visit",
+ "b-consult": "Bahmni: a consultation from the patient list to Save"
 }

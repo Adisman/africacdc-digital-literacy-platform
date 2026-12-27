@@ -4,8 +4,8 @@
 // Everything here is SIMULATED with synthetic data: no real server, credential or patient is involved.
 
 // ───────── JSON editor with checks ─────────
-export function getPath(o, path) { // a.b[0].c  ·  [*] = every element → returns a list of values
-  let cur = [o]; for (const part of String(path).match(/[^.[\]]+|\[(?:\d+|\*)\]/g) || []) { const nx = []; for (const c of cur) { if (c == null) continue; if (part === '[*]') { if (Array.isArray(c)) nx.push(...c); } else if (part[0] === '[') nx.push(c[+part.slice(1, -1)]); else if (typeof c === 'object') nx.push(c[part]); } cur = nx; } return cur.filter((x) => x !== undefined);
+export function getPath(o, path) { // a.b[0].c  ·  [*] = every element  ·  ["a key/with.dots"] → returns a list of values
+  let cur = [o]; for (const part of String(path).match(/\["[^"]+"\]|[^.[\]]+|\[(?:\d+|\*)\]/g) || []) { const nx = []; for (const c of cur) { if (c == null) continue; if (part === '[*]') { if (Array.isArray(c)) nx.push(...c); } else if (part.startsWith('["')) nx.push(c[part.slice(2, -2)]); else if (part[0] === '[') nx.push(c[+part.slice(1, -1)]); else if (typeof c === 'object') nx.push(c[part]); } cur = nx; } return cur.filter((x) => x !== undefined);
 }
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export function runCheck(obj, c) {

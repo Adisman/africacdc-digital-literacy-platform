@@ -1,0 +1,1655 @@
+[
+ {
+  "id": "omrs-visit-sim",
+  "academy": "openmrs",
+  "title": "Run a complete outpatient visit in OpenMRS 3",
+  "type": "sim",
+  "minutes": 15,
+  "intro": "You work as the nurse and then as the clinician of an outpatient clinic. The screens are a simplified copy of the OpenMRS 3 layout, and the patients are invented. Use the guided mode first, and then the check mode without hints.\n\nTwo mistakes in this lab would harm a real patient: writing in the chart of another person, and ordering a medicine against a recorded allergy. The simulator stops you if you make one of them.",
+  "debrief": "You worked in the same order as in a real visit: identify, start the visit, measure, record the allergy, order, read the result, write the note, prescribe, end the visit. On a real system the names of menus can differ, but the order stays.",
+  "spec": {
+   "sim": "o3-visit"
+  }
+ },
+ {
+  "id": "omrs-registration-sim",
+  "academy": "openmrs",
+  "title": "Search before you register",
+  "type": "sim",
+  "minutes": 10,
+  "intro": "Two people arrive at the registration desk. One has a record with another spelling of the name, and the other is new. You search, compare, correct and register. The simulator shows a general electronic record, so the exercise is useful for OpenMRS 3 and for Bahmni.",
+  "debrief": "A duplicate record hides allergies and results from the next clinician. Searching with the phone number and with parts of the name takes one minute and prevents this. Make it a habit for every patient, also when the queue is long.",
+  "spec": {
+   "sim": "e-reg"
+  }
+ },
+ {
+  "id": "omrs-o3-config",
+  "academy": "openmrs",
+  "title": "Configure the O3 frontend with JSON",
+  "type": "json",
+  "minutes": 30,
+  "intro": "You write parts of a configuration file for the OpenMRS 3 frontend of Tamba District Hospital. Each key is the name of a frontend module, and each value holds only the settings that differ from the default.\n\nThe checks look at the structure of your JSON and at the values. On a real system you would try each setting in the implementer tools first, and then copy it into the file.",
+  "debrief": "You changed a logo, a queue, a registration form and a slot without programming. Before such a file goes to production, load it on a test server, clear your own temporary settings, and sign in as a normal user. Then commit it with the reason for the change.",
+  "spec": {
+   "label": "tamba-config.json",
+   "rows": 18,
+   "tasks": [
+    {
+     "task": "Set the logo of the login page. The module is `@openmrs/esm-login-app`. The image is `/openmrs/spa/tamba.png`, and the alternative text is `Tamba District Hospital`.",
+     "hint": "The setting is `logo`, an object with `src` and `alt`.",
+     "start": {
+      "@openmrs/esm-login-app": {
+       "logo": {
+        "src": "",
+        "alt": ""
+       }
+      }
+     },
+     "checks": [
+      {
+       "p": "[\"@openmrs/esm-login-app\"].logo.src",
+       "is": "/openmrs/spa/tamba.png",
+       "msg": "`src` is the address of the image"
+      },
+      {
+       "p": "[\"@openmrs/esm-login-app\"].logo.alt",
+       "is": "Tamba District Hospital",
+       "msg": "`alt` describes the image for screen readers"
+      }
+     ],
+     "solution": {
+      "@openmrs/esm-login-app": {
+       "logo": {
+        "src": "/openmrs/spa/tamba.png",
+        "alt": "Tamba District Hospital"
+       }
+      }
+     },
+     "good": "The alternative text is read aloud by a screen reader, and it is shown when the image cannot be loaded."
+    },
+    {
+     "task": "Configure the service queues (`@openmrs/esm-service-queues-app`). The first queue is `Outpatient Triage`. The waiting time becomes orange after 60 minutes and red after 120 minutes.",
+     "hint": "Use `defaultInitialServiceQueue` and the list `waitTimeThresholds` with objects such as `{ \"waitTimeInMinutes\": 60, \"color\": \"orange\" }`.",
+     "start": {
+      "@openmrs/esm-service-queues-app": {
+       "defaultInitialServiceQueue": "",
+       "waitTimeThresholds": []
+      }
+     },
+     "checks": [
+      {
+       "p": "[\"@openmrs/esm-service-queues-app\"].defaultInitialServiceQueue",
+       "is": "Outpatient Triage",
+       "msg": "The default queue is Outpatient Triage"
+      },
+      {
+       "p": "[\"@openmrs/esm-service-queues-app\"].waitTimeThresholds[0].waitTimeInMinutes",
+       "is": 60,
+       "msg": "The first limit is the number 60"
+      },
+      {
+       "p": "[\"@openmrs/esm-service-queues-app\"].waitTimeThresholds[0].color",
+       "is": "orange",
+       "msg": "The first colour is orange"
+      },
+      {
+       "p": "[\"@openmrs/esm-service-queues-app\"].waitTimeThresholds[1].waitTimeInMinutes",
+       "is": 120,
+       "msg": "The second limit is the number 120"
+      },
+      {
+       "p": "[\"@openmrs/esm-service-queues-app\"].waitTimeThresholds[1].color",
+       "is": "red",
+       "msg": "The second colour is red"
+      }
+     ],
+     "solution": {
+      "@openmrs/esm-service-queues-app": {
+       "defaultInitialServiceQueue": "Outpatient Triage",
+       "waitTimeThresholds": [
+        {
+         "waitTimeInMinutes": 60,
+         "color": "orange"
+        },
+        {
+         "waitTimeInMinutes": 120,
+         "color": "red"
+        }
+       ]
+      }
+     },
+     "good": "The limits are numbers without quotes. A text such as \"60\" can be rejected by the configuration schema."
+    },
+    {
+     "task": "Add the field \"Referred by\" to the registration form. Define the field `referredBy` as a person attribute with the UUID `4dd56a75-14ab-4148-8700-1f4f704dc5b0`. Define a section `additional` that contains it, and add this section as the last one of the form.",
+     "hint": "You need three lists: `sections` with the four names, `sectionDefinitions` with `id`, `name` and `fields`, and `fieldDefinitions` with `id`, `type`, `uuid` and `label`.",
+     "start": {
+      "@openmrs/esm-patient-registration-app": {
+       "sections": [
+        "demographics",
+        "contact",
+        "relationships"
+       ],
+       "sectionDefinitions": [],
+       "fieldDefinitions": []
+      }
+     },
+     "checks": [
+      {
+       "p": "[\"@openmrs/esm-patient-registration-app\"].sections[3]",
+       "is": "additional",
+       "msg": "The section `additional` is the last entry in `sections`"
+      },
+      {
+       "p": "[\"@openmrs/esm-patient-registration-app\"].sectionDefinitions[0].id",
+       "is": "additional",
+       "msg": "The section is defined with the same id"
+      },
+      {
+       "p": "[\"@openmrs/esm-patient-registration-app\"].sectionDefinitions[0].fields[0]",
+       "is": "referredBy",
+       "msg": "The section contains the field `referredBy`"
+      },
+      {
+       "p": "[\"@openmrs/esm-patient-registration-app\"].fieldDefinitions[0].id",
+       "is": "referredBy",
+       "msg": "The field is defined with the same id"
+      },
+      {
+       "p": "[\"@openmrs/esm-patient-registration-app\"].fieldDefinitions[0].type",
+       "is": "person attribute",
+       "msg": "The type is `person attribute`"
+      },
+      {
+       "p": "[\"@openmrs/esm-patient-registration-app\"].fieldDefinitions[0].uuid",
+       "is": "4dd56a75-14ab-4148-8700-1f4f704dc5b0",
+       "msg": "The UUID of the person attribute type is correct"
+      }
+     ],
+     "solution": {
+      "@openmrs/esm-patient-registration-app": {
+       "sections": [
+        "demographics",
+        "contact",
+        "relationships",
+        "additional"
+       ],
+       "sectionDefinitions": [
+        {
+         "id": "additional",
+         "name": "Additional details",
+         "fields": [
+          "referredBy"
+         ]
+        }
+       ],
+       "fieldDefinitions": [
+        {
+         "id": "referredBy",
+         "type": "person attribute",
+         "uuid": "4dd56a75-14ab-4148-8700-1f4f704dc5b0",
+         "label": "Referred by",
+         "validation": {
+          "required": false
+         }
+        }
+       ]
+      }
+     },
+     "good": "The person attribute type must also exist in the backend, for example through an Initializer file. Configuration shows the field, and metadata stores the answer."
+    },
+    {
+     "task": "Remove the extension `programs-overview-widget` from the patient summary, and allow only locations with the tag *Visit Location* when a visit starts. Both settings belong to `@openmrs/esm-patient-chart-app`. The slot is `patient-chart-summary-dashboard-slot`.",
+     "hint": "The path is `extensionSlots` → slot name → `remove`, a list. The second setting is `restrictByVisitLocationTag`.",
+     "start": {
+      "@openmrs/esm-patient-chart-app": {
+       "extensionSlots": {
+        "patient-chart-summary-dashboard-slot": {}
+       }
+      }
+     },
+     "checks": [
+      {
+       "p": "[\"@openmrs/esm-patient-chart-app\"].extensionSlots[\"patient-chart-summary-dashboard-slot\"].remove[0]",
+       "is": "programs-overview-widget",
+       "msg": "The slot has a list `remove` with the extension"
+      },
+      {
+       "p": "[\"@openmrs/esm-patient-chart-app\"].restrictByVisitLocationTag",
+       "is": true,
+       "msg": "`restrictByVisitLocationTag` is true"
+      }
+     ],
+     "solution": {
+      "@openmrs/esm-patient-chart-app": {
+       "restrictByVisitLocationTag": true,
+       "extensionSlots": {
+        "patient-chart-summary-dashboard-slot": {
+         "remove": [
+          "programs-overview-widget"
+         ]
+        }
+       }
+      }
+     },
+     "good": "`true` is written without quotes. On your own system, take the names of slots and extensions from the UI editor, because they can change between versions."
+    }
+   ]
+  }
+ },
+ {
+  "id": "omrs-form-schema",
+  "academy": "openmrs",
+  "title": "Build a clinical form as an O3 schema",
+  "type": "json",
+  "minutes": 35,
+  "intro": "You complete the JSON schema of an antenatal form for OpenMRS 3. You add a number field, a coded question, a skip rule and a calculated date. The identifiers of the concepts are training values that follow the pattern of the CIEL dictionary.\n\nThe checks compare the parts that the form engine needs. In the form builder you would see a live preview next to the text.",
+  "debrief": "The type says what is stored, the rendering says how it looks, and expressions use the `id` of other questions. Test every rule on both sides of the limit and with an empty value, before you publish the form.",
+  "spec": {
+   "label": "antenatal.json",
+   "rows": 20,
+   "tasks": [
+    {
+     "task": "Complete the question for the systolic blood pressure. It is an observation, it is required, it is shown as a number, and the allowed range is 50 to 260. The concept is `5085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.",
+     "hint": "`type` is `obs`. Inside `questionOptions` you need `rendering`, `concept`, `min` and `max`. Write the limits as text, as in the examples of the form engine.",
+     "start": {
+      "id": "systolic",
+      "label": "Systolic blood pressure (mmHg)",
+      "type": "",
+      "required": false,
+      "questionOptions": {
+       "rendering": "text",
+       "concept": "",
+       "min": "",
+       "max": ""
+      }
+     },
+     "checks": [
+      {
+       "p": "type",
+       "is": "obs",
+       "msg": "`type` is obs"
+      },
+      {
+       "p": "required",
+       "is": true,
+       "msg": "The question is required"
+      },
+      {
+       "p": "questionOptions.rendering",
+       "is": "number",
+       "msg": "`rendering` is number"
+      },
+      {
+       "p": "questionOptions.concept",
+       "is": "5085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "msg": "The concept is the systolic blood pressure"
+      },
+      {
+       "p": "questionOptions.min",
+       "re": "^50$",
+       "msg": "The lower limit is 50"
+      },
+      {
+       "p": "questionOptions.max",
+       "re": "^260$",
+       "msg": "The upper limit is 260"
+      }
+     ],
+     "solution": {
+      "id": "systolic",
+      "label": "Systolic blood pressure (mmHg)",
+      "type": "obs",
+      "required": true,
+      "questionOptions": {
+       "rendering": "number",
+       "concept": "5085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "min": "50",
+       "max": "260"
+      }
+     },
+     "good": "The unit is in the label, so nobody has to guess it."
+    },
+    {
+     "task": "Write the question \"Did the woman have a convulsion?\" as radio buttons with the answers Yes (`1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`) and No (`1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`). The `id` is `convulsion`, and the concept is `113054AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.",
+     "hint": "Coded answers are a list `answers` in `questionOptions`. Each entry has a `concept` and a `label`.",
+     "start": {
+      "id": "",
+      "label": "Did the woman have a convulsion?",
+      "type": "obs",
+      "questionOptions": {
+       "rendering": "",
+       "concept": "",
+       "answers": []
+      }
+     },
+     "checks": [
+      {
+       "p": "id",
+       "is": "convulsion",
+       "msg": "The id is convulsion"
+      },
+      {
+       "p": "questionOptions.rendering",
+       "is": "radio",
+       "msg": "`rendering` is radio"
+      },
+      {
+       "p": "questionOptions.concept",
+       "is": "113054AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "msg": "The concept of the question is set"
+      },
+      {
+       "p": "questionOptions.answers[0].concept",
+       "is": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "msg": "The first answer is Yes"
+      },
+      {
+       "p": "questionOptions.answers[0].label",
+       "re": "^[Yy]es$",
+       "msg": "The first answer has the label Yes"
+      },
+      {
+       "p": "questionOptions.answers[1].concept",
+       "is": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "msg": "The second answer is No"
+      }
+     ],
+     "solution": {
+      "id": "convulsion",
+      "label": "Did the woman have a convulsion?",
+      "type": "obs",
+      "questionOptions": {
+       "rendering": "radio",
+       "concept": "113054AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "answers": [
+        {
+         "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+         "label": "Yes"
+        },
+        {
+         "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+         "label": "No"
+        }
+       ]
+      }
+     },
+     "good": "Labels can be translated, and the concepts stay the same in every language."
+    },
+    {
+     "task": "Show the question about the time of the convulsion only when the answer to `convulsion` is Yes. Add a rule that **hides** it in all other cases.",
+     "hint": "Use `hide` with `hideWhenExpression`. Compare `convulsion` with the identifier of the answer Yes: `convulsion !== '1065…'`.",
+     "start": {
+      "id": "convulsionTime",
+      "label": "When did the convulsion happen?",
+      "type": "obs",
+      "questionOptions": {
+       "rendering": "datetime",
+       "concept": "163137AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+     },
+     "checks": [
+      {
+       "p": "hide.hideWhenExpression",
+       "re": "^\\s*convulsion\\s*!==?\\s*[\"']1065A{32}[\"']\\s*$",
+       "msg": "The rule hides the question when the answer is not Yes"
+      },
+      {
+       "p": "questionOptions.rendering",
+       "is": "datetime",
+       "msg": "The question still asks for date and time"
+      }
+     ],
+     "solution": {
+      "id": "convulsionTime",
+      "label": "When did the convulsion happen?",
+      "type": "obs",
+      "hide": {
+       "hideWhenExpression": "convulsion !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+      },
+      "questionOptions": {
+       "rendering": "datetime",
+       "concept": "163137AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+     },
+     "good": "With an empty answer the question is hidden too, because an empty value is not Yes. This is what you want."
+    },
+    {
+     "task": "Complete the field for the expected date of delivery. It is calculated from the question with the `id` `lmp` with the helper `calcEDD`, it is shown as a date, and nobody can change it by hand.",
+     "hint": "Inside `questionOptions` add `calculate` with `calculateExpression`. Beside `questionOptions` add `readonly` with the value true.",
+     "start": {
+      "id": "edd",
+      "label": "Expected date of delivery",
+      "type": "obs",
+      "questionOptions": {
+       "rendering": "date",
+       "concept": "5596AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+     },
+     "checks": [
+      {
+       "p": "questionOptions.calculate.calculateExpression",
+       "re": "^\\s*calcEDD\\(\\s*lmp\\s*\\)\\s*$",
+       "msg": "The expression is calcEDD(lmp)"
+      },
+      {
+       "p": "readonly",
+       "re": "^true$",
+       "msg": "The field is read only"
+      },
+      {
+       "p": "questionOptions.rendering",
+       "is": "date",
+       "msg": "The field is a date"
+      }
+     ],
+     "solution": {
+      "id": "edd",
+      "label": "Expected date of delivery",
+      "type": "obs",
+      "readonly": true,
+      "questionOptions": {
+       "rendering": "date",
+       "concept": "5596AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "calculate": {
+        "calculateExpression": "calcEDD(lmp)"
+       }
+      }
+     },
+     "good": "A calculated value that can be overwritten is a source of errors. Read only protects it."
+    }
+   ]
+  }
+ },
+ {
+  "id": "omrs-sql-report",
+  "academy": "openmrs",
+  "title": "Check data quality and write reports with SQL",
+  "type": "sql",
+  "minutes": 40,
+  "intro": "The database in this lab has tables with the same names and roles as the core tables of OpenMRS: `person`, `person_name`, `visit`, `encounter`, `obs` and others. It contains 90 synthetic patients and five months of work. The names of the concepts are in the simplified table `concept_name`.\n\nYou only read. On a real system, use a copy of the database, exclude voided rows, and never change clinical data with SQL.",
+  "debrief": "You found open visits, a missing date of birth, a probable typing error and two duplicate records with a few lines of SQL. Give such a list to the records team every month. The correction itself is done in OpenMRS, so that the history stays complete.",
+  "spec": {
+   "dataset": "emr",
+   "tasks": [
+    {
+     "task": "How many visits were started in each month? Return the month (`YYYY-MM`) and the number, in the order of time.",
+     "hint": "`substr(date_started, 1, 7)` gives the month. Group by it and sort by it.",
+     "solution": "SELECT substr(date_started,1,7) AS month, COUNT(*) AS visits FROM visit GROUP BY month ORDER BY month",
+     "ordered": true,
+     "good": "Five months with 30 to 40 visits. A month with a sudden drop would be a reason to ask."
+    },
+    {
+     "task": "Find all visits that nobody ended. Return `visit_id`, `patient_id` and `date_started`, the oldest first.",
+     "hint": "An open visit has no value in `date_stopped`: `WHERE date_stopped IS NULL`.",
+     "solution": "SELECT visit_id, patient_id, date_started FROM visit WHERE date_stopped IS NULL ORDER BY date_started",
+     "ordered": true,
+     "good": "Patient 40 has three open visits. This is not a patient who stayed for months, but a workflow problem."
+    },
+    {
+     "task": "Count the diagnoses. The question is the concept `Visit diagnosis` (`concept_id` 1284), and the answer is in `value_coded`. Return the name of the diagnosis and the number, the most frequent first. Exclude voided rows.",
+     "hint": "Join `obs` with `concept_name` on `value_coded = concept_id`, filter `obs.concept_id = 1284 AND obs.voided = 0`, group by the name.",
+     "solution": "SELECT c.name, COUNT(*) AS n FROM obs o JOIN concept_name c ON c.concept_id = o.value_coded WHERE o.concept_id = 1284 AND o.voided = 0 GROUP BY c.name ORDER BY n DESC",
+     "good": "These are diagnoses and not patients. The same person can have malaria twice."
+    },
+    {
+     "task": "Find weights that are not possible. Return `person_id`, `value_numeric` and `obs_datetime` for all weights (`concept_id` 5089) above 250 kg.",
+     "hint": "`WHERE concept_id = 5089 AND value_numeric > 250`.",
+     "solution": "SELECT person_id, value_numeric, obs_datetime FROM obs WHERE concept_id = 5089 AND value_numeric > 250",
+     "good": "710 kg is probably 71.0 kg. The nurse who knows the patient must confirm it before anybody corrects it."
+    },
+    {
+     "task": "Find possible duplicate records: people with the same given name, family name, gender and date of birth. Return given name, family name, date of birth and the number of records.",
+     "hint": "Join `person` with `person_name`, group by the four columns, and use `HAVING COUNT(*) > 1`.",
+     "solution": "SELECT n.given_name, n.family_name, p.birthdate, COUNT(*) AS records FROM person p JOIN person_name n ON n.person_id = p.person_id GROUP BY n.given_name, n.family_name, p.gender, p.birthdate HAVING COUNT(*) > 1",
+     "good": "The query finds only exact matches. Duplicates with another spelling need other methods, for example a comparison of phone numbers."
+    },
+    {
+     "task": "How many different patients had a confirmed high blood pressure value? Count the people with at least one systolic value (`concept_id` 5085) of 140 or more. Return one number.",
+     "hint": "`COUNT(DISTINCT person_id)` counts each person once.",
+     "solution": "SELECT COUNT(DISTINCT person_id) AS patients FROM obs WHERE concept_id = 5085 AND value_numeric >= 140 AND voided = 0",
+     "good": "Without DISTINCT you count measurements. One value of 140 or more is not a diagnosis, but it is a reason to measure again."
+    }
+   ]
+  }
+ },
+ {
+  "id": "omrs-server-terminal",
+  "academy": "openmrs",
+  "title": "Back up and check an OpenMRS 3 server",
+  "type": "terminal",
+  "minutes": 35,
+  "intro": "You are the administrator of an OpenMRS 3 server that runs with Docker Compose. Tonight you will install a new release. Before that, you check the services, look at the logs, make a database dump and prove that it can be read.\n\nThe terminal is simulated. It accepts the correct commands for each task and explains dangerous ones. You can read files with `cat` and list them with `ls`.",
+  "debrief": "You checked before you changed anything, you made a dump that is consistent while people work, and you looked into the file instead of trusting its name. On a real server you would now copy the encrypted file to another machine and test the restore there.",
+  "spec": {
+   "host": "o3-prod",
+   "user": "admin",
+   "cwd": "/opt/openmrs",
+   "banner": "Ubuntu 24.04 LTS · training server (simulated)",
+   "files": {
+    "/opt/openmrs/README.md": "Production of Tamba District Hospital\nRelease: see TAG in .env\nServices: gateway frontend backend db\nBackups: /backup (local), nas-2 (other building)\n",
+    "/opt/openmrs/.env": "TAG=3.8.0\nOMRS_DB_USER=openmrs\nOMRS_DB_PASSWORD=********\nMYSQL_ROOT_PASSWORD=********\n"
+   },
+   "tasks": [
+    {
+     "task": "Show the state of all services of this installation.",
+     "hint": "The command is `docker compose ps`.",
+     "accept": [
+      "(sudo )?docker compose ps( -a)?",
+      "(sudo )?docker-compose ps"
+     ],
+     "solution": "docker compose ps",
+     "out": "NAME                 SERVICE    STATUS                  PORTS\nopenmrs-gateway-1    gateway    Up 12 days              0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp\nopenmrs-frontend-1   frontend   Up 12 days (healthy)    80/tcp\nopenmrs-backend-1    backend    Up 12 days (healthy)    8080/tcp\nopenmrs-db-1         db         Up 12 days (healthy)    3306/tcp\n",
+     "near": [
+      [
+       "^docker ps$",
+       "This works too, but it shows all containers of the machine. Use the Compose command for this installation."
+      ]
+     ]
+    },
+    {
+     "task": "Ask the backend whether it has started. The address is `http://localhost/openmrs/health/started`.",
+     "hint": "Use `curl -f` followed by the address. The option `-f` makes the command fail when the status is an error.",
+     "accept": [
+      "curl (-[a-zA-Z]+ )*(http://)?localhost/openmrs/health/started( -[a-zA-Z]+)*"
+     ],
+     "solution": "curl -f http://localhost/openmrs/health/started",
+     "out": "OK\n"
+    },
+    {
+     "task": "Look at the last 100 lines of the backend log.",
+     "hint": "`docker compose logs` with the option `--tail=100` and the name of the service.",
+     "accept": [
+      "(sudo )?docker compose logs (--tail[= ]100|-n ?100)( --timestamps| -t)* backend",
+      "(sudo )?docker compose logs backend (--tail[= ]100|-n ?100)"
+     ],
+     "solution": "docker compose logs --tail=100 backend",
+     "out": "backend-1  | INFO - InitializerActivator: locations - no change (checksum)\nbackend-1  | INFO - InitializerActivator: ampathforms - no change (checksum)\nbackend-1  | WARN - SearchIndex: 0 pending updates\nbackend-1  | INFO - Server startup in 214 s\n",
+     "near": [
+      [
+       "logs -f",
+       "Good for watching, but it never ends. Use --tail=100 to see the last lines only."
+      ]
+     ]
+    },
+    {
+     "task": "Check the free space of the disks in a readable form. The dump needs about 6 GB.",
+     "hint": "`df -h`",
+     "accept": [
+      "df -h( /\\S*)?"
+     ],
+     "solution": "df -h",
+     "out": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       196G   88G   99G  48% /\n/dev/sdb1       984G  310G  624G  34% /backup\n"
+    },
+    {
+     "task": "Make a consistent dump of the database `openmrs` and write it to `/backup/openmrs-before-upgrade.sql`. Use the program `mysqldump` in the service `db`, with the option `--single-transaction` and the user `root`. The password is in the variable `$MYSQL_ROOT_PASSWORD` of the container.",
+     "hint": "`docker compose exec -T db sh -c 'exec mysqldump --single-transaction -u root -p\"$MYSQL_ROOT_PASSWORD\" openmrs' > FILE`",
+     "accept": [
+      "(sudo )?docker compose exec -T db sh -c '(exec )?mysqldump .*--single-transaction.* openmrs' ?> ?/backup/openmrs-before-upgrade\\.sql"
+     ],
+     "solution": "docker compose exec -T db sh -c 'exec mysqldump --single-transaction --routines -u root -p\"$MYSQL_ROOT_PASSWORD\" openmrs' > /backup/openmrs-before-upgrade.sql",
+     "out": "",
+     "near": [
+      [
+       "mysqldump(?!.*single-transaction)",
+       "Add --single-transaction. Without it, the dump can be inconsistent while users save data."
+      ],
+      [
+       "exec db",
+       "Add -T after exec. Without it, the output can contain characters of the terminal that damage the file."
+      ]
+     ],
+     "creates": {
+      "/backup/openmrs-before-upgrade.sql": "-- MariaDB dump 10.19  Distrib 10.11.7-MariaDB\n-- Host: localhost    Database: openmrs\n-- Dump completed on 2026-12-15 19:12:40\n"
+     }
+    },
+    {
+     "task": "The command gave no message. Check that the file exists and how large it is.",
+     "hint": "`ls -lh /backup/openmrs-before-upgrade.sql`",
+     "accept": [
+      "ls -lh /backup/openmrs-before-upgrade\\.sql",
+      "ls -(lh|hl|alh|lah) /backup/?(\\S*)?",
+      "du -h /backup/openmrs-before-upgrade\\.sql"
+     ],
+     "solution": "ls -lh /backup/openmrs-before-upgrade.sql",
+     "out": "-rw-r--r-- 1 admin admin 5.8G Dec 15 19:12 /backup/openmrs-before-upgrade.sql\n"
+    },
+    {
+     "task": "A complete dump ends with the line \"Dump completed\". Look at the last line of the file.",
+     "hint": "`tail -n 1` shows the last line.",
+     "accept": [
+      "tail (-n ?1|-1) /backup/openmrs-before-upgrade\\.sql",
+      "tail /backup/openmrs-before-upgrade\\.sql",
+      "tail (-n ?[2-5]|-[2-5]) /backup/openmrs-before-upgrade\\.sql"
+     ],
+     "solution": "tail -n 1 /backup/openmrs-before-upgrade.sql",
+     "out": "-- Dump completed on 2026-12-15 19:12:40\n"
+    },
+    {
+     "task": "Only the administrator should be able to read the file, because it contains all patients. Set the rights so that only the owner can read and write.",
+     "hint": "`chmod 600 FILE`",
+     "accept": [
+      "(sudo )?chmod (600|u=rw,go=|go-rwx|og-rwx) /backup/openmrs-before-upgrade\\.sql"
+     ],
+     "solution": "chmod 600 /backup/openmrs-before-upgrade.sql",
+     "out": ""
+    }
+   ],
+   "danger": [
+    [
+     "down (-v|--volumes)|down .*(-v|--volumes)",
+     "This would delete the volumes and with them the database of the hospital."
+    ],
+    [
+     "volume rm|system prune",
+     "This can delete the data of the hospital. Never use it on this server without a tested backup."
+    ],
+    [
+     "rm -rf",
+     "Stop. This deletes files without asking."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "omrs-incident",
+  "academy": "openmrs",
+  "title": "Incident: OpenMRS does not open on a Monday morning",
+  "type": "scenario",
+  "minutes": 20,
+  "intro": "It is 07:50 on Monday. The registration desk calls: OpenMRS shows an error, and 60 patients are waiting. You are the administrator of a hospital that runs OpenMRS 3 with Docker Compose.\n\nDecide step by step. Each decision has an effect and an explanation. Some choices cost time, and one would cost the hospital its data.",
+  "debrief": "The cause was one wrong character in a password file, changed on Friday without a note. The most useful question was \"What changed?\". The team now writes every change into a list, tests the start after each change, and never changes a server on Friday afternoon.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "You open the address yourself. The page shows **502 Bad Gateway**. What do you do first?",
+     "options": [
+      {
+       "t": "Tell the clinical lead now, so that the departments start with paper forms, and give the time of the next message",
+       "to": "b",
+       "fb": "Patients come first. The departments can work, and you have quiet time for the search."
+      },
+      {
+       "t": "Say nothing until you know the reason",
+       "to": "a2",
+       "fb": "The desk waits, the queue grows, and people call you every two minutes.",
+       "ok": false
+      },
+      {
+       "t": "Restart the server with the power button",
+       "to": "a3",
+       "fb": "The database can be damaged by a hard stop, and the traces of the reason are lost.",
+       "ok": false
+      }
+     ]
+    },
+    "a2": {
+     "text": "At 08:10 the director is standing next to you. 95 patients are waiting, and nobody knows what to do. What now?",
+     "options": [
+      {
+       "t": "Start the downtime plan now and send a short message to all departments",
+       "to": "b",
+       "fb": "Better late than never. Next time this is the first step."
+      },
+      {
+       "t": "Ask the director to leave",
+       "to": "a2",
+       "fb": "The problem of the waiting patients stays the same.",
+       "ok": false
+      }
+     ]
+    },
+    "a3": {
+     "text": "The server starts again. After five minutes you still see 502. What do you do?",
+     "options": [
+      {
+       "t": "Inform the departments, start the paper forms, and then look at the services",
+       "to": "b",
+       "fb": "The restart changed nothing. Now you work in a safe order."
+      },
+      {
+       "t": "Press the power button a second time",
+       "to": "a3",
+       "fb": "It did not help the first time, and each hard stop is a risk for the database.",
+       "ok": false
+      }
+     ]
+    },
+    "b": {
+     "text": "The departments work on paper. You sign in to the server. What is your first command?",
+     "options": [
+      {
+       "t": "`docker compose ps` to see the state of the services",
+       "to": "c",
+       "fb": "It shows in one second which part does not run."
+      },
+      {
+       "t": "`docker compose down -v` to start clean",
+       "to": "z",
+       "fb": "The option -v deletes the volumes. The database of the hospital would be gone.",
+       "ok": false
+      },
+      {
+       "t": "`apt upgrade` to update the system",
+       "to": "b",
+       "fb": "An update during an incident adds new unknowns.",
+       "ok": false
+      }
+     ]
+    },
+    "c": {
+     "text": "The gateway, the frontend and the database are running. The backend shows `Restarting (1) 20 seconds ago`. What next?",
+     "options": [
+      {
+       "t": "Read the log of the backend with `docker compose logs --tail=200 backend`",
+       "to": "d",
+       "fb": "The reason of the stop is almost always in the last lines."
+      },
+      {
+       "t": "Restore the backup of Sunday night",
+       "to": "z2",
+       "fb": "You do not know yet that the data has a problem. A restore takes hours and can lose data.",
+       "ok": false
+      },
+      {
+       "t": "Restart the backend five times",
+       "to": "c",
+       "fb": "It restarts by itself already. The result stays the same.",
+       "ok": false
+      }
+     ]
+    },
+    "d": {
+     "text": "The log ends with: `Caused by: Access denied for user 'openmrs'@'172.18.0.5' (using password: YES)`. What does it mean?",
+     "options": [
+      {
+       "t": "The backend reaches the database, but the password is not accepted",
+       "to": "e",
+       "fb": "Correct. The database runs, and the connection works. Only the password does not fit."
+      },
+      {
+       "t": "The database is damaged",
+       "to": "d",
+       "fb": "A damaged database gives other messages. Here the database answers with a clear refusal.",
+       "ok": false
+      },
+      {
+       "t": "The network cable is broken",
+       "to": "d",
+       "fb": "The two services run on the same machine, and the database has answered.",
+       "ok": false
+      }
+     ]
+    },
+    "e": {
+     "text": "Which question helps most now?",
+     "options": [
+      {
+       "t": "What was changed since it last worked?",
+       "to": "f",
+       "fb": "The list of changes, or a colleague, usually knows the answer."
+      },
+      {
+       "t": "Who is guilty?",
+       "to": "e",
+       "fb": "People hide information when they are afraid. You need the facts.",
+       "ok": false
+      }
+     ]
+    },
+    "f": {
+     "text": "Your colleague says: \"On Friday at 16:30 I put the new password into `.env`, but I did not restart.\" On Sunday night the server restarted after an update. You compare the file with the secret store. One letter is different. What do you do?",
+     "options": [
+      {
+       "t": "Correct the letter, start the backend with `docker compose up -d backend`, and watch the log",
+       "to": "g",
+       "fb": "You change one thing, and you watch the result."
+      },
+      {
+       "t": "Set a very simple password everywhere, so that this never happens again",
+       "to": "f",
+       "fb": "A weak password creates a new and larger problem.",
+       "ok": false
+      },
+      {
+       "t": "Give the database user no password",
+       "to": "f",
+       "fb": "Then everybody who reaches the database can read all patients.",
+       "ok": false
+      }
+     ]
+    },
+    "g": {
+     "text": "At 08:24 the health address answers with OK. What comes before the message \"solved\"?",
+     "options": [
+      {
+       "t": "Sign in as a normal user, open a training patient, save and end a test visit",
+       "to": "h",
+       "fb": "You test what the users need. The page can open while saving still fails."
+      },
+      {
+       "t": "Send the message at once",
+       "to": "g",
+       "fb": "If saving does not work, you lose the trust of the staff twice.",
+       "ok": false
+      }
+     ]
+    },
+    "h": {
+     "text": "Everything works. What do you agree for the rest of the day and for the future?",
+     "options": [
+      {
+       "t": "Enter the paper forms with their original time, compare the numbers, and introduce a change list with a test after each change",
+       "to": "i",
+       "fb": "The data of the morning is complete, and the cause cannot return in the same way."
+      },
+      {
+       "t": "Forget the paper forms, it was only half an hour",
+       "to": "h",
+       "fb": "34 patients would have no record of today.",
+       "ok": false
+      }
+     ]
+    },
+    "i": {
+     "text": "**The hospital works again after 34 minutes, no data is lost, and the paper forms are entered by noon.**",
+     "end": "good"
+    },
+    "z": {
+     "text": "**The volumes are deleted.** The newest backup is from Sunday 02:00. The restore takes until the afternoon, and the entries of Sunday are lost. Start again and read each option before you type it.",
+     "end": "bad"
+    },
+    "z2": {
+     "text": "**The restore needs three hours and changes nothing**, because the password is still wrong. In addition, all entries after the backup are gone. Start again and look for the reason first.",
+     "end": "bad"
+    }
+   }
+  }
+ },
+ {
+  "id": "omrs-rest-api",
+  "academy": "openmrs",
+  "title": "Read and write with the OpenMRS REST API",
+  "type": "api",
+  "minutes": 35,
+  "intro": "You connect a simulated program to a simulated OpenMRS server. You sign in with a training account, search a patient, read observations and store a new temperature. You also see how the server answers when something is wrong.\n\nEverything runs in your browser. The patients are invented, and nothing is sent to a real server.",
+  "debrief": "You used a session check, a search, a custom representation and a write with a UUID for the concept. Before a real integration goes live, test a double message, an unknown patient and a wrong unit, and decide who reads the rejected messages.",
+  "spec": {
+   "server": "openmrs",
+   "url": "/openmrs/ws/rest/v1/session",
+   "headers": {
+    "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+   },
+   "tasks": [
+    {
+     "task": "Check the session: `GET /openmrs/ws/rest/v1/session`. Are you signed in?",
+     "hint": "Keep the Authorization header. The answer contains `authenticated`.",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/rest/v1/session",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/rest/v1/session",
+      "status": 200,
+      "checks": [
+       {
+        "p": "authenticated",
+        "is": true
+       }
+      ]
+     },
+     "good": "`authenticated` is true, and the answer lists the privileges of the account. An integration should have only the privileges that it needs."
+    },
+    {
+     "task": "Search for patients with the word `diallo`.",
+     "hint": "`GET /openmrs/ws/rest/v1/patient?q=diallo`",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/rest/v1/patient?q=diallo",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/rest/v1/patient",
+      "also": [
+       "q=diallo"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "results",
+        "type": "array"
+       }
+      ]
+     },
+     "good": "Two patients share the family name. The first names Mariam and Mariama look similar, so the identifier must decide."
+    },
+    {
+     "task": "Read Mariam Diallo (`7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01`) with a custom representation: only `uuid`, `display` and the gender and birth date of the person.",
+     "hint": "Add `?v=custom:(uuid,display,person:(gender,birthdate))` to the address of the patient.",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/rest/v1/patient/7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01?v=custom:(uuid,display,person:(gender,birthdate))",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/rest/v1/patient/7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01",
+      "also": [
+       "custom"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "person.gender",
+        "is": "F"
+       }
+      ]
+     },
+     "good": "The code shows exactly which data it depends on. (The training server answers with a few more fields than a real one.)"
+    },
+    {
+     "task": "Read all observations of Mariam.",
+     "hint": "`GET /openmrs/ws/rest/v1/obs?patient=` followed by her UUID.",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/rest/v1/obs?patient=7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/rest/v1/obs",
+      "also": [
+       "7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "results",
+        "type": "array"
+       }
+      ]
+     },
+     "good": "Each entry has a display text and a date. The value alone is not enough: you need the concept and the unit."
+    },
+    {
+     "task": "Store a temperature of 37.4 °C for Mariam: `POST /openmrs/ws/rest/v1/obs` with `person`, `concept` (`5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`), `obsDatetime` (`2026-12-15T09:30:00.000+0000`) and `value`.",
+     "hint": "Set the header `Content-Type: application/json`. The value is a number without quotes.",
+     "req": {
+      "method": "POST",
+      "url": "/openmrs/ws/rest/v1/obs",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg==",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "person": "7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01",
+       "concept": "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "obsDatetime": "2026-12-15T09:30:00.000+0000",
+       "value": 37.4
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/ws/rest/v1/obs",
+      "status": 201,
+      "checks": [
+       {
+        "p": "value",
+        "is": 37.4
+       }
+      ]
+     },
+     "good": "Status 201: created. Store the UUID from the answer in your log."
+    },
+    {
+     "task": "Now send a wrong value on purpose: the same request with 101.8, as a device in Fahrenheit would do it. Read the answer.",
+     "hint": "Change only the value to 101.8 and send it again.",
+     "req": {
+      "method": "POST",
+      "url": "/openmrs/ws/rest/v1/obs",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg==",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "person": "7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01",
+       "concept": "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "obsDatetime": "2026-12-15T09:35:00.000+0000",
+       "value": 101.8
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/ws/rest/v1/obs",
+      "status": 400
+     },
+     "good": "Status 400: the value is outside the limits of the concept. Do not repeat the same message. Convert the unit first. Without limits in the concept, the wrong value would now be in the chart."
+    }
+   ]
+  }
+ },
+ {
+  "id": "omrs-fhir",
+  "academy": "openmrs",
+  "title": "Read OpenMRS data as FHIR resources",
+  "type": "api",
+  "minutes": 30,
+  "intro": "The same simulated OpenMRS server also has a FHIR R4 interface. You read the CapabilityStatement, find a patient by the identifier, and search observations with a code, an order and a limit.\n\nThe codes in this training server are LOINC codes. On a real server they depend on the mappings in the dictionary.",
+  "debrief": "You worked only with a standard interface. The same requests, with another base address, work on many other servers. What changes from server to server are the identifiers, the codes and the supported resources, so read the CapabilityStatement first.",
+  "spec": {
+   "server": "openmrs",
+   "url": "/openmrs/ws/fhir2/R4/metadata",
+   "headers": {
+    "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+   },
+   "tasks": [
+    {
+     "task": "Read the CapabilityStatement: `GET /openmrs/ws/fhir2/R4/metadata`. Which FHIR version does the server use?",
+     "hint": "Look for `fhirVersion` in the answer.",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/fhir2/R4/metadata",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/fhir2/R4/metadata",
+      "status": 200,
+      "checks": [
+       {
+        "p": "fhirVersion",
+        "is": "4.0.1"
+       }
+      ]
+     },
+     "good": "Version 4.0.1 is FHIR R4. The list `rest[0].resource` shows what the server offers."
+    },
+    {
+     "task": "Find the patient with the identifier `1000027`.",
+     "hint": "`GET /openmrs/ws/fhir2/R4/Patient?identifier=1000027`",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/fhir2/R4/Patient?identifier=1000027",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/fhir2/R4/Patient",
+      "also": [
+       "identifier=1000027"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "total",
+        "is": 1
+       },
+       {
+        "p": "entry[0].resource.name[0].given[0]",
+        "is": "Moussa"
+       }
+      ]
+     },
+     "good": "The answer is a Bundle with one entry. `total` is 1, so the identifier is unique."
+    },
+    {
+     "task": "Search the body temperatures of Mariam (`7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01`). The LOINC code is `8310-5`. The newest value comes first.",
+     "hint": "`Observation?patient=…&code=8310-5&_sort=-date`",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/fhir2/R4/Observation?patient=7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01&code=8310-5&_sort=-date",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/fhir2/R4/Observation",
+      "also": [
+       "code=",
+       "8310-5",
+       "_sort=-date"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "total",
+        "is": 2
+       },
+       {
+        "p": "entry[0].resource.valueQuantity.value",
+        "is": 36.9
+       }
+      ]
+     },
+     "good": "38.6 °C on 3 November, and 36.9 °C three days later. The minus sign in `_sort=-date` puts the newest first."
+    },
+    {
+     "task": "Ask for the last weight only (code `29463-7`), with `_count=1`, and include the patient in the same answer with `_include=Observation:patient`.",
+     "hint": "Add `&_sort=-date&_count=1&_include=Observation:patient` to the search.",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/fhir2/R4/Observation?patient=7c1f0a52-3a7e-4c1b-9d61-0a4e5b0f1a01&code=29463-7&_sort=-date&_count=1&_include=Observation:patient",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/fhir2/R4/Observation",
+      "also": [
+       "29463-7",
+       "_count=1",
+       "_include=Observation:patient"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "entry[0].resource.valueQuantity.unit",
+        "is": "kg"
+       },
+       {
+        "p": "entry[1].resource.resourceType",
+        "is": "Patient"
+       }
+      ]
+     },
+     "good": "One request returns the value and the person. In a slow network this saves time."
+    },
+    {
+     "task": "Read a resource that does not exist: `Patient/unknown-1`. Which status and which resource do you get?",
+     "hint": "`GET /openmrs/ws/fhir2/R4/Patient/unknown-1`",
+     "req": {
+      "method": "GET",
+      "url": "/openmrs/ws/fhir2/R4/Patient/unknown-1",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/ws/fhir2/R4/Patient/unknown-1",
+      "status": 404,
+      "checks": [
+       {
+        "p": "resourceType",
+        "is": "OperationOutcome"
+       }
+      ]
+     },
+     "good": "Errors in FHIR are resources too. An OperationOutcome explains the problem, and your program should write its text into the log."
+    }
+   ]
+  }
+ },
+ {
+  "id": "omrs-local-docker",
+  "academy": "openmrs",
+  "title": "Run OpenMRS 3 on your own computer with Docker",
+  "type": "local",
+  "minutes": 60,
+  "intro": "A local OpenMRS 3 lets you try configuration, forms and upgrades without any risk. You need a computer with at least 8 GB of memory, 20 GB of free disk space, Git, and Docker with Docker Compose.\n\nThis lab runs on your own computer, so the platform cannot check it. Use invented patients only. The settings are for learning and not for a server on the internet.",
+  "debrief": "You have a system that you can break and rebuild. Keep the folder and write down the version that you used. When you want to test an upgrade, change the version, start again, and compare the behaviour of your forms.",
+  "spec": {
+   "md": "### What you will build\nFour containers: a gateway, the O3 frontend, the OpenMRS backend and a MariaDB database.\n\n### Step 1. Get the files\n```\ngit clone https://github.com/openmrs/openmrs-distro-referenceapplication.git\ncd openmrs-distro-referenceapplication\ngit fetch --tags\ngit tag --list '3.*' --sort=-v:refname | grep -v -- -rc | head\n```\nThe last command shows the newest releases. Choose one and check it out, for example `git checkout 3.8.0`.\n\n### Step 2. Write the file `.env`\n```\nTAG=3.8.0\nOMRS_ADMIN_USER_PASSWORD=Local-Training-2026\n```\nUse the same number as in step 1. The password is only for your own computer.\n\n### Step 3. Start\n```\ndocker compose -f docker-compose.yml up -d\ndocker compose logs -f backend\n```\nThe first start takes several minutes. The backend creates the tables and loads the example content. Stop watching the log with Ctrl + C.\n\n### Step 4. Check\n```\ncurl -f http://localhost/openmrs/health/started\n```\nWhen the answer is OK, open `http://localhost/openmrs/spa`. Sign in with the user `admin` and the password from step 2, and choose a location.\n\n### Step 5. Explore\n1. Register an invented patient and start a visit.\n2. Open the implementer tools, and find the setting for the waiting time colours.\n3. Open the form builder, load the sample schema and look at the preview.\n4. Open `http://localhost/openmrs/ws/rest/v1/session` in another tab and read the answer.\n\n### Step 6. Add your own configuration\nCreate a folder `my-config`, write the JSON from the lab about the frontend configuration into `tamba.json`, and add these lines to a file `docker-compose.lab.yml`:\n```\nservices:\n  frontend:\n    environment:\n      SPA_CONFIG_URLS: /openmrs/spa/config-core_demo.json,/openmrs/spa/tamba.json\n    volumes:\n      - ./my-config/tamba.json:/usr/share/nginx/html/tamba.json:ro\n```\nStart with both files: `docker compose -f docker-compose.yml -f docker-compose.lab.yml up -d`. Reload the page. If the file is wrong, the browser console shows the reason.\n\n### Step 7. Stop and clean up\n```\ndocker compose down          # stops the containers and keeps the data\ndocker compose down -v       # removes everything, including the data\n```\n\n### If it does not work\n| Problem | Check |\n|---|---|\n| Port 80 is in use | Stop the other web server, or change the port of the gateway |\n| 502 in the browser | The backend is still starting. Look at its log |\n| Your setting is not visible | Look at the browser console, and clear the temporary configuration |\n| The computer becomes slow | Give Docker at least 6 GB of memory, and stop the lab when you do not use it |"
+  }
+ },
+ {
+  "id": "bahmni-consultation-sim",
+  "academy": "openmrs",
+  "title": "Write and save a consultation in Bahmni",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "You are the clinician in the outpatient department. You open the Clinical app, read the dashboard and complete a consultation for a patient with high blood pressure. The screens are a simplified copy of the Bahmni layout, and the patient is invented.\n\nBahmni stores a consultation only when you choose Save. The simulator shows what happens if you leave the page without it.",
+  "debrief": "You used the dashboard for reading and the pad for writing. The diagnosis has an order and a certainty, the quantity fits the dose, and the disposition says what happens next. Make it a habit to look at the dashboard after Save.",
+  "spec": {
+   "sim": "b-consult"
+  }
+ },
+ {
+  "id": "bahmni-extension-json",
+  "academy": "openmrs",
+  "title": "Change tabs, tiles and dashboards of Bahmni",
+  "type": "json",
+  "minutes": 30,
+  "intro": "You edit three pieces of the Bahmni configuration: a tab of the consultation, a tile of the home page and the sections of a dashboard. The structure is the same as in the standard configuration repository.\n\nThe checks look at the values that control the behaviour. On a real system you would load the file on the test server and sign in with two different roles.",
+  "debrief": "The extension point decides the place, the order decides the position, and the privilege decides who sees it. Remember that a hidden tile does not protect data. The role must not have the data privilege either.",
+  "spec": {
+   "label": "extension.json",
+   "rows": 18,
+   "tasks": [
+    {
+     "task": "Write the entry for the tab Diagnosis. It appears on the consultation board (`org.bahmni.clinical.consultation.board`), it is the second tab, and only users with `app:clinical:diagnosisTab` see it. The type is `link` and the address is `diagnosis`.",
+     "hint": "You need `extensionPointId`, `type`, `label`, `url`, `order` and `requiredPrivilege`.",
+     "start": {
+      "diagnosis": {
+       "id": "bahmni.clinical.consultation.diagnosis",
+       "extensionPointId": "",
+       "type": "",
+       "label": "Diagnosis",
+       "url": "",
+       "order": 0,
+       "requiredPrivilege": ""
+      }
+     },
+     "checks": [
+      {
+       "p": "diagnosis.extensionPointId",
+       "is": "org.bahmni.clinical.consultation.board",
+       "msg": "The place is the consultation board"
+      },
+      {
+       "p": "diagnosis.type",
+       "is": "link",
+       "msg": "The type is link"
+      },
+      {
+       "p": "diagnosis.url",
+       "is": "diagnosis",
+       "msg": "The address is diagnosis"
+      },
+      {
+       "p": "diagnosis.order",
+       "is": 2,
+       "msg": "The order is the number 2"
+      },
+      {
+       "p": "diagnosis.requiredPrivilege",
+       "is": "app:clinical:diagnosisTab",
+       "msg": "The privilege protects the tab"
+      }
+     ],
+     "solution": {
+      "diagnosis": {
+       "id": "bahmni.clinical.consultation.diagnosis",
+       "extensionPointId": "org.bahmni.clinical.consultation.board",
+       "type": "link",
+       "label": "Diagnosis",
+       "url": "diagnosis",
+       "order": 2,
+       "requiredPrivilege": "app:clinical:diagnosisTab"
+      }
+     },
+     "good": "If two tabs have the same order, their position is not defined. Give each tab its own number."
+    },
+    {
+     "task": "Write the tile for the reports on the home page. The place is `org.bahmni.home.dashboard`, the type is `link`, the address is `../reports/#/dashboard`, the order is 9, and the privilege is `app:reports`.",
+     "hint": "The structure is the same as for a tab. Only the extension point and the address are different.",
+     "start": {
+      "reports": {
+       "id": "bahmni.reports",
+       "extensionPointId": "",
+       "type": "",
+       "label": "Reports",
+       "url": "",
+       "icon": "fa-table",
+       "order": 0,
+       "requiredPrivilege": ""
+      }
+     },
+     "checks": [
+      {
+       "p": "reports.extensionPointId",
+       "is": "org.bahmni.home.dashboard",
+       "msg": "The place is the home page"
+      },
+      {
+       "p": "reports.type",
+       "is": "link",
+       "msg": "The type is link"
+      },
+      {
+       "p": "reports.url",
+       "is": "../reports/#/dashboard",
+       "msg": "The address opens the Reports app"
+      },
+      {
+       "p": "reports.order",
+       "is": 9,
+       "msg": "The order is 9"
+      },
+      {
+       "p": "reports.requiredPrivilege",
+       "is": "app:reports",
+       "msg": "Only users with app:reports see the tile"
+      }
+     ],
+     "solution": {
+      "reports": {
+       "id": "bahmni.reports",
+       "extensionPointId": "org.bahmni.home.dashboard",
+       "type": "link",
+       "label": "Reports",
+       "url": "../reports/#/dashboard",
+       "icon": "fa-table",
+       "order": 9,
+       "requiredPrivilege": "app:reports"
+      }
+     },
+     "good": "A user without the privilege does not see the tile and is not confused by it."
+    },
+    {
+     "task": "Put the sections of the general dashboard into a safe order: allergies first (1), diagnosis second (2) with the certainty shown, treatments third (3), vital signs fourth (4). All sections must stay.",
+     "hint": "Change `displayOrder` in each section, and set `showCertainty` to true for the diagnosis.",
+     "start": {
+      "general": {
+       "displayByDefault": true,
+       "sections": {
+        "vitals": {
+         "type": "vitals",
+         "displayOrder": 1
+        },
+        "treatments": {
+         "type": "treatment",
+         "displayOrder": 2
+        },
+        "diagnosis": {
+         "type": "diagnosis",
+         "showCertainty": false,
+         "displayOrder": 3
+        },
+        "allergies": {
+         "type": "allergies",
+         "displayOrder": 14
+        }
+       }
+      }
+     },
+     "checks": [
+      {
+       "p": "general.sections.allergies.displayOrder",
+       "is": 1,
+       "msg": "Allergies are first"
+      },
+      {
+       "p": "general.sections.diagnosis.displayOrder",
+       "is": 2,
+       "msg": "Diagnoses are second"
+      },
+      {
+       "p": "general.sections.diagnosis.showCertainty",
+       "is": true,
+       "msg": "The certainty is shown"
+      },
+      {
+       "p": "general.sections.treatments.displayOrder",
+       "is": 3,
+       "msg": "Treatments are third"
+      },
+      {
+       "p": "general.sections.vitals.displayOrder",
+       "is": 4,
+       "msg": "Vital signs are fourth"
+      }
+     ],
+     "solution": {
+      "general": {
+       "displayByDefault": true,
+       "sections": {
+        "allergies": {
+         "type": "allergies",
+         "displayOrder": 1
+        },
+        "diagnosis": {
+         "type": "diagnosis",
+         "showCertainty": true,
+         "displayOrder": 2
+        },
+        "treatments": {
+         "type": "treatment",
+         "displayOrder": 3
+        },
+        "vitals": {
+         "type": "vitals",
+         "displayOrder": 4
+        }
+       }
+      }
+     },
+     "good": "Safety information comes first. The position in the file does not matter, only the number."
+    }
+   ]
+  }
+ },
+ {
+  "id": "bahmni-local-docker",
+  "academy": "openmrs",
+  "title": "Run Bahmni Lite on your own computer with Docker",
+  "type": "local",
+  "minutes": 70,
+  "intro": "With a local Bahmni you can practise configuration and restore tests. Bahmni Lite needs at least 8 GB of memory, better 12 GB, and about 30 GB of free disk space. Bahmni Standard needs more. You also need Git and Docker with Docker Compose.\n\nThis lab runs on your own computer, so the platform cannot check it. The example passwords are public. Never use this installation for real patients.",
+  "debrief": "You know the folder, the settings file and the commands that you will need on a real server. Before you delete the lab, try one backup and one restore with the scripts of the repository. It is the best training for the day when you need it.",
+  "spec": {
+   "md": "### Step 1. Get the files\n```\ngit clone https://github.com/Bahmni/bahmni-docker.git\ncd bahmni-docker/bahmni-lite\n```\n\n### Step 2. Look at the settings\n```\ncat .env\n```\nFind `COMPOSE_PROFILES`, the versions of the images and the time zone `TZ`. Change `TZ` to your own time zone.\n\n### Step 3. Get the images and start\n```\ndocker compose pull\ndocker compose up -d\ndocker compose ps\n```\nThe images are several gigabytes. You can also use the menu of `./run-bahmni.sh`.\n\n### Step 4. Watch the medical record\n```\ndocker compose logs -f openmrs\n```\nWait until the log shows that the server has started. Then open `https://localhost/bahmni/home`. The browser warns about the certificate, because it was made only for tests. The accounts of the example data are listed in the Bahmni wiki.\n\n### Step 5. Explore\n1. Register an invented patient and start an outpatient visit.\n2. Open the Clinical app, write a consultation and save it.\n3. Look for the tile of the Implementer Interface and open the form builder.\n4. Open the Reports app and run the visit report for today.\n\n### Step 6. Use your own configuration\nClone the clinic or standard configuration of Bahmni, change one label or the order of the tabs, and mount your folder instead of the volume, as described in the Bahmni wiki. Reload the browser and look at the change.\n\n### Step 7. Backup and stop\n```\n./backup_bahmni_lite.sh\nls -lh backup-artifacts/\ndocker compose down          # stops and keeps the data\n```\n`docker compose down -v` and the menu entry *reset* delete all data.\n\n### If it does not work\n| Problem | Check |\n|---|---|\n| A service restarts again and again | `docker compose logs --tail=100 SERVICE`, and the free memory |\n| The page does not open | Is the proxy running? Is port 443 used by another program? |\n| Sign-in fails for everybody | Is `openmrsdb` healthy? Has `openmrs` finished its start? |\n| The computer has too little memory | Stop other programs, or use the profile `emr` only |"
+  }
+ },
+ {
+  "id": "bahmni-incident",
+  "academy": "openmrs",
+  "title": "Incident: results do not reach the clinicians",
+  "type": "scenario",
+  "minutes": 20,
+  "intro": "It is 11:30 at a hospital with Bahmni Standard. A clinician calls: \"The laboratory says that my results are ready, but I see nothing.\" You are the administrator. Registration, consultation and billing seem to work.\n\nFind the failing connection step by step. There is a safe way, and there are choices that make the situation worse.",
+  "debrief": "One system stood still while everything else looked normal. You found it with the time of the last result and with the log of the right service. The daily comparison of numbers would have shown the problem at 08:00, before the first patient waited.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "What do you ask the clinician first?",
+     "options": [
+      {
+       "t": "Since when, for which patients and tests, and whether critical results are waiting",
+       "to": "b",
+       "fb": "You learn the start, the size and the danger in one minute."
+      },
+      {
+       "t": "Whether he has tried to order the test again",
+       "to": "a2",
+       "fb": "New orders create double work and double blood samples.",
+       "ok": false
+      },
+      {
+       "t": "Nothing. You restart all services at once",
+       "to": "a3",
+       "fb": "All departments lose the system for ten minutes, and the logs of the reason may be gone.",
+       "ok": false
+      }
+     ]
+    },
+    "a2": {
+     "text": "Three clinicians have ordered 14 tests again. The laboratory is angry. What now?",
+     "options": [
+      {
+       "t": "Stop the new orders with a message, and ask since when results are missing",
+       "to": "b",
+       "fb": "Good. First stop the damage, then look for the reason."
+      },
+      {
+       "t": "Let the laboratory do all tests twice, to be safe",
+       "to": "a2",
+       "fb": "Patients give blood twice, and the laboratory loses hours. The results would still not arrive.",
+       "ok": false
+      }
+     ]
+    },
+    "a3": {
+     "text": "After ten minutes everything runs again. The results are still missing. What now?",
+     "options": [
+      {
+       "t": "Ask since when and for which tests the results are missing",
+       "to": "b",
+       "fb": "Now you begin with the facts."
+      },
+      {
+       "t": "Restart everything again",
+       "to": "a3",
+       "fb": "The same action gives the same result, and all departments are interrupted once more.",
+       "ok": false
+      }
+     ]
+    },
+    "b": {
+     "text": "Results are missing since about 09:40, for all tests and all patients. Two critical potassium values are waiting. What is most urgent?",
+     "options": [
+      {
+       "t": "Ask the laboratory to call critical results and to give the others on paper until further notice",
+       "to": "c",
+       "fb": "The patients are safe while you work on the connection."
+      },
+      {
+       "t": "Repair the connection first, the values will arrive soon",
+       "to": "b",
+       "fb": "A potassium of 6.9 cannot wait for a technical solution.",
+       "ok": false
+      }
+     ]
+    },
+    "c": {
+     "text": "New orders arrive in the laboratory, and validated results do not arrive in the medical record. Which direction is broken?",
+     "options": [
+      {
+       "t": "From the laboratory system to the medical record",
+       "to": "d",
+       "fb": "OpenMRS does not read, or cannot process, the events of the laboratory system."
+      },
+      {
+       "t": "From the medical record to the laboratory system",
+       "to": "c",
+       "fb": "The orders arrive, so this direction works.",
+       "ok": false
+      },
+      {
+       "t": "From the medical record to the billing system",
+       "to": "c",
+       "fb": "Billing has nothing to do with results.",
+       "ok": false
+      }
+     ]
+    },
+    "d": {
+     "text": "You look at the services. All are running. Where do you search for the reason?",
+     "options": [
+      {
+       "t": "In the log of `openmrs` around 09:40, for messages about the feed of the laboratory",
+       "to": "e",
+       "fb": "The reading side knows why it could not read."
+      },
+      {
+       "t": "In the log of the image archive",
+       "to": "d",
+       "fb": "It is not part of this connection.",
+       "ok": false
+      },
+      {
+       "t": "You delete the feed table to start fresh",
+       "to": "z",
+       "fb": "Events of the morning would be lost, and nobody would know which results are missing.",
+       "ok": false
+      }
+     ]
+    },
+    "e": {
+     "text": "The log shows from 09:41: `401 Unauthorized` for the address of the laboratory feed. What is the probable reason?",
+     "options": [
+      {
+       "t": "The password of the exchange account was changed on one side only",
+       "to": "f",
+       "fb": "401 means that the account or the password is not accepted."
+      },
+      {
+       "t": "The laboratory has no results",
+       "to": "e",
+       "fb": "Then there would be no error.",
+       "ok": false
+      },
+      {
+       "t": "The disk is full",
+       "to": "e",
+       "fb": "A full disk gives other messages.",
+       "ok": false
+      }
+     ]
+    },
+    "f": {
+     "text": "The laboratory manager says: \"I changed the old password of the user *atomfeed* at 09:40, because the auditor asked for it.\" What do you do?",
+     "options": [
+      {
+       "t": "Put the new password into the settings of OpenMRS as well, restart this service in a short window, and watch the log",
+       "to": "g",
+       "fb": "Both sides know the same password again. The change of the auditor stays."
+      },
+      {
+       "t": "Return to the old public password",
+       "to": "f",
+       "fb": "The auditor was right. The old password is known to everybody.",
+       "ok": false
+      },
+      {
+       "t": "Give the account administrator rights so that it never fails again",
+       "to": "f",
+       "fb": "This does not solve the password and creates a new risk.",
+       "ok": false
+      }
+     ]
+    },
+    "g": {
+     "text": "The feed is read again. What happens to the results since 09:40?",
+     "options": [
+      {
+       "t": "They arrive one after the other, because the reader continues at the last event. You compare the numbers to be sure",
+       "to": "h",
+       "fb": "84 results were validated, and 84 arrive on the dashboards."
+      },
+      {
+       "t": "They must be typed by hand",
+       "to": "g",
+       "fb": "This would create double entries, because the events arrive anyway.",
+       "ok": false
+      }
+     ]
+    },
+    "h": {
+     "text": "At 12:05 all results are visible. What do you change for the future?",
+     "options": [
+      {
+       "t": "Passwords of exchange accounts are changed only together with ICT, and the numbers are compared every morning by a script",
+       "to": "i",
+       "fb": "One rule for people and one check by the computer."
+      },
+      {
+       "t": "Nobody may ever change a password again",
+       "to": "h",
+       "fb": "Old passwords are a risk. The change must be planned, not forbidden.",
+       "ok": false
+      }
+     ]
+    },
+    "i": {
+     "text": "**The connection works, both critical patients were treated in time, and the next failure will be noticed within an hour.**",
+     "end": "good"
+    },
+    "z": {
+     "text": "**The events of the morning are gone.** The laboratory must find 84 results by hand and type them again. Start again, and never delete data before you understand the problem.",
+     "end": "bad"
+    }
+   }
+  }
+ }
+]

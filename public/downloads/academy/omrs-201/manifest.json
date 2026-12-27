@@ -1,0 +1,70 @@
+{
+ "course": "omrs-201",
+ "hash": "2899d66eaecdd5e5",
+ "slides": "553aafcc8d381612",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "omrs-201-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 371150,
+   "pages": 50
+  },
+  {
+   "kind": "manual_docx",
+   "file": "omrs-201-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 522208,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "omrs-201-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 120093,
+   "pages": 25
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "omrs-201-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 119677,
+   "pages": 21
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "omrs-201-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 73180,
+   "pages": 9
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "omrs-201-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 142640,
+   "pages": 26
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "omrs-201-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 78758,
+   "pages": 9
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "omrs-201-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42668,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "omrs-201-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 884087,
+   "pages": 116
+  }
+ ]
+}

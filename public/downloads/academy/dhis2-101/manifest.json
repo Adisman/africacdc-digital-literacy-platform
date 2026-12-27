@@ -1,20 +1,20 @@
 {
  "course": "dhis2-101",
- "hash": "f6ab6e3eafeaf884",
- "slides": "6a671f2d6ce6aba6",
+ "hash": "5176e3c730d8f587",
+ "slides": "0c7143567c25dadd",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "dhis2-101-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 565997,
+   "size": 566078,
    "pages": 49
   },
   {
    "kind": "manual_docx",
    "file": "dhis2-101-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 635077,
+   "size": 634159,
    "pages": null
   },
   {
@@ -42,7 +42,7 @@
    "kind": "trainer_pdf",
    "file": "dhis2-101-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 110250,
+   "size": 110243,
    "pages": 20
   },
   {
@@ -56,14 +56,14 @@
    "kind": "checklist_pdf",
    "file": "dhis2-101-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 40926,
+   "size": 40930,
    "pages": 2
   },
   {
    "kind": "slides_pptx",
    "file": "dhis2-101-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 867345,
+   "size": 866332,
    "pages": 111
   }
  ]
