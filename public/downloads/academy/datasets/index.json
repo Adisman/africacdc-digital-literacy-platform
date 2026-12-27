@@ -58,5 +58,11 @@
   "title": "Community pregnancy cases for case-management exercises",
   "size": 6116,
   "rows": 80
+ },
+ {
+  "file": "water-point-visit.xlsx",
+  "title": "XLSForm for ODK and KoboToolbox: water point visit, English and French (spreadsheet)",
+  "size": 10472,
+  "rows": 21
  }
 ]

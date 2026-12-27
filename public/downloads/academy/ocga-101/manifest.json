@@ -1,7 +1,7 @@
 {
  "course": "ocga-101",
  "hash": "a7f7a32530733f40",
- "slides": "8caa4777bddc9c30",
+ "slides": "140a1257b72fe039",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "ocga-101-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 637953,
+   "size": 637817,
    "pages": 73
   }
  ]

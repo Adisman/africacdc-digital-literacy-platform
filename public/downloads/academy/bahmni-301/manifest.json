@@ -1,7 +1,7 @@
 {
  "course": "bahmni-301",
  "hash": "df4986a4fddbc1a6",
- "slides": "b1f5ffc05741d8dc",
+ "slides": "da413f6f6cbb1a23",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "bahmni-301-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 538323,
+   "size": 538285,
    "pages": 70
   }
  ]

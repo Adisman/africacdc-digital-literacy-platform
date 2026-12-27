@@ -1,7 +1,7 @@
 {
  "course": "omrs-401",
  "hash": "7ba4de0b2500a9d2",
- "slides": "6210148b6b118ca3",
+ "slides": "ddc8cc99ba95fbe5",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "omrs-401-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 805354,
+   "size": 805175,
    "pages": 108
   }
  ]

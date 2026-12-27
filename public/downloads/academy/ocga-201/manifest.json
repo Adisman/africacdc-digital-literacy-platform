@@ -1,7 +1,7 @@
 {
  "course": "ocga-201",
  "hash": "3d7911cb52d42860",
- "slides": "fa155f8d57e41f12",
+ "slides": "f122b9874827bd97",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "ocga-201-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 933726,
+   "size": 933694,
    "pages": 101
   }
  ]

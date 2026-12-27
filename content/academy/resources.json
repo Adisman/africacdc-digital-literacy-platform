@@ -673,7 +673,7 @@
  },
  {
   "key": "who-strategy",
-  "title": "Global strategy on digital health 2020-2025",
+  "title": "Global strategy on digital health 2020-2025 (extended to 2027)",
   "org": "World Health Organization",
   "url": "https://www.who.int/publications/i/item/9789240020924",
   "course": "Leadership",
@@ -1123,7 +1123,7 @@
   "course": "Global Goods; Leadership",
   "audience": "Human resources managers",
   "version": "5.x",
-  "licence": "GPL-3.0",
+  "licence": "LGPL-3.0",
   "type": "website",
   "checked": "2026-12"
  },
@@ -1137,6 +1137,102 @@
   "version": "1.x",
   "licence": "MPL-2.0",
   "type": "documentation",
+  "checked": "2026-12"
+ },
+ {
+  "key": "who-extension",
+  "title": "World Health Assembly extends the global strategy on digital health to 2027",
+  "org": "World Health Organization",
+  "url": "https://www.who.int/news/item/23-05-2025-world-health-assembly-endorses-extension-of-the-global-digital-health-strategy-to-2027",
+  "course": "Leadership",
+  "audience": "National leads",
+  "version": "23 May 2025",
+  "licence": "CC BY-NC-SA 3.0 IGO",
+  "type": "website",
+  "checked": "2026-12"
+ },
+ {
+  "key": "who-gsdh-next",
+  "title": "Draft global strategy on digital health 2028-2033 (EB160/14)",
+  "org": "World Health Organization",
+  "url": "https://apps.who.int/gb/ebwha/pdf_files/EB160/B160_14-en.pdf",
+  "course": "Leadership",
+  "audience": "National leads",
+  "version": "Draft for the Executive Board, November 2026",
+  "licence": "CC BY-NC-SA 3.0 IGO",
+  "type": "guide",
+  "checked": "2026-12"
+ },
+ {
+  "key": "africacdc-phc",
+  "title": "Primary Health Care Digitalisation Framework: announcement of support",
+  "org": "Africa CDC (press release on allAfrica)",
+  "url": "https://allafrica.com/stories/202604080355.html",
+  "course": "Leadership",
+  "audience": "National leads and programme managers",
+  "version": "April 2026",
+  "licence": "Copyright of the publisher; link only",
+  "type": "website",
+  "checked": "2026-12"
+ },
+ {
+  "key": "au-health-data",
+  "title": "African Continental Health Data Governance Framework: validation by Member States",
+  "org": "Africa CDC (press release on allAfrica)",
+  "url": "https://allafrica.com/stories/202610230017.html",
+  "course": "Leadership",
+  "audience": "National leads and data protection officers",
+  "version": "October 2026",
+  "licence": "Copyright of the publisher; link only",
+  "type": "website",
+  "checked": "2026-12"
+ },
+ {
+  "key": "openimis",
+  "title": "openIMIS, open-source health insurance management",
+  "org": "openIMIS Initiative",
+  "url": "https://github.com/openimis",
+  "course": "Global Goods",
+  "audience": "Insurance and social protection teams",
+  "version": "Current releases",
+  "licence": "AGPL-3.0",
+  "type": "code",
+  "checked": "2026-12"
+ },
+ {
+  "key": "data-pipes",
+  "title": "FHIR Data Pipes",
+  "org": "Google and contributors",
+  "url": "https://github.com/google/fhir-data-pipes",
+  "course": "Global Goods; Data Science",
+  "audience": "Data engineers",
+  "version": "Documentation of December 2026",
+  "licence": "Apache License 2.0",
+  "type": "code",
+  "checked": "2026-12"
+ },
+ {
+  "key": "smart-starter",
+  "title": "SMART Guidelines starter kit for implementation guides",
+  "org": "World Health Organization",
+  "url": "https://smart.who.int/ig-starter-kit/",
+  "course": "Global Goods; OpenSRP",
+  "audience": "Business analysts and developers",
+  "version": "Continuously updated",
+  "licence": "See the page",
+  "type": "documentation",
+  "checked": "2026-12"
+ },
+ {
+  "key": "smart-imm",
+  "title": "WHO SMART Guidelines: immunizations (source)",
+  "org": "World Health Organization",
+  "url": "https://github.com/WorldHealthOrganization/smart-immunizations",
+  "course": "Global Goods; OpenSRP",
+  "audience": "Business analysts and developers",
+  "version": "Draft 0.2.0",
+  "licence": "See the repository",
+  "type": "code",
   "checked": "2026-12"
  }
 ]

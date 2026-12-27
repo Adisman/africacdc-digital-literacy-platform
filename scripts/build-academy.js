@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCourse, courseChecks } from '../public/js/academy-parse.js';
-import { diagramSvg, diagramBoxes, diagramNotes, DIAGRAM_KINDS } from '../public/js/diagram.js';
+import { diagramSvg, diagramBoxes, diagramNotes, diagramBody, DIAGRAM_KINDS } from '../public/js/diagram.js';
 import { summarize, ceuOf } from '../public/js/academy-core.js';
 import { SIMS } from '../public/js/sims.js';
 import { ASIMS } from '../public/js/asims.js';
@@ -32,7 +32,7 @@ for (const a of base.academies) {
     for (const m of k.modules) for (const l of m.lessons) for (const b of l.blocks) {
       const w = `${at} › ${l.title}`; if (b.t === 'read') b.keys.forEach((x) => { if (!resKeys.has(x)) problems.push(`${w}: unknown resource "${x}"`); });
       if (b.t === 'lab' && !labIds.has(b.id)) problems.push(`${w}: unknown lab "${b.id}"`); if (b.t === 'sim' && !simIds.has(b.id)) problems.push(`${w}: unknown simulator "${b.id}"`); if (b.t === 'video' && !videoIds.has(b.id)) problems.push(`${w}: unknown video "${b.id}"`);
-      if (b.t === 'diagram' && (!DIAGRAM_KINDS.includes(b.kind) || !diagramSvg(b.kind, b.spec, b.caption))) problems.push(`${w}: diagram "${b.kind}" cannot be drawn`); if (b.t === 'diagram' && DIAGRAM_KINDS.includes(b.kind)) { const box = diagramBoxes(b.kind, b.spec); Object.keys(diagramNotes(b.kind, b.spec)).forEach((n) => { if (!box.some((x) => x === n || x.split(':')[0].trim() === n)) problems.push(`${w}: diagram note "${n}" does not match any box`); }); if (b.kind === 'flow') box.filter((x) => /: /.test(x)).forEach((x) => problems.push(`${w}: the box "${x}" contains a colon, so its text would be read as an arrow label`)); if (b.kind === 'cycle' && box.length < 3) problems.push(`${w}: a cycle needs at least three boxes`); } if (b.t === 'diagram' && !b.caption) problems.push(`${w}: diagram without a caption`);
+      if (b.t === 'diagram' && (!DIAGRAM_KINDS.includes(b.kind) || !diagramSvg(b.kind, b.spec, b.caption))) problems.push(`${w}: diagram "${b.kind}" cannot be drawn`); if (b.t === 'diagram' && DIAGRAM_KINDS.includes(b.kind)) { const box = diagramBoxes(b.kind, b.spec); Object.keys(diagramNotes(b.kind, b.spec)).forEach((n) => { if (!box.some((x) => x === n || x.split(':')[0].trim() === n)) problems.push(`${w}: diagram note "${n}" does not match any box`); }); if (b.kind === 'flow') box.filter((x) => /: /.test(x)).forEach((x) => problems.push(`${w}: the box "${x}" contains a colon, so its text would be read as an arrow label`)); if (b.kind === 'cycle' && box.length < 3) problems.push(`${w}: a cycle needs at least three boxes`); if (b.kind === 'sequence') diagramBody(b.kind, b.spec).slice(1).forEach((x) => { const m = /^(.+?)\s+>\s+(.+?):\s+(.+)$/.exec(x); if (!m) problems.push(`${w}: the sequence line "${x}" needs the form A > B: message`); else [m[1], m[2]].forEach((n) => { if (!box.includes(n.trim())) problems.push(`${w}: "${n.trim()}" is not in the list of actors (separate them with |)`); }); }); } if (b.t === 'diagram' && !b.caption) problems.push(`${w}: diagram without a caption`);
       if (b.t === 'check') b.qs.forEach((q) => { if ((q.type === 'mcq' && (q.ok.length !== 1 || !q.no.length)) || (q.type === 'multi' && !q.no.length)) problems.push(`${w}: check question "${q.q.slice(0, 50)}" needs right and wrong options`); });
       if (b.md && /(^|\n)::/.test(b.md)) problems.push(`${w}: unparsed "::" block`);
     }

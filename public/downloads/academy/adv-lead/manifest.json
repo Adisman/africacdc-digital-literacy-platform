@@ -1,0 +1,70 @@
+{
+ "course": "adv-lead",
+ "hash": "d23cd2fc1cffe8b7",
+ "slides": "98284564d3fa27a5",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "adv-lead-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 328015,
+   "pages": 48
+  },
+  {
+   "kind": "manual_docx",
+   "file": "adv-lead-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 549177,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "adv-lead-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 103771,
+   "pages": 20
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "adv-lead-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 114206,
+   "pages": 25
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "adv-lead-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 59761,
+   "pages": 6
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "adv-lead-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 129306,
+   "pages": 26
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "adv-lead-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 67632,
+   "pages": 8
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "adv-lead-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 41164,
+   "pages": 2
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "adv-lead-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 827425,
+   "pages": 91
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "course": "commcare-301",
  "hash": "65cd9500becba354",
- "slides": "538a7155c138c6e2",
+ "slides": "73df1a51d330ad6b",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "commcare-301-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 802583,
+   "size": 802443,
    "pages": 105
   }
  ]

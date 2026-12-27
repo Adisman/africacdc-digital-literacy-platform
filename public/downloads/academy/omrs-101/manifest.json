@@ -1,7 +1,7 @@
 {
  "course": "omrs-101",
  "hash": "6de2f9e7ee22384e",
- "slides": "eb640b14961a833b",
+ "slides": "bce667767981e301",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "omrs-101-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 1028494,
+   "size": 1028548,
    "pages": 122
   }
  ]

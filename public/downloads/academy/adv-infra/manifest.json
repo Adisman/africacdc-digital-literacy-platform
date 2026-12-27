@@ -1,0 +1,70 @@
+{
+ "course": "adv-infra",
+ "hash": "52253957d0346469",
+ "slides": "73f94d7e1a17ef59",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "adv-infra-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 371965,
+   "pages": 54
+  },
+  {
+   "kind": "manual_docx",
+   "file": "adv-infra-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 552542,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "adv-infra-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 117865,
+   "pages": 23
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "adv-infra-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 141738,
+   "pages": 27
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "adv-infra-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 60799,
+   "pages": 6
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "adv-infra-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 162839,
+   "pages": 32
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "adv-infra-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 85205,
+   "pages": 10
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "adv-infra-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42371,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "adv-infra-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 915124,
+   "pages": 116
+  }
+ ]
+}

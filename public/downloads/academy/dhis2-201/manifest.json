@@ -1,7 +1,7 @@
 {
  "course": "dhis2-201",
  "hash": "e50e818a68ef2e42",
- "slides": "ff7d00794e426724",
+ "slides": "31fac3e37f9584b1",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "dhis2-201-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 827092,
+   "size": 827026,
    "pages": 117
   }
  ]

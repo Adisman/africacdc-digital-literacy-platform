@@ -2,7 +2,7 @@
 // Deterministic (fixed random seed) and zero-dependency: node scripts/build-datasets.js
 // All people, facilities and values are invented. Table and column names follow the real products where it helps
 // learning (DHIS2, OpenMRS, OpenClinic GA), but each schema is a small teaching subset.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mulberry32 } from '../public/js/core.js';
@@ -70,4 +70,6 @@ const F = ['Awa', 'Mariam', 'Grace', 'Fatou', 'Esther', 'Halima', 'Joy', 'Rose',
   save('fhir-bundle.json', JSON.stringify({ resourceType: 'Bundle', type: 'transaction', entry: ent.map((x) => ({ fullUrl: `https://training.example/fhir/${x.resourceType}/${x.id}`, resource: x, request: { method: 'PUT', url: `${x.resourceType}/${x.id}` } })) }, null, 1), 'FHIR R4 transaction bundle: 25 patients, encounters and temperatures', ent.length);
   const cs = []; for (let i = 1; i <= 80; i++) { const lmp = addDays('2026-02-01', Math.floor(r() * 250)); cs.push([`case-${String(i).padStart(4, '0')}`, 'pregnancy', `${pick(F)} ${pick(S)}`, pick(['Kora', 'Mandi', 'Lako', 'Sefa']), 'chw' + (1 + Math.floor(r() * 6)), lmp, addDays(lmp, 280), Math.floor(r() * 5), pick(['no', 'no', 'no', 'yes']), r() < 0.2 ? 'closed' : 'open']); } save('community-cases.csv', csv(['case_id', 'case_type', 'case_name', 'village', 'owner', 'lmp', 'edd', 'anc_visits', 'danger_sign', 'status'], cs), 'Community pregnancy cases for case-management exercises', cs.length);
 }
+// The practice form is made by scripts/build-xlsform.py (needs Python), so it is only listed here.
+const FORM = 'water-point-visit.xlsx'; if (existsSync(join(OUT, FORM))) files.push({ file: FORM, title: 'XLSForm for ODK and KoboToolbox: water point visit, English and French (spreadsheet)', size: statSync(join(OUT, FORM)).size, rows: 21 });
 writeFileSync(join(OUT, 'index.json'), JSON.stringify(files, null, 1)); console.log(`datasets: ${files.length} files, ${(files.reduce((a, f) => a + f.size, 0) / 1024).toFixed(0)} KB`);

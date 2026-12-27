@@ -1,0 +1,70 @@
+{
+ "course": "adv-interop",
+ "hash": "798b51d12e54c5ea",
+ "slides": "a38102669a966e42",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "adv-interop-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 362785,
+   "pages": 53
+  },
+  {
+   "kind": "manual_docx",
+   "file": "adv-interop-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 515502,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "adv-interop-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 116852,
+   "pages": 23
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "adv-interop-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 143112,
+   "pages": 30
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "adv-interop-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 61038,
+   "pages": 6
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "adv-interop-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 162975,
+   "pages": 35
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "adv-interop-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 81559,
+   "pages": 9
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "adv-interop-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42082,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "adv-interop-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 840454,
+   "pages": 105
+  }
+ ]
+}

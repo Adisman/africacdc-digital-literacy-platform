@@ -1,34 +1,34 @@
 {
  "course": "ocga-601",
- "hash": "5448669d3db4dd0c",
- "slides": "ee0dba2368b6178f",
+ "hash": "bb137a2ee9a19063",
+ "slides": "c4a6de77f4958926",
  "docs": [
   {
    "kind": "manual_pdf",
    "file": "ocga-601-participant-manual.pdf",
    "title": "Participant manual (PDF)",
-   "size": 292097,
+   "size": 292058,
    "pages": 42
   },
   {
    "kind": "manual_docx",
    "file": "ocga-601-participant-manual.docx",
    "title": "Participant manual (editable Word)",
-   "size": 451643,
+   "size": 451656,
    "pages": null
   },
   {
    "kind": "workbook_pdf",
    "file": "ocga-601-workbook.pdf",
    "title": "Participant workbook",
-   "size": 101589,
+   "size": 101590,
    "pages": 20
   },
   {
    "kind": "exercises_pdf",
    "file": "ocga-601-exercise-book.pdf",
    "title": "Practical exercise book",
-   "size": 99681,
+   "size": 99685,
    "pages": 19
   },
   {
@@ -42,7 +42,7 @@
    "kind": "trainer_pdf",
    "file": "ocga-601-trainer-guide.pdf",
    "title": "Trainer and facilitator guide",
-   "size": 113440,
+   "size": 113439,
    "pages": 21
   },
   {
@@ -56,14 +56,14 @@
    "kind": "checklist_pdf",
    "file": "ocga-601-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42404,
+   "size": 42413,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "ocga-601-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 694441,
+   "size": 694358,
    "pages": 80
   }
  ]

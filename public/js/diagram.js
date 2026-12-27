@@ -108,6 +108,7 @@ const KINDS = { flow, layers, tree, cycle, sequence };
 export const DIAGRAM_KINDS = Object.keys(KINDS);
 export function diagramSvg(kind, spec, caption = '', o = {}) { const d = parseDiagram(kind, spec), f = KINDS[kind]; if (!f || !d.body.length) return ''; const [w, h, s] = f(d, o); return svg(w, h, s, caption); }
 export const diagramNotes = (kind, spec) => parseDiagram(kind, spec).notes;
+export const diagramBody = (kind, spec) => parseDiagram(kind, spec).body;
 /** Names of all boxes of a diagram (used by the build to check the notes and the names). */
 export function diagramBoxes(kind, spec) {
   const b = parseDiagram(kind, spec).body, cut = (l) => l.split(/\s+>\s+/);

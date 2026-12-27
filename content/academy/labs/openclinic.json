@@ -1522,56 +1522,56 @@
      "id": "need",
      "title": "Need",
      "prompt": "Which three pieces of information are missing today, where, and what happens because of it? Ask the people who work there.",
-     "min": 200,
+     "min": 50,
      "example": "The HIV clinic does not know that its patients were admitted during the night. Last month, four of eleven admitted patients missed their medicines for two days."
     },
     {
      "id": "map",
      "title": "Map of the systems",
      "prompt": "List all systems with owner, version, place, and the data for which each one is the source.",
-     "min": 200,
+     "min": 50,
      "example": "OpenClinic GA 5.3 (hospital): source for identity, encounters, prices. OpenMRS (HIV programme): source for HIV treatment. DHIS2 (ministry): source for facility codes."
     },
     {
      "id": "connections",
      "title": "Connections",
      "prompt": "For each connection: direction, content, format, frequency, status (built in, integration, custom development) and the proof for the status.",
-     "min": 300,
+     "min": 70,
      "example": "OpenClinic GA to analyser middleware: orders, HL7 v2.5.1 OML, at once, built in; proof: test with 20 samples on 4 December."
     },
     {
      "id": "identity",
      "title": "Identity",
      "prompt": "How do the systems recognise the same patient, test and place? Who decides about uncertain cases?",
-     "min": 200,
+     "min": 50,
      "example": "Each system stores the number of the other one. A work list with possible matches goes to the records office every morning. LOINC for tests, DHIS2 codes for places."
     },
     {
      "id": "middle",
      "title": "Middle layer",
      "prompt": "Do you need a middle layer? If yes: tasks, product, operator, log. If no: why not, and from when on?",
-     "min": 150,
+     "min": 40,
      "example": "Two connections in phase 1, so one small service with a queue is enough. From the third connection on we use OpenHIM on the server of the district."
     },
     {
      "id": "failure",
      "title": "Failures",
      "prompt": "What happens when the network is down, a message is wrong, or a message arrives twice? Who gets the alarm?",
-     "min": 200,
+     "min": 50,
      "example": "Messages wait in a queue for up to seven days, are repeated every five minutes, and are recognised by their number. After 30 minutes the administrator on duty gets an SMS."
     },
     {
      "id": "privacy",
      "title": "Protection",
      "prompt": "Which data must not flow? Legal basis, encryption, accounts, log and deletion.",
-     "min": 150,
+     "min": 40,
      "example": "No HIV result goes back to the general record. Each system has an own account. The log contains message numbers and no names."
     },
     {
      "id": "order",
      "title": "Order and cost",
      "prompt": "What do you build first, second, and not at all? Give the effort and the yearly cost.",
-     "min": 200,
+     "min": 50,
      "example": "First: admission list for the HIV clinic (6 weeks). Second: analyser (4 weeks). Not now: exchange of clinical notes, because nobody needs it."
     }
    ],
@@ -1599,63 +1599,63 @@
      "id": "ready",
      "title": "Readiness",
      "prompt": "Give 0 to 3 points for leadership, people, processes, infrastructure, money and data. Write a proof for each one, and the decision: go, go after conditions, or not now.",
-     "min": 300,
+     "min": 70,
      "example": "Infrastructure 1: two outages of three hours per week, measured from 1 to 14 November. Decision: go after conditions, batteries until 15 February."
     },
     {
      "id": "flow",
      "title": "Workflows",
      "prompt": "Describe one workflow as it is and as it will be, with times. Name double work, waiting, risks and loops.",
-     "min": 300,
+     "min": 70,
      "example": "Laboratory request: 4 hours, three walks of the patient. New: 70 minutes, one walk."
     },
     {
      "id": "req",
      "title": "Requirements",
      "prompt": "Write ten requirements with a test and a priority, and three points for the list \"Won't now\".",
-     "min": 300,
+     "min": 70,
      "example": "Must: the clerk finds a patient by the record number in less than 10 seconds at 09:00. Won't now: teleconsultation."
     },
     {
      "id": "waves",
      "title": "Waves and gates",
      "prompt": "Cut the introduction into waves. For each gate, write the numbers that decide.",
-     "min": 250,
+     "min": 60,
      "example": "Wave 1: registration and outpatients. Gate 2: 95% of the visits in the system for ten days in a row."
     },
     {
      "id": "people",
      "title": "People and training",
      "prompt": "Roles with time, champions per shift, training hours, and the plan for the two most critical groups.",
-     "min": 250,
+     "min": 60,
      "example": "86 users, 9 groups, 54 hours of teaching. Critical group: surgeons. Offer: templates, and the old operation report in ten seconds."
     },
     {
      "id": "data",
      "title": "Data and test",
      "prompt": "Which old data comes into the system, which not, and why? Name five scenarios for the acceptance test.",
-     "min": 200,
+     "min": 50,
      "example": "Patients from the old list after a search for duplicates. Allergies at the next visit. Scenario 3: child with fever on Saturday at 23:00."
     },
     {
      "id": "golive",
      "title": "First day",
      "prompt": "Date, team, meetings, paper procedure, and the conditions for the way back.",
-     "min": 200,
+     "min": 50,
      "example": "Tuesday, 13 October. Way back if the registration stands still for more than two hours, decided by the medical director."
     },
     {
      "id": "money",
      "title": "Money for five years",
      "prompt": "List the costs per year, and who pays each line.",
-     "min": 200,
+     "min": 50,
      "example": "Year 3: replacement of 12 computers 7,200, internet 1,800, two administrators 9,600. Hospital budget, line 4.12."
     },
     {
      "id": "value",
      "title": "Benefit and future",
      "prompt": "Three numbers for the benefit with the value of today, and the plan for the time after the partner has left.",
-     "min": 200,
+     "min": 50,
      "example": "Waiting time today 220 minutes, target 90 after 12 months. Committee on the first Thursday of each month."
     }
    ],

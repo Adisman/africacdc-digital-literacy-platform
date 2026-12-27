@@ -1,0 +1,70 @@
+{
+ "course": "adv-goods",
+ "hash": "bf661e2c934d6442",
+ "slides": "061fef0d63ce008f",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "adv-goods-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 385628,
+   "pages": 58
+  },
+  {
+   "kind": "manual_docx",
+   "file": "adv-goods-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 535265,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "adv-goods-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 123854,
+   "pages": 24
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "adv-goods-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 156774,
+   "pages": 32
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "adv-goods-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 71205,
+   "pages": 7
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "adv-goods-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 178470,
+   "pages": 37
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "adv-goods-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 82468,
+   "pages": 10
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "adv-goods-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42479,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "adv-goods-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 879838,
+   "pages": 111
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "course": "ocga-501",
- "hash": "952114e5c932c8b1",
- "slides": "98b64e3164dfe41c",
+ "hash": "6734258389f269ad",
+ "slides": "6d48c0f2148f8f2a",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -21,7 +21,7 @@
    "kind": "workbook_pdf",
    "file": "ocga-501-workbook.pdf",
    "title": "Participant workbook",
-   "size": 102836,
+   "size": 102838,
    "pages": 19
   },
   {
@@ -35,7 +35,7 @@
    "kind": "assessment_pdf",
    "file": "ocga-501-assessment.pdf",
    "title": "Knowledge assessment",
-   "size": 61489,
+   "size": 61491,
    "pages": 6
   },
   {
@@ -56,14 +56,14 @@
    "kind": "checklist_pdf",
    "file": "ocga-501-implementation-checklist.pdf",
    "title": "Implementation checklist",
-   "size": 42396,
+   "size": 42394,
    "pages": 3
   },
   {
    "kind": "slides_pptx",
    "file": "ocga-501-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 693314,
+   "size": 693216,
    "pages": 90
   }
  ]

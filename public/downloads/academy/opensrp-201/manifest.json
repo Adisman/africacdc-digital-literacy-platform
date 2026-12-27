@@ -1,7 +1,7 @@
 {
  "course": "opensrp-201",
  "hash": "b4eba335b58ed130",
- "slides": "769b104a4dee98a5",
+ "slides": "9292c82b11a6682e",
  "docs": [
   {
    "kind": "manual_pdf",
@@ -63,7 +63,7 @@
    "kind": "slides_pptx",
    "file": "opensrp-201-presentation.pptx",
    "title": "Training presentation (PowerPoint)",
-   "size": 646675,
+   "size": 646660,
    "pages": 78
   }
  ]
