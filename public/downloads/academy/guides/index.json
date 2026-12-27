@@ -1,0 +1,74 @@
+[
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-clinical-user-guide.pdf",
+  "title": "OpenClinic GA Clinical User Guide",
+  "size": 356928,
+  "pages": 44,
+  "course": "ocga-201",
+  "hash": "4a72793ec67b"
+ },
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-hospital-administrator-guide.pdf",
+  "title": "OpenClinic GA Hospital Administrator Guide",
+  "size": 270282,
+  "pages": 30,
+  "course": "ocga-301",
+  "hash": "0419bea1c779"
+ },
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-system-administrator-manual.pdf",
+  "title": "OpenClinic GA System Administrator Manual",
+  "size": 264844,
+  "pages": 28,
+  "course": "ocga-401",
+  "hash": "7d8a8cc0a3ef"
+ },
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-installation-manual.pdf",
+  "title": "OpenClinic GA Installation Manual",
+  "size": 143391,
+  "pages": 17,
+  "course": "ocga-401",
+  "hash": "621b9d373a7e"
+ },
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-database-manual.pdf",
+  "title": "OpenClinic GA Database Manual",
+  "size": 217214,
+  "pages": 27,
+  "course": "ocga-501",
+  "hash": "a182a07cb08f"
+ },
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-configuration-guide.pdf",
+  "title": "OpenClinic GA Configuration Guide",
+  "size": 537611,
+  "pages": 25,
+  "course": "ocga-301",
+  "hash": "ed253cd9925b"
+ },
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-troubleshooting-manual.pdf",
+  "title": "OpenClinic GA Troubleshooting Manual",
+  "size": 171196,
+  "pages": 21,
+  "course": "ocga-401",
+  "hash": "de5f3e5c0c88"
+ },
+ {
+  "kind": "guide_pdf",
+  "file": "guides/ocga-practical-workbook.pdf",
+  "title": "OpenClinic GA Practical Workbook",
+  "size": 1547510,
+  "pages": 54,
+  "course": "ocga-101",
+  "hash": "e43e70703db4"
+ }
+]

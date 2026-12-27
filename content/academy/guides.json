@@ -1,0 +1,45 @@
+[
+  { "id": "ocga-clinical-user-guide", "title": "OpenClinic GA Clinical User Guide", "summary": "Daily work with OpenClinic GA for nurses, midwives, clinicians, laboratory and pharmacy staff, from the sign-in to the discharge.", "code": "OCG-CUG", "academy": "openclinic", "version": "OpenClinic GA 5", "kind": "User guide", "course": "ocga-201",
+    "parts": [
+      { "title": "Before you begin", "course": "ocga-101", "lessons": ["sign-in-navigate-and-know-your-role", "patient-registration", "patient-identification-and-duplicates", "the-patient-record-and-clinical-information"] },
+      { "title": "Outpatient care", "course": "ocga-201", "lessons": ["registration-demographics-and-patient-history", "encounters-queues-and-the-outpatient-workflow", "consultation-and-vital-signs", "diagnoses-and-reasons-for-encounter"] },
+      { "title": "Orders and medicines", "course": "ocga-201", "lessons": ["prescriptions-and-medication-safety", "the-laboratory-workflow", "the-pharmacy-workflow"] },
+      { "title": "Inpatient care and continuity", "course": "ocga-201", "lessons": ["admission-beds-and-nursing-care", "discharge-and-referrals", "appointments-follow-up-and-clinical-reporting"] }
+    ] },
+  { "id": "ocga-hospital-administrator-guide", "title": "OpenClinic GA Hospital Administrator Guide", "summary": "Users, permissions, departments, catalogues, prices, reports and control for the person who runs OpenClinic GA in a hospital.", "code": "OCG-HAG", "academy": "openclinic", "version": "OpenClinic GA 5", "kind": "Administrator guide", "course": "ocga-301",
+    "parts": [
+      { "title": "People and structure", "course": "ocga-301", "lessons": ["user-accounts-from-the-first-to-the-last-day", "roles-and-permissions", "departments-services-and-beds"] },
+      { "title": "Catalogues and prices", "course": "ocga-301", "lessons": ["health-services-prices-and-insurance", "clinical-terminology-and-medication-catalogue", "the-laboratory-catalogue"] },
+      { "title": "Reports and control", "course": "ocga-101", "lessons": ["reporting-with-openclinic-ga"] },
+      { "title": "Data management, audit and help", "course": "ocga-301", "lessons": ["reports-and-data-management", "audit-trails-monitoring-and-troubleshooting"] }
+    ] },
+  { "id": "ocga-system-administrator-manual", "title": "OpenClinic GA System Administrator Manual", "summary": "The complete technical operation of an OpenClinic GA server: architecture, installation, deployment, databases, backup, upgrades, security and recovery.", "code": "OCG-SAM", "academy": "openclinic", "version": "OpenClinic GA 5 on Ubuntu 22.04 and 24.04", "kind": "System administrator manual", "course": "ocga-401",
+    "parts": [
+      { "title": "Build the server", "course": "ocga-401", "lessons": ["architecture-requirements-and-dependencies", "installation-on-linux", "deployment-in-the-hospital-network"] },
+      { "title": "Data and configuration", "course": "ocga-401", "lessons": ["the-databases-and-their-configuration", "application-configuration", "backup-and-restoration"] },
+      { "title": "Operate, protect and repair", "course": "ocga-401", "lessons": ["upgrades-and-security", "performance-troubleshooting-and-disaster-recovery"] }
+    ] },
+  { "id": "ocga-installation-manual", "title": "OpenClinic GA Installation Manual", "summary": "From the empty computer to a server that answers through HTTPS, with a guided terminal exercise and the steps for an own test computer.", "code": "OCG-INM", "academy": "openclinic", "version": "Linux package of October 2026", "kind": "Installation manual", "course": "ocga-401",
+    "parts": [
+      { "title": "Plan, install and deploy", "course": "ocga-401", "lessons": ["architecture-requirements-and-dependencies", "installation-on-linux", "deployment-in-the-hospital-network"] }
+    ], "labs": ["ocga-install", "ocga-install-own"] },
+  { "id": "ocga-database-manual", "title": "OpenClinic GA Database Manual", "summary": "The databases, the data model, SQL examples, data quality, import, export, backup and restoration.", "code": "OCG-DBM", "academy": "openclinic", "version": "Data model of release 5.213", "kind": "Database manual", "course": "ocga-501",
+    "parts": [
+      { "title": "The databases", "course": "ocga-401", "lessons": ["the-databases-and-their-configuration", "backup-and-restoration"] },
+      { "title": "Data model, SQL, quality and exchange", "course": "ocga-501", "lessons": ["database-administration-and-the-data-model", "sql-and-data-relationships", "data-quality", "data-import-and-export"] }
+    ], "labs": ["ocga-sql", "ocga-backup"] },
+  { "id": "ocga-configuration-guide", "title": "OpenClinic GA Configuration Guide", "summary": "Configuration values, users, services, beds, prices, insurance, medicines and laboratory analyses, step by step.", "code": "OCG-CFG", "academy": "openclinic", "version": "OpenClinic GA 5", "kind": "Configuration guide", "course": "ocga-301",
+    "parts": [
+      { "title": "Application configuration", "course": "ocga-401", "lessons": ["application-configuration"] },
+      { "title": "Configuration of the hospital", "course": "ocga-301", "lessons": ["roles-and-permissions", "departments-services-and-beds", "health-services-prices-and-insurance", "clinical-terminology-and-medication-catalogue", "the-laboratory-catalogue"] }
+    ], "labs": ["ocga-configuration", "ocga-permissions"] },
+  { "id": "ocga-troubleshooting-manual", "title": "OpenClinic GA Troubleshooting Manual", "summary": "Symptoms, checks and actions for users, administrators and system administrators, with a night exercise.", "code": "OCG-TRM", "academy": "openclinic", "version": "OpenClinic GA 5", "kind": "Troubleshooting manual", "course": "ocga-401",
+    "parts": [
+      { "title": "First help for users", "course": "ocga-301", "lessons": ["audit-trails-monitoring-and-troubleshooting"] },
+      { "title": "Server, updates and recovery", "course": "ocga-401", "lessons": ["performance-troubleshooting-and-disaster-recovery", "upgrades-and-security"] },
+      { "title": "Interfaces", "course": "ocga-501", "lessons": ["hl7-and-laboratory-integration"] }
+    ], "labs": ["ocga-troubleshoot"] },
+  { "id": "ocga-practical-workbook", "title": "OpenClinic GA Practical Workbook", "summary": "All practical laboratories of the OpenClinic GA Academy in one book: tasks, hints, solutions and space for notes.", "code": "OCG-PWB", "academy": "openclinic", "version": "Simulated environments with synthetic data", "kind": "Practical workbook", "course": "ocga-101",
+    "parts": [],
+    "labs": ["ocga-registration", "ocga-records", "ocga-outpatient", "ocga-inpatient", "ocga-laboratory", "ocga-pharmacy", "ocga-configuration", "ocga-permissions", "ocga-reports", "ocga-install", "ocga-install-own", "ocga-backup", "ocga-troubleshoot", "ocga-sql", "ocga-fhir-api", "ocga-fhir-map", "ocga-interop", "ocga-golive", "ocga-implementation-plan"] }
+]

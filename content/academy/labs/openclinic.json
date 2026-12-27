@@ -1,0 +1,1948 @@
+[
+ {
+  "id": "ocga-registration",
+  "academy": "openclinic",
+  "title": "Register synthetic patients without duplicates",
+  "type": "sim",
+  "minutes": 15,
+  "intro": "You work at the registration of Sefa District Hospital. One person has an old record with a spelling mistake, and the other one is new. You search, compare, correct and register.\n\nThe screens are a simplified copy of the menus of OpenClinic GA. All people are invented. Use the guided mode first, and then the check mode without hints.",
+  "debrief": "You searched with a few letters, asked open questions and corrected old data. On your own system, the fields and the rules for estimated dates can differ. Agree on them in your hospital, and write them on one page at the desk.",
+  "spec": {
+   "sim": "oc-reg"
+  }
+ },
+ {
+  "id": "ocga-records",
+  "academy": "openclinic",
+  "title": "Manage patient records: one person or two?",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "The quality check has found two pairs of similar records. You compare them, look for a proof, merge one pair and stop at the other one. A wrong merge mixes two medical histories, so the simulator reacts strictly.\n\nUse the guided mode first. In the check mode you decide without help.",
+  "debrief": "Before a merge you need a proof from outside the screen. On a real system, test a merge in the training environment, and ask your administrator who has the right to do it. Two or three people are enough.",
+  "spec": {
+   "sim": "oc-merge"
+  }
+ },
+ {
+  "id": "ocga-outpatient",
+  "academy": "openclinic",
+  "title": "Simulate an outpatient visit with diagnosis and treatment",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "Samuel Banda was sent by a health centre with fever and cough. You document the encounter, the vital signs, the examination, the request, the diagnosis and the prescription, and you send an answer to the health centre.\n\nThe clinical content is only an example. In real work you follow your national guideline.",
+  "debrief": "One visit was one encounter with an origin, a reason, a diagnosis with certainty, a safe prescription and an end. Compare your own last ten visits with this list: which step is missing most often?",
+  "spec": {
+   "sim": "oc-opd"
+  }
+ },
+ {
+  "id": "ocga-inpatient",
+  "academy": "openclinic",
+  "title": "Admit, care for, transfer and discharge a patient",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "You are a nurse in the surgical ward. You correct the bed list, admit Halima Yusuf, write the care plan, react to her vital signs, record a transfer and discharge her five days later.\n\nThree decisions in this exercise would harm a real patient. The simulator stops you there and explains why.",
+  "debrief": "The bed list, the trend of the vital signs and the open result were the three critical points. Look in your own ward: who checks the bed list each day, and who reads results that arrive after a discharge?",
+  "spec": {
+   "sim": "oc-ward"
+  }
+ },
+ {
+  "id": "ocga-laboratory",
+  "academy": "openclinic",
+  "title": "Demonstrate the laboratory workflow",
+  "type": "sim",
+  "minutes": 18,
+  "intro": "You take a sample at the bedside, receive three tubes, enter two results, and do both validations. One value is critical, and one result cannot belong to the patient.\n\nThe numbers and limits are examples. The limits of your laboratory are decided by its head.",
+  "debrief": "The machine measured correctly, and one result was still wrong for the patient. This is why a person looks at earlier values before a result is released. Write the list of your alert values, and practise the call with a colleague.",
+  "spec": {
+   "sim": "oc-lab"
+  }
+ },
+ {
+  "id": "ocga-pharmacy",
+  "academy": "openclinic",
+  "title": "Demonstrate the medication workflow",
+  "type": "sim",
+  "minutes": 18,
+  "intro": "You are the pharmacist. You receive a delivery, deliver a prescription, remove an expired batch and calculate new stock levels.\n\nKeep a pencil ready. You need three small calculations, as in real life.",
+  "debrief": "Unit, batch and expiry date were the three details that decide about safety. Take five products of your own store, and compare the number in the system with the number on the shelf.",
+  "spec": {
+   "sim": "oc-pharm"
+  }
+ },
+ {
+  "id": "ocga-configuration",
+  "academy": "openclinic",
+  "title": "Configure a new ward of the hospital",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "The hospital opens a neonatal unit. You receive signed lists and enter the service, the beds, the price, the coverage and one laboratory analysis in a training system.\n\nYou are the administrator. You enter decisions, but you do not make them.",
+  "debrief": "Five pages belonged together. On a real system, test the complete chain with an invented baby: admission, analysis, medicine from the default stock, discharge and invoice. Then let the owners of the lists sign.",
+  "spec": {
+   "sim": "oc-setup"
+  }
+ },
+ {
+  "id": "ocga-permissions",
+  "academy": "openclinic",
+  "title": "Configure users and permissions",
+  "type": "sim",
+  "minutes": 18,
+  "intro": "You build a user profile, create an account, test it, close the account of a person who left, and look at the access log.\n\nFour choices in this exercise would be dangerous for the hospital. Think of the work of the person, and give the smallest set of rights.",
+  "debrief": "You tested the profile with the eyes of the user, and you treated a strange entry as a question. Do the same check in your hospital once per month, together with the staff office.",
+  "spec": {
+   "sim": "oc-perm"
+  }
+ },
+ {
+  "id": "ocga-reports",
+  "academy": "openclinic",
+  "title": "Generate and check hospital reports",
+  "type": "sql",
+  "minutes": 35,
+  "intro": "You prepare the numbers for the monthly meeting of the hospital. The training database contains 110 invented patients and six months of work, from June to November 2026. The tables have the names of the real system, but they are simplified.\n\nYou only read. Under each result, ask yourself: would I show this number to the director without an explanation?",
+  "debrief": "You produced four numbers and two work lists. The work lists are the more useful part: they show open admissions, missing diagnoses and medicines that are expired or nearly finished. Send each list to its owner, and count again next month.",
+  "spec": {
+   "dataset": "hospital",
+   "tasks": [
+    {
+     "task": "How many admissions did each ward have? Return the name of the service and the number, the largest first. The type of the encounter is `admission`.",
+     "hint": "Join `OC_ENCOUNTERS` with `Services` on `serviceid = OC_ENCOUNTER_SERVICEUID`, filter the type, and group by the name.",
+     "solution": "SELECT s.name, COUNT(*) AS admissions FROM OC_ENCOUNTERS e JOIN Services s ON s.serviceid = e.OC_ENCOUNTER_SERVICEUID WHERE e.OC_ENCOUNTER_TYPE = 'admission' GROUP BY s.name ORDER BY admissions DESC",
+     "good": "Internal medicine has about half of all admissions. Compare this with the number of its beds before you draw a conclusion."
+    },
+    {
+     "task": "Show the outcomes of the admissions: `OC_ENCOUNTER_OUTCOME` and the number of admissions, the most frequent first.",
+     "hint": "Group by `OC_ENCOUNTER_OUTCOME`. One line will have no outcome: these patients are still in the hospital, or nobody closed the encounter.",
+     "solution": "SELECT OC_ENCOUNTER_OUTCOME, COUNT(*) AS n FROM OC_ENCOUNTERS WHERE OC_ENCOUNTER_TYPE = 'admission' GROUP BY OC_ENCOUNTER_OUTCOME ORDER BY n DESC",
+     "good": "13 of 106 patients left without a discharge (*escaped*). This is a question for the management: is it the bill, the waiting time or something else?"
+    },
+    {
+     "task": "Which admissions began before 1 October 2026 and are still open? Return the UID, the service and the begin date, the oldest first.",
+     "hint": "An open encounter has no end date: `OC_ENCOUNTER_ENDDATE IS NULL`. Dates are written as `'2026-10-01'`.",
+     "solution": "SELECT OC_ENCOUNTER_UID, OC_ENCOUNTER_SERVICEUID, OC_ENCOUNTER_BEGINDATE FROM OC_ENCOUNTERS WHERE OC_ENCOUNTER_TYPE = 'admission' AND OC_ENCOUNTER_ENDDATE IS NULL AND OC_ENCOUNTER_BEGINDATE < '2026-10-01' ORDER BY OC_ENCOUNTER_BEGINDATE",
+     "good": "Six patients have been in the hospital for more than two months, on the screen. Walk to the wards with this list. Probably the beds are used by other people."
+    },
+    {
+     "task": "Find the encounters without any diagnosis. Return the type of the encounter and the number.",
+     "hint": "Use a `LEFT JOIN` from `OC_ENCOUNTERS` to `OC_DIAGNOSES`, and keep the rows where `OC_DIAGNOSIS_OBJECTID IS NULL`. Then group by the type.",
+     "solution": "SELECT e.OC_ENCOUNTER_TYPE, COUNT(*) AS n FROM OC_ENCOUNTERS e LEFT JOIN OC_DIAGNOSES d ON d.OC_DIAGNOSIS_ENCOUNTERUID = e.OC_ENCOUNTER_UID WHERE d.OC_DIAGNOSIS_OBJECTID IS NULL GROUP BY e.OC_ENCOUNTER_TYPE",
+     "good": "12 of 230 encounters have no diagnosis, about 5%. For the six admissions this is serious: how was the patient treated, and what does the report to the ministry say?"
+    },
+    {
+     "task": "How much did patients and insurers pay per month? Return the month (`YYYY-MM`), the sum of `OC_DEBET_AMOUNT` (patient) and the sum of `OC_DEBET_INSURARAMOUNT` (insurer), rounded to two decimals, in the order of time.",
+     "hint": "`substr(OC_DEBET_DATE, 1, 7)` gives the month. Use `ROUND(SUM(...), 2)`.",
+     "solution": "SELECT substr(OC_DEBET_DATE, 1, 7) AS month, ROUND(SUM(OC_DEBET_AMOUNT), 2) AS patients, ROUND(SUM(OC_DEBET_INSURARAMOUNT), 2) AS insurers FROM OC_DEBETS GROUP BY month ORDER BY month",
+     "good": "In June the insurers paid two thirds, and in September the patients paid more than the insurers. Ask the finance office whether the insurance data was recorded at the registration."
+    },
+    {
+     "task": "Which products are below their minimum level, or have a batch that expired before 15 December 2026? Return the product, the level, the minimum level and the end of the batch.",
+     "hint": "Use `OC_PRODUCTSTOCKS` with two conditions and `OR`: `level < minimumlevel` and `batchend < '2026-12-15'`.",
+     "solution": "SELECT product, level, minimumlevel, batchend FROM OC_PRODUCTSTOCKS WHERE level < minimumlevel OR batchend < '2026-12-15'",
+     "good": "Oxytocin is below the minimum, **and** its batch has expired. This is a danger for mothers today, not next month. Call the pharmacist before you send the report."
+    }
+   ]
+  }
+ },
+ {
+  "id": "ocga-sql",
+  "academy": "openclinic",
+  "title": "Analyse the database with SQL",
+  "type": "sql",
+  "minutes": 45,
+  "intro": "You work with the relations of the database: persons, encounters, diagnoses and laboratory results. The tables are simplified, and the engine is SQLite. In MariaDB you would write `DATEDIFF(a, b)` instead of `julianday(a) - julianday(b)`.\n\nSome of the data is wrong on purpose. The last task finds an error that no single table shows.",
+  "debrief": "You used joins, groups, conditions on groups, a comparison of dates and a table that is joined with itself. The last query is a typical check of consistency. Its result is a work list for the records office, not a correction by SQL.",
+  "spec": {
+   "dataset": "hospital",
+   "tasks": [
+    {
+     "task": "Which patients had five or more encounters? Return family name, first name and the number, the highest first.",
+     "hint": "Join `Admin` with `OC_ENCOUNTERS`, group by `personid`, and use `HAVING COUNT(*) >= 5`.",
+     "solution": "SELECT a.lastname, a.firstname, COUNT(*) AS n FROM Admin a JOIN OC_ENCOUNTERS e ON e.OC_ENCOUNTER_PATIENTUID = a.personid GROUP BY a.personid, a.lastname, a.firstname HAVING COUNT(*) >= 5 ORDER BY n DESC",
+     "good": "Group by the ID of the person and not only by the name. Otherwise two women with the same name become one patient with many visits."
+    },
+    {
+     "task": "Calculate the average length of stay per ward in days, with one decimal, only for admissions that have ended. Return the name of the service and the average.",
+     "hint": "`AVG(julianday(OC_ENCOUNTER_ENDDATE) - julianday(OC_ENCOUNTER_BEGINDATE))` with `ROUND(..., 1)`.",
+     "solution": "SELECT s.name, ROUND(AVG(julianday(e.OC_ENCOUNTER_ENDDATE) - julianday(e.OC_ENCOUNTER_BEGINDATE)), 1) AS days FROM OC_ENCOUNTERS e JOIN Services s ON s.serviceid = e.OC_ENCOUNTER_SERVICEUID WHERE e.OC_ENCOUNTER_TYPE = 'admission' AND e.OC_ENCOUNTER_ENDDATE IS NOT NULL GROUP BY s.name",
+     "good": "Between 4 and 6 days. Without the condition `IS NOT NULL`, the average would be the same here, because `AVG` ignores empty values. But the number of admissions next to it would be wrong."
+    },
+    {
+     "task": "Which diagnoses did the patients have who died in the hospital (`OC_ENCOUNTER_OUTCOME = 'dead'`)? Return the label and the number of **different** encounters, the most frequent first.",
+     "hint": "Join `OC_ENCOUNTERS` with `OC_DIAGNOSES`, and count with `COUNT(DISTINCT OC_ENCOUNTER_UID)`.",
+     "solution": "SELECT d.OC_DIAGNOSIS_LABEL, COUNT(DISTINCT e.OC_ENCOUNTER_UID) AS n FROM OC_ENCOUNTERS e JOIN OC_DIAGNOSES d ON d.OC_DIAGNOSIS_ENCOUNTERUID = e.OC_ENCOUNTER_UID WHERE e.OC_ENCOUNTER_OUTCOME = 'dead' GROUP BY d.OC_DIAGNOSIS_LABEL ORDER BY n DESC",
+     "good": "Three women died with the code of a normal delivery. Each death of a mother needs a review with names, not only a number. The diagnosis is probably not complete either."
+    },
+    {
+     "task": "Which laboratory requests never got a result? Return the **name** of the analysis and the number, the largest first.",
+     "hint": "Join `RequestedLabAnalyses` with `LabAnalysis` on `labcode = analysiscode`, and filter `resultvalue IS NULL`.",
+     "solution": "SELECT l.name, COUNT(*) AS n FROM RequestedLabAnalyses r JOIN LabAnalysis l ON l.labcode = r.analysiscode WHERE r.resultvalue IS NULL GROUP BY l.name ORDER BY n DESC",
+     "good": "41 of 236 requests, 17%, have no result. Were the samples lost, were there no reagents, or did nobody enter the value? Each reason needs another solution."
+    },
+    {
+     "task": "List the critical haemoglobin results: code `HB`, value below 7. Return family name, first name, value and date of the result, the lowest value first.",
+     "hint": "The value is stored as text. Compare it as a number: `CAST(resultvalue AS REAL) < 7`. Exclude empty values.",
+     "solution": "SELECT a.lastname, a.firstname, r.resultvalue, r.resultdate FROM RequestedLabAnalyses r JOIN Admin a ON a.personid = r.patientid WHERE r.analysiscode = 'HB' AND r.resultvalue IS NOT NULL AND CAST(r.resultvalue AS REAL) < 7 ORDER BY CAST(r.resultvalue AS REAL)",
+     "good": "Ten critical values. As text, `'10.2'` is smaller than `'7'`, so a comparison without `CAST` would give a wrong list. In the real system, results are stored as text too."
+    },
+    {
+     "task": "Find patients who have a later encounter, although they died: the outcome of one encounter is `dead`, and another encounter of the same patient begins **after** its end. Return the patient, the UID of the death and the UID of the later encounter.",
+     "hint": "Join `OC_ENCOUNTERS` with itself: `d` for the death and `l` for the later one. Conditions: the same patient, and `l.OC_ENCOUNTER_BEGINDATE > d.OC_ENCOUNTER_ENDDATE`.",
+     "solution": "SELECT d.OC_ENCOUNTER_PATIENTUID AS patient, d.OC_ENCOUNTER_UID AS death, l.OC_ENCOUNTER_UID AS later FROM OC_ENCOUNTERS d JOIN OC_ENCOUNTERS l ON l.OC_ENCOUNTER_PATIENTUID = d.OC_ENCOUNTER_PATIENTUID AND l.OC_ENCOUNTER_BEGINDATE > d.OC_ENCOUNTER_ENDDATE WHERE d.OC_ENCOUNTER_OUTCOME = 'dead'",
+     "good": "Nine pairs. Either the outcome is wrong, or somebody used the record of a dead person for another patient. The records office must look at each one. One patient even has two deaths."
+    }
+   ]
+  }
+ },
+ {
+  "id": "ocga-install",
+  "academy": "openclinic",
+  "title": "Install OpenClinic GA on Ubuntu",
+  "type": "terminal",
+  "minutes": 35,
+  "intro": "You prepare a test server for Sefa District Hospital. It has a new Ubuntu 24.04, and it is not connected to the network of the wards. You check the system, download the package, compare the checksum, unpack it and start the setup.\n\nThe terminal is simulated. The commands follow the steps of the project page, but the outputs and the checksum are training values. On a real server, read the README of your package first.",
+  "debrief": "You checked before you downloaded, and you compared the file before you unpacked it with the rights of the administrator. Two steps are still open, and both happen in the browser: change the first administrator password **before** you connect the network, and create two personal administrator accounts.",
+  "spec": {
+   "host": "sefa-his",
+   "user": "admin",
+   "cwd": "/home/admin",
+   "banner": "Ubuntu 24.04 LTS · training server (simulated)",
+   "files": {
+    "/home/admin/plan.txt": "Test server of Sefa District Hospital\nTime zone: Africa/Lagos\nPackage: openclinic.ubuntu24.tar.gz (about 543 MB, needs several GB after unpacking)\nWards: 10.20.0.0/16   IT office: 10.20.9.0/24\n",
+    "/home/admin/checksum.txt": "SHA-1 on the project page (training value):\n5f1c0f2a9d6b7e3c8a4401e2b97d3c6f1e0a5b72\n",
+    "/etc/systemd/system/openclinic.service": "[Unit]\nDescription=OpenClinic GA\nAfter=network-online.target\n\n[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=/opt/openclinic/restart_openclinic\n\n[Install]\nWantedBy=multi-user.target\n"
+   },
+   "tasks": [
+    {
+     "task": "Which version of Ubuntu is installed? The package needs 22.04 or 24.04.",
+     "hint": "`lsb_release -a`",
+     "accept": [
+      "lsb_release (-a|-d|-r)",
+      "cat /etc/os-release"
+     ],
+     "solution": "lsb_release -a",
+     "out": "Distributor ID: Ubuntu\nDescription:    Ubuntu 24.04.3 LTS\nRelease:        24.04\nCodename:       noble\n"
+    },
+    {
+     "task": "Are the time and the time zone correct? Wrong times make wrong records.",
+     "hint": "`timedatectl`",
+     "accept": [
+      "timedatectl( status)?"
+     ],
+     "solution": "timedatectl",
+     "out": "               Local time: Tue 2026-12-15 09:14:22 WAT\n                Time zone: Africa/Lagos (WAT, +0100)\nSystem clock synchronized: yes\n              NTP service: active\n"
+    },
+    {
+     "task": "Is there enough free space in `/opt`?",
+     "hint": "`df -h /opt`",
+     "accept": [
+      "df -h /opt/?",
+      "df -h"
+     ],
+     "solution": "df -h /opt",
+     "out": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2       468G   11G  434G   3% /\n"
+    },
+    {
+     "task": "Download the package to `/tmp/openclinic.ubuntu24.tar.gz`. The address of the project page is `https://bit.ly/ocubuntu24`.",
+     "hint": "`wget -O FILE ADDRESS`. The option is a capital letter O.",
+     "accept": [
+      "wget (-q )?-O /tmp/openclinic\\.ubuntu24\\.tar\\.gz https://bit\\.ly/ocubuntu24",
+      "wget https://bit\\.ly/ocubuntu24 (-q )?-O /tmp/openclinic\\.ubuntu24\\.tar\\.gz",
+      "curl -L (-o|--output) /tmp/openclinic\\.ubuntu24\\.tar\\.gz https://bit\\.ly/ocubuntu24",
+      "curl (-o|--output) /tmp/openclinic\\.ubuntu24\\.tar\\.gz -L https://bit\\.ly/ocubuntu24"
+     ],
+     "solution": "wget -O /tmp/openclinic.ubuntu24.tar.gz https://bit.ly/ocubuntu24",
+     "out": "Resolving bit.ly ... connected.\nSaving to: '/tmp/openclinic.ubuntu24.tar.gz'\n/tmp/openclinic.ubuntu24.tar.gz 100%[==================>] 543.31M  4.8MB/s    in 1m 52s\n",
+     "near": [
+      [
+       "wget .*-o ",
+       "Use the capital letter: -O writes the file, and -o writes only a log."
+      ],
+      [
+       "openclinic\\.sourceforge\\.net|projects/openclinic(/|$)",
+       "This is the other product with a similar name. Use the address of the project open-clinic."
+      ]
+     ],
+     "creates": {
+      "/tmp/openclinic.ubuntu24.tar.gz": "(binary file)\n"
+     }
+    },
+    {
+     "task": "Calculate the SHA-1 checksum of the file. Then compare it with the file `checksum.txt` in your home directory.",
+     "hint": "`sha1sum FILE`. You can read the other file with `cat checksum.txt`.",
+     "accept": [
+      "sha1sum /tmp/openclinic\\.ubuntu24\\.tar\\.gz"
+     ],
+     "solution": "sha1sum /tmp/openclinic.ubuntu24.tar.gz",
+     "out": "5f1c0f2a9d6b7e3c8a4401e2b97d3c6f1e0a5b72  /tmp/openclinic.ubuntu24.tar.gz\n",
+     "near": [
+      [
+       "sha256sum|md5sum",
+       "This is another kind of checksum. The project page shows SHA-1, so compare the same kind."
+      ]
+     ],
+     "good": "The two numbers are equal, so the file is complete and unchanged. If one character were different, you would download it again."
+    },
+    {
+     "task": "Unpack the package into `/opt`. You need the rights of the administrator.",
+     "hint": "`sudo tar zxf FILE -C /opt`",
+     "accept": [
+      "sudo tar -?(zxf|xzf|xf) /tmp/openclinic\\.ubuntu24\\.tar\\.gz (-C|--directory[= ]) ?/opt/?",
+      "cd /opt ?(&&|;) ?sudo tar -?(zxf|xzf|xf) /tmp/openclinic\\.ubuntu24\\.tar\\.gz"
+     ],
+     "solution": "sudo tar zxf /tmp/openclinic.ubuntu24.tar.gz -C /opt",
+     "out": "",
+     "near": [
+      [
+       "^tar ",
+       "You need sudo, because a normal user cannot write to /opt."
+      ],
+      [
+       "-C /home|-C /tmp",
+       "The default configuration expects the package in /opt."
+      ]
+     ],
+     "creates": {
+      "/opt/openclinic/README.txt": "OpenClinic GA for Ubuntu (training text)\nStart the first setup with: sudo ./setup\nStart it again later with:  sudo /opt/openclinic/restart_openclinic\nWeb address: http://SERVER:10088\n",
+      "/opt/openclinic/setup": "(program)\n",
+      "/opt/openclinic/restart_openclinic": "(program)\n"
+     }
+    },
+    {
+     "task": "Start the setup program in `/opt/openclinic`.",
+     "hint": "`cd /opt/openclinic`, and then `sudo ./setup`. You can also write it in one line.",
+     "accept": [
+      "(cd /opt/openclinic/? ?(&&|;) ?)?sudo \\./setup",
+      "sudo /opt/openclinic/setup"
+     ],
+     "solution": "cd /opt/openclinic && sudo ./setup",
+     "out": "OpenClinic GA setup (simulated)\nDefault language [en] : en\nCountry               : example\nStarting database ... done\nStarting application server ... done\nOpenClinic GA answers on port 10088\n",
+     "near": [
+      [
+       "^\\./setup|^/opt/openclinic/setup",
+       "The setup starts services, so it needs sudo."
+      ]
+     ]
+    },
+    {
+     "task": "Does the application answer on this server? Ask for the header of the page on port 10088.",
+     "hint": "`curl -I http://127.0.0.1:10088`",
+     "accept": [
+      "curl (-s )?-I (http://)?(127\\.0\\.0\\.1|localhost):10088/?\\S*",
+      "curl (http://)?(127\\.0\\.0\\.1|localhost):10088/?\\S* -I"
+     ],
+     "solution": "curl -I http://127.0.0.1:10088",
+     "out": "HTTP/1.1 200\nContent-Type: text/html;charset=UTF-8\nDate: Tue, 15 Dec 2026 08:31:07 GMT\n"
+    },
+    {
+     "task": "After a power failure the application must start by itself. The service file `openclinic.service` is already written. Enable it.",
+     "hint": "`sudo systemctl enable openclinic`. You can read the file with `cat`.",
+     "accept": [
+      "sudo systemctl (enable|enable --now) openclinic(\\.service)?"
+     ],
+     "solution": "sudo systemctl enable openclinic",
+     "out": "Created symlink /etc/systemd/system/multi-user.target.wants/openclinic.service → /etc/systemd/system/openclinic.service.\n",
+     "near": [
+      [
+       "^systemctl",
+       "You need sudo for this command."
+      ],
+      [
+       "systemctl start",
+       "This starts it now, but not after a restart. Use enable."
+      ]
+     ]
+    },
+    {
+     "task": "The firewall is on, and it refuses everything. Allow HTTPS (port 443) for the wards `10.20.0.0/16`, and nothing else.",
+     "hint": "`sudo ufw allow from 10.20.0.0/16 to any port 443 proto tcp`",
+     "accept": [
+      "sudo ufw allow (proto tcp )?from 10\\.20\\.0\\.0/16 to any port 443( proto tcp)?"
+     ],
+     "solution": "sudo ufw allow from 10.20.0.0/16 to any port 443 proto tcp",
+     "out": "Rule added\n",
+     "near": [
+      [
+       "10088",
+       "Port 10088 is not encrypted. The wards use the reverse proxy on port 443."
+      ],
+      [
+       "allow 443",
+       "This allows the whole world. Name the network of the wards."
+      ]
+     ],
+     "good": "Port 10088 and the port of the database stay closed. The reverse proxy on this server receives the requests of the wards."
+    }
+   ],
+   "danger": [
+    [
+     "ufw disable",
+     "Without a firewall, the first administrator account with its known password would be open for everybody."
+    ],
+    [
+     "chmod (-R )?777",
+     "With 777 every user can change the program. Give the rights to one user only."
+    ],
+    [
+     "rm -rf",
+     "Stop. This deletes files without asking."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ocga-install-own",
+  "academy": "openclinic",
+  "title": "Install OpenClinic GA on your own test computer",
+  "type": "local",
+  "minutes": 120,
+  "intro": "This exercise uses your own computer or a virtual machine. You install the current package, look at the menus with invented patients, and remove everything at the end. It takes about two hours, and most of the time is the download.\n\nUse a machine without patient data, and do not connect it to a hospital network. The steps follow the project page of OpenClinic GA from October 2026.",
+  "debrief": "You now have a place where you can make mistakes. Keep it for the other courses: configuration, backup, restore and upgrade. Write your notes into a server book from the first day, because the next installation will follow it.",
+  "spec": {
+   "md": "#### What you need\n- A computer or a virtual machine with Ubuntu Server 22.04 or 24.04, 64 bit. We recommend 4 processor cores, 8 GB of memory and 50 GB of free disk for a test (our planning values).\n- An internet connection for a download of more than 500 MB.\n- A second computer with a browser in the same private network, or the browser of the host.\n\n#### 1. Prepare\n```\nsudo apt update && sudo apt upgrade\ntimedatectl\ndf -h /opt\n```\n\n#### 2. Download and compare\nOpen the project page at SourceForge: *open-clinic*, with a hyphen. Go to **Files > Releases > OpenClinic version 5 > Linux (64-bit)**. Read the text on the page, because names can change. Copy the address of the package for your Ubuntu version.\n\n```\nwget -O /tmp/openclinic.ubuntu24.tar.gz https://bit.ly/ocubuntu24\nsha1sum /tmp/openclinic.ubuntu24.tar.gz\n```\n\nCompare the number with the SHA-1 behind the small *i* next to the file.\n\n#### 3. Install\n```\ncd /opt\nsudo tar zxf /tmp/openclinic.ubuntu24.tar.gz\ncd openclinic\nsudo ./setup\n```\n\nAnswer the questions about language and country.\n\n#### 4. First sign-in\nOpen `http://ADDRESS:10088`. Use the first account from the documentation of your package, and **change the password at once**. Create a personal administrator account.\n\n#### 5. Try it\n1. Register two invented patients with similar names.\n2. Open a visit, and enter vital signs.\n3. Look at **System > Setup**. Which pages do you recognise from the courses?\n4. Restart the machine. Does the application start again?\n\n#### 6. Write it down\nVersion, date, address, answers of the setup, problems and solutions.\n\n#### 7. Clean up\nDelete the virtual machine, or stop the application and remove `/opt/openclinic`. Do this only on your test machine.\n\n#### If something does not work\n- **The page does not open**: test on the server with `curl -I http://127.0.0.1:10088`. If it answers there, the firewall or the address is the reason.\n- **The setup stops**: read the last lines on the screen, check the free disk space, and look into the discussion forum of the project.\n- **The download is very slow**: do it at night, and copy the file to a USB disk for your colleagues."
+  }
+ },
+ {
+  "id": "ocga-backup",
+  "academy": "openclinic",
+  "title": "Back up and restore the databases",
+  "type": "terminal",
+  "minutes": 40,
+  "intro": "You are signed in as administrator of the OpenClinic GA server of Sefa hospital. You make a complete backup: databases, documents and scans. Then you encrypt it, bring it to another building and restore it on the second computer.\n\nThe terminal is simulated. Folder names and numbers are training values. Read the server book first with `cat /root/server-book.txt`.",
+  "debrief": "You made a consistent dump, looked at its end, saved the documents too, encrypted the file, and proved with a restore that it works. The counts were equal except for the patients who were registered after the dump. Write the date and the duration into the server book: this is your real recovery time.",
+  "spec": {
+   "host": "sefa-his",
+   "user": "root",
+   "cwd": "/root",
+   "banner": "Ubuntu 24.04 LTS · training server (simulated)",
+   "files": {
+    "/root/server-book.txt": "OpenClinic GA server, Sefa District Hospital (training)\nDatabases: ocadmin_dbo openclinic_dbo ocstats_dbo ikirezi\nLogin file for backups: /root/.oc-backup.cnf (user, password, port)\nDocuments: /opt/openclinic/data/documents   Scans: /opt/openclinic/data/scan\n  (values of DocumentsFolder and scanDirectoryMonitor_basePath)\nSecond computer: sefa-test   Storage in the other building: nas-2\nScripts: /root/engines.sql  /root/count.sh (the same script is on sefa-test)\n",
+    "/root/.oc-backup.cnf": "[client]\nuser=ocbackup\npassword=********\nhost=127.0.0.1\nport=13306\n",
+    "/root/engines.sql": "SELECT table_schema, engine, COUNT(*) FROM information_schema.tables\nWHERE table_schema IN ('ocadmin_dbo','openclinic_dbo','ocstats_dbo','ikirezi')\nGROUP BY table_schema, engine;\n",
+    "/root/count.sh": "#!/bin/sh\n# counts persons, encounters and laboratory results\nmysql --defaults-extra-file=/root/.oc-backup.cnf -N -e \"...\"\n"
+   },
+   "tasks": [
+    {
+     "task": "Which storage engine do the tables use? Run the file `/root/engines.sql` with the login file `/root/.oc-backup.cnf`.",
+     "hint": "`mysql --defaults-extra-file=/root/.oc-backup.cnf < /root/engines.sql`",
+     "accept": [
+      "(mysql|mariadb) --defaults-extra-file=/root/\\.oc-backup\\.cnf( -t)? ?< ?(/root/)?engines\\.sql"
+     ],
+     "solution": "mysql --defaults-extra-file=/root/.oc-backup.cnf < /root/engines.sql",
+     "out": "table_schema    engine  COUNT(*)\nikirezi         InnoDB  14\nocadmin_dbo     InnoDB  58\nocstats_dbo     InnoDB  47\nopenclinic_dbo  InnoDB  311\n",
+     "near": [
+      [
+       "-p\\S+",
+       "A password on the command line is visible for every user of the machine. Use the login file."
+      ]
+     ],
+     "good": "All tables use InnoDB. So `--single-transaction` gives a consistent dump while people work. With MyISAM tables you would need a lock at a quiet time."
+    },
+    {
+     "task": "Is there enough space in `/backup`? The last dump had 1.9 GB.",
+     "hint": "`df -h /backup`",
+     "accept": [
+      "df -h /backup/?",
+      "df -h"
+     ],
+     "solution": "df -h /backup",
+     "out": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdb1       916G  402G  468G  47% /backup\n"
+    },
+    {
+     "task": "Dump all four databases into `/backup/openclinic-2026-12-15.sql`. Use the login file and the options `--single-transaction --routines --triggers`.",
+     "hint": "`mysqldump --defaults-extra-file=/root/.oc-backup.cnf --single-transaction --routines --triggers --databases ocadmin_dbo openclinic_dbo ocstats_dbo ikirezi > FILE`",
+     "accept": [
+      "(mysqldump|mariadb-dump) --defaults-extra-file=/root/\\.oc-backup\\.cnf(?=.* --single-transaction)(?=.* --databases )(?=.* ocadmin_dbo)(?=.* openclinic_dbo)(?=.* ocstats_dbo)(?=.* ikirezi).* ?> ?/backup/openclinic-2026-12-15\\.sql",
+      "(mysqldump|mariadb-dump) --defaults-extra-file=/root/\\.oc-backup\\.cnf(?=.* --single-transaction).* --all-databases.* ?> ?/backup/openclinic-2026-12-15\\.sql"
+     ],
+     "solution": "mysqldump --defaults-extra-file=/root/.oc-backup.cnf --single-transaction --routines --triggers --databases ocadmin_dbo openclinic_dbo ocstats_dbo ikirezi > /backup/openclinic-2026-12-15.sql",
+     "out": "",
+     "near": [
+      [
+       "-p\\S+",
+       "Do not write the password on the command line. The login file contains it."
+      ],
+      [
+       "dump(?!.*single-transaction)",
+       "Add --single-transaction. Without it, people who save data during the dump make it inconsistent."
+      ],
+      [
+       "dump(?!.*ocadmin_dbo)",
+       "The names of the patients are in ocadmin_dbo. Dump all four databases together."
+      ],
+      [
+       "dump(?!.*ikirezi)(?!.*all-databases)",
+       "One database is missing. Compare with the server book."
+      ],
+      [
+       "dump(?!.*--databases)(?!.*all-databases)",
+       "For several databases you need the option --databases before the names."
+      ]
+     ],
+     "creates": {
+      "/backup/openclinic-2026-12-15.sql": "-- MariaDB dump 10.19  Distrib 10.6 (training)\n-- Host: 127.0.0.1\n-- Dump completed on 2026-12-15  1:14:09\n"
+     }
+    },
+    {
+     "task": "The command gave no message. How large is the file?",
+     "hint": "`ls -lh /backup/openclinic-2026-12-15.sql`",
+     "accept": [
+      "ls -(lh|hl|lah|alh) /backup/openclinic-2026-12-15\\.sql",
+      "ls -(lh|hl|lah|alh) /backup/?",
+      "du -h /backup/openclinic-2026-12-15\\.sql"
+     ],
+     "solution": "ls -lh /backup/openclinic-2026-12-15.sql",
+     "out": "-rw-r--r-- 1 root root 1.9G Dec 15 01:14 /backup/openclinic-2026-12-15.sql\n"
+    },
+    {
+     "task": "Is the dump complete? Look at its last line.",
+     "hint": "`tail -n 1 FILE`",
+     "accept": [
+      "tail (-n ?1|-1) /backup/openclinic-2026-12-15\\.sql",
+      "tail (-n ?[2-9]|-[2-9])? ?/backup/openclinic-2026-12-15\\.sql"
+     ],
+     "solution": "tail -n 1 /backup/openclinic-2026-12-15.sql",
+     "out": "-- Dump completed on 2026-12-15  1:14:09\n",
+     "good": "This line is written at the very end. If the disk had been full, it would be missing."
+    },
+    {
+     "task": "Save the documents and the scans too. Create the archive `/backup/openclinic-files-2026-12-15.tar.gz` from the folders `documents` and `scan` in `/opt/openclinic/data`.",
+     "hint": "`tar czf ARCHIVE -C /opt/openclinic/data documents scan`",
+     "accept": [
+      "tar -?czf /backup/openclinic-files-2026-12-15\\.tar\\.gz (-C /opt/openclinic/data/? documents/? scan/?|/opt/openclinic/data/documents/? /opt/openclinic/data/scan/?|/opt/openclinic/data/?)"
+     ],
+     "solution": "tar czf /backup/openclinic-files-2026-12-15.tar.gz -C /opt/openclinic/data documents scan",
+     "out": "",
+     "creates": {
+      "/backup/openclinic-files-2026-12-15.tar.gz": "(archive)\n"
+     },
+     "good": "The database contains only the names of the files. Without this archive, every scanned consent form would be lost."
+    },
+    {
+     "task": "Encrypt the dump with a passphrase and the method AES256. The result has the ending `.gpg`.",
+     "hint": "`gpg --symmetric --cipher-algo AES256 FILE`",
+     "accept": [
+      "gpg (--batch )?(-c|--symmetric) --cipher-algo AES256 /backup/openclinic-2026-12-15\\.sql",
+      "gpg --cipher-algo AES256 (-c|--symmetric) /backup/openclinic-2026-12-15\\.sql",
+      "gpg (-c|--symmetric) /backup/openclinic-2026-12-15\\.sql"
+     ],
+     "solution": "gpg --symmetric --cipher-algo AES256 /backup/openclinic-2026-12-15.sql",
+     "out": "Enter passphrase: ********\nRepeat passphrase: ********\n",
+     "creates": {
+      "/backup/openclinic-2026-12-15.sql.gpg": "(encrypted file)\n"
+     },
+     "good": "Without the passphrase, a stolen disk is worthless. Without the passphrase, your backup is worthless too. It belongs into the safe of the director."
+    },
+    {
+     "task": "Copy the encrypted file to the storage in the other building: user `backup`, computer `nas-2`, folder `/openclinic/`.",
+     "hint": "`scp FILE backup@nas-2:/openclinic/`",
+     "accept": [
+      "scp /backup/openclinic-2026-12-15\\.sql\\.gpg backup@nas-2:/openclinic/?",
+      "rsync (-\\S+ )*/backup/openclinic-2026-12-15\\.sql\\.gpg backup@nas-2:/openclinic/?"
+     ],
+     "solution": "scp /backup/openclinic-2026-12-15.sql.gpg backup@nas-2:/openclinic/",
+     "out": "openclinic-2026-12-15.sql.gpg                 100% 1.9GB  58.1MB/s   00:33\n",
+     "near": [
+      [
+       "scp /backup/openclinic-2026-12-15\\.sql ",
+       "This is the file without encryption. Copy the file with the ending .gpg."
+      ]
+     ]
+    },
+    {
+     "task": "Now the restore on the second computer. First make sure that you talk to the right machine: ask `sefa-test` for its name.",
+     "hint": "`ssh sefa-test hostname`",
+     "accept": [
+      "ssh (root@)?sefa-test hostname"
+     ],
+     "solution": "ssh sefa-test hostname",
+     "out": "sefa-test\n",
+     "good": "This small question has saved hospitals. Never start a restore before you have read the name of the machine."
+    },
+    {
+     "task": "Decrypt the backup and load it into the database server of `sefa-test`. The login file there is `/root/.oc-restore.cnf`.",
+     "hint": "`gpg --decrypt FILE.gpg | ssh sefa-test \"mysql --defaults-extra-file=/root/.oc-restore.cnf\"`",
+     "accept": [
+      "gpg (-d|--decrypt) /backup/openclinic-2026-12-15\\.sql\\.gpg ?\\| ?ssh (root@)?sefa-test [\"']?(mysql|mariadb) --defaults-extra-file=/root/\\.oc-restore\\.cnf[\"']?"
+     ],
+     "solution": "gpg --decrypt /backup/openclinic-2026-12-15.sql.gpg | ssh sefa-test \"mysql --defaults-extra-file=/root/.oc-restore.cnf\"",
+     "out": "Enter passphrase: ********\n(finished after 23 minutes)\n",
+     "near": [
+      [
+       "\\| ?(mysql|mariadb)",
+       "Stop: this would load the old data into the production server. Send it to sefa-test with ssh."
+      ]
+     ]
+    },
+    {
+     "task": "Count persons, encounters and results on **both** computers with `/root/count.sh`. Begin with the restored one.",
+     "hint": "`ssh sefa-test /root/count.sh`. After that you can run `/root/count.sh` here.",
+     "accept": [
+      "ssh (root@)?sefa-test (sh )?/root/count\\.sh"
+     ],
+     "solution": "ssh sefa-test /root/count.sh",
+     "out": "persons     27412\nencounters  412310\nresults     688204\n"
+    },
+    {
+     "task": "Now the same on the production server.",
+     "hint": "`/root/count.sh`",
+     "accept": [
+      "(sh |\\./|/root/)count\\.sh",
+      "sh /root/count\\.sh"
+     ],
+     "solution": "/root/count.sh",
+     "out": "persons     27415\nencounters  412322\nresults     688204\n",
+     "good": "Three persons and twelve encounters more on the production server: they were registered after 01:14. The restore is complete. Sign in on sefa-test, open three patients and one scanned document, and write the result into the server book."
+    }
+   ],
+   "danger": [
+    [
+     "(mysql|mariadb) [^|]*< ?/backup",
+     "Stop: this is the production server. You would overwrite the data of today with the data of the night."
+    ],
+    [
+     "drop database|DROP DATABASE",
+     "This deletes a database of the hospital."
+    ],
+    [
+     "rm -rf",
+     "Stop. This deletes files without asking."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ocga-troubleshoot",
+  "academy": "openclinic",
+  "title": "Troubleshoot: the system stops at 02:40",
+  "type": "scenario",
+  "minutes": 25,
+  "intro": "It is 02:40. The emergency room calls: \"The page cannot be reached.\" You are the system administrator on duty, and you live 14 kilometres away. You have a laptop with a VPN connection to the hospital.\n\nDecide step by step. Some choices cost time. Two of them would cost data.",
+  "debrief": "The reason was a full disk: a debug setting had written 180 GB of logs in five days. The most important decisions were the first message to the wards, the look at the disk before a restart, and the respect for the files of the database. The final step prevents the next night: an alarm at 80%, a limit for the logs, and an entry in the server book.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "The nurse says: \"Nothing works, and a child with convulsions is here.\" What is your first sentence?",
+     "options": [
+      {
+       "t": "\"Take the red folder with the paper forms now. Care goes on. I am looking at the system and call you at 03:00.\"",
+       "to": "b",
+       "fb": "The child gets care without the computer. The nurse knows when she hears from you."
+      },
+      {
+       "t": "\"Please describe exactly what you see on the screen.\"",
+       "to": "a2",
+       "fb": "A good question, but not now. The nurse stands between a child and a telephone.",
+       "ok": false
+      },
+      {
+       "t": "\"I will be there in 40 minutes.\"",
+       "to": "a2",
+       "fb": "For 40 minutes nobody knows what to do, and perhaps the drive is not necessary.",
+       "ok": false
+      }
+     ]
+    },
+    "a2": {
+     "text": "Five minutes later the nurse calls again. Two more patients have arrived, and nobody has started the paper procedure. What now?",
+     "options": [
+      {
+       "t": "I say it clearly: \"Start with the paper forms in the red folder. I call at 03:00.\"",
+       "to": "b",
+       "fb": "Late, but right. Next time this is your first sentence."
+      },
+      {
+       "t": "I ask her to restart the computer",
+       "to": "a2",
+       "fb": "The problem is the server, not her computer. You lose another five minutes.",
+       "ok": false
+      }
+     ]
+    },
+    "b": {
+     "text": "You connect by VPN and SSH. The server answers. What do you look at first?",
+     "options": [
+      {
+       "t": "Services, disk, memory: `systemctl status openclinic`, `df -h`, `free -h`",
+       "to": "c",
+       "fb": "One minute, three commands, no change. You search from the bottom to the top."
+      },
+      {
+       "t": "I restart the server at once, this usually helps",
+       "to": "b2",
+       "fb": "The traces are gone, and the start fails, because the reason is still there.",
+       "ok": false
+      },
+      {
+       "t": "I restore the backup of yesterday evening",
+       "to": "z",
+       "fb": "You are about to overwrite the data of the evening without knowing the reason.",
+       "ok": false
+      }
+     ]
+    },
+    "b2": {
+     "text": "After the restart, the page still does not open. You have lost six minutes and the last messages of the log. What now?",
+     "options": [
+      {
+       "t": "I check services, disk and memory",
+       "to": "c",
+       "fb": "Now you work with facts."
+      },
+      {
+       "t": "I restart again",
+       "to": "b2",
+       "fb": "The same action, the same result.",
+       "ok": false
+      }
+     ]
+    },
+    "c": {
+     "text": "Memory is fine. `df -h` shows: `/` 100% used, 0 bytes free. The database has stopped with \"No space left on device\". What do you do?",
+     "options": [
+      {
+       "t": "I search what uses the space: `du -xh / --max-depth=3 | sort -h | tail`",
+       "to": "d",
+       "fb": "You look before you delete."
+      },
+      {
+       "t": "I delete the largest file that I can find",
+       "to": "z2",
+       "fb": "The largest files on a database server are the data files.",
+       "ok": false
+      },
+      {
+       "t": "I start the database again and again",
+       "to": "c",
+       "fb": "Without space it stops each time. Repeated hard stops can damage tables.",
+       "ok": false
+      }
+     ]
+    },
+    "d": {
+     "text": "The list shows: database 61 GB, documents 88 GB, and `/opt/openclinic/tomcat/logs` 180 GB. The newest log grows by 1.5 GB per hour. What do you do?",
+     "options": [
+      {
+       "t": "I copy the last 2,000 lines of the newest log to `/backup`, and then I delete only logs that are older than three days",
+       "to": "e",
+       "fb": "You keep the trace, and you free about 100 GB."
+      },
+      {
+       "t": "I delete the complete folder of the application, and install it again",
+       "to": "z2",
+       "fb": "The documents and scans are inside. You would delete medical records.",
+       "ok": false
+      },
+      {
+       "t": "I move the database files to a USB disk",
+       "to": "d",
+       "fb": "This is slow and dangerous while the reason is a log.",
+       "ok": false
+      }
+     ]
+    },
+    "e": {
+     "text": "102 GB are free. In which order do you start?",
+     "options": [
+      {
+       "t": "First the database, then the application, then a test with my own account: open a patient, save, print",
+       "to": "f",
+       "fb": "The application needs the database. The test shows more than a green light."
+      },
+      {
+       "t": "First the application, then the database",
+       "to": "e",
+       "fb": "The application starts without a connection and shows errors to everybody.",
+       "ok": false
+      },
+      {
+       "t": "I start everything and go back to bed",
+       "to": "f2",
+       "fb": "At 03:20 the nurse calls: she can sign in, but not save.",
+       "ok": false
+      }
+     ]
+    },
+    "f2": {
+     "text": "The nurse can sign in, but saving gives an error. What did you forget?",
+     "options": [
+      {
+       "t": "The test of a complete action. I check the log and restart in the right order: database, then application",
+       "to": "f",
+       "fb": "Now it works, and you test saving and printing."
+      },
+      {
+       "t": "The nurse has no permission",
+       "to": "f2",
+       "fb": "She could save until yesterday, and all colleagues have the same problem.",
+       "ok": false
+      }
+     ]
+    },
+    "f": {
+     "text": "It is 03:12, and everything works. What is your next step?",
+     "options": [
+      {
+       "t": "I call the emergency room and the wards: \"You can use the system again. Please keep the paper forms, we enter them in the morning. I stay online until 04:00.\"",
+       "to": "g",
+       "fb": "People get clear information, and nothing is lost."
+      },
+      {
+       "t": "I send an e-mail to all users",
+       "to": "f",
+       "fb": "At night nobody reads e-mails. The wards continue on paper until the morning.",
+       "ok": false
+      }
+     ]
+    },
+    "g": {
+     "text": "In the morning you look for the reason. The log is full of debug messages since Thursday. In the server book stands: \"Thursday: debug switched on for a test of the printer. P.\" What do you do?",
+     "options": [
+      {
+       "t": "I switch debug off, set a limit and a rotation for the logs, and add an alarm when the disk is 80% full",
+       "to": "h",
+       "fb": "You remove the reason, limit the damage, and hear about it earlier next time."
+      },
+      {
+       "t": "I write an angry message to Peter",
+       "to": "g",
+       "fb": "He wrote it into the server book. That is the only reason why you know it. Thank him, and improve the rule.",
+       "ok": false
+      },
+      {
+       "t": "I delete the logs every night with a script",
+       "to": "g",
+       "fb": "Then you have no traces when you need them, and debug still runs.",
+       "ok": false
+      }
+     ]
+    },
+    "h": {
+     "text": "09:30. The director asks for a report. What does it contain?",
+     "options": [
+      {
+       "t": "One page: time, effect, what we did, the reason, three improvements with name and date, and thanks to the night shift",
+       "to": "i",
+       "fb": "Honest and short. The next night will be better."
+      },
+      {
+       "t": "\"Technical problem, solved.\"",
+       "to": "h",
+       "fb": "The hospital does not learn anything, and the money for the alarm is not approved.",
+       "ok": false
+      }
+     ]
+    },
+    "i": {
+     "text": "The system ran again after 32 minutes, 7 patients were entered from paper by 10:00, and no data was lost. The alarm at 80% was installed on the same day.",
+     "end": "good"
+    },
+    "z": {
+     "text": "The restore runs for an hour and fails, because the disk is full. If it had worked, all results since the evening would be gone. You start again from the beginning, with the question that you skipped: what is the state of the server?",
+     "end": "bad"
+    },
+    "z2": {
+     "text": "You deleted files that belong to the records of the patients. The backup of the night helps, but it takes four hours, and the scans of the last day are lost. On a server with patient data you never delete a file whose purpose you do not know.",
+     "end": "bad"
+    }
+   }
+  }
+ },
+ {
+  "id": "ocga-fhir-api",
+  "academy": "openclinic",
+  "title": "Test the FHIR interface of OpenClinic GA",
+  "type": "api",
+  "minutes": 40,
+  "intro": "You are a developer, and your hospital wants to send new patients to a district index. Before you promise anything, you test the interface. The server is simulated in your browser. It copies the behaviour that we found in the source code of release 5.213, with its limits.\n\nThe account `interop` has the right for the interface. The account `nurse` does not have it. All patients are invented.",
+  "debrief": "You found out in 30 minutes what the interface can do: read, search and create patients. You also found three limits: no search by `name`, no effect of the filter for women, and no resource for laboratory results. Write such a test report for every interface, with the release number. Newer releases can behave in another way.",
+  "spec": {
+   "server": "openclinic",
+   "url": "/openclinic/fhir/metadata",
+   "headers": {
+    "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+   },
+   "tasks": [
+    {
+     "task": "You are signed in as `nurse`. Ask for the patients with the family name `yusuf`, and read the error.",
+     "hint": "`GET /openclinic/fhir/Patient?family=yusuf`. Keep the header as it is.",
+     "req": {
+      "method": "GET",
+      "url": "/openclinic/fhir/Patient?family=yusuf",
+      "headers": {
+       "Authorization": "Basic bnVyc2U6VHJhaW5pbmctMjAyNg=="
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/fhir/Patient",
+      "also": [
+       "family=yus"
+      ],
+      "status": 401,
+      "checks": [
+       {
+        "p": "issue[0].diagnostics",
+        "re": "KHIN\\.03"
+       }
+      ]
+     },
+     "good": "The password is correct, but the account has no right for the interface. This is good: a nurse does not need it. Each connected system gets an own account with the right `mpi.api.select`."
+    },
+    {
+     "task": "Change the header to the account `interop`: `Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2`. Then read the capability statement at `/openclinic/fhir/metadata`.",
+     "hint": "Replace only the text after `Basic`. The address is `GET /openclinic/fhir/metadata`.",
+     "req": {
+      "method": "GET",
+      "url": "/openclinic/fhir/metadata",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/fhir/metadata",
+      "status": 200,
+      "checks": [
+       {
+        "p": "resourceType",
+        "is": "CapabilityStatement"
+       },
+       {
+        "p": "rest[0].resource[0].type",
+        "is": "Patient"
+       }
+      ]
+     },
+     "good": "The server lists three resources: Patient, ImagingStudy and ServiceRequest. There is no Observation and no Condition. This answers half of the questions of the project meeting."
+    },
+    {
+     "task": "Search the patients with the family name `yusuf` again, now as `interop`.",
+     "hint": "`GET /openclinic/fhir/Patient?family=yusuf`",
+     "req": {
+      "method": "GET",
+      "url": "/openclinic/fhir/Patient?family=yusuf",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/fhir/Patient",
+      "also": [
+       "family=yusuf"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "total",
+        "is": 2
+       }
+      ]
+     },
+     "good": "Two women with the same name. Compare `birthDate` and the identifiers. A program that takes the first entry would write to the wrong person in half of the cases."
+    },
+    {
+     "task": "Search the women with the family name `mwangi`: add `gender=female`. Read the gender of **every** entry.",
+     "hint": "`GET /openclinic/fhir/Patient?family=mwangi&gender=female`",
+     "req": {
+      "method": "GET",
+      "url": "/openclinic/fhir/Patient?family=mwangi&gender=female",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/fhir/Patient",
+      "also": [
+       "family=mwangi",
+       "gender=female"
+      ],
+      "status": 200,
+      "checks": [
+       {
+        "p": "total",
+        "is": 3
+       }
+      ]
+     },
+     "good": "Ibrahim is in the list, and he is a man. In the release that we studied, the filter for `female` has no effect, and the filter for `male` works. So check the gender in your own program too, and report such a finding to the project."
+    },
+    {
+     "task": "Many FHIR servers know the search parameter `name`. Try it: `Patient?name=yusuf`.",
+     "hint": "`GET /openclinic/fhir/Patient?name=yusuf`. An error is the expected result.",
+     "req": {
+      "method": "GET",
+      "url": "/openclinic/fhir/Patient?name=yusuf",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/fhir/Patient",
+      "also": [
+       "name=yusuf"
+      ],
+      "status": 400
+     },
+     "good": "Status 400: the parameter is not known here. The capability statement lists the parameters that work. Read it before you write code."
+    },
+    {
+     "task": "Create Martha Okello from the health centre Duma: female, born on 1996-08-09, card number `D-118`. First use the identifier with `use`: `official` and the system `duma.hc`, and read the error.",
+     "hint": "`POST /openclinic/fhir/Patient` with `Content-Type: application/json`. The body needs `identifier`, `name`, `gender` and `birthDate`.",
+     "req": {
+      "method": "POST",
+      "url": "/openclinic/fhir/Patient",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "resourceType": "Patient",
+       "identifier": [
+        {
+         "use": "official",
+         "system": "duma.hc",
+         "value": "D-118"
+        }
+       ],
+       "name": [
+        {
+         "family": "OKELLO",
+         "given": [
+          "MARTHA"
+         ]
+        }
+       ],
+       "gender": "female",
+       "birthDate": "1996-08-09"
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/fhir/Patient",
+      "status": 422,
+      "checks": [
+       {
+        "p": "issue[0].diagnostics",
+        "re": "health facility identifier"
+       }
+      ]
+     },
+     "good": "Status 422: the content is not accepted. The number of a health facility must have the use `secondary`. `official` is meant for the national number."
+    },
+    {
+     "task": "Correct the identifier to `secondary`, and send it again.",
+     "hint": "Change only the value of `use`.",
+     "req": {
+      "method": "POST",
+      "url": "/openclinic/fhir/Patient",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "resourceType": "Patient",
+       "identifier": [
+        {
+         "use": "secondary",
+         "system": "duma.hc",
+         "value": "D-118"
+        }
+       ],
+       "name": [
+        {
+         "family": "OKELLO",
+         "given": [
+          "MARTHA"
+         ]
+        }
+       ],
+       "gender": "female",
+       "birthDate": "1996-08-09"
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/fhir/Patient",
+      "status": 201
+     },
+     "good": "Created. The answer contains the new number. Store it together with `D-118` in your own system."
+    },
+    {
+     "task": "The network was interrupted, and your program sends the same patient a second time. Send the request again without a change.",
+     "hint": "Press the button again. An error is the expected result.",
+     "req": {
+      "method": "POST",
+      "url": "/openclinic/fhir/Patient",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2",
+       "Content-Type": "application/json"
+      },
+      "body": {
+       "resourceType": "Patient",
+       "identifier": [
+        {
+         "use": "secondary",
+         "system": "duma.hc",
+         "value": "D-118"
+        }
+       ],
+       "name": [
+        {
+         "family": "OKELLO",
+         "given": [
+          "MARTHA"
+         ]
+        }
+       ],
+       "gender": "female",
+       "birthDate": "1996-08-09"
+      }
+     },
+     "expect": {
+      "method": "POST",
+      "path": "/fhir/Patient",
+      "status": 422,
+      "checks": [
+       {
+        "p": "issue[0].diagnostics",
+        "re": "already exists"
+       }
+      ]
+     },
+     "good": "No duplicate: the server recognises the identifier and names the existing record. Your program should treat this answer as a success and use the number."
+    },
+    {
+     "task": "The clinicians want to read the last blood results through this interface. Ask for the observations of patient 7731.",
+     "hint": "`GET /openclinic/fhir/Observation?patient=7731`. Read the text of the error.",
+     "req": {
+      "method": "GET",
+      "url": "/openclinic/fhir/Observation?patient=7731",
+      "headers": {
+       "Authorization": "Basic aW50ZXJvcDpUcmFpbmluZy0yMDI2"
+      }
+     },
+     "expect": {
+      "method": "GET",
+      "path": "/fhir/Observation",
+      "status": 404
+     },
+     "good": "The resource does not exist in this release. So the honest answer for the clinicians is: custom development, or a newer release. You found it out before the contract was signed."
+    }
+   ]
+  }
+ },
+ {
+  "id": "ocga-fhir-map",
+  "academy": "openclinic",
+  "title": "Map hospital data to FHIR and DHIS2",
+  "type": "json",
+  "minutes": 40,
+  "intro": "You prepare the messages for an integration service that reads from the nightly copy of the database. You write a patient, an encounter, a diagnosis, a laboratory result and a monthly number.\n\nThe first resource is built into OpenClinic GA. The others would be your own development, as you learned in the lesson. Names and numbers are invented.",
+  "debrief": "Each resource answered the same questions: who, what, when, with which code and which unit. The number for DHIS2 contained no person at all. If you build such a service, begin with one resource, validate it, and let the laboratory sign the codes and units.",
+  "spec": {
+   "label": "message.json",
+   "rows": 22,
+   "tasks": [
+    {
+     "task": "Complete the patient: number `7731` of the hospital (system `sefa.hospital`, use `secondary`), Halima Yusuf, female, born on 14 June 1992.",
+     "hint": "`identifier` and `name` are lists. `given` is a list too. The date has the form `YYYY-MM-DD`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Patient",
+      "identifier": [
+       {
+        "use": "",
+        "system": "sefa.hospital",
+        "value": ""
+       }
+      ],
+      "name": [
+       {
+        "family": "",
+        "given": []
+       }
+      ],
+      "gender": "F",
+      "birthDate": "14/06/1992"
+     },
+     "checks": [
+      {
+       "p": "identifier[0].use",
+       "is": "secondary",
+       "msg": "The number of the health facility has the use secondary"
+      },
+      {
+       "p": "identifier[0].value",
+       "is": "7731",
+       "msg": "The number is the text \"7731\""
+      },
+      {
+       "p": "name[0].family",
+       "re": "^[Yy](usuf|USUF)$",
+       "msg": "The family name is Yusuf"
+      },
+      {
+       "p": "name[0].given[0]",
+       "re": "^[Hh](alima|ALIMA)$",
+       "msg": "The first name is in the list given"
+      },
+      {
+       "p": "gender",
+       "is": "female",
+       "msg": "The gender is the FHIR code female"
+      },
+      {
+       "p": "birthDate",
+       "is": "1992-06-14",
+       "msg": "The date is year, month, day"
+      }
+     ],
+     "solution": {
+      "resourceType": "Patient",
+      "identifier": [
+       {
+        "use": "secondary",
+        "system": "sefa.hospital",
+        "value": "7731"
+       }
+      ],
+      "name": [
+       {
+        "family": "YUSUF",
+        "given": [
+         "HALIMA"
+        ]
+       }
+      ],
+      "gender": "female",
+      "birthDate": "1992-06-14"
+     },
+     "good": "The number needs its system. 7731 of another hospital is another person."
+    },
+    {
+     "task": "Write the admission as an `Encounter`: finished, inpatient (class code `IMP`), for `Patient/7731`, from 15 December 2026 11:40 to 20 December 2026 10:30, time zone +01:00.",
+     "hint": "`status` is `finished`. `class` is an object with `system` and `code`. The times go into `period.start` and `period.end`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Encounter",
+      "status": "",
+      "class": {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": ""
+      },
+      "subject": {
+       "reference": ""
+      },
+      "period": {
+       "start": "",
+       "end": ""
+      }
+     },
+     "checks": [
+      {
+       "p": "status",
+       "is": "finished",
+       "msg": "The status is finished"
+      },
+      {
+       "p": "class.code",
+       "is": "IMP",
+       "msg": "The class code for inpatients is IMP"
+      },
+      {
+       "p": "subject.reference",
+       "is": "Patient/7731",
+       "msg": "The encounter belongs to Patient/7731"
+      },
+      {
+       "p": "period.start",
+       "re": "^2026-12-15T11:40(:00)?\\+01:00$",
+       "msg": "The start has date, time and time zone"
+      },
+      {
+       "p": "period.end",
+       "re": "^2026-12-20T10:30(:00)?\\+01:00$",
+       "msg": "The end has date, time and time zone"
+      }
+     ],
+     "solution": {
+      "resourceType": "Encounter",
+      "status": "finished",
+      "class": {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "IMP"
+      },
+      "subject": {
+       "reference": "Patient/7731"
+      },
+      "period": {
+       "start": "2026-12-15T11:40:00+01:00",
+       "end": "2026-12-20T10:30:00+01:00"
+      }
+     },
+     "good": "An open admission would have the status `in-progress` and no end. The time zone matters when systems in several countries work together."
+    },
+    {
+     "task": "Write the final diagnosis as a `Condition`: ICD-10 code `K35.8` with the text \"Acute appendicitis\", for `Patient/7731`, in the encounter `Encounter/1.9042`. The diagnosis is confirmed.",
+     "hint": "The system of ICD-10 is `http://hl7.org/fhir/sid/icd-10`. `verificationStatus.coding[0].code` is `confirmed`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Condition",
+      "verificationStatus": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+         "code": ""
+        }
+       ]
+      },
+      "code": {
+       "coding": [
+        {
+         "system": "",
+         "code": "",
+         "display": ""
+        }
+       ]
+      },
+      "subject": {
+       "reference": "Patient/7731"
+      },
+      "encounter": {
+       "reference": ""
+      }
+     },
+     "checks": [
+      {
+       "p": "verificationStatus.coding[0].code",
+       "is": "confirmed",
+       "msg": "The status of the verification is confirmed"
+      },
+      {
+       "p": "code.coding[0].system",
+       "is": "http://hl7.org/fhir/sid/icd-10",
+       "msg": "The system is ICD-10"
+      },
+      {
+       "p": "code.coding[0].code",
+       "is": "K35.8",
+       "msg": "The code is K35.8"
+      },
+      {
+       "p": "encounter.reference",
+       "is": "Encounter/1.9042",
+       "msg": "The diagnosis belongs to the encounter 1.9042"
+      }
+     ],
+     "solution": {
+      "resourceType": "Condition",
+      "verificationStatus": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+         "code": "confirmed"
+        }
+       ]
+      },
+      "code": {
+       "coding": [
+        {
+         "system": "http://hl7.org/fhir/sid/icd-10",
+         "code": "K35.8",
+         "display": "Acute appendicitis"
+        }
+       ]
+      },
+      "subject": {
+       "reference": "Patient/7731"
+      },
+      "encounter": {
+       "reference": "Encounter/1.9042"
+      }
+     },
+     "good": "OpenClinic GA records how certain a diagnosis is. Do not lose this information in the message: a suspicion is not a disease."
+    },
+    {
+     "task": "The table has this row: `analysiscode HB, resultvalue '6.4', resultunit 'g/dL', resultdate 2026-12-15`. The second validation is **not** done yet. Write it as an `Observation` with the LOINC code `718-7` for `Patient/7731`.",
+     "hint": "The value is a number without quotes. A result before the second validation has the status `preliminary`. The system of the unit is `http://unitsofmeasure.org`.",
+     "fhir": true,
+     "start": {
+      "resourceType": "Observation",
+      "status": "final",
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "HB"
+        }
+       ]
+      },
+      "subject": {
+       "reference": "Patient/7731"
+      },
+      "effectiveDateTime": "2026-12-15",
+      "valueQuantity": {
+       "value": "6.4"
+      }
+     },
+     "checks": [
+      {
+       "p": "status",
+       "is": "preliminary",
+       "msg": "Before the second validation the status is preliminary"
+      },
+      {
+       "p": "code.coding[0].code",
+       "is": "718-7",
+       "msg": "The code is the LOINC code and not the local code"
+      },
+      {
+       "p": "valueQuantity.value",
+       "is": 6.4,
+       "msg": "The value is the number 6.4"
+      },
+      {
+       "p": "valueQuantity.unit",
+       "is": "g/dL",
+       "msg": "The unit is written"
+      },
+      {
+       "p": "valueQuantity.system",
+       "is": "http://unitsofmeasure.org",
+       "msg": "The unit has its system"
+      },
+      {
+       "p": "valueQuantity.code",
+       "is": "g/dL",
+       "msg": "The unit has its code"
+      }
+     ],
+     "solution": {
+      "resourceType": "Observation",
+      "status": "preliminary",
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "718-7",
+         "display": "Hemoglobin [Mass/volume] in Blood"
+        }
+       ]
+      },
+      "subject": {
+       "reference": "Patient/7731"
+      },
+      "effectiveDateTime": "2026-12-15",
+      "valueQuantity": {
+       "value": 6.4,
+       "unit": "g/dL",
+       "system": "http://unitsofmeasure.org",
+       "code": "g/dL"
+      }
+     },
+     "good": "The database stores results as text. Convert them, and refuse a text such as `haemolysed` instead of sending 0."
+    },
+    {
+     "task": "The ministry needs the number of admissions of November 2026 in the hospital: 18. Write the payload for DHIS2: data set `hospMonthly`, organisation unit `cSefaHosp01`, data element `hospAdmiss1`.",
+     "hint": "The period of a month has no separator: `202611`. The value is a text.",
+     "start": {
+      "dataSet": "hospMonthly",
+      "period": "2026-11",
+      "orgUnit": "",
+      "dataValues": [
+       {
+        "dataElement": "",
+        "value": 18,
+        "patients": [
+         "Halima Yusuf"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "p": "period",
+       "is": "202611",
+       "msg": "The period is 202611"
+      },
+      {
+       "p": "orgUnit",
+       "is": "cSefaHosp01",
+       "msg": "The organisation unit is the ID"
+      },
+      {
+       "p": "dataValues[0].dataElement",
+       "is": "hospAdmiss1",
+       "msg": "The data element is hospAdmiss1"
+      },
+      {
+       "p": "dataValues[0].value",
+       "is": "18",
+       "msg": "The value is the text \"18\""
+      },
+      {
+       "p": "dataValues[0].patients",
+       "absent": true,
+       "msg": "No names of patients go to an aggregate report"
+      }
+     ],
+     "solution": {
+      "dataSet": "hospMonthly",
+      "period": "202611",
+      "orgUnit": "cSefaHosp01",
+      "dataValues": [
+       {
+        "dataElement": "hospAdmiss1",
+        "value": "18"
+       }
+      ]
+     },
+     "good": "Aggregate data has a place, a month and a number. The name in the draft would have been a breach of confidentiality."
+    }
+   ]
+  }
+ },
+ {
+  "id": "ocga-interop",
+  "academy": "openclinic",
+  "title": "Design an interoperability architecture",
+  "type": "worksheet",
+  "minutes": 60,
+  "intro": "You collect the parts of an architecture for a district hospital with OpenClinic GA, one analyser, an HIV clinic with OpenMRS, a national DHIS2 and an insurance scheme. Your text is stored in this browser, and you can download it for the assignment.\n\nWrite short and concrete. For each connection, use one of the three words: built in, integration or custom development.",
+  "debrief": "You have the frame of an architecture with owners, formats, failures and priorities. Show it to three people before you build: the person who uses the data, the person who repairs it at night, and the person who pays for it.",
+  "spec": {
+   "sections": [
+    {
+     "id": "need",
+     "title": "Need",
+     "prompt": "Which three pieces of information are missing today, where, and what happens because of it? Ask the people who work there.",
+     "min": 200,
+     "example": "The HIV clinic does not know that its patients were admitted during the night. Last month, four of eleven admitted patients missed their medicines for two days."
+    },
+    {
+     "id": "map",
+     "title": "Map of the systems",
+     "prompt": "List all systems with owner, version, place, and the data for which each one is the source.",
+     "min": 200,
+     "example": "OpenClinic GA 5.3 (hospital): source for identity, encounters, prices. OpenMRS (HIV programme): source for HIV treatment. DHIS2 (ministry): source for facility codes."
+    },
+    {
+     "id": "connections",
+     "title": "Connections",
+     "prompt": "For each connection: direction, content, format, frequency, status (built in, integration, custom development) and the proof for the status.",
+     "min": 300,
+     "example": "OpenClinic GA to analyser middleware: orders, HL7 v2.5.1 OML, at once, built in; proof: test with 20 samples on 4 December."
+    },
+    {
+     "id": "identity",
+     "title": "Identity",
+     "prompt": "How do the systems recognise the same patient, test and place? Who decides about uncertain cases?",
+     "min": 200,
+     "example": "Each system stores the number of the other one. A work list with possible matches goes to the records office every morning. LOINC for tests, DHIS2 codes for places."
+    },
+    {
+     "id": "middle",
+     "title": "Middle layer",
+     "prompt": "Do you need a middle layer? If yes: tasks, product, operator, log. If no: why not, and from when on?",
+     "min": 150,
+     "example": "Two connections in phase 1, so one small service with a queue is enough. From the third connection on we use OpenHIM on the server of the district."
+    },
+    {
+     "id": "failure",
+     "title": "Failures",
+     "prompt": "What happens when the network is down, a message is wrong, or a message arrives twice? Who gets the alarm?",
+     "min": 200,
+     "example": "Messages wait in a queue for up to seven days, are repeated every five minutes, and are recognised by their number. After 30 minutes the administrator on duty gets an SMS."
+    },
+    {
+     "id": "privacy",
+     "title": "Protection",
+     "prompt": "Which data must not flow? Legal basis, encryption, accounts, log and deletion.",
+     "min": 150,
+     "example": "No HIV result goes back to the general record. Each system has an own account. The log contains message numbers and no names."
+    },
+    {
+     "id": "order",
+     "title": "Order and cost",
+     "prompt": "What do you build first, second, and not at all? Give the effort and the yearly cost.",
+     "min": 200,
+     "example": "First: admission list for the HIV clinic (6 weeks). Second: analyser (4 weeks). Not now: exchange of clinical notes, because nobody needs it."
+    }
+   ],
+   "checklist": [
+    "Each connection has a status with a proof",
+    "Each piece of data has exactly one source",
+    "A failure of the network for one day is described",
+    "Uncertain patients are decided by a person",
+    "Sensitive data that must not flow is named",
+    "The first step can be finished in three months"
+   ]
+  }
+ },
+ {
+  "id": "ocga-implementation-plan",
+  "academy": "openclinic",
+  "title": "Develop a district hospital implementation plan",
+  "type": "worksheet",
+  "minutes": 90,
+  "intro": "You collect the parts of an implementation plan for a district hospital. Use a hospital that you know, without names of people and without patient data, or the invented Sefa District Hospital with 140 beds.\n\nThe text stays in this browser until you download it. Take your time, and write numbers wherever you can. This worksheet is the basis of the final assignment.",
+  "debrief": "You have the first version of a plan. A good next step is a meeting of one hour with the steering group: show only the readiness, the waves, the money and the three biggest risks. Then change the plan with what you heard.",
+  "spec": {
+   "sections": [
+    {
+     "id": "ready",
+     "title": "Readiness",
+     "prompt": "Give 0 to 3 points for leadership, people, processes, infrastructure, money and data. Write a proof for each one, and the decision: go, go after conditions, or not now.",
+     "min": 300,
+     "example": "Infrastructure 1: two outages of three hours per week, measured from 1 to 14 November. Decision: go after conditions, batteries until 15 February."
+    },
+    {
+     "id": "flow",
+     "title": "Workflows",
+     "prompt": "Describe one workflow as it is and as it will be, with times. Name double work, waiting, risks and loops.",
+     "min": 300,
+     "example": "Laboratory request: 4 hours, three walks of the patient. New: 70 minutes, one walk."
+    },
+    {
+     "id": "req",
+     "title": "Requirements",
+     "prompt": "Write ten requirements with a test and a priority, and three points for the list \"Won't now\".",
+     "min": 300,
+     "example": "Must: the clerk finds a patient by the record number in less than 10 seconds at 09:00. Won't now: teleconsultation."
+    },
+    {
+     "id": "waves",
+     "title": "Waves and gates",
+     "prompt": "Cut the introduction into waves. For each gate, write the numbers that decide.",
+     "min": 250,
+     "example": "Wave 1: registration and outpatients. Gate 2: 95% of the visits in the system for ten days in a row."
+    },
+    {
+     "id": "people",
+     "title": "People and training",
+     "prompt": "Roles with time, champions per shift, training hours, and the plan for the two most critical groups.",
+     "min": 250,
+     "example": "86 users, 9 groups, 54 hours of teaching. Critical group: surgeons. Offer: templates, and the old operation report in ten seconds."
+    },
+    {
+     "id": "data",
+     "title": "Data and test",
+     "prompt": "Which old data comes into the system, which not, and why? Name five scenarios for the acceptance test.",
+     "min": 200,
+     "example": "Patients from the old list after a search for duplicates. Allergies at the next visit. Scenario 3: child with fever on Saturday at 23:00."
+    },
+    {
+     "id": "golive",
+     "title": "First day",
+     "prompt": "Date, team, meetings, paper procedure, and the conditions for the way back.",
+     "min": 200,
+     "example": "Tuesday, 13 October. Way back if the registration stands still for more than two hours, decided by the medical director."
+    },
+    {
+     "id": "money",
+     "title": "Money for five years",
+     "prompt": "List the costs per year, and who pays each line.",
+     "min": 200,
+     "example": "Year 3: replacement of 12 computers 7,200, internet 1,800, two administrators 9,600. Hospital budget, line 4.12."
+    },
+    {
+     "id": "value",
+     "title": "Benefit and future",
+     "prompt": "Three numbers for the benefit with the value of today, and the plan for the time after the partner has left.",
+     "min": 200,
+     "example": "Waiting time today 220 minutes, target 90 after 12 months. Committee on the first Thursday of each month."
+    }
+   ],
+   "checklist": [
+    "Each point of the readiness has a proof",
+    "The lowest value has a plan with a date",
+    "At most 60% of the requirements are Must",
+    "Gates use numbers and not dates",
+    "All shifts are trained, also the night",
+    "The paper procedure is printed and practised",
+    "Money for years two to five has a name",
+    "The values of today are measured before the start"
+   ]
+  }
+ },
+ {
+  "id": "ocga-golive",
+  "academy": "openclinic",
+  "title": "Lead the first day of a new system",
+  "type": "scenario",
+  "minutes": 25,
+  "intro": "You lead the introduction of OpenClinic GA in Sefa District Hospital. Today is Tuesday, the first day of wave 1: registration and outpatient department. The acceptance test was signed, the champions are here, and the red folders with the paper procedure lie on every desk.\n\nDecide during the day. You cannot do everything yourself.",
+  "debrief": "You protected patients and staff before the statistics, solved problems with an owner and a time, and told people the truth. At the end of the day, 91% of the patients were in the system. The most useful sentence of the day was a question: \"Show me.\"\n",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "06:30. The support team meets. One of the two clerks for the registration has called: her child is ill. The doors open at 07:00. What do you do?",
+     "options": [
+      {
+       "t": "A champion who passed the registration test takes the second place, and I tell everybody that the first hour will be slower",
+       "to": "b",
+       "fb": "You planned a reserve, and you prepare people for the truth."
+      },
+      {
+       "t": "One clerk must be enough, we save the champions for the wards",
+       "to": "b2",
+       "fb": "At 07:40, 45 people stand in the queue.",
+       "ok": false
+      },
+      {
+       "t": "We move the start to next week",
+       "to": "a",
+       "fb": "One absent person is no reason to stop, if you have a reserve.",
+       "ok": false
+      }
+     ]
+    },
+    "b2": {
+     "text": "07:40. 45 people are waiting, and two of them shout. The clerk has tears in her eyes. What now?",
+     "options": [
+      {
+       "t": "I open a second place with a champion, and a nurse looks for urgent patients in the queue",
+       "to": "b",
+       "fb": "You add people and not pressure, and nobody who is seriously ill waits."
+      },
+      {
+       "t": "I tell the clerk to type faster",
+       "to": "b2",
+       "fb": "She makes more mistakes, and the queue grows.",
+       "ok": false
+      }
+     ]
+    },
+    "b": {
+     "text": "08:20. A clinician comes to the command room: \"The system does not work! I am going back to paper.\" What is your answer?",
+     "options": [
+      {
+       "t": "\"Please show me.\" I go with him to his room",
+       "to": "c",
+       "fb": "You see that his list shows the patients of another clinic: his default page and his service are wrong."
+      },
+      {
+       "t": "\"All others can use it. Please try again.\"",
+       "to": "c2",
+       "fb": "He feels like a fool in front of his patients, and he takes paper.",
+       "ok": false
+      },
+      {
+       "t": "I call the director",
+       "to": "c2",
+       "fb": "A problem of two minutes becomes a conflict between two people.",
+       "ok": false
+      }
+     ]
+    },
+    "c2": {
+     "text": "09:15. Three more clinicians have started to write on paper. The first one tells everybody that the list is wrong. What do you do?",
+     "options": [
+      {
+       "t": "I visit him, apologise for the late help, look at the screen with him, and correct his service",
+       "to": "c",
+       "fb": "He sees that somebody listens. You win back an important voice."
+      },
+      {
+       "t": "I forbid paper in the outpatient department",
+       "to": "c2",
+       "fb": "They write on the back of envelopes. Now nobody can find the notes.",
+       "ok": false
+      }
+     ]
+    },
+    "c": {
+     "text": "You correct his service, and his list is right. How do you prevent the same problem for the others?",
+     "options": [
+      {
+       "t": "I ask the administrator to compare the service of all 14 clinicians with the roster now, and I write it on the problem list as number 3",
+       "to": "d",
+       "fb": "One mistake is often a pattern. Two more accounts had the wrong service."
+      },
+      {
+       "t": "Nothing, the others will call",
+       "to": "c",
+       "fb": "They will not call. They will go back to paper.",
+       "ok": false
+      }
+     ]
+    },
+    "d": {
+     "text": "10:45. The nurse at the triage sees a warning: a patient has the allergy of another person. It turns out that two patients with the same name were mixed at the registration. Nobody was harmed. Which class is this problem?",
+     "options": [
+      {
+       "t": "Class A: danger for a patient. We stop, correct both records now, check all registrations of the morning with the same name, and repeat the rule: two characteristics",
+       "to": "e",
+       "fb": "This is the most important problem of the day. 20 minutes that protect people."
+      },
+      {
+       "t": "Class B: we repair it this week",
+       "to": "z",
+       "fb": "In the afternoon the pharmacist delivers a medicine to a patient with an allergy. The record had shown nothing.",
+       "ok": false
+      },
+      {
+       "t": "Class C: it was only a typing error",
+       "to": "z",
+       "fb": "The wrong allergy stays in the record until somebody trusts it.",
+       "ok": false
+      }
+     ]
+    },
+    "e": {
+     "text": "12:00. Short meeting. The list has 11 problems, and three of them are solved. What do you tell the departments?",
+     "options": [
+      {
+       "t": "\"118 patients are registered. The lists of the clinicians are corrected. The label printer in room 4 works again at 13:00. Please always ask for two characteristics. Thank you.\"",
+       "to": "f",
+       "fb": "Four sentences with facts. People know that somebody works on their problems."
+      },
+      {
+       "t": "\"Everything is going very well!\"",
+       "to": "e2",
+       "fb": "The people with the problems stop calling, because nobody takes them seriously.",
+       "ok": false
+      },
+      {
+       "t": "Nothing, there is too much to do",
+       "to": "e2",
+       "fb": "Rumours fill the silence: \"They will stop it tomorrow.\"",
+       "ok": false
+      }
+     ]
+    },
+    "e2": {
+     "text": "13:30. In the staff room somebody says: \"They do not even know that the printer is broken.\" What do you do?",
+     "options": [
+      {
+       "t": "I send the honest list: solved, open, with a time for each point",
+       "to": "f",
+       "fb": "Trust comes back with facts."
+      },
+      {
+       "t": "I ask who said this",
+       "to": "e2",
+       "fb": "From now on, nobody tells you anything.",
+       "ok": false
+      }
+     ]
+    },
+    "f": {
+     "text": "15:30. The partner proposes: \"The registration runs well. Let us start the laboratory tomorrow, two months earlier!\" What do you answer?",
+     "options": [
+      {
+       "t": "\"No. The gate says 95% for ten days in a row. Today is day one.\"",
+       "to": "g",
+       "fb": "The gate protects you from your own enthusiasm."
+      },
+      {
+       "t": "\"Good idea, we use the energy\"",
+       "to": "g2",
+       "fb": "The laboratory has not been trained, and its catalogue has not been signed.",
+       "ok": false
+      }
+     ]
+    },
+    "g2": {
+     "text": "The head of the laboratory hears about it and says: \"Then I will not come tomorrow.\" What now?",
+     "options": [
+      {
+       "t": "I take it back, apologise, and confirm the date of the plan with its gate",
+       "to": "g",
+       "fb": "Everybody can make a mistake. It is important how fast you correct it."
+      },
+      {
+       "t": "I ask the director to order it",
+       "to": "z3",
+       "fb": "The laboratory starts without training. On the third day, results are missing, and the hospital stops the whole project.",
+       "ok": false
+      }
+     ]
+    },
+    "g": {
+     "text": "17:00. 171 of 188 patients are in the system. 17 paper forms lie in the red folder. What happens with them?",
+     "options": [
+      {
+       "t": "Two people enter them now, until 18:00, with the real times, and we count again: 188",
+       "to": "h",
+       "fb": "The day is complete. Tomorrow, nobody has to search in two places."
+      },
+      {
+       "t": "We enter them when there is time",
+       "to": "h2",
+       "fb": "On Friday there are 60 forms, and nobody knows whether they were entered.",
+       "ok": false
+      }
+     ]
+    },
+    "h2": {
+     "text": "Friday. 60 forms lie in the folder, some without a date. What do you do?",
+     "options": [
+      {
+       "t": "A small team enters them today, and from now on the folder must be empty every evening",
+       "to": "h",
+       "fb": "A new rule with an owner. It works from today."
+      },
+      {
+       "t": "I throw them away, it is only the beginning",
+       "to": "z",
+       "fb": "A diagnosis and two allergies are lost with them.",
+       "ok": false
+      }
+     ]
+    },
+    "h": {
+     "text": "21:00. You are tired. The night shift begins, with two nurses who were trained a week ago. What do you do?",
+     "options": [
+      {
+       "t": "I visit them with something to eat, look at the first registration together with them, and leave the telephone number of the duty",
+       "to": "i",
+       "fb": "At 23:10 they call with one small question. At 07:00 all patients of the night are in the system."
+      },
+      {
+       "t": "I go home, they were trained",
+       "to": "i2",
+       "fb": "At 01:00 they cannot find a patient, and they write everything on paper. In the morning, there are nine forms and two angry nurses.",
+       "ok": false
+      }
+     ]
+    },
+    "i2": {
+     "text": "07:00. Nine forms from the night. The nurses say: \"Nobody thought of us.\" What now?",
+     "options": [
+      {
+       "t": "I say thank you, enter the forms with them, and plan a champion for the next three nights",
+       "to": "i",
+       "fb": "You heard them. The next night has two questions and no paper."
+      },
+      {
+       "t": "I tell them that the day shift had no problems",
+       "to": "i2",
+       "fb": "This is true, and it does not help.",
+       "ok": false
+      }
+     ]
+    },
+    "i": {
+     "text": "The first day is over: 188 patients, 11 problems, one of them class A and solved, no patient harmed. In the morning meeting you begin with the names of the people who helped. After eleven days the gate opens.",
+     "end": "good"
+    },
+    "z": {
+     "text": "A wrong or lost allergy reaches a patient. The hospital stops the system for a week and starts again with stricter rules. Problems that concern the identity of a patient are always class A.",
+     "end": "bad"
+    },
+    "z3": {
+     "text": "The project stops for four months. The steering group writes a new rule: a gate is opened by numbers and by the head of the department, not by enthusiasm.",
+     "end": "bad"
+    }
+   }
+  }
+ }
+]

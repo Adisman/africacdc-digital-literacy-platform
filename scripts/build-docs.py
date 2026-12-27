@@ -460,9 +460,12 @@ def guides(A, LABS):
     """Extra manuals that combine lessons of several courses (content/academy/guides.json), such as an installation manual."""
     p = ROOT / 'content/academy/guides.json'
     if not p.exists(): return 0
-    o = OUT / 'guides'; o.mkdir(parents=True, exist_ok=True); out = []
+    o = OUT / 'guides'; o.mkdir(parents=True, exist_ok=True); out = []; mark = o / 'index.json'; before = {x['file']: x for x in json.loads(mark.read_text())} if mark.exists() else {}
     for g in json.loads(p.read_text()):
-        T = Toc(); B = []; keys = {}; ok = True
+        T = Toc(); B = []; keys = {}; ok = all((A / x['course'] / 'course.json').exists() for x in g['parts']) and all(x in LABS for x in g.get('labs', []))
+        if not ok: continue
+        used = [next(l for _, l in all_lessons(json.loads((A / x['course'] / 'course.json').read_text())) if l['id'] == i) for x in g['parts'] for i in x['lessons']]; h = hashlib.sha256((GEN + json.dumps([g, used, [LABS[x] for x in g.get('labs', [])]], sort_keys=True)).encode()).hexdigest()[:12]; b4 = before.get(f'guides/{g["id"]}.pdf')
+        if b4 and b4.get('hash') == h and (o / f'{g["id"]}.pdf').exists(): out.append(b4); continue
         for part in g['parts']:
             f = A / part['course'] / 'course.json'
             if not f.exists(): ok = False; break
@@ -470,7 +473,7 @@ def guides(A, LABS):
             for lid in part['lessons']: l = L[lid]; B.append(f'<h2 id="{T.add(2, l["title"])}">{E(l["title"])}</h2>' + lesson_html(k, l, A, LABS)); [keys.setdefault(x) for b in l['blocks'] if b['t'] == 'read' for x in b['keys']]
         if not ok: continue
         for lab in g.get('labs', []): B.append(f'<h1 id="{T.add(1, "Lab: " + LABS[lab]["title"])}">Lab: {E(LABS[lab]["title"])}</h1>' + lab_html(LABS[lab], solutions=True))
-        B.append(f'<h1 id="{T.add(1, "References")}">References</h1><ul>' + ''.join(resource(x) for x in keys) + '</ul>'); k0 = dict(title=g['title'], summary=g['summary'], code=g['code'], academy=g['academy'], levelname='Guide', version=g['version'], reviewed='December 2026'); src = page(cover(k0, g['kind']) + T.html() + ''.join(B).replace('The answer is at the end of this manual.', 'The answer is in the participant manual of the course.')); f = o / f'{g["id"]}.pdf'; n = pdf(src, f); out.append(dict(kind='guide_pdf', file=f'guides/{g["id"]}.pdf', title=g['title'], size=f.stat().st_size, pages=n, course=g['course']))
+        B.append(f'<h1 id="{T.add(1, "References")}">References</h1><ul>' + ''.join(resource(x) for x in keys) + '</ul>'); k0 = dict(title=g['title'], summary=g['summary'], code=g['code'], academy=g['academy'], levelname='Guide', version=g['version'], reviewed='December 2026'); src = page(cover(k0, g['kind']) + T.html() + ''.join(B).replace('The answer is at the end of this manual.', 'The answer is in the participant manual of the course.')); f = o / f'{g["id"]}.pdf'; n = pdf(src, f); out.append(dict(kind='guide_pdf', file=f'guides/{g["id"]}.pdf', title=g['title'], size=f.stat().st_size, pages=n, course=g['course'], hash=h))
     (o / 'index.json').write_text(json.dumps(out, ensure_ascii=False, indent=1)); return len(out)
 
 

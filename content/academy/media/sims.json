@@ -13,5 +13,13 @@
  "o3-visit": "OpenMRS 3: one complete outpatient visit",
  "b-consult": "Bahmni: a consultation from the patient list to Save",
  "cc-builder": "CommCare HQ: build, test and release a form",
- "cc-phone": "CommCare on the phone: one working day"
+ "cc-phone": "CommCare on the phone: one working day",
+ "oc-reg": "OpenClinic GA: search, correct and register",
+ "oc-merge": "OpenClinic GA: one person or two?",
+ "oc-opd": "OpenClinic GA: an outpatient visit from beginning to end",
+ "oc-ward": "OpenClinic GA: from the admission to the discharge",
+ "oc-lab": "OpenClinic GA: one morning in the laboratory",
+ "oc-pharm": "OpenClinic GA: receive, deliver and order medicines",
+ "oc-setup": "OpenClinic GA: set up a new ward",
+ "oc-perm": "OpenClinic GA: users and permissions"
 }

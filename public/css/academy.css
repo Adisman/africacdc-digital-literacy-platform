@@ -121,3 +121,19 @@ main>h2,.card+h2,.grid+h2{margin-top:24px}#st-preview{overflow-x:auto}
 .s-tiles{display:grid;gap:8px;margin:10px 0}
 .s-prog{height:4px;background:#E3E8EE}.s-prog i{display:block;height:100%;background:#2F4A7D}
 @media (max-width:640px){.s-cc2,.s-fb{grid-template-columns:1fr}}
+
+/* OpenClinic GA simulators */
+.s-ocsub~.s-main .s-form>.s-btn,.s-ocmenu~.s-main .s-form>.s-btn{align-self:flex-end;margin-bottom:9px}
+.s-ocbar{background:#355E44}
+.s-ocmenu,.s-ocsub{display:flex;flex-wrap:wrap;gap:2px;padding:4px 10px;background:#E7EFE9;border-bottom:1px solid #C9D8CE}
+.s-ocsub{background:#F4F8F5}
+.s-ocmenu button,.s-ocsub button{border:0;background:none;padding:6px 11px;border-radius:5px;font:inherit;font-size:.88rem;font-weight:600;color:#24452F;cursor:pointer}
+.s-ocsub button{font-weight:500;color:#1D4ED8;text-decoration:underline;text-underline-offset:3px}
+.s-ocmenu button.on{background:#355E44;color:#fff}.s-ocsub button.on{background:#DCE9FF;text-decoration:none}
+.s-ocpat{border-radius:0;margin:0;background:#FFF9E5;border-bottom:1px solid #EADFB4;font-size:.9rem}
+.s-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin:6px 0}.s-tbl th,.s-tbl td{border:1px solid #D5DEE4;padding:5px 8px;text-align:start}.s-tbl th{background:#F0F4F6}.s-tbl tr.dif td{color:#B71C1C;font-weight:600;background:#FFF5F5}
+.s-mtx td:not(:first-child),.s-mtx th:not(:first-child){text-align:center;width:17%}
+.s-cb{width:28px;height:28px;border:1.5px solid #78909C;border-radius:5px;background:#fff;font-size:1rem;line-height:1;cursor:pointer;color:#1B5E20}.s-cb.on{background:#E1F2E3;border-color:#2E7D32}
+.s-beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:6px 0 10px}
+.s-bed{display:block;text-align:start;border:1px solid #CFD8DC;border-radius:8px;background:#FFF8E1;padding:8px 10px;font:inherit;color:#263238}button.s-bed{cursor:pointer}.s-bed b{display:block}.s-bed small{color:#546E7A;font-size:.76rem}.s-bed.free{background:#E8F5E9;border-color:#A5D6A7}.s-bed.off{background:#ECEFF1}
+.s-tree2{font-size:.88rem;line-height:1.75;margin-bottom:8px}.s-tree2 .l1{padding-inline-start:20px}.s-tree2 .l2{padding-inline-start:42px}.s-tree2 .new{color:#1B5E20;font-weight:700}.s-tree2 .off{color:#78909C}
