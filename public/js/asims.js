@@ -2,5 +2,7 @@
 import openmrs from './asims-openmrs.js';
 import commcare from './asims-commcare.js';
 import openclinic from './asims-openclinic.js';
+import literacy from './asims-literacy.js';
+import dhis2 from './asims-dhis2.js';
 
-export const ASIMS = [...openmrs, ...commcare, ...openclinic];
+export const ASIMS = [...literacy, ...dhis2, ...openmrs, ...commcare, ...openclinic];

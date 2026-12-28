@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCourse, courseChecks } from '../public/js/academy-parse.js';
-import { diagramSvg, diagramBoxes, diagramNotes, diagramBody, DIAGRAM_KINDS } from '../public/js/diagram.js';
+import { diagramSvg, diagramBoxes, diagramNotes, diagramBody, DIAGRAM_KINDS, isFigure, figureErrors } from '../public/js/diagram.js';
 import { summarize, ceuOf } from '../public/js/academy-core.js';
 import { PROFESSIONS } from '../public/js/core.js';
 import { SIMS } from '../public/js/sims.js';
@@ -33,6 +33,7 @@ for (const a of base.academies) {
     for (const m of k.modules) for (const l of m.lessons) for (const b of l.blocks) {
       const w = `${at} › ${l.title}`; if (b.t === 'read') b.keys.forEach((x) => { if (!resKeys.has(x)) problems.push(`${w}: unknown resource "${x}"`); });
       if (b.t === 'lab' && !labIds.has(b.id)) problems.push(`${w}: unknown lab "${b.id}"`); if (b.t === 'sim' && !simIds.has(b.id)) problems.push(`${w}: unknown simulator "${b.id}"`); if (b.t === 'video' && !videoIds.has(b.id)) problems.push(`${w}: unknown video "${b.id}"`);
+      if (b.t === 'diagram' && (isFigure(b.kind) || b.kind === 'picture')) { const p = figureErrors(b.kind, b.spec); p.forEach((x) => problems.push(`${w}: figure "${b.caption}" ${x}`)); if (p.length) continue; }
       if (b.t === 'diagram' && (!DIAGRAM_KINDS.includes(b.kind) || !diagramSvg(b.kind, b.spec, b.caption))) problems.push(`${w}: diagram "${b.kind}" cannot be drawn`); if (b.t === 'diagram' && DIAGRAM_KINDS.includes(b.kind)) { const box = diagramBoxes(b.kind, b.spec); Object.keys(diagramNotes(b.kind, b.spec)).forEach((n) => { if (!box.some((x) => x === n || x.split(':')[0].trim() === n)) problems.push(`${w}: diagram note "${n}" does not match any box`); }); if (b.kind === 'flow') box.filter((x) => /: /.test(x)).forEach((x) => problems.push(`${w}: the box "${x}" contains a colon, so its text would be read as an arrow label`)); if (b.kind === 'cycle' && box.length < 3) problems.push(`${w}: a cycle needs at least three boxes`); if (b.kind === 'sequence') diagramBody(b.kind, b.spec).slice(1).forEach((x) => { const m = /^(.+?)\s+>\s+(.+?):\s+(.+)$/.exec(x); if (!m) problems.push(`${w}: the sequence line "${x}" needs the form A > B: message`); else [m[1], m[2]].forEach((n) => { if (!box.includes(n.trim())) problems.push(`${w}: "${n.trim()}" is not in the list of actors (separate them with |)`); }); }); } if (b.t === 'diagram' && !b.caption) problems.push(`${w}: diagram without a caption`);
       if (b.t === 'check') b.qs.forEach((q) => { if ((q.type === 'mcq' && (q.ok.length !== 1 || !q.no.length)) || (q.type === 'multi' && !q.no.length)) problems.push(`${w}: check question "${q.q.slice(0, 50)}" needs right and wrong options`); });
       if (b.md && /(^|\n)::/.test(b.md)) problems.push(`${w}: unparsed "::" block`);
@@ -47,8 +48,8 @@ for (const p of base.pathways) { const no = [...new Set([...p.courses, ...(p.pra
 // Files made by scripts/build-datasets.js and scripts/build-docs.py: datasets, printed lab instructions, compiled guides.
 const index = (p, d) => (existsSync(join(DOCS, p)) ? JSON.parse(readFileSync(join(DOCS, p), 'utf8')) : d), datasets = index('datasets/index.json', []).filter((d) => existsSync(join(DOCS, 'datasets', d.file)));
 for (const g of index('guides/index.json', [])) { const k = courses.find((c) => c.id === g.course); if (k && existsSync(join(DOCS, g.file))) k.docs.push({ kind: g.kind, file: `downloads/academy/${g.file}`, size: g.size, pages: g.pages, title: g.title }); }
-const labsOut = labs.map((l) => ({ ...l, ...(existsSync(join(DOCS, 'labs', l.id + '.pdf')) ? { sheet: `downloads/academy/labs/${l.id}.pdf` } : {}), courses: courses.filter((k) => k.labs.includes(l.id)).map((k) => k.id) })); for (const l of labsOut) if (!l.courses.length) warn.push(`lab ${l.id} is not used in any lesson`);
-const catalog = { version: base.version, academies: base.academies.map((a) => ({ ...a, courses: courses.filter((k) => k.academy === a.id).map((k) => k.id) })), courses, pathways: base.pathways, resources, labs: labsOut.map(({ spec, ...l }) => l), datasets };
+const sheetOf = (n) => (existsSync(join(DOCS, 'labs', n + '.pdf')) ? { sheet: `downloads/academy/labs/${n}.pdf` } : {}), labsOut = labs.map((l) => ({ ...l, ...sheetOf(l.id), ...(l.fr ? { fr: { ...l.fr, ...sheetOf(l.id + '.fr') } } : {}), courses: courses.filter((k) => k.labs.includes(l.id)).map((k) => k.id) })); for (const l of labsOut) if (!l.courses.length) warn.push(`lab ${l.id} is not used in any lesson`);
+const catalog = { version: base.version, academies: base.academies.map((a) => ({ ...a, courses: courses.filter((k) => k.academy === a.id).map((k) => k.id) })), courses, pathways: base.pathways, resources, labs: labsOut.map(({ spec, ...l }) => (l.fr ? { ...l, fr: { title: l.fr.title, intro: l.fr.intro } } : l)), datasets };
 writeFileSync(join(OUT, 'catalog.json'), JSON.stringify(catalog)); writeFileSync(join(OUT, 'labs.json'), JSON.stringify(labsOut));
 const L = courses.reduce((a, k) => a + k.lessons, 0), pub = courses.filter((k) => k.status === 'published').length;
 if (warn.length && !process.argv.includes('--quiet')) console.log(warn.map((w) => '  · ' + w).join('\n'));

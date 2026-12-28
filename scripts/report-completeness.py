@@ -22,7 +22,7 @@ DOCS = {'participant-manual.pdf': 'Manual (PDF)', 'participant-manual.docx': 'Ma
 labs = {l['id']: l for f in sorted((SRC / 'labs').glob('*.json')) for l in json.loads(f.read_text())}
 
 for a in ACA['academies']:
-    for f in sorted((SRC / a['id']).glob('*.md')):
+    for f in sorted((SRC / a['id']).glob('*.md'), key=lambda f: (f.name.split('.')[0], f.name.count('.'))):  # the original before its translation
         text = f.read_text(); head = dict(re.findall(r'^([a-z]+): (.+)$', text.split('\n@', 2)[1] if text.startswith('\n') else text.split('\n@', 1)[0], re.M)); cid = re.search(r'^@course (\S+)', text, re.M).group(1); at = f'{cid}'
         parts = re.split(r'^(@(?:course|intro|outcomes|competencies|config|module|lesson|quiz|exam|assignment|rubric|checklist|trainer|glossary))\b[ \t]*(.*)$', text, flags=re.M)[1:]; blocks = [(parts[i][1:], parts[i + 1].strip(), parts[i + 2]) for i in range(0, len(parts), 3)]; n = Counter(); W = 0; seen = Counter()
         for tag, arg, body in blocks:
@@ -55,7 +55,7 @@ for a in ACA['academies']:
                 r = PdfReader(p); d[name] = len(r.pages); pw = sum(words(x.extract_text() or '') for x in r.pages); T[name] += len(r.pages)
                 if name == 'participant-manual.pdf':
                     d['words'] = pw; T['manual words'] += pw; full = re.sub(r'\s+', ' ', ' '.join(x.extract_text() or '' for x in r.pages))
-                    for sec in ('Contents', 'After this lesson you can', 'Step by step', 'Exercise', 'Review questions for module', 'Glossary', 'References and further reading'):
+                    for sec in (('Sommaire', 'Après cette leçon, vous saurez', 'Étape par étape', 'Exercice', 'Questions de révision du module', 'Glossaire', 'Références et lectures') if head.get('language') == 'fr' else ('Contents', 'After this lesson you can', 'Step by step', 'Exercise', 'Review questions for module', 'Glossary', 'References and further reading')):
                         if sec not in full: gaps.append(f'{at}: the manual has no part "{sec}"')
                     pics = {o.idnum for pg in r.pages for o in [v for v in (pg.get('/Resources', {}).get('/XObject') or {}).values()] if hasattr(o, 'idnum') and o.get_object().get('/Subtype') == '/Image'}; d['pics'] = len(pics)
                     if not pics: gaps.append(f'{at}: the manual has no screenshots')
@@ -66,7 +66,11 @@ for a in ACA['academies']:
             else:
                 doc = Document(p); d[name] = len(doc.paragraphs)
                 if sum(words(x.text) for x in doc.paragraphs) < 4000: gaps.append(f'{at}: the Word manual is short')
-        T.update({x: n[x] for x in n}); T['words'] += W; T['courses'] += 1
+        T.update({x: n[x] for x in n}); T['words'] += W; T['courses'] += 1; K = Counter(re.findall(r'^::diagram (\w+)', text, re.M)); T['charts'] += sum(K[x] for x in ('line', 'bar', 'score', 'map')); T['drawings'] += K['picture']
+        if head.get('translates'):
+            T['translated'] += 1; orig = next((r for r in rows if r[3] == head['translates']), None)
+            if not orig: gaps.append(f'{at}: the original {head["translates"]} was not found')
+            elif any(orig[4][x] != n[x] for x in set(orig[4]) | set(n)): gaps.append(f'{at}: other numbers than the original: ' + ', '.join(f'{x} {n[x]} instead of {orig[4][x]}' for x in set(orig[4]) | set(n) if orig[4][x] != n[x]))
         rows.append((a['title'], head.get('code', ''), head.get('title', ''), cid, n, W, d))
 
 for x, c in Q.items():
@@ -75,6 +79,7 @@ kinds = Counter(l['type'] for l in labs.values()); used = {x for f in SRC.glob('
 for l in labs:
     if l not in used: gaps.append(f'lab {l} is not used')
     if not (DL / 'labs' / f'{l}.pdf').exists(): gaps.append(f'lab {l} has no printed instructions')
+    if labs[l].get('fr') and not (DL / 'labs' / f'{l}.fr.pdf').exists(): gaps.append(f'lab {l} has no printed instructions in French')
 res = json.loads((SRC / 'resources.json').read_text())
 for r in res:
     for k in ('title', 'org', 'url', 'course', 'audience', 'version', 'licence'):
@@ -85,9 +90,9 @@ theirs = dict(academies=len(CAT['academies']), courses=len(C), published=sum(1 f
 for k in mine:
     if mine[k] != theirs[k]: gaps.append(f'the platform shows {theirs[k]} {k}, this count gives {mine[k]}')
 
-name = dict(academies='Academies', courses='Courses', published='Courses ready and published', modules='Modules', lessons='Lessons', module_questions='Questions in module quizzes', final_questions='Own questions in final assessments', check_questions='Knowledge-check questions in lessons', procedures='Step-by-step procedures', exercises='Written exercises', diagrams='Diagrams', labs='Practice labs', pathways='Certification pathways', resources='External resources in the register')
+name = dict(academies='Academies', courses='Courses (a course in two languages counts twice)', published='Courses ready and published', modules='Modules', lessons='Lessons', module_questions='Questions in module quizzes', final_questions='Own questions in final assessments', check_questions='Knowledge-check questions in lessons', procedures='Step-by-step procedures', exercises='Written exercises', diagrams='Diagrams', labs='Practice labs', pathways='Certification pathways', resources='External resources in the register')
 o = ['# Completeness report', '', f'Made on {date.today():%d %B %Y} by `scripts/report-completeness.py`. The script does not use the platform. It reads the course sources and opens every finished document with its own code, and then compares its count with the numbers that the platform shows.', '', f'**Result: {len(gaps)} gaps.** ' + ('Nothing is missing, and both counts agree.' if not gaps else 'See the list at the end.'), '', '## Totals', '', '| What | This count | The platform |', '|---|---|---|'] + [f'| {name[k]} | {mine[k]:,} | {theirs[k]:,} |' for k in mine]
-o += ['', '| Documents | Files | Pages or slides |', '|---|---|---|'] + [f'| {DOCS[k]} | {sum(1 for r in rows if k in r[6])} | {T[k]:,} |' for k in DOCS if k != 'participant-manual.docx'] + [f'| Manual (Word) | {sum(1 for r in rows if "participant-manual.docx" in r[6])} | same content as the PDF |', f'| OpenClinic GA guides | {len(guides)} | {T["guides"]:,} |', f'| Printed lab instructions | {len(labs)} | {T["lab sheets"]:,} |', f'| Synthetic data files | {len(data)} | |', '', f'The lessons hold about {T["words"]:,} words, and the 29 participant manuals about {T["manual words"]:,} words. Labs by type: ' + ', '.join(f'{v} {k}' for k, v in kinds.most_common()) + '.', '']
+o += ['', '| Documents | Files | Pages or slides |', '|---|---|---|'] + [f'| {DOCS[k]} | {sum(1 for r in rows if k in r[6])} | {T[k]:,} |' for k in DOCS if k != 'participant-manual.docx'] + [f'| Manual (Word) | {sum(1 for r in rows if "participant-manual.docx" in r[6])} | same content as the PDF |', f'| OpenClinic GA guides | {len(guides)} | {T["guides"]:,} |', f'| Printed lab instructions (English and French) | {len(list((DL / "labs").glob("*.pdf")))} | {T["lab sheets"]:,} |', f'| Synthetic data files | {len(data)} | |', '', f'There are {T["courses"] - T["translated"]} different courses; {T["translated"]} of them exist in English and in French. {T["charts"]} of the diagrams are charts with numbers, and {T["drawings"]} are drawings with numbered parts. {sum(1 for l in labs.values() if l.get("fr"))} labs have a French version.', '', f'The lessons hold about {T["words"]:,} words, and the {T["courses"]} participant manuals about {T["manual words"]:,} words. Labs by type: ' + ', '.join(f'{v} {k}' for k, v in kinds.most_common()) + '.', '']
 o += ['## Every course', '']; last = None
 for aca, code, title, cid, n, w, d in rows:
     if aca != last: o += ([''] if last else []) + [f'### {aca}', '', '| Course | Modules | Lessons | Words in lessons | Procedures | Exercises | Labs and simulators | Diagrams | Videos | Questions (checks, quizzes, final) | Manual pages (pictures) | Slides |', '|---|---|---|---|---|---|---|---|---|---|---|---|']; last = aca

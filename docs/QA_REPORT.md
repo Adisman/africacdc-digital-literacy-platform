@@ -1,22 +1,22 @@
 # Final quality assurance report
 
-Version 2.0.0, 27 December 2026. This report says what was tested, how, with which result, and what was **not** tested.
+Version 2.1.0, 28 December 2026. This report says what was tested, how, with which result, and what was **not** tested.
 
 ## 1. Result
 
 | Test | Command | Result |
 |---|---|---|
-| Rules, server, content, labs, security | `npm test` | 81 of 81 passed |
+| Rules, server, content, labs, security | `npm test` | 89 of 89 passed |
 | Original platform in a real browser | `test/ui/flows.mjs` | 61 of 61 passed |
-| Academy in a real browser | `test/ui/academy-flows.mjs` | 79 of 79 passed |
-| Every practice lab solved through the screen | `test/ui/labs-flows.mjs` | 91 of 91 solved |
-| Every page and dialog, all roles | `test/ui/crawl.mjs` | 768 pages and 17 dialogs, 0 problems, in each of the five languages (Arabic from right to left) |
+| Academy in a real browser | `test/ui/academy-flows.mjs` | 103 of 103 passed |
+| Every practice lab solved through the screen | `test/ui/labs-flows.mjs` | 117 of 117 solved; the 25 labs with a French version also in French |
+| Every page and dialog, all roles | `test/ui/crawl.mjs` | 1,048 pages and 17 dialogs, 0 problems, in each of the five languages (Arabic from right to left) |
 | Real server: first sign-in, two-step verification, new password | `test/ui/server-flow.mjs` | 9 of 9 passed |
-| Texts of the interface | `npm run check:i18n` | 1,299 texts, no wrong or missing key |
+| Texts of the interface | `npm run check:i18n` | 1,325 texts, no wrong or missing key |
 | Completeness, counted without the platform | `scripts/report-completeness.py` | 0 gaps, same numbers as the platform |
-| Accessibility rules WCAG 2.1 A and AA | axe-core 4.14 on 74 pages and dialogs | no violation left, except one notice without effect: labels in diagrams that are broken into two lines |
-| Slides | Check of the file format of all 29 files | 29 of 29 valid |
-| Load | `test/load.mjs` | 5,000 learners, 200 active: 522 requests per second, slowest answer 0.04 seconds, no failure |
+| Accessibility rules WCAG 2.1 A and AA | axe-core 4.14 on 74 pages and dialogs of version 2.0.0, and on 224 pages with the new courses (English and French) | no violation left, except one notice without effect: labels in diagrams that are broken into two lines |
+| Slides | Check of the file format of all 45 files | 45 of 45 valid |
+| Load | `test/load.mjs` | 5,000 learners, 200 active: 516 requests per second, slowest answer 0.04 seconds, no failure |
 
 The browser tests use Chromium. The tests of the server and the content also run in GitHub Actions after every push.
 
@@ -25,23 +25,23 @@ The browser tests use Chromium. The tests of the server and the content also run
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
 | 1 | Existing application upgraded | ✅ | Same code base and technology. All tests of version 1.1.0 still pass. See [ACADEMY_AUDIT.md](ACADEMY_AUDIT.md) |
-| 2 | Six flagship academies accessible | ✅ | Crawler, `academy-flows.mjs` |
+| 2 | Six flagship academies accessible, and the Digital Literacy Academy | ✅ | Crawler, `academy-flows.mjs` |
 | 3 | Course catalogue functional | ✅ | Search, filters for academy, level and duration, sorting |
-| 4 | Courses contain substantial content | ✅ | About 218,000 words in the lessons, 281 procedures, 281 exercises, 262 diagrams. See [COMPLETENESS_REPORT.md](COMPLETENESS_REPORT.md) and [CURRICULUM_COVERAGE.md](CURRICULUM_COVERAGE.md) |
-| 5 | Modules and lessons work | ✅ | All 281 lessons opened in a browser |
-| 6 | Interactive exercises work | ✅ | All 91 labs solved through their real controls |
+| 4 | Courses contain substantial content | ✅ | About 324,000 words in the lessons of both languages, 431 procedures, 415 exercises, 359 diagrams, charts and drawings. See [COMPLETENESS_REPORT.md](COMPLETENESS_REPORT.md) and [CURRICULUM_COVERAGE.md](CURRICULUM_COVERAGE.md) |
+| 5 | Modules and lessons work | ✅ | All 431 lessons opened in a browser |
+| 6 | Interactive exercises work | ✅ | All 117 labs solved through their real controls |
 | 7 | Assessments work | ✅ | Marking on the server, five question types, limits, time, unlocking |
 | 8 | Progress tracking works | ✅ | Learner, trainer, institution and workforce views |
-| 9 | Manuals downloadable | ✅ | 29 manuals as PDF and Word, 8 OpenClinic GA guides; every link checked |
-| 10 | Trainer guides downloadable | ✅ | 29 guides |
+| 9 | Manuals downloadable | ✅ | 45 manuals as PDF and Word (38 courses, 7 of them also in French), 8 OpenClinic GA guides; every link checked |
+| 10 | Trainer guides downloadable | ✅ | 45 guides |
 | 11 | Certificates generated correctly | ✅ | Course and pathway certificates, signature, QR code, public check, revoking |
 | 12 | Administrative functions | ✅ | `flows.mjs`, `academy-flows.mjs`, tests of the studio |
 | 13 | Institutional training management | ✅ | Request, approval, import, cohorts, assignment, calendar, six reports |
 | 14 | Search and filtering | ✅ | Catalogue and library |
 | 15 | Mobile responsiveness | ✅ | Every page at 390 pixels without sideways scrolling. Not tested on real devices |
 | 16 | User permissions | ✅ | All 96 routes called as every role, limits between institutions and countries |
-| 17 | Database migrations | ✅ | Version 1 data upgraded with automatic backup; backup and restore drill. Demonstration data that a browser kept from version 1 is taken over too |
-| 18 | Major features end to end | ✅ | 240 checks in the browser |
+| 17 | Database migrations | ✅ | Version 1 data upgraded with automatic backup; backup and restore drill. Demonstration data that a browser kept from version 1 is taken over too. A server of version 2.0.0 was replaced by 2.1.0: progress, notes, credits and open sessions stayed |
+| 18 | Major features end to end | ✅ | 315 checks in the browser |
 | 19 | Deployment documentation | ✅ | [DEPLOYMENT.md](DEPLOYMENT.md) |
 | 20 | Completeness independently reported | ✅ | Own script with own counting |
 
@@ -50,9 +50,29 @@ The browser tests use Chromium. The tests of the server and the content also run
 - Facts were checked against official documentation. For DHIS2, OpenMRS 3, Bahmni, OpenSRP 2 and OpenClinic GA, the source code was read as well: names of menus, settings, permissions, interfaces and versions come from there.
 - All queries, JSON documents, requests, expressions and commands in the labs run in the automated tests.
 - Examples were tried with the real tools where possible: Nginx, logrotate, Docker Compose files, Python, SQLite, and the form converter for ODK and KoboToolbox.
+- **New in 2.1.0:** a script calculated all 176 calculations that are written out in the courses again (for example "47 ÷ 53 = 89%"). No mistake was left. The formulas of the spreadsheet labs run in the automated tests with several sets of numbers.
+- **French versions:** a script compares each French course with the English one: same modules, lessons, questions, right answers, charts, drawings and labs. Another script looks for different numbers and for English words that were left over.
 - Every course names the software version it was written for and the date of the last check.
 
-## 4. What was found and corrected in the last round
+## 4. What was found and corrected
+
+### Version 2.1.0
+
+| Finding | Found by |
+|---|---|
+| The screens in 13 downloadable videos of version 2.0.0 (OpenMRS 3, Bahmni, CommCare, OpenClinic GA) had lost their design, because the video maker did not load one style file. The videos inside the lessons were not affected. All 13 were made again in both languages | Looking at the finished files |
+| One spreadsheet task accepted a fixed text instead of a formula | Trying wrong answers |
+| Numbered titles were printed twice in worksheets ("1. 1. …") | Reading the printed manual |
+| Wide tables of spreadsheet labs were cut on the right side | Looking at the screen and the manual |
+| French documents contained some English headings, and French spaces before : ? ! were lost in slides and Word files | Search for English words in the finished files |
+| In the French interface a question mark or colon could stand alone at the start of a line. Corrected in the pages, simulators and all 50 French videos | Looking at the finished videos |
+| Charts were cut on the right side of a small phone. They now have an own narrow drawing, and wide diagrams say that they can be moved sideways | Looking at lessons at 390 pixels |
+| The download link for the video file was nearly invisible, one kind of switch did not tell screen readers its state, and two buttons had too little contrast | axe-core on every new lesson |
+| French course pages did not name their certification pathway | Looking at the page |
+| Two maps on one page used the same internal name | Crawler |
+| The number of French and English courses was compared in the wrong order, which gave 7 false gaps | Reading the report |
+
+### Version 2.0.0
 
 | Finding | Found by |
 |---|---|
@@ -72,16 +92,16 @@ The browser tests use Chromium. The tests of the server and the content also run
 
 | Topic | State |
 |---|---|
-| Correctness of the content | Checked by the author against sources, **not by experts of each system or by clinicians** |
+| Correctness of the content | Checked by the author against sources, **not by experts of each system or by clinicians**. All clinical limits, targets and thresholds in the data courses are examples; the national guideline comes first |
 | Real devices, slow networks, other browsers | Not tested. Only Chromium with small windows |
 | Screen readers | Only automatic rules, no test with people |
 | Security by independent people | No penetration test |
 | Load over a real network | Only on one machine |
 | Containers | The Docker files were checked for syntax, and the server was started from exactly the files that the container holds. The container itself was not started, because the test machine has no Docker service |
-| Translations | French by the author; Portuguese, Arabic and Amharic are drafts. No native speaker has checked them. Course texts are in English |
+| Translations | French by the author; Portuguese, Arabic and Amharic are drafts. No native speaker has checked them. Course texts are in English; seven courses (all six of digital literacy and DHIS2 110) are also in French |
 | Links to other websites | Collected during the work. Not checked again automatically |
 | Simulators | Simplified copies of the systems. Names and order of screens can differ from a national installation |
-| Learning effect | No pilot yet. The duration of the courses is an estimate |
+| Learning effect | No pilot yet. The duration of the courses is an estimate. The basic courses were not yet tried with health workers who have little experience with a phone or computer |
 
 ## 6. Before real training
 

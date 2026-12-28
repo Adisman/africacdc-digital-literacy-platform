@@ -18,7 +18,7 @@ The Digital Health Academy (version 2.0.0) was built on the existing platform (v
 
 | Gap | Decision |
 |---|---|
-| Courses were written for frontline workers. There was nothing for implementers, administrators, developers or managers | Six academies with 29 courses, next to the frontline curriculum and not instead of it |
+| Courses were written for frontline workers. There was nothing for implementers, administrators, developers or managers | Six academies with 29 courses, next to the frontline curriculum and not instead of it. Version 2.1.0 added a seventh academy with basic courses for frontline workers |
 | The content model was a fixed bilingual module of four short lessons | New content model: course, modules, lessons made of blocks (text, procedure, example, exercise, diagram, lab, simulator, video, check, key points, references). Written as plain text files, editable on the screen |
 | No long documents | Manuals, workbooks, exercise books, trainer guides, slides, assessments, quick references and checklists are built from the same source as the lessons, so they cannot drift apart |
 | Labs were data-entry sheets only | Lab engines for SQL, JSON and FHIR, HTTP interfaces, the command line, expressions, scenarios, planning worksheets and system simulations |

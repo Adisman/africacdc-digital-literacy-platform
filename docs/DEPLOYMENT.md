@@ -11,7 +11,7 @@ Two ways to run the platform:
 
 ## 1. Demonstration site (GitHub Pages)
 
-The workflow `pages.yml` builds and publishes the folder `public/` after every push to `main`. Once per repository: *Settings → Pages → Source: GitHub Actions*. The site has about 150 MB, most of it documents and videos. GitHub allows 1 GB.
+The workflow `pages.yml` builds and publishes the folder `public/` after every push to `main`. Once per repository: *Settings → Pages → Source: GitHub Actions*. The site has about 220 MB, most of it documents and videos. GitHub allows 1 GB.
 
 ## 2. Server
 
@@ -101,6 +101,8 @@ At the first start the server writes `pre-migration-v1-<time>.sqlite` and then u
 
 **Back to version 1:** stop the application, `git checkout release-1.1.0`, put the pre-migration file back as `dlp.sqlite`, start. Work done after the upgrade is not in this file.
 
+**From 2.0.0 to 2.1.0:** the same steps. There is no change of the database: the new courses appear in the catalogue, and progress, notes, credits and open sessions stay. This was tried with a server of version 2.0.0.
+
 **Next upgrades:** the same steps. Courses that were changed in the studio are in the database and stay.
 
 ## 5. Watch the server
@@ -116,13 +118,13 @@ At the first start the server writes `pre-migration-v1-<time>.sqlite` and then u
 
 ## 6. Performance
 
-Measured with `node test/load.mjs` on a machine with two processors (December 2026), one process:
+Measured with `node test/load.mjs` on a machine with two processors (December 2026, version 2.1.0 with 45 courses), one process. No request failed; with 20,000 learners the slowest answer took 0.8 second:
 
 | Learners in the database | Active at the same time | Requests per second | Median | 95 % | Memory |
 |---|---|---|---|---|---|
-| 500 | 100 | 259 | 1 to 2 ms | 5 ms | 150 MB |
-| 5,000 | 200 | 522 | 1 to 2 ms | 5 ms | 160 MB |
-| 20,000 | 400 | 1,027 | 1 to 2 ms | 11 ms | 220 MB |
+| 500 | 100 | 261 | 1 to 2 ms | 5 ms | 150 MB |
+| 5,000 | 200 | 516 | 1 to 3 ms | 9 ms | 172 MB |
+| 20,000 | 400 | 1,014 | 1 to 3 ms | 55 ms | 220 MB |
 
 One "active" test learner clicks about every second. Real people read for minutes, so these numbers stand for many more learners. The workforce dashboard needs about 0.5 second for 5,000 and 2 seconds for 20,000 learners. The measurement ran on one machine without a real network: repeat it on your server.
 

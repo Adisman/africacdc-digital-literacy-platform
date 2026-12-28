@@ -11,6 +11,8 @@ import { VIDEOS, videoById, videosFor, videoHost, videoLength, TOOL_NAME } from 
 
 const T = (en, fr) => ({ en, fr });
 const TOOL_ORDER = ['dhis2', 'emr', 'echis', 'opensrp', 'literacy'];
+/** Academy with the full courses for each tool track. */
+export const ACADEMY_OF = { dhis2: 'dhis2', emr: 'openmrs', echis: 'commcare', opensrp: 'opensrp', literacy: 'literacy' };
 const trackOf = (id) => (S.cur.tracks || []).find((x) => x.id === id);
 const skillOf = (sim) => { const sk = (S.summary && S.summary.skills) || {}; return sk[sim] || null; };
 
@@ -83,7 +85,7 @@ export async function tool(id) {
   const allMods = Object.fromEntries((S.cur.trackModules || []).map((m) => [m.id, m]));
   return html`<p class="small"><a href="#/tools">← ${t('nav.tools')}</a></p>
   <div class="card dark"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="ticon big" aria-hidden="true">${tr.icon}</div><div><h1 style="color:#fff;margin:0 0 6px">${L(TOOL_NAME[id])}</h1><p>${L(info.what)}</p><p class="small">👥 ${L(info.who)}</p></div></div>
-    <div class="row" style="gap:6px"><a class="btn gold sm" href="#/track/${id}">📚 ${t('tools.course')}</a>${sims[0] ? html`<a class="btn sm" style="background:transparent;border:2px solid #fff" href="#/practice/${sims[0].id}">🎯 ${t('tools.try')}</a>` : ''}</div></div>
+    <div class="row" style="gap:6px"><a class="btn gold sm" href="#/track/${id}">📚 ${t('tools.course')}</a>${sims[0] ? html`<a class="btn sm" style="background:transparent;border:2px solid #fff" href="#/practice/${sims[0].id}">🎯 ${t('tools.try')}</a>` : ''}</div>${ACADEMY_OF[id] ? html`<p class="small" style="margin:10px 0 0"><a style="color:#fff" href="#/academy/${ACADEMY_OF[id]}">🎓 ${t('track.deeper')} →</a></p>` : ''}</div>
   <div class="grid g2" style="margin-top:14px"><div class="card"><h3>🌍 ${t('tools.uses')}</h3><ul class="small">${info.uses.map((u) => html`<li>${L(u)}</li>`)}</ul></div>
     <div class="card"><h3>✅ ${t('tools.day_one')}</h3><p class="small muted">${t('tools.day_one_note')}</p><ul class="small reslist">${tasks.map((r) => html`<li><b>${L(r.task)}</b><br>${coverage(r, allMods)}</li>`)}</ul></div></div>
   ${info.tours.map((tour, i) => html`<div class="card" style="margin-top:14px"><h3>🔎 ${t('tools.tour')} ${info.tours.length > 1 ? i + 1 : ''}</h3><p class="small muted">${t('tools.tour_note')}</p>${raw(`<div class="tour-host" data-tool="${id}" data-i="${i}"></div>`)}</div>`)}

@@ -2,7 +2,7 @@
 // Everything is drawn on a fixed 1280×720 stage that is scaled to fit. renderAt(t) draws the exact frame for time t,
 // so the same code plays in the browser (offline, EN/FR, captions) and renders the MP4 files (scripts/render-videos.mjs).
 import { html, raw, str, toast } from './ui.js';
-import { t, L } from './i18n.js';
+import { t, L, colon } from './i18n.js';
 import { SIMS, ASIMS, simById } from './sims.js';
 import { EXPLAINERS, explainerById } from './explainers.js';
 import { AEXPLAINERS, aexplainerById } from './aexplainers.js';
@@ -135,7 +135,7 @@ const SPEEDS = [1, 1.25, 1.5, 0.75];
 function mountPlayer(host) {
   const id = host.dataset.video, meta = videoById(id), vid = makeVideo(id); if (!vid) { host.innerHTML = '<p class="err">Unknown video</p>'; return; }
   host.dataset.painted = '1';
-  host.innerHTML = str(html`<div class="vp" tabindex="0" role="region" aria-label="${t('vid.player')}: ${L(meta.title)}"><div class="vp-screen"><div class="vp-scale"></div><button class="vp-big" data-act="vp-play" aria-label="${t('vid.play')}">▶</button></div>
+  host.innerHTML = str(html`<div class="vp" tabindex="0" role="region" aria-label="${t('vid.player')}${colon()} ${L(meta.title)}"><div class="vp-screen"><div class="vp-scale"></div><button class="vp-big" data-act="vp-play" aria-label="${t('vid.play')}">▶</button></div>
     <div class="vp-bar"><button class="vp-pp" data-act="vp-play" aria-label="${t('vid.play')}">▶</button><input class="vp-seek" type="range" min="0" max="${Math.round(vid.dur * 10)}" value="0" step="1" data-in="vp-seek" aria-label="${t('vid.seek')}"><span class="vp-time">0:00 / ${fmt(vid.dur)}</span><button data-act="vp-cc" aria-pressed="true" title="${t('vid.captions')}">CC</button><button data-act="vp-speed" title="${t('vid.speed')}">1×</button><button data-act="vp-full" title="${t('vid.full')}" aria-label="${t('vid.full')}">⛶</button><a class="vp-dl" hidden download>⬇ MP4</a></div>
     <details class="vp-tr"><summary>${t('vid.transcript')}</summary><ol>${vid.caps.slice(1).filter((c) => c.text).map((c) => html`<li><button class="linkish" data-act="vp-jump" data-t="${c.t0}">${fmt(c.t0)}</button> ${L(c.text)}</li>`)}</ol></details></div>`);
   const scale = host.querySelector('.vp-scale'), screen = host.querySelector('.vp-screen');

@@ -2,23 +2,26 @@
 // All environments are simulations with synthetic data, except "local" labs, which are instructions for the
 // learner's own computer. Progress is recorded on every enrolled academy course that contains the lab.
 import { html, raw, str, toast, download, esc } from './ui.js';
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
 import { api } from './api.js';
 import { ACT, INPUT, CHG, FORM, S } from './state.js';
 import { mdToHtml, mdInline } from './academy-parse.js';
 import { checkJson, checkExpr, runCheck, newTerm, termRun, newScenario, choose, scenarioScore, scenarioPassed, sameRows, sheetState, sheetText, wordCount } from './labs-core.js';
 import { sendApi, newApi, parseHeaders, apiHost } from './labs-api.js';
+import { newSheet, checkSheet, fillDown, display, expand, refOf, colName, typed, show as showNum } from './sheet-core.js';
 import { simHost } from './sim.js';
 
 const md = (s) => raw(mdToHtml(s));
 let LABS = null; const ST = {}; // lab id -> state (kept while the page is open)
-export const LAB_ICON = { sim: '🖱️', sql: '🗄️', json: '🧩', api: '🔌', terminal: '⌨️', expr: '🧮', scenario: '🧭', worksheet: '📝', local: '💻' };
+export const LAB_ICON = { sim: '🖱️', sql: '🗄️', json: '🧩', api: '🔌', terminal: '⌨️', expr: '🧮', scenario: '🧭', worksheet: '📝', sheet: '🔢', local: '💻' };
 export async function loadLabs() { if (!LABS) { const r = await fetch('data/academy/labs.json', { cache: 'no-cache' }); LABS = await r.json(); } return LABS; }
 export const labById = (id) => (LABS || []).find((l) => l.id === id) || null;
-export const labHost = (id) => raw(`<div class="lab-host" dir="ltr" data-lab="${esc(id)}"></div>`);
+// A lab may hold a second language: { "fr": { title, intro, debrief, spec } }. Everything that is not repeated there comes from the original.
+const LOC = {}; export const locLab = (lab, l) => { if (!lab || !l || !lab[l]) return lab; const k = `${lab.id}:${l}`; return LOC[k] || (LOC[k] = { ...lab, ...lab[l], spec: { ...lab.spec, ...(lab[l].spec || {}) } }); };
+export const labHost = (id, l = lang()) => raw(`<div class="lab-host" dir="ltr" data-lab="${esc(id)}" data-l="${esc(l)}"></div>`);
 const stateOf = (lab) => ST[lab.id] || (ST[lab.id] = { i: 0, done: false, hint: false, sol: false, used: 0, msg: null });
 // A control is replaced when its lab is drawn again, so its host is remembered at the first look.
-const host = (el) => el.__host || (el.__host = el.closest('.lab-host')); const labOf = (el) => labById(host(el).dataset.lab);
+const host = (el) => el.__host || (el.__host = el.closest('.lab-host')); const labAt = (h) => locLab(labById(h.dataset.lab), h.dataset.l), labOf = (el) => labAt(host(el));
 const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 // ───────── completion ─────────
@@ -33,13 +36,13 @@ const taskScore = (st, n) => Math.max(40, Math.round(100 - (st.used / Math.max(1
 
 // ───────── shell ─────────
 function paint(h) {
-  const lab = labById(h.dataset.lab); if (!lab) { h.innerHTML = `<p class="err">${esc(t('lab.missing'))}</p>`; return; } h.dataset.painted = '1'; const st = stateOf(lab), own = location.hash.startsWith('#/lab/'); // on its own page the title is the main heading
+  const lab = labAt(h); if (!lab) { h.innerHTML = `<p class="err">${esc(t('lab.missing'))}</p>`; return; } h.dataset.painted = '1'; const st = stateOf(lab), own = location.hash.startsWith('#/lab/'); // on its own page the title is the main heading
   h.innerHTML = str(html`<section class="lab card" aria-label="${lab.title}"><div class="row between">${raw(own ? '<h1 class="labh">' : '<h3 class="labh">')}${LAB_ICON[lab.type]} ${lab.title}${raw(own ? '</h1>' : '</h3>')}<span class="row" style="gap:6px"><span class="chip ${lab.type === 'local' ? 'gold' : 'maroon'}">${lab.type === 'local' ? t('lab.local') : t('lab.simulated')}</span><span class="chip">${lab.minutes} min</span>${st.done ? html`<span class="chip green">✔ ${t('lab.done')}</span>` : ''}</span></div>
   <div class="small">${md(lab.intro)}</div>${labLinks(lab)}<div class="lab-body"></div></section>`); body(h, lab, st);
 }
 const labLinks = (lab) => html`<p class="small row" style="gap:12px">${lab.sheet ? html`<a href="${lab.sheet}" download>⬇ ${t('lab.sheet')}</a>` : ''}${(lab.files || []).map((f) => html`<a href="${f.url}" download>⬇ ${f.title}</a>`)}</p>`;
 function body(h, lab, st, focus) {
-  const b = h.querySelector('.lab-body'), F = { sql: vSql, json: vJson, api: vApi, terminal: vTerm, expr: vExpr, scenario: vScen, worksheet: vSheet, local: vLocal, sim: vSim }[lab.type]; const act = document.activeElement, id = focus || (act && b.contains(act) && act.dataset.f), pos = act && act.selectionStart; b.innerHTML = str(F(lab, st));
+  const b = h.querySelector('.lab-body'), F = { sql: vSql, json: vJson, api: vApi, terminal: vTerm, expr: vExpr, scenario: vScen, worksheet: vSheet, sheet: vGrid, local: vLocal, sim: vSim }[lab.type]; const act = document.activeElement, id = focus || (act && b.contains(act) && act.dataset.f), pos = act && act.selectionStart; b.innerHTML = str(F(lab, st));
   if (id) { const e = b.querySelector(`[data-f="${id}"]`); if (e) { e.focus(); if (e.setSelectionRange && pos != null) try { e.setSelectionRange(pos, pos); } catch {} } } const log = b.querySelector('.term-log'); if (log) log.scrollTop = log.scrollHeight; if (lab.type === 'sim') { const s = b.querySelector('.sim-host'); if (s && !s.dataset.painted) document.dispatchEvent(new CustomEvent('dlp:rendered')); }
 }
 const refresh = (el, focus) => { const h = host(el), lab = labOf(el); body(h, lab, stateOf(lab), focus); };
@@ -52,7 +55,7 @@ const msgBox = (m) => (m ? html`<div class="fb ${m.ok ? 'ok' : 'bad'}" role="sta
 function advance(el, lab, st, note) { const T = lab.spec.tasks; st.msg = { ok: true, text: note || t('lab.correct') }; st.i++; st.hint = st.sol = false; if (st.i < T.length && T[st.i].start !== undefined) st.text = asText(T[st.i].start); refresh(el); if (st.i >= T.length) finish(lab, st, taskScore(st, T.length)).then(() => { const h = host(el); if (h) paint(h); }); }
 ACT['lab-hint'] = (el) => { const st = stateOf(labOf(el)); st.hint = !st.hint; refresh(el); };
 ACT['lab-sol'] = (el) => { const st = stateOf(labOf(el)); st.sol = !st.sol; if (st.sol && !st['s' + st.i]) { st['s' + st.i] = 1; st.used++; } refresh(el); };
-ACT['lab-use'] = (el) => { const lab = labOf(el), st = stateOf(lab), x = lab.spec.tasks[st.i]; st.text = asText(x.solution); if (lab.type === 'terminal') st.line = x.solution; refresh(el, lab.type === 'terminal' ? 'line' : 'text'); };
+ACT['lab-use'] = (el) => { const lab = labOf(el), st = stateOf(lab), x = lab.spec.tasks[st.i]; if (lab.type === 'sheet') { st.sh.sel = expand(x.cell)[0]; st.sh.draft = x.solution; return refresh(el, 'fx'); } st.text = asText(x.solution); if (lab.type === 'terminal') st.line = x.solution; refresh(el, lab.type === 'terminal' ? 'line' : 'text'); };
 ACT['lab-reset'] = (el) => { const lab = labOf(el), old = ST[lab.id]; ST[lab.id] = { i: 0, done: old && old.done, reported: old && old.reported, score: old && old.score, hint: false, sol: false, used: 0, msg: null }; paint(host(el)); };
 const asText = (x) => (typeof x === 'string' ? x : JSON.stringify(x, null, 2));
 INPUT['lab-text'] = (el) => { stateOf(labOf(el))[el.dataset.f] = el.value; };
@@ -68,7 +71,7 @@ function vSql(lab, st) {
   return html`<div class="labgrid wide"><div>${tasks(lab, st)}<details class="more"><summary>🗂 ${t('lab.tables')}</summary><ul class="small schema">${st.schema.map(([n, c]) => html`<li><button class="btn sm ghost" data-act="lab-peek" data-t="${n}">${n}</button> <span class="muted">${c.join(', ')}</span></li>`)}</ul></details></div>
   <div><label for="sq-${lab.id}">${t('lab.query')}</label><textarea id="sq-${lab.id}" class="mono codearea" data-in="lab-text" data-f="text" rows="7" spellcheck="false" autocapitalize="off" placeholder="SELECT …">${st.text || ''}</textarea><div class="row" style="margin:6px 0"><button class="btn" data-act="lab-run">▶ ${t('lab.run')}</button><button class="btn ghost sm" data-act="lab-dbreset">⟲ ${t('lab.reset_db')}</button></div>${msgBox(st.msg)}${st.res ? table(st.res) : ''}</div></div>`;
 }
-const rerender = (id) => document.querySelectorAll(`.lab-host[data-lab="${CSS.escape(id)}"]`).forEach((h) => { const l = labById(id); body(h, l, stateOf(l)); });
+const rerender = (id) => document.querySelectorAll(`.lab-host[data-lab="${CSS.escape(id)}"]`).forEach((h) => { const l = labAt(h); body(h, l, stateOf(l)); });
 ACT['lab-peek'] = async (el) => { const lab = labOf(el), st = stateOf(lab), d = await sqlDb(lab.spec.dataset); st.res = rowsOf(d.exec(`SELECT * FROM ${el.dataset.t.replace(/\W/g, '')} LIMIT 10`)); st.msg = { ok: true, text: t('lab.peek', { t: el.dataset.t }) }; refresh(el); };
 ACT['lab-dbreset'] = async (el) => { const lab = labOf(el); await sqlDb(lab.spec.dataset, true); stateOf(lab).msg = { ok: true, text: t('lab.db_ready') }; refresh(el); };
 ACT['lab-run'] = async (el) => {
@@ -109,6 +112,25 @@ ACT['lab-send'] = (el) => { const lab = labOf(el), st = stateOf(lab), x = lab.sp
 function vTerm(lab, st) { st.term = st.term || newTerm(lab); const T = st.term; st.i = T.i; return html`<div class="labgrid wide"><div>${msgBox(st.msg)}${tasks(lab, st, T.i)}</div><div class="term"><div class="term-bar">${lab.spec.host || 'training-server'} — ${t('lab.sim_terminal')}</div><div class="term-log" role="log" aria-live="polite" tabindex="0">${lab.spec.banner ? html`<pre>${lab.spec.banner}</pre>` : ''}${T.log.map((l) => html`<div><span class="ps">${lab.spec.user || 'admin'}:~$</span> ${l.cmd}</div>${l.out ? html`<pre class="${l.kind}">${l.out}</pre>` : ''}`)}</div><form class="term-in" data-form="lab-term"><label class="sr" for="tm-${lab.id}">${t('lab.command')}</label><span class="ps" aria-hidden="true">$</span><input id="tm-${lab.id}" name="line" data-f="line" data-in="lab-text" value="${st.line || ''}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm">⏎</button></form></div></div>`; }
 FORM['lab-term'] = (f, d) => { const lab = labOf(f), st = stateOf(lab); const x = lab.spec.tasks[st.term.i], r = termRun(lab, st.term, d.get('line')); st.line = ''; if (r.kind === 'ok') { st.hint = st.sol = false; st.msg = x && x.good ? { ok: true, text: x.good } : null; } else if (r.kind === 'bad') st.msg = null; refresh(f, 'line'); if (r.done) finish(lab, st, taskScore(st, lab.spec.tasks.length)).then(() => { const h = document.querySelector(`.lab-host[data-lab="${CSS.escape(lab.id)}"]`); if (h) paint(h); }); };
 
+// ───────── spreadsheet ─────────
+const SH_ERR = { '#DIV/0!': 'div', '#NAME?': 'name', '#VALUE!': 'value', '#CIRC!': 'circ' }, shErr = (e) => t('lab.sh_e_' + (SH_ERR[e] || 'other'));
+const commit = (sh) => { if (sh.draft != null) { sh.cells[sh.sel] = typed(sh.draft); sh.draft = null; } };
+function vGrid(lab, st) {
+  const sp = lab.spec, x = sp.tasks[st.i], sh = st.sh || (st.sh = newSheet(sp)); if (!sh.sel) sh.sel = x ? expand(x.cell)[0] : 'A1'; const goal = new Set(x ? expand(x.cell) : []), c0 = sh.cells[sh.sel], inBar = sh.draft != null ? sh.draft : typeof c0 === 'number' ? showNum(c0, null, lang()) : c0 ?? '';
+  const cell = (c, r) => { const ref = refOf(c, r), d = display(sh, ref, lang()), v = sh.cells[ref]; return html`<td><button type="button" class="shc ${typeof v === 'number' || (typeof v === 'string' && v[0] === '=') ? 'n' : ''} ${ref === sh.sel ? 'on' : ''} ${goal.has(ref) ? 'goal' : ''} ${d.e ? 'er' : ''}" data-act="sh-cell" data-r="${ref}" data-f="c-${ref}" aria-label="${ref}: ${d.t || t('lab.sh_blank')}" ${ref === sh.sel ? raw('aria-current="true"') : ''}>${d.t}</button></td>`; };
+  return html`<div class="labgrid sheet"><div>${tasks(lab, st)}<p class="small muted">${t('lab.sh_note')}</p></div><div><form class="shbar" data-form="sh-set"><b aria-hidden="true">${sh.sel}</b><label class="sr" for="fx-${lab.id}">${t('lab.sh_bar', { c: sh.sel })}</label><input id="fx-${lab.id}" class="mono" type="text" data-in="sh-in" data-f="fx" value="${inBar}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm">⏎ ${t('lab.sh_set')}</button></form>
+  <div class="row" style="margin:6px 0;gap:6px"><button class="btn sm ghost" data-act="sh-fill">⬇ ${t('lab.sh_fill')}</button><button class="btn sm ghost" data-act="sh-pct">% ${t('lab.sh_pct')}</button></div>
+  <div class="tw"><table class="shgrid"><thead><tr><th></th>${Array.from({ length: sp.cols }, (_, c) => html`<th scope="col">${colName(c)}</th>`)}</tr></thead><tbody>${Array.from({ length: sp.rows }, (_, i) => html`<tr><th scope="row">${i + 1}</th>${Array.from({ length: sp.cols }, (_, c) => cell(c, i + 1))}</tr>`)}</tbody></table></div>${msgBox(st.msg)}${x ? html`<button class="btn" data-act="sh-check">✔ ${t('lab.check')}</button>` : ''}</div></div>`;
+}
+INPUT['sh-in'] = (el) => { stateOf(labOf(el)).sh.draft = el.value; };
+FORM['sh-set'] = (f) => { const st = stateOf(labOf(f)); commit(st.sh); st.msg = null; refresh(f, 'fx'); };
+// while a formula waits for a value, a click on a cell writes its name into the formula, as in every spreadsheet
+ACT['sh-cell'] = (el) => { const st = stateOf(labOf(el)), sh = st.sh, r = el.dataset.r; if (sh.draft != null && sh.draft[0] === '=' && /[=(,;:+\-*/^<>&]\s*$/.test(sh.draft) && r !== sh.sel) { sh.draft += r; return refresh(el, 'fx'); } commit(sh); sh.sel = r; refresh(el, 'c-' + r); };
+ACT['sh-fill'] = (el) => { const st = stateOf(labOf(el)); commit(st.sh); fillDown(st.sh, st.sh.sel); st.msg = null; refresh(el); };
+ACT['sh-pct'] = (el) => { const st = stateOf(labOf(el)), sh = st.sh; commit(sh); sh.fmt[sh.sel] = /%$/.test(sh.fmt[sh.sel] || '') ? '' : '0%'; refresh(el); };
+ACT['sh-check'] = (el) => { const lab = labOf(el), st = stateOf(lab), x = lab.spec.tasks[st.i]; if (!x) return; commit(st.sh); const r = checkSheet(lab.spec, st.sh, x); if (!r.ok) { st.msg = { ok: false, text: r.code === 'error' ? t('lab.sh_error', { c: r.at, e: r.error, why: shErr(r.error) }) : t('lab.sh_' + r.code, { c: r.at }) }; return refresh(el); } const nx = lab.spec.tasks[st.i + 1]; if (nx) st.sh.sel = expand(nx.cell)[0]; advance(el, lab, st, x.good); };
+document.addEventListener('keydown', (e) => { const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key], b = d && e.target.closest && e.target.closest('[data-act="sh-cell"]'); if (!b) return; const td = b.parentElement, row = td.parentElement, i = [...row.children].indexOf(td) + d[0], tr = d[1] < 0 ? row.previousElementSibling : d[1] > 0 ? row.nextElementSibling : row, to = tr && tr.children[i] && tr.children[i].querySelector('button'); if (to) { e.preventDefault(); ACT['sh-cell'](to); } });
+
 // ───────── scenario ─────────
 function vScen(lab, st) {
   st.sc = st.sc || newScenario(lab); const s = st.sc, n = lab.spec.nodes[s.at], last = s.path[s.path.length - 1];
@@ -129,8 +151,8 @@ ACT['lab-ws-dl'] = (el) => { const lab = labOf(el), st = stateOf(lab), text = sh
 function vLocal(lab, st) { return html`${md(lab.spec.md)}<div class="card tint"><label class="row" style="margin:0"><input type="checkbox" data-chg="lab-local" ${st.done ? 'checked' : ''} style="width:20px;height:20px"> ${t('lab.local_done')}</label><p class="small muted" style="margin:.4em 0 0">${t('lab.local_note')}</p></div>`; }
 CHG['lab-local'] = (el) => { const lab = labOf(el), st = stateOf(lab), h = host(el); if (el.checked) finish(lab, st, 100).then(() => markDone(h)); };
 const vSim = (lab) => simHost(lab.spec.sim, 'guided');
-document.addEventListener('sim:done', (e) => { const h = e.detail.host.closest('.lab-host'); if (!h) return; const lab = labById(h.dataset.lab), r = e.detail.result; if (e.detail.mode === 'check' ? r.passed : true) finish(lab, stateOf(lab), e.detail.mode === 'check' ? Math.max(60, 100 - r.errors * 10) : 70).then(() => markDone(h)); });
+document.addEventListener('sim:done', (e) => { const h = e.detail.host.closest('.lab-host'); if (!h) return; const lab = labAt(h), r = e.detail.result; if (e.detail.mode === 'check' ? r.passed : true) finish(lab, stateOf(lab), e.detail.mode === 'check' ? Math.max(60, 100 - r.errors * 10) : 70).then(() => markDone(h)); });
 
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.closest && e.target.closest('.lab-host')) { const b = host(e.target).querySelector('[data-act="lab-run"],[data-act="plab-check"],[data-act="lab-send"]'); if (b) { e.preventDefault(); ACT[b.dataset.act](b); } } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.closest && e.target.closest('.lab-host')) { const b = host(e.target).querySelector('[data-act="lab-run"],[data-act="plab-check"],[data-act="lab-send"],[data-act="sh-check"]'); if (b) { e.preventDefault(); ACT[b.dataset.act](b); } } });
 document.addEventListener('dlp:rendered', async () => { const H = document.querySelectorAll('.lab-host:not([data-painted])'); if (!H.length) return; await loadLabs(); H.forEach((h) => { if (!h.dataset.painted) paint(h); }); });
 export const labState = (id) => ST[id] || null;

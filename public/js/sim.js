@@ -9,11 +9,14 @@ import { SIMS, simById } from './sims.js';
 
 // ───────── headless core ─────────
 const clone = (o) => JSON.parse(JSON.stringify(o));
+/** A text that is typed in a demonstration may have two languages: T('…', '…'). */
+export const plain = (v) => (v && typeof v === 'object' && v.en !== undefined ? L(v) : v);
 export const kindOf = (k) => (/^f:/.test(k) ? 'type' : /^s:/.test(k) ? 'select' : /^[cr]:/.test(k) ? 'check' : 'click');
 export function newRun(def, mode = 'guided') { const r = { def, mode, s: def.init(), i: 0, errors: 0, errs: [], harm: null, msg: null, done: false, started: Date.now(), prev: null }; advance(r); return r; }
 export function advance(run) { const st = run.def.steps; while (run.i < st.length && st[run.i].done(run.s)) run.i++; run.done = run.i >= st.length; return run; }
 /** Apply one learner action. Handlers may return {err}, {harm}, {ok}, {info} (bilingual texts) and {render:true}. */
 export function act(run, k, v) {
+  v = plain(v);
   if (run.done || (run.harm && run.mode === 'check')) return { ignored: true };
   const h = run.def.on && run.def.on[k];
   if (!h && !/^[fscr]:/.test(k)) return { ignored: true };
@@ -39,7 +42,7 @@ export function timeline(def) {
   const tm = TIMING; let t = tm.title; const acts = [], caps = [{ t0: 0, t1: tm.title, text: def.title, title: true }];
   def.steps.forEach((st, si) => {
     const c0 = t; t += tm.lead;
-    (st.vdemo || st.demo || []).forEach(([k, v, pause]) => { // vdemo: a longer path shown only in the video (e.g. an alert); pause: extra seconds to read the result
+    (st.vdemo || st.demo || []).forEach(([k, v0, pause]) => { const v = plain(v0); // vdemo: a longer path shown only in the video (e.g. an alert); pause: extra seconds to read the result
       const kind = kindOf(k), t0 = t, tc = t0 + tm.move, tt = kind === 'type' ? Math.max(0.35, String(v).length * tm.char) : kind === 'select' ? 0.5 : 0;
       acts.push({ k, v, kind, step: si, t0, tc, t1: tc + tm.press + tt }); t = tc + tm.press + tt + tm.gap + (pause || 0);
     });
@@ -110,7 +113,7 @@ function paint(h, focusKey) {
 const fmtS = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function paintCoach(h, r) {
   const c = h.querySelector('.sim-coach'); if (!c) return; const def = r.def, st = def.steps[r.i], n = def.steps.length, guided = r.mode === 'guided';
-  const modeBtns = html`<div class="seg" role="group" aria-label="${t('sim.mode')}"><button class="${guided ? 'on' : ''}" data-act="sim-mode" data-mode="guided" aria-pressed="${guided}">🎯 ${t('sim.guided')}</button><button class="${!guided ? 'on' : ''}" data-act="sim-mode" data-mode="check" aria-pressed="${!guided}">✅ ${t('sim.check')}</button></div>`;
+  const modeBtns = html`<div class="seg" role="group" aria-label="${t('sim.mode')}"><button class="${guided ? 'on' : ''}" data-act="sim-mode" data-mode="guided" aria-pressed="${String(guided)}">🎯 ${t('sim.guided')}</button><button class="${!guided ? 'on' : ''}" data-act="sim-mode" data-mode="check" aria-pressed="${String(!guided)}">✅ ${t('sim.check')}</button></div>`;
   const msg = r.msg ? html`<div class="fb ${r.msg.kind === 'ok' || r.msg.kind === 'info' ? 'ok' : 'bad'}">${r.msg.kind === 'harm' ? html`<b>⛔ ${t('sim.harm')}</b> ` : r.msg.kind === 'err' ? '⚠️ ' : '✅ '}${L(r.msg.text)}${r.msg.kind === 'harm' && guided ? html`<br><span class="small">${t('sim.undone')}</span>` : ''}</div>` : '';
   let body;
   if (r.mode === 'check' && r.harm) body = html`<div class="fb bad"><b>⛔ ${t('sim.failed_harm')}</b><br>${L(r.harm)}</div><p class="small">${t('sim.retry_note')}</p><div class="row"><button class="btn" data-act="sim-restart">⟲ ${t('sim.retry')}</button><button class="btn ghost" data-act="sim-mode" data-mode="guided">🎯 ${t('sim.practise_first')}</button></div>`;

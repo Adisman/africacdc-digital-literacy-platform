@@ -1,11 +1,16 @@
 // Small text → SVG diagram renderer used in lessons, manuals and slides (no external library).
-// Kinds: flow, layers, tree, cycle, sequence. Lines that start with "* Name: note" describe a part; in the lesson
+// Kinds: flow, layers, tree, cycle, sequence, the data figures of figures.js (line, bar, score, map) and the labelled drawings
+// of pictures.js (picture). Lines that start with "* Name: note" describe a part; in the lesson
 // player the reader can select that part to read the note.
+import { FIGURES, drawFigure, figureProblems, figureTable } from './figures.js';
+import { drawPicture, pictureProblems, parsePicture } from './pictures.js';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const C = { dark: '#0F4D26', green: '#1B7A3D', gold: '#C9A227', maroon: '#8A1538', tint: '#EEF5EF', mid: '#A9C9B0', line: '#7FA98B', ink: '#1A1A1A', cream: '#FFFBEA' };
 const CW = 7; // average character width at 13px Arial
 const cutAt = (w, max) => { for (let i = max; i > 3; i--) if (/[_\-/.]/.test(w[i - 1]) || (/[a-z0-9]/.test(w[i - 1]) && /[A-Z]/.test(w[i] || ''))) return i; return max; }; // break long names such as QuestionnaireResponse between their parts
-const wrap = (s, w, cw = CW) => { const max = Math.max(4, Math.floor(w / cw)), out = []; let l = ''; for (let word of String(s).split(/\s+/)) { while (word.length > max) { if (l) { out.push(l); l = ''; } const k = cutAt(word, max); out.push(word.slice(0, k)); word = word.slice(k); } if ((l + ' ' + word).trim().length > max) { out.push(l); l = word; } else l = (l + ' ' + word).trim(); } if (l) out.push(l); return out; };
+// a non-breaking space (French « » ? ! : ;) keeps its words on one line, unless the pair is wider than the box
+const words = (s, max) => String(s).split(/[ \t\r\n]+/).flatMap((w) => (w.length > max ? w.split(/\s+/) : [w]));
+const wrap = (s, w, cw = CW) => { const max = Math.max(4, Math.floor(w / cw)), out = []; let l = ''; for (let word of words(s, max)) { while (word.length > max) { if (l) { out.push(l); l = ''; } const k = cutAt(word, max); out.push(word.slice(0, k)); word = word.slice(k); } if ((l + ' ' + word).trim().length > max) { out.push(l); l = word; } else l = (l + ' ' + word).trim(); } if (l) out.push(l); return out; };
 const tspans = (lines, x, y, lh = 16) => lines.map((l, i) => `<tspan x="${x}" y="${y + i * lh}">${esc(l)}</tspan>`).join('');
 const txt = (lines, cx, cy, { size = 13, fill = C.ink, weight = 400, anchor = 'middle', lh = 16 } = {}) => `<text font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${tspans(lines, cx, cy - ((lines.length - 1) * lh) / 2 + size * 0.35, lh)}</text>`;
 
@@ -104,14 +109,20 @@ function sequence(d, o) {
   rows.forEach((r) => { const x1 = X(r.ia), x2 = X(r.ib), mid = r.self ? x1 + 12 : (x1 + x2) / 2; s += r.ls.map((l, i) => `<text x="${mid}" y="${r.top + 12 + i * 14}" font-size="12" fill="${C.ink}" text-anchor="${r.self ? 'start' : 'middle'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(l)}</text>`).join(''); s += r.self ? `<path d="M${x1} ${r.ly} h34 v14 h-31" fill="none" stroke="${C.green}" stroke-width="2" marker-end="url(#${id})"/>` : `<path d="M${x1} ${r.ly} H${x2 > x1 ? x2 - 3 : x2 + 3}" stroke="${C.green}" stroke-width="2" marker-end="url(#${id})"/>`; });
   act.forEach((a, i) => { s += node(a, X(i) - BW / 2, 10, BW, BH, d.notes, i, { fill: C.dark, stroke: C.dark, color: '#fff', statik: o.statik }); }); return [28 + BW + (n - 1) * GX, H + 6, arrowDefs(id) + s];
 }
-const KINDS = { flow, layers, tree, cycle, sequence };
+const KINDS = { flow, layers, tree, cycle, sequence, picture: (d, o) => drawPicture(d.body, o.legend !== false), ...Object.fromEntries(Object.keys(FIGURES).map((k) => [k, (d, o) => drawFigure(k, d.body, o)])) };
+/** Figures show numbers: they have a table instead of notes. */
+export const isFigure = (kind) => kind in FIGURES;
+export const figureErrors = (kind, spec) => (kind === 'picture' ? pictureProblems(parseDiagram(kind, spec).body) : figureProblems(kind, parseDiagram(kind, spec).body));
+/** The numbered texts of a drawing: [[1, 'Screen'], …]. */
+export const pictureItems = (spec) => parsePicture(parseDiagram('picture', spec).body).items;
+export const figureRows = (kind, spec) => figureTable(kind, parseDiagram(kind, spec).body);
 export const DIAGRAM_KINDS = Object.keys(KINDS);
 export function diagramSvg(kind, spec, caption = '', o = {}) { const d = parseDiagram(kind, spec), f = KINDS[kind]; if (!f || !d.body.length) return ''; const [w, h, s] = f(d, o); return svg(w, h, s, caption); }
 export const diagramNotes = (kind, spec) => parseDiagram(kind, spec).notes;
 export const diagramBody = (kind, spec) => parseDiagram(kind, spec).body;
 /** Names of all boxes of a diagram (used by the build to check the notes and the names). */
 export function diagramBoxes(kind, spec) {
-  const b = parseDiagram(kind, spec).body, cut = (l) => l.split(/\s+>\s+/);
+  const b = parseDiagram(kind, spec).body, cut = (l) => l.split(/\s+>\s+/); if (isFigure(kind) || kind === 'picture') return [];
   if (kind === 'flow') return [...new Set(b.flatMap((l) => { const p = cut(l); return p.map((x, k) => (k && k === p.length - 1 ? (/^(.+?):\s+(.+)$/.exec(x) || [0, x])[1] : x).trim()); }))];
   if (kind === 'cycle') return b.flatMap(cut).map((x) => x.trim()); if (kind === 'layers') return b.flatMap((l) => { const i = l.indexOf(': '); return i < 0 ? [l.trim()] : [l.slice(0, i).trim(), ...l.slice(i + 2).split('|').map((x) => x.trim())]; });
   if (kind === 'sequence') return (b[0] || '').replace(/^actors:/i, '').split('|').map((x) => x.trim()); return b.map((x) => x.trim());

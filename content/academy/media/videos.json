@@ -17,6 +17,18 @@
  "x-echis": "eCHIS: from household visit to referral and supervision",
  "x-opensrp": "OpenSRP 2: registers, due tasks and FHIR",
  "x-privacy": "Protecting patient data every day",
+ "v-lit-start": "First steps with a work phone",
+ "v-lit-type": "Write a short message and correct it",
+ "v-lit-files": "Files and folders: name, move, restore and save",
+ "v-lit-mail": "Send the monthly report by email",
+ "v-lit-web": "Find health information that you can trust",
+ "v-lit-chat": "A work group chat that protects patients",
+ "v-lit-lock": "Protect a work phone, and act when it is lost",
+ "v-lit-form": "From the paper card to the digital form",
+ "v-lit-money": "Airtime, data bundle and mobile money without loss",
+ "v-d-visual": "Data Visualizer: one question, one chart",
+ "v-d-quality": "Data Quality: two strange values, two different answers",
+ "v-d-line": "Line Listing: who has not finished the vaccination?",
  "v-o3-visit": "OpenMRS 3: one complete outpatient visit",
  "v-b-consult": "Bahmni: a consultation from the patient list to Save",
  "v-cc-builder": "CommCare HQ: build, test and release a form",
@@ -33,5 +45,8 @@
  "y-backup": "A backup that really saves you",
  "y-outbreak": "From a rumour to a response",
  "y-door": "One door for every digital health project",
- "y-form": "A form that works without a network"
+ "y-form": "A form that works without a network",
+ "y-coverage": "Coverage and drop-out, explained with 45 children",
+ "y-datause": "From a number to a better month",
+ "y-signal": "Normal or alarm? How a threshold works"
 }

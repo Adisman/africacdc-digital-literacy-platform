@@ -1,6 +1,6 @@
 # Compliance matrix — ToR V2.0 (Draft) vs this release
 
-This page compares the platform with the terms of reference of the original project. The Digital Health Academy (version 2.0.0) has its own acceptance criteria: see the [QA report](QA_REPORT.md).
+This page compares the platform with the terms of reference of the original project. The Digital Health Academy (since version 2.0.0) has its own acceptance criteria: see the [QA report](QA_REPORT.md).
 
 Legend: ✅ delivered and tested · 🟡 partly delivered / needs deployment action · ❌ not delivered
 
@@ -20,12 +20,12 @@ Legend: ✅ delivered and tested · 🟡 partly delivered / needs deployment act
 | — | Integrations (DHIS2, REDCap, etc.) | n/a | Out of scope per ToR; training modules on these tools teach concepts only |
 | — | Other languages | 🟡 | Out of scope per ToR; an Amharic draft of the interface exists |
 | — | Starter content "ready for Member States" | 🟡 | 21 modules, 150 quiz items, exam, EN+FR delivered. Requires Africa CDC subject-matter and native-speaker review before use with learners |
-| — | Documentation and training materials | ✅ | Deployment, administrator, authoring, security and language guides; trainer guides, slides and answer keys for the 29 academy courses; videos |
+| — | Documentation and training materials | ✅ | Deployment, administrator, authoring, security and language guides; trainer guides, slides and answer keys for the 38 academy courses, seven of them also in French; videos |
 | — | Performance / scalability / availability SLAs | 🟡 | Measured on one machine up to 20,000 learners and 400 active users (`docs/DEPLOYMENT.md`, section 6); single-node design, no measurement over a real network |
 
 ## Verification performed
 
-- 81 automated tests, including the original ones (core logic, secured HTTP server, training tracks, job readiness — every simulator end to end in EN and FR, critical errors, practical sign-off): isolation, scoring, lockout, exam expiry, certificate signing and tamper detection, CEU idempotency, authoring workflow, audit-chain tamper detection, offline sync replay, MFA, session expiry.
+- 89 automated tests, including the original ones (core logic, secured HTTP server, training tracks, job readiness — every simulator end to end in EN and FR, critical errors, practical sign-off): isolation, scoring, lockout, exam expiry, certificate signing and tamper detection, CEU idempotency, authoring workflow, audit-chain tamper detection, offline sync replay, MFA, session expiry.
 - Browser flows (Playwright): learner completes a module and passes the quiz; trainer→admin authoring and sharing across Member States; FR switch; mobile layout; offline mode; public certificate verification; real-server login with MFA enrolment and forced password change.
 - i18n key coverage check (`npm run check:i18n`).
 
@@ -33,6 +33,7 @@ Legend: ✅ delivered and tested · 🟡 partly delivered / needs deployment act
 
 | Item | Status | Notes |
 |---|---|---|
+| Basic digital literacy courses for frontline health workers, in English and French, and three detailed courses on data use with DHIS2 (version 2.1.0) | ✅ | Digital Literacy Academy with six courses; DHIS2 110, 210 and 220. Lessons and labs are listed in `docs/CURRICULUM_COVERAGE.md`; proposed order for each role in `docs/TRAINING_PLAN.md`, section 3a |
 | Role-specific training tracks for DHIS2, EMR/EHR, eCHIS, OpenSRP and practical digital literacy (basic → advanced) | ✅ | 26 bilingual modules, track certificates, CEUs; tested in `core.test.js` (tracks) and `test/ui/flows.mjs` (section 5) |
 | Offline practice labs (frontline curriculum) | ✅ | 5 labs; answer keys are formative and ship with the lesson so they work offline; they do not affect certification, which uses server-graded quizzes |
 | Cohort programme for Mauritania, CAR and Burundi | 🟡 | Programme page, role paths and training plan delivered; country notes are from public sources and **must be validated with MoH focal points** |

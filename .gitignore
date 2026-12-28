@@ -4,3 +4,4 @@ node_modules/
 *.sqlite
 .keys.json
 restricted/
+__pycache__/

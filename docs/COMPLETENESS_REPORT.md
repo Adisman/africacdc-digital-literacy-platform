@@ -1,6 +1,6 @@
 # Completeness report
 
-Made on 27 December 2026 by `scripts/report-completeness.py`. The script does not use the platform. It reads the course sources and opens every finished document with its own code, and then compares its count with the numbers that the platform shows.
+Made on 28 December 2026 by `scripts/report-completeness.py`. The script does not use the platform. It reads the course sources and opens every finished document with its own code, and then compares its count with the numbers that the platform shows.
 
 **Result: 0 gaps.** Nothing is missing, and both counts agree.
 
@@ -8,46 +8,69 @@ Made on 27 December 2026 by `scripts/report-completeness.py`. The script does no
 
 | What | This count | The platform |
 |---|---|---|
-| Academies | 6 | 6 |
-| Courses | 29 | 29 |
-| Courses ready and published | 29 | 29 |
-| Modules | 104 | 104 |
-| Lessons | 281 | 281 |
-| Questions in module quizzes | 649 | 649 |
-| Own questions in final assessments | 348 | 348 |
-| Knowledge-check questions in lessons | 576 | 576 |
-| Step-by-step procedures | 281 | 281 |
-| Written exercises | 281 | 281 |
-| Diagrams | 262 | 262 |
-| Practice labs | 91 | 91 |
-| Certification pathways | 26 | 26 |
-| External resources in the register | 103 | 103 |
+| Academies | 7 | 7 |
+| Courses (a course in two languages counts twice) | 45 | 45 |
+| Courses ready and published | 45 | 45 |
+| Modules | 159 | 159 |
+| Lessons | 431 | 431 |
+| Questions in module quizzes | 977 | 977 |
+| Own questions in final assessments | 480 | 480 |
+| Knowledge-check questions in lessons | 876 | 876 |
+| Step-by-step procedures | 431 | 431 |
+| Written exercises | 415 | 415 |
+| Diagrams | 359 | 359 |
+| Practice labs | 117 | 117 |
+| Certification pathways | 30 | 30 |
+| External resources in the register | 129 | 129 |
 
 | Documents | Files | Pages or slides |
 |---|---|---|
-| Manual (PDF) | 29 | 1,441 |
-| Workbook | 29 | 645 |
-| Exercise book | 29 | 623 |
-| Assessment | 29 | 205 |
-| Trainer guide | 29 | 760 |
-| Slides | 29 | 2,883 |
-| Quick reference | 29 | 242 |
-| Checklist | 29 | 82 |
-| Manual (Word) | 29 | same content as the PDF |
+| Manual (PDF) | 45 | 2,165 |
+| Workbook | 45 | 981 |
+| Exercise book | 45 | 906 |
+| Assessment | 45 | 318 |
+| Trainer guide | 45 | 1,129 |
+| Slides | 45 | 4,311 |
+| Quick reference | 45 | 363 |
+| Checklist | 45 | 116 |
+| Manual (Word) | 45 | same content as the PDF |
 | OpenClinic GA guides | 8 | 252 |
-| Printed lab instructions | 91 | 309 |
+| Printed lab instructions (English and French) | 142 | 477 |
 | Synthetic data files | 11 | |
 
-The lessons hold about 218,711 words, and the 29 participant manuals about 379,903 words. Labs by type: 16 sim, 13 json, 13 scenario, 10 api, 10 worksheet, 9 terminal, 8 local, 7 expr, 5 sql.
+There are 38 different courses; 7 of them exist in English and in French. 42 of the diagrams are charts with numbers, and 20 are drawings with numbered parts. 25 labs have a French version.
+
+The lessons hold about 324,458 words, and the 45 participant manuals about 570,699 words. Labs by type: 30 sim, 17 scenario, 13 json, 12 worksheet, 10 api, 9 terminal, 8 local, 7 expr, 6 sheet, 5 sql.
 
 ## Every course
+
+### Digital Literacy Academy
+
+| Course | Modules | Lessons | Words in lessons | Procedures | Exercises | Labs and simulators | Diagrams | Videos | Questions (checks, quizzes, final) | Manual pages (pictures) | Slides |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| DL 101 First Steps with a Phone or Tablet | 3 | 9 | 5,816 | 9 | 6 | 3 | 7 | 3 | 18 + 18 + 9 | 42 (10) | 81 |
+| DL 101 FR Premiers pas avec un téléphone ou une tablette | 3 | 9 | 5,729 | 9 | 6 | 3 | 7 | 3 | 18 + 18 + 9 | 43 (10) | 81 |
+| DL 102 Using a Computer at the Health Facility | 3 | 8 | 5,479 | 8 | 7 | 1 | 8 | 1 | 16 + 18 + 8 | 37 (4) | 75 |
+| DL 102 FR Utiliser un ordinateur dans la structure de santé | 3 | 8 | 5,373 | 8 | 7 | 1 | 8 | 1 | 16 + 18 + 8 | 37 (4) | 75 |
+| DL 103 Internet, Messages and Working Together Online | 3 | 8 | 5,525 | 8 | 7 | 4 | 4 | 4 | 16 + 18 + 8 | 41 (13) | 78 |
+| DL 103 FR Internet, messages et travail en ligne | 3 | 8 | 5,500 | 8 | 7 | 4 | 4 | 4 | 16 + 18 + 8 | 43 (13) | 78 |
+| DL 104 Digital Safety and Patient Privacy | 3 | 9 | 6,565 | 9 | 8 | 3 | 5 | 3 | 18 + 18 + 8 | 42 (8) | 83 |
+| DL 104 FR Sécurité numérique et vie privée des patients | 3 | 9 | 6,603 | 9 | 8 | 3 | 5 | 3 | 18 + 18 + 8 | 42 (8) | 83 |
+| DL 105 Recording Health Data Correctly | 3 | 9 | 6,256 | 9 | 8 | 3 | 4 | 3 | 18 + 18 + 8 | 43 (6) | 84 |
+| DL 105 FR Bien enregistrer les données de santé | 3 | 9 | 6,318 | 9 | 8 | 3 | 4 | 3 | 18 + 18 + 8 | 43 (6) | 84 |
+| DL 106 Numbers, Tables and Charts for Health Work | 3 | 8 | 5,239 | 8 | 7 | 2 | 5 | 1 | 16 + 18 + 8 | 38 (3) | 78 |
+| DL 106 FR Nombres, tableaux et graphiques pour le travail de santé | 3 | 8 | 5,513 | 8 | 7 | 2 | 5 | 1 | 16 + 18 + 8 | 39 (3) | 78 |
 
 ### DHIS2 Academy
 
 | Course | Modules | Lessons | Words in lessons | Procedures | Exercises | Labs and simulators | Diagrams | Videos | Questions (checks, quizzes, final) | Manual pages (pictures) | Slides |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | DHIS2 101 DHIS2 Foundation | 4 | 12 | 8,277 | 12 | 12 | 2 | 10 | 3 | 28 + 28 + 12 | 49 (5) | 111 |
+| DHIS2 110 Data Use at the Health Facility | 4 | 11 | 7,923 | 11 | 11 | 6 | 5 | 3 | 22 + 23 + 8 | 56 (10) | 105 |
+| DHIS2 110 FR Utiliser les données dans la structure de santé | 4 | 11 | 8,190 | 11 | 11 | 6 | 5 | 3 | 22 + 23 + 8 | 59 (10) | 105 |
 | DHIS2 201 DHIS2 Data Use and Analytics | 4 | 13 | 9,134 | 13 | 13 | 3 | 7 | 2 | 26 + 29 + 12 | 54 (6) | 117 |
+| DHIS2 210 Data Quality and Analysis for District Teams | 5 | 14 | 10,578 | 14 | 14 | 3 | 10 | 2 | 28 + 30 + 9 | 61 (8) | 134 |
+| DHIS2 220 Programme Data Analysis with DHIS2 | 6 | 12 | 9,140 | 12 | 12 | 2 | 11 | 1 | 24 + 36 + 9 | 58 (3) | 126 |
 | DHIS2 301 DHIS2 Configuration and Customization | 4 | 12 | 7,767 | 12 | 12 | 3 | 6 | 2 | 24 + 29 + 12 | 51 (5) | 112 |
 | DHIS2 401 DHIS2 Server Administration and Integration | 4 | 14 | 8,957 | 14 | 14 | 5 | 8 | 1 | 28 + 28 + 12 | 63 (5) | 141 |
 | DHIS2 501 National DHIS2 Implementation and Governance | 3 | 9 | 6,153 | 9 | 9 | 1 | 8 | 1 | 18 + 22 + 12 | 43 (2) | 89 |

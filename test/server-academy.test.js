@@ -19,7 +19,7 @@ test.after(async () => { await app.close(); rmSync(dir, { recursive: true, force
 
 test('files with answers are not served, not even with a disguised path; the catalogue and the manuals are', async () => {
   for (const p of [`/data/academy/courses/${C1}.json`, '/data/exam-pool.json', '/data/modules/m1.json', `/data/academy//courses/${C1}.json`, `/DATA/academy/courses/${C1}.json`, `/data/./academy/courses/${C1}.json`, `/data/academy/x/../courses/${C1}.json`, `/data/%61cademy/courses/${C1}.json`]) { const r = await req('GET', p); assert.ok(!/"exam"|"accept"|"ok":\[/.test(JSON.stringify(r.body)), p); }
-  const c = await req('GET', '/data/academy/catalog.json'); assert.equal(c.status, 200); assert.equal(c.body.pathways.length, 26); const m = await req('GET', `/downloads/academy/${C1}/${C1}-participant-manual.pdf`); assert.equal(m.status, 200); assert.equal(m.headers.get('content-type'), 'application/pdf'); assert.ok(m.size > 100000);
+  const c = await req('GET', '/data/academy/catalog.json'); assert.equal(c.status, 200); assert.equal(c.body.pathways.length, 30); const m = await req('GET', `/downloads/academy/${C1}/${C1}-participant-manual.pdf`); assert.equal(m.status, 200); assert.equal(m.headers.get('content-type'), 'application/pdf'); assert.ok(m.size > 100000);
   const w = await req('GET', '/vendor/sqljs/sql-wasm.wasm'); assert.equal(w.headers.get('content-type'), 'application/wasm'); const i = await req('GET', '/'); assert.match(i.headers.get('content-security-policy'), /wasm-unsafe-eval/); assert.ok(!/ 'unsafe-eval'/.test(i.headers.get('content-security-policy')));
 });
 

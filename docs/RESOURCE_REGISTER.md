@@ -1,6 +1,6 @@
 # Register of external resources
 
-The 103 external resources that the courses refer to. The register is `content/academy/resources.json`; the platform shows it under *External resources*, where course managers can add entries. The courses are original texts: these resources were used for checking facts and are offered as further reading. Nothing was copied from them. Before you reuse a resource, read its licence at the source.
+The 129 external resources that the courses refer to. The register is `content/academy/resources.json`; the platform shows it under *External resources*, where course managers can add entries. The courses are original texts: these resources were used for checking facts and are offered as further reading. Nothing was copied from them. Before you reuse a resource, read its licence at the source.
 
 ## Africa CDC
 
@@ -14,6 +14,12 @@ The 103 external resources that the courses refer to. The register is `content/a
 |---|---|---|---|---|
 | [Primary Health Care Digitalisation Framework: announcement of support](https://allafrica.com/stories/202604080355.html) | Leadership | National leads and programme managers | April 2026 | Copyright of the publisher; link only |
 | [African Continental Health Data Governance Framework: validation by Member States](https://allafrica.com/stories/202610230017.html) | Leadership | National leads and data protection officers | October 2026 | Copyright of the publisher; link only |
+
+## African Union
+
+| Title | Courses | For | Version | Licence and reuse |
+|---|---|---|---|---|
+| [African Union Convention on Cyber Security and Personal Data Protection](https://au.int/en/treaties/african-union-convention-cyber-security-and-personal-data-protection) | DL 104 | Managers and policy makers | Adopted 2014, in force since 2023 | African Union treaty text |
 
 ## Apache Software Foundation
 
@@ -34,6 +40,12 @@ The 103 external resources that the courses refer to. The register is `content/a
 | Title | Courses | For | Version | Licence and reuse |
 |---|---|---|---|---|
 | [Ubuntu Server documentation](https://documentation.ubuntu.com/server/) | Infrastructure; DHIS2 401; OCGA 401 | System administrators | 22.04 and 24.04 LTS | CC BY-SA |
+
+## Clinical Infectious Diseases (open access)
+
+| Title | Courses | For | Version | Licence and reuse |
+|---|---|---|---|---|
+| [Meningococcal meningitis surveillance in the African meningitis belt, 2004-2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC4639499) | DHIS2 220 | Surveillance officers | 2015 | Open access article; see the page |
 
 ## Cloud Native Computing Foundation
 
@@ -65,6 +77,7 @@ The 103 external resources that the courses refer to. The register is `content/a
 | Title | Courses | For | Version | Licence and reuse |
 |---|---|---|---|---|
 | [Global goods for digital health](https://digitalsquare.org/digital-health-global-goods) | Global Goods | Planners and architects | Continuously updated | Link only |
+| [Community Health Worker Foundational Digital Literacy Framework](https://www.path.org/our-impact/resources/community-health-worker-foundational-digital-literacy-framework/) | Digital Literacy Academy (all courses) | Programme managers and trainers of community health workers | First edition, English and French | Free to read; see the page |
 
 ## Dimagi
 
@@ -107,6 +120,9 @@ The 103 external resources that the courses refer to. The register is `content/a
 |---|---|---|---|---|
 | [Open Health Stack](https://developers.google.com/open-health-stack) | OSRP 301; Global Goods | Developers | Continuously updated | Page content CC BY 4.0, code samples Apache 2.0 |
 | [Health Connect guide (Android health and fitness data)](https://developers.google.com/android/health-and-fitness/guides/health-connect) | Background reading only | Android developers | Continuously updated | Page content CC BY 4.0, code samples Apache 2.0 |
+| [Android Help](https://support.google.com/android/) | DL 101, DL 104 | Everybody who uses an Android phone or tablet | Continuously updated | Web page of the provider |
+| [Android Help: protect your personal data against theft](https://support.google.com/android/answer/15146908) | DL 104 | Everybody who uses an Android phone | Android 10 and later, some functions Android 15 and later | Web page of the provider |
+| [Find Hub: find, lock or erase a lost Android device](https://www.android.com/find) | DL 104 | Everybody who uses an Android phone | Continuously updated | Web page of the provider |
 
 ## Google and contributors
 
@@ -141,6 +157,17 @@ The 103 external resources that the courses refer to. The register is `content/a
 | [DHIS2 Online Academy platform](https://academy.dhis2.org/) | DHIS2 101, 201 | Beginners and data users | Continuously updated | Copyright University of Oslo; link only |
 | [DHIS2 developer portal](https://developers.dhis2.org/) | DHIS2 401 | App developers | Continuously updated | Open source project site; check each page |
 | [DHIS2 core source code](https://github.com/dhis2/dhis2-core) | DHIS2 401 | Developers | v43 | BSD 3-Clause |
+| [DHIS2 user guide: Data Visualizer](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-243/analysing-data/data-visualizer.html) | DHIS2 110, 210 | Everybody who makes charts and tables in DHIS2 | v43 (2.43) | GNU Free Documentation License 1.3 |
+| [DHIS2 user guide: dashboards](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-243/analysing-data/dashboards.html) | DHIS2 110, 210 | Everybody who uses dashboards in DHIS2 | v43 (2.43) | GNU Free Documentation License 1.3 |
+| [DHIS2 user guide: maps](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-243/analysing-data/maps.html) | DHIS2 210 | Analysts who make maps in DHIS2 | v43 (2.43) | GNU Free Documentation License 1.3 |
+| [DHIS2 user guide: line listing](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-243/analysing-data/line-listing.html) | DHIS2 210 | Analysts who work with tracker and event data | v43 (2.43) | GNU Free Documentation License 1.3 |
+| [DHIS2 implementation guide: data visualization best practices](https://docs.dhis2.org/en/implement/data-use/data-visualization.html) | DHIS2 210 | People who design charts and dashboards | Read December 2026 | GNU Free Documentation License 1.3 |
+
+## HISP Centre, University of Oslo, and WHO
+
+| Title | Courses | For | Version | Licence and reuse |
+|---|---|---|---|---|
+| [WHO Data Quality Tool for DHIS2: usage and interpretation](https://docs.dhis2.org/en/use/optional-apps/who-data-quality-tool/usage-and-interpretation.html) | DHIS2 210 | Data quality teams | Optional app, read December 2026 | GNU Free Documentation License 1.3 |
 
 ## HL7 International
 
@@ -210,12 +237,14 @@ The 103 external resources that the courses refer to. The register is `content/a
 | Title | Courses | For | Version | Licence and reuse |
 |---|---|---|---|---|
 | [Power BI documentation](https://learn.microsoft.com/en-us/power-bi/) | Health Data Science | Analysts | Continuously updated | Copyright Microsoft; link only |
+| [Windows help and learning](https://support.microsoft.com/windows) | DL 102 | Users of Windows computers | Continuously updated | Web page of the provider |
 
 ## NIST
 
 | Title | Courses | For | Version | Licence and reuse |
 |---|---|---|---|---|
 | [Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) | Leadership; Infrastructure | Managers and security staff | 2.0 (2024) | Public domain (US Government work) |
+| [Digital Identity Guidelines: Authentication (SP 800-63B-4)](https://pages.nist.gov/800-63-4/sp800-63b.html) | DL 104 | Administrators and trainers; the basis of modern password advice | Revision 4, 2025 | Public domain (US Government) |
 
 ## Ona and the OpenSRP community
 
@@ -341,6 +370,12 @@ The 103 external resources that the courses refer to. The register is `content/a
 |---|---|---|---|---|
 | [SNOMED CT](https://www.snomed.org/) | Interoperability; OMRS 201 | Terminology staff | Regular releases | Licence needed; free for some countries and uses |
 
+## The Document Foundation
+
+| Title | Courses | For | Version | Licence and reuse |
+|---|---|---|---|---|
+| [LibreOffice documentation](https://documentation.libreoffice.org/) | DL 102, DL 106 | Users of a free office programme | Current edition | Creative Commons, per document |
+
 ## UNICEF and community
 
 | Title | Courses | For | Version | Licence and reuse |
@@ -365,6 +400,12 @@ The 103 external resources that the courses refer to. The register is `content/a
 |---|---|---|---|---|
 | [WHO metadata packages for DHIS2](https://dhis2.org/who-package-downloads/) | DHIS2 301, 501 | Configurators and programme managers | Package versions are listed on the page | Free to use under the terms on the page |
 
+## WHO Regional Office for Africa
+
+| Title | Courses | For | Version | Licence and reuse |
+|---|---|---|---|---|
+| [Reaching Every District (RED): a guide to increasing coverage and equity in all communities in the African Region](https://www.afro.who.int/sites/default/files/2018-02/Feb%202018_Reaching%20Every%20District%20%28RED%29%20English%20F%20web%20v3.pdf) | DHIS2 110, 220 | District and facility immunization teams | 2017 edition | CC BY-NC-SA 3.0 IGO |
+
 ## World Health Organization
 
 | Title | Courses | For | Version | Licence and reuse |
@@ -383,6 +424,16 @@ The 103 external resources that the courses refer to. The register is `content/a
 | [Draft global strategy on digital health 2028-2033 (EB160/14)](https://apps.who.int/gb/ebwha/pdf_files/EB160/B160_14-en.pdf) | Leadership | National leads | Draft for the Executive Board, November 2026 | CC BY-NC-SA 3.0 IGO |
 | [SMART Guidelines starter kit for implementation guides](https://smart.who.int/ig-starter-kit/) | Global Goods; OpenSRP | Business analysts and developers | Continuously updated | See the page |
 | [WHO SMART Guidelines: immunizations (source)](https://github.com/WorldHealthOrganization/smart-immunizations) | Global Goods; OpenSRP | Business analysts and developers | Draft 0.2.0 | See the repository |
+| [Competency frameworks and standards for digital health: a landscape analysis](https://www.who.int/publications/i/item/9789240119765) | Digital Literacy Academy | Training institutions and policy makers | First edition, read December 2026 | CC BY-NC-SA 3.0 IGO |
+| [Infodemic: too much information, true and false](https://www.who.int/health-topics/infodemic) | DL 103 | Health workers who answer questions about rumours | Current page, December 2026 | CC BY-NC-SA 3.0 IGO |
+| [Toolkit for Routine Health Information Systems data: all modules](https://www.who.int/data/data-collection-tools/health-service-data/toolkit-for-routine-health-information-system-data/modules) | DHIS2 110, 210, 220 | Analysts and managers at every level | Current page, December 2026 | CC BY-NC-SA 3.0 IGO |
+| [Toolkit for analysis and use of routine health facility data: general principles](https://www.who.int/publications/i/item/9789240063938) | DHIS2 110, 210 | Analysts and managers at every level | 2023 | CC BY-NC-SA 3.0 IGO |
+| [Integrated health services analysis: national level](https://www.who.int/publications/i/item/9789240071407) | DHIS2 210, 220 | National and district analysts | 2023 | CC BY-NC-SA 3.0 IGO |
+| [Guidance for national and district planners and managers: analysis and use of health facility data](https://www.who.int/publications/m/item/guidance-for-national-and-district-planners-and-managers-analysis-and-use-of-health-facility-data) | DHIS2 210 | District planners and managers | Working document, 2019 | CC BY-NC-SA 3.0 IGO |
+| [Analysis and use of health facility data: guidance for maternal, newborn, child and adolescent health programme managers](https://www.who.int/publications/i/item/9789240080331) | DHIS2 220 | Maternal and child health programmes | 2023 | CC BY-NC-SA 3.0 IGO |
+| [Analysis and use of health facility data: guidance for HIV, immunization, malaria and tuberculosis](https://www.who.int/data/data-collection-tools/analysis-use-health-facility-data) | DHIS2 220 | Programme managers | Current page, December 2026 | CC BY-NC-SA 3.0 IGO |
+| [Data quality assurance: module 1, framework and metrics](https://www.who.int/publications/i/item/9789240047365) | DHIS2 210 | Data quality teams | 2022 edition | CC BY-NC-SA 3.0 IGO |
+| [Data quality assurance: module 2, discrete desk review of data quality](https://www.who.int/publications/i/item/9789240047389) | DHIS2 210 | Data quality teams | 2022 edition | CC BY-NC-SA 3.0 IGO |
 
 ## XLSForm community
 

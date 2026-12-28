@@ -35,6 +35,21 @@ Suggested cohort per country: 25–40 participants. For example: 10 facility dat
 | Week 10 | Certification and evaluation | Remaining quizzes; track certificates are issued automatically when every module and skills check of a track is passed; supervisors complete the practical sign-off; post-workshop survey | **QR-verifiable track certificates**, CEU ledger, MS dashboard export |
 | Months 3–6 | Mentoring and refresh | Digital champions support colleagues; quarterly cohort review of dashboards; refresher modules after system upgrades | Dashboards (track funnel, by sex, age, profession, facility type) |
 
+## 3a. Start with the basics
+
+Participants who seldom use a phone, a tablet or a computer should first take the basic courses of the **Digital Literacy Academy** (menu *Courses*). They are written for frontline health workers, exist in English and French, and need no previous knowledge. A course that was opened once can be read without a connection.
+
+| Who | Basic courses before the tool | Certification pathway | Then |
+|---|---|---|---|
+| Community health worker, vaccinator, nurse, midwife, clinical officer | DL 101 First steps with a phone or tablet · DL 103 Internet, messages and working together online · DL 104 Digital safety and patient privacy · DL 105 Recording health data correctly | Digital Literacy for Health Workers | eCHIS, OpenSRP or EMR/EHR track |
+| Data clerk, registration desk, person in charge of a health centre | DL 102 Using a computer at the health facility · DL 104 · DL 106 Numbers, tables and charts for health work | Digital Office and Data Skills | DHIS2 track, then DHIS2 110 Data use at the health facility |
+| District health information officer | DL 106, if formulas are new | DHIS2 Data Use Specialist | DHIS2 101, 201, 210 Data quality and analysis for district teams |
+| Staff of a health programme | DL 106, if formulas are new | DHIS2 Data Use Specialist | DHIS2 101, 201, 220 Programme data analysis |
+
+**How to decide:** let everybody try the questions at the end of the first lessons. Who answers most of them can go to the next course. A basic course takes about eight to nine hours with all exercises, labs and questions; two hours per week are realistic beside the normal work.
+
+For a room without a projector, print the workbook and the quick reference. Every course also has a trainer guide with a timetable, a set of slides and an answer key for trainers.
+
 ## 3b. Frontline roles without a workshop: the readiness pathway
 
 For frontline users (data clerks, nurses at the registration desk or in consultation, CHWs, vaccinators) the platform now covers every critical day-one task without a classroom session ([readiness audit](READINESS_AUDIT.md)). Use this pathway where a workshop is not possible, and keep the workshop for advanced roles (configuration, administration, implementation):

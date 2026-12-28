@@ -3,7 +3,7 @@
 // in-app editor (live preview) and the document generator. The format is documented in docs/ACADEMY_AUTHORING.md.
 import { sha256hex } from './sha256.js';
 
-const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 56) || 'x';
+const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 56) || 'x';
 export const qid = (s) => 'q' + sha256hex(String(s)).slice(0, 9);
 const list = (lines) => { const out = []; for (const l of lines) { if (/^- /.test(l)) out.push(l.slice(2).trim()); else if (l.trim() && out.length) out[out.length - 1] += ' ' + l.trim(); } return out; };
 const trimLines = (a) => { const b = a.slice(); while (b.length && !b[0].trim()) b.shift(); while (b.length && !b[b.length - 1].trim()) b.pop(); return b; };

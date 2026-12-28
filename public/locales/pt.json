@@ -176,8 +176,9 @@
 "auth.desc_coursem": "Reveja, aprove e publique cursos e avalie trabalhos.",
 "auth.desc_academy": "Faça a gestão de toda a academia: cursos, instituições, utilizadores e relatórios.",
 "land.eyebrow": "Plataforma de aprendizagem do Africa CDC",
+"track.deeper": "Aprofundar: cursos completos, manuais e laboratórios na academia",
 "land.title": "Academia de Saúde Digital",
-"land.lead": "Aprenda os sistemas que fazem funcionar os serviços de saúde: DHIS2, OpenMRS e Bahmni, OpenSRP, CommCare e OpenClinic GA. Estude ao seu ritmo, pratique em simulações seguras e obtenha um certificado da academia.",
+"land.lead": "Aprenda competências digitais básicas e os sistemas que fazem funcionar os serviços de saúde: DHIS2, OpenMRS e Bahmni, OpenSRP, CommCare e OpenClinic GA. Estude ao seu ritmo, pratique em simulações seguras e obtenha um certificado da academia.",
 "land.courses": "cursos",
 "land.lessons": "lições",
 "land.labs": "laboratórios práticos",
@@ -197,7 +198,7 @@
 "land.resources": "Materiais de formação para cada curso",
 "land.resources_t": "{n} manuais, cadernos, apresentações e guias para descarregar, e {d} conjuntos de dados sintéticos.",
 "land.register": "Registar uma instituição",
-"aca.intro": "Seis academias, dos primeiros passos ao nível de especialista. Abra uma para ver os cursos, percursos e laboratórios.",
+"aca.intro": "Dos primeiros passos ao nível de especialista. Abra uma academia para ver os cursos, percursos e laboratórios.",
 "aca.academy": "Academia",
 "aca.courses": "Cursos",
 "aca.course": "Curso",
@@ -283,6 +284,7 @@
 "aca.warning": "Atenção",
 "aca.version_note": "Nota sobre a versão",
 "aca.dg_hint": "Escolha uma caixa com um ponto dourado para ler mais.",
+"aca.dg_swipe": "Deslize a imagem para o lado para a ver toda.",
 "aca.dg_all": "Ler todas as notas do diagrama",
 "aca.check": "Verificação de conhecimentos",
 "aca.check_answers": "Verificar as minhas respostas",
@@ -498,5 +500,5 @@
 "aca.labs_n_1": "1 laboratório",
 "aca.questions_n_1": "1 pergunta",
 "aca.pages_1": "1 página",
-"aca.en_only": "O conteúdo dos cursos está em inglês. A tradução desta interface é um rascunho."
+"aca.en_only": "Este curso está em inglês. A tradução desta interface é um rascunho."
 }

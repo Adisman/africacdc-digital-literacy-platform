@@ -1,0 +1,70 @@
+{
+ "course": "dl-104-fr",
+ "hash": "6ad0ee089896a9fa",
+ "slides": "e5390d83284f696d",
+ "docs": [
+  {
+   "kind": "manual_pdf",
+   "file": "dl-104-fr-participant-manual.pdf",
+   "title": "Participant manual (PDF)",
+   "size": 562378,
+   "pages": 42
+  },
+  {
+   "kind": "manual_docx",
+   "file": "dl-104-fr-participant-manual.docx",
+   "title": "Participant manual (editable Word)",
+   "size": 528570,
+   "pages": null
+  },
+  {
+   "kind": "workbook_pdf",
+   "file": "dl-104-fr-workbook.pdf",
+   "title": "Participant workbook",
+   "size": 109991,
+   "pages": 21
+  },
+  {
+   "kind": "exercises_pdf",
+   "file": "dl-104-fr-exercise-book.pdf",
+   "title": "Practical exercise book",
+   "size": 403818,
+   "pages": 18
+  },
+  {
+   "kind": "assessment_pdf",
+   "file": "dl-104-fr-assessment.pdf",
+   "title": "Knowledge assessment",
+   "size": 62800,
+   "pages": 7
+  },
+  {
+   "kind": "trainer_pdf",
+   "file": "dl-104-fr-trainer-guide.pdf",
+   "title": "Trainer and facilitator guide",
+   "size": 420401,
+   "pages": 22
+  },
+  {
+   "kind": "quickref_pdf",
+   "file": "dl-104-fr-quick-reference.pdf",
+   "title": "Quick reference guide",
+   "size": 68444,
+   "pages": 7
+  },
+  {
+   "kind": "checklist_pdf",
+   "file": "dl-104-fr-implementation-checklist.pdf",
+   "title": "Implementation checklist",
+   "size": 42784,
+   "pages": 3
+  },
+  {
+   "kind": "slides_pptx",
+   "file": "dl-104-fr-presentation.pptx",
+   "title": "Training presentation (PowerPoint)",
+   "size": 658818,
+   "pages": 83
+  }
+ ]
+}

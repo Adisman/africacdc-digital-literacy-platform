@@ -197,7 +197,7 @@ main h1:focus,main:focus{outline:none}
 .s-btn.warn{background:#B71C1C}
 .s-btn.lnk{background:none;color:#1565C0;text-decoration:underline;padding:2px 0;font-weight:400;word-break:break-all;text-align:start}
 .s-btn.icon{background:none;color:inherit;font-size:1.15rem;padding:4px 12px}
-.s-btn.onbar{background:rgba(255,255,255,.18);color:#fff;padding:6px 10px}
+.s-btn.onbar{background:rgba(0,0,0,.22);color:#fff;padding:6px 10px}
 .s-btn.app{background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;font-weight:400}
 .s-btn.app span{font-size:1.8rem;background:rgba(255,255,255,.18);border-radius:16px;width:58px;height:58px;display:flex;align-items:center;justify-content:center}
 .s-btn.app small{font-size:.72rem}

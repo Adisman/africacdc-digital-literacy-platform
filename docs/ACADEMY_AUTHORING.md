@@ -124,8 +124,57 @@ Notes for trainers: timetable, preparation, typical mistakes.
 | `tree` | One box per line, children indented by two spaces |
 | `cycle` | One box per line |
 | `sequence` | `actors: App \| Gateway \| Server`, then `App > Gateway: request` |
+| `line`, `bar`, `score`, `map` | Charts, see below |
+| `picture` | Labelled drawing, see below |
 
 A line `* Box: text` adds a note to a box. Learners open it with a click, and the manual prints it as a list. Box names must not contain a colon followed by a space.
+
+### Charts
+
+Charts are written as text and drawn by the platform, on the screen, in the manual and on the slides. Learners can open the numbers as a table.
+
+```
+::diagram line | Penta 3 doses since January, with the target (invented data)
+x: Jan | Feb | Mar | Apr
+Doses given: 96 | 181 | 262 | -
+line Target: 102 | 204 | 306 | 408
+note Mar: Stock-out
+unit: doses
+::
+
+::diagram score | A score card for two health centres (invented data)
+cols: Penta 3 coverage | Drop-out
+Kora: 92% + | 6% +
+Wote: 71% ! | 18% -
+::
+
+::diagram map | Penta 3 coverage by area
+title: Penta 3 coverage (%)
+classes: 0-49 | 50-79 | 80-100
+Kora: 91
+Wote: 47
+::
+```
+
+| Kind | Rules |
+|---|---|
+| `line`, `bar` | `x:` lists the categories, every other line is one series, `-` means no value. Up to four series. `line Name:` draws a reference line, `note Category:` a remark. Options: `unit:`, `percent: yes`, `max:`, `stack: yes`, `horizontal: yes`, `highlight: Category`, `min:` (only to show the effect of a cut axis) |
+| `score` | `cols:` names the columns. Behind each value: `+` good, `!` watch, `-` act |
+| `map` | The four areas of the training country: Kora, Lako, Wote and Tamba. `classes:` gives the limits; `bubble: yes` draws circles for numbers instead of colours for rates |
+
+`format: fr` writes the numbers of a chart in the French way: 18,5 and 25 %. Say in the caption when data are invented.
+
+### Drawings
+
+```
+::diagram picture | The parts of a browser
+scene: browser
+1: Tab: every page has its own tab
+2: Address line
+::
+```
+
+One line of text belongs to each number of the drawing, so a translation needs no new picture. Scenes: `phone`, `gestures`, `icons`, `photo`, `computer`, `ports`, `keyboard` (with `layout: AZERTY` for French keyboards), `window`, `browser` and `posture`. A new scene is a short piece of code in `public/js/pictures.js`. All drawings are original and generic: no logos and no copies of real products.
 
 ## 3. What a course needs before publication
 
@@ -145,8 +194,13 @@ Labs are entries in `content/academy/labs/*.json`:
 | `terminal` | Types commands | Accepted commands per task |
 | `expr` | Writes conditions and calculations | Test cases |
 | `scenario` | Takes decisions in a story | A path to the good end |
+| `sheet` | Writes formulas in a small spreadsheet | The formula is calculated again with other numbers; a typed result is refused |
 | `worksheet` | Writes a plan in sections | Minimum length, self-review; graded as an assignment |
 | `local` | Follows instructions on the own computer | The learner's own statement; voluntary |
+
+A `sheet` lab has `cols`, `rows`, `cells` (texts, numbers and given formulas), `fmt` and `tasks`. Each task names the `cell` (or a range such as `E2:E6`), the `solution`, a `hint` and the remark `good`. English and French function names work: `=SUM(B2:B7)` and `=SOMME(B2:B7)`.
+
+A lab in a second language gets a part `fr` with the same keys: `title`, `intro`, `debrief`, and in `spec` only what contains text. A translated course uses the same lab, and learners see it in the language of the course.
 
 All data must be synthetic. Host names end with `.example`. Copy an existing entry of the same type and change it; `npm test` proves that every lab can be solved with its own solution.
 
@@ -155,6 +209,7 @@ All data must be synthetic. Host names end with `.example`. Copy an existing ent
 ```bash
 node scripts/build-academy.js --strict   # checks and builds public/data/academy
 npm test                                 # rules, content, labs, security
+node test/ui/labs-flows.mjs http://127.0.0.1:8099/ [folder] [lab,lab] [--lang=fr]   # solves the labs on the screen
 python3 scripts/report-completeness.py   # independent count
 ```
 
@@ -170,6 +225,8 @@ node scripts/build-academy.js --strict            # lists the new files in the c
 
 Answer keys are written to `restricted/academy/<course>/`. This folder is not in the repository.
 
+Documents of a translated course get their headings and fixed sentences from `scripts/docs-fr.json`. The file holds pairs: a pattern in English and the French text. Add a line there when a new fixed sentence appears in the document builders.
+
 ## 6. Another language
 
 The interface: see [ADDING_A_LANGUAGE.md](ADDING_A_LANGUAGE.md).
@@ -183,9 +240,13 @@ translates: dhis2-101
 …
 ```
 
-The catalogue then offers a language filter, both course pages link to each other, and the translated course counts for the certification pathways like the original. Translate the text, not the codes, commands and names on the screens, unless the software itself is used in this language.
+The catalogue then offers a language filter, both course pages link to each other, and the translated course counts for the certification pathways like the original. Translate the text, not the codes, commands and names on the screens, unless the software itself is used in this language. Keep the structure: the same modules, lessons, questions, diagrams and labs in the same order. `scripts/report-completeness.py` compares every translation with its original. Learners who take a course in two languages get the credit points once.
 
-## 7. Rules for content
+## 7. Academies and pathways
+
+`content/academy/academies.json` holds the academies and the certification pathways. A pathway lists its `courses`, the `practical` assignments that must be passed, a text in English and in `fr`. `"featured": true` shows it on the start page. Name the original courses only; translated courses count automatically.
+
+## 8. Rules for content
 
 - Write original text. Use official documentation to check facts, name it under `::read`, and do not copy it.
 - Name the software version. When a menu changes between versions, say so with `::version`.

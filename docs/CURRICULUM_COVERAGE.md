@@ -539,3 +539,148 @@ Every topic named in the brief for the Digital Health Academy (Parts 3 to 8), an
 | Android FHIR SDK | ADH 650 4.1 Open Health Stack and the Android FHIR SDK |
 | SMART Guidelines | ADH 650 4.2 WHO SMART Guidelines |
 | Other relevant open-source health information systems | ADH 650 1.1 Global goods and open source (also 1.2) |
+
+## Added in version 2.1.0
+
+Digital literacy basics for frontline health workers, and data use with DHIS2 in detail. The table names every lesson with its topics, its practice and its video. All courses marked with *FR* also exist in French, with the same structure.
+
+### Digital Literacy Academy
+
+For nurses, midwives, community health workers, vaccinators, clerks and assistants who have little experience with digital tools. No previous knowledge is needed.
+
+**DL 101 First Steps with a Phone or Tablet** · *FR*
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Parts, buttons and charging | Devices and software, Safe charging | 1 exercise |  |
+| 1.2 Touch, swipe and move around | Using a touch screen, Home screen and apps | Lab: First steps with a work phone | yes |
+| 1.3 Settings that make work easier | Settings, Accessibility | 1 exercise |  |
+| 2.1 Write and speak text | Typing, Voice typing, Correcting | Lab: Write a short message and correct it | yes |
+| 2.2 Calls, contacts and short messages | Communication, Contacts, SMS | 1 exercise |  |
+| 2.3 Photos, videos and sound recordings for work | Creating content, Photos of documents, Consent | 1 exercise |  |
+| 3.1 Apps: install, open, update, remove | Software, Safe installation, Updates | 1 exercise |  |
+| 3.2 Battery, storage and the right date | Battery, Storage, Date and time, Data | Lab: Get your work phone ready for the day | yes |
+| 3.3 Care, cleaning and solving problems | Problem solving, Infection prevention, Support | 1 exercise |  |
+
+**DL 102 Using a Computer at the Health Facility** · *FR*
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Parts, and a safe start and stop | Hardware, Power, Starting and stopping | 1 exercise |  |
+| 1.2 Mouse, keyboard and windows | Input devices, Windows, Shortcuts | 1 exercise |  |
+| 1.3 Files and folders with good names | File management, Naming, Searching | Lab: Files and folders: name, move, restore and save | yes |
+| 2.1 Write a letter or a short report | Word processing, Formatting, Clear writing | 1 exercise |  |
+| 2.2 Print, scan and make a PDF | Printing, Scanning, PDF | 1 exercise |  |
+| 3.1 Save, back up and use a USB stick | Backup, Storage, USB | 1 exercise |  |
+| 3.2 Updates, viruses and shared computers | Security, Updates, User accounts | 1 exercise |  |
+| 3.3 A healthy posture and simple faults | Ergonomics, Troubleshooting | 1 exercise |  |
+
+**DL 103 Internet, Messages and Working Together Online** · *FR*
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Wi-Fi, mobile data and mobile money | Connection, Data costs, USSD, Mobile money | Lab: Airtime, data bundle and mobile money without loss | yes |
+| 1.2 Use a browser and search well | Browser, Search, Downloads | Lab: Find health information that you can trust; 1 exercise | yes |
+| 1.3 Is this health information true? | Information literacy, Rumours, Health misinformation | 1 exercise |  |
+| 2.1 Email for work | Email, Attachments, Professional communication | Lab: Send the monthly report by email; 1 exercise | yes |
+| 2.2 Group chats that help and do not harm | Instant messaging, Privacy, Teamwork | Lab: A work group chat that protects patients; 1 exercise | yes |
+| 3.1 Online meetings with a weak network | Video conference, Communication, Bandwidth | 1 exercise |  |
+| 3.2 Shared documents and the cloud | Cloud, Collaboration, Access rights | 1 exercise |  |
+| 3.3 Learn online at your own speed | E-learning, Study skills, Digital Health Academy | 1 exercise |  |
+
+**DL 104 Digital Safety and Patient Privacy** · *FR*
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Screen lock, PIN and password | Authentication, Passwords, Screen lock | 1 exercise |  |
+| 1.2 The second step, and shared devices | Two-step verification, Shared devices, Sessions | 1 exercise |  |
+| 1.3 Lost or stolen: the first hour | Lost device, Remote lock, Incident reporting | Lab: Protect a work phone, and act when it is lost; 1 exercise | yes |
+| 2.1 False messages and false calls | Phishing, Social engineering, Verification | Lab: Spot false messages and protect your account; 1 exercise | yes |
+| 2.2 Unsafe apps, links, networks and sticks | Malware, Public Wi-Fi, QR codes | 1 exercise |  |
+| 3.1 Patient data: what it is and who may see it | Confidentiality, Personal data, Need to know | 1 exercise | yes |
+| 3.2 Photos, social media and talking about patients | Photos, Social media, Consent | 1 exercise |  |
+| 3.3 Data protection every day, and after a mistake | Data protection, Breach, Accountability | Lab: Write the safety rules of your workplace |  |
+| 3.4 Artificial intelligence at work | Artificial intelligence, Responsible use, Verification | 1 exercise |  |
+
+**DL 105 Recording Health Data Correctly** · *FR*
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Why we record, and where the data goes | Purpose of data, Data flow, Data quality | 1 exercise | yes |
+| 1.2 Registers, tally sheets and digital forms | Data tools, Registers, Digital forms | 1 exercise |  |
+| 1.3 The right person: search first, then explain | Patient identification, Duplicates, Communication | Lab: A mother asks: what do you write about my child?; 1 exercise |  |
+| 2.1 Fields, dates, units and codes | Data entry, Units, Dates, Validation | Lab: From the paper card to the digital form; 1 exercise | yes |
+| 2.2 Warnings, errors and corrections | Validation, Correction, Audit trail | 1 exercise |  |
+| 2.3 Work without a network and send later | Offline work, Synchronisation, Data loss | 1 exercise | yes |
+| 3.1 Count and report | Reporting, Aggregation, Definitions | 1 exercise |  |
+| 3.2 Check your own data | Data quality, Self-assessment, Digit preference | 1 exercise |  |
+| 3.3 When the system is down | Downtime, Paper backup, Recovery | Lab: The app does not work, and forty mothers are waiting |  |
+
+**DL 106 Numbers, Tables and Charts for Health Work** · *FR*
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Totals and averages | Counts, Mean, Median, Rounding | 1 exercise |  |
+| 1.2 Percentages and coverage | Percentages, Coverage, Denominator | 1 exercise | yes |
+| 1.3 Drop-out, rates and a fair comparison | Drop-out, Rates, Comparison, Small numbers | 1 exercise |  |
+| 2.1 A clean table | Spreadsheet basics, Tidy data, Data types | 1 exercise |  |
+| 2.2 Let the computer calculate | Formulas, Functions, Copy down | Lab: Your first formulas: totals and averages |  |
+| 2.3 Percentages, sorting and finding errors | Percentages, Sort and filter, Error checking | Lab: Coverage and drop-out for four villages; 1 exercise |  |
+| 3.1 Read a chart without being misled | Data visualisation, Critical reading | 1 exercise |  |
+| 3.2 Make a chart and tell the story | Charts, Presentation, Data storytelling | 1 exercise |  |
+
+### Data use with DHIS2
+
+For the health facility (110), the district team (210) and the staff of health programmes (220).
+
+**DHIS2 110 Data Use at the Health Facility** · *FR*
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 The first user of your data is you | Data use culture, Decision making | 1 exercise |  |
+| 1.2 How many people? Area, population and target | Catchment area, Denominators, Targets | Lab: From the population to a monthly target; 1 exercise |  |
+| 1.3 Eight numbers for a health centre | Core indicators, Interpretation | 1 exercise |  |
+| 2.1 Open and read the facility dashboard | Dashboards, Filters, Reading charts | 1 exercise | yes |
+| 2.2 Make your own chart in Data Visualizer | Data Visualizer, Charts, Sharing | Lab: Data Visualizer: one question, one chart; 1 exercise | yes |
+| 2.3 The cumulative monitoring chart | Monitoring chart, Cumulative data, Wall charts | 1 exercise |  |
+| 3.1 DHIS2 against the register | Data verification, Verification factor, Transcription errors | Lab: Does DHIS2 say the same as the register?; 1 exercise |  |
+| 3.2 Normal, or a signal? | Variation, Trends, Run chart | 1 exercise |  |
+| 4.1 Find the cause: five times why, and the bottleneck | Root cause analysis, Bottleneck analysis | 1 exercise |  |
+| 4.2 Lead the monthly data meeting | Data review, Facilitation, Team decisions | Lab: One hour, one number: the monthly data meeting; 1 exercise | yes |
+| 4.3 Action plan and feedback | Action planning, Follow-up, Feedback | Lab: From a number to an action plan; 1 exercise |  |
+
+**DHIS2 210 Data Quality and Analysis for District Teams**
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Decisions, questions and the analysis plan | Analysis planning, Decision support | 1 exercise |  |
+| 1.2 Indicators and denominators in depth | Indicators, Denominators, Annualisation | 1 exercise |  |
+| 2.1 Completeness: who is missing? | Reporting rates, Completeness, Timeliness | 1 exercise |  |
+| 2.2 Outliers and missing values: find, ask, decide | Outlier detection, Data Quality app, Follow-up | Lab: Data Quality: two strange values, two different answers; 1 exercise | yes |
+| 2.3 Consistency, verification and the quality statement | Internal consistency, External consistency, Data verification, Reporting | 1 exercise |  |
+| 3.1 Data Visualizer: the options that matter | Data Visualizer, Pivot tables, Year over year, Reference lines | 1 exercise |  |
+| 3.2 Maps that answer a question | Maps, GIS, Thematic layers | 1 exercise |  |
+| 3.3 Line lists: from a number to people | Line Listing, Tracker data, Data protection | Lab: Line Listing: who has not finished the vaccination?; 1 exercise | yes |
+| 3.4 A dashboard for the review meeting | Dashboards, Review meetings, Data storytelling | 1 exercise |  |
+| 4.1 Fair comparison, trends and inequality | Benchmarking, Trends, Equity | 1 exercise |  |
+| 4.2 Cascades and bottlenecks | Cascade analysis, Bottleneck analysis, Missed opportunities | 1 exercise |  |
+| 4.3 Several sources, one picture: triangulation | Triangulation, Surveys, Qualitative information | 1 exercise |  |
+| 5.1 Lead a review that decides | Performance review, Facilitation, Action tracking | Lab: Lead a quarterly review; 1 exercise |  |
+| 5.2 Feedback, bulletin and supportive supervision | Feedback, Bulletins, Supportive supervision | 1 exercise |  |
+
+**DHIS2 220 Programme Data Analysis with DHIS2**
+
+| Lesson | Topics | Practice in the lesson | Video |
+|---|---|---|---|
+| 1.1 Coverage, drop-out and the four categories | Immunization, Coverage, RED categories | Lab: Access or use? Five areas in four categories; 1 exercise |  |
+| 1.2 Zero-dose children, sessions, stock and wastage | Zero-dose, Microplanning, Vaccine supply | 1 exercise |  |
+| 2.1 From pregnancy to the postnatal check | Maternal health, Newborn health, Quality of care | 1 exercise |  |
+| 2.2 Sick children and nutrition | Child health, Community data, Nutrition | 1 exercise |  |
+| 3.1 Testing, positivity and treatment | Malaria case management, Test positivity | 1 exercise |  |
+| 3.2 Burden, season and the right measure for each place | Malaria epidemiology, Stratification, Seasonality | 1 exercise |  |
+| 4.1 The HIV cascade: stock, flow and people | HIV, Treatment cascade, Retention, Viral load | 1 exercise |  |
+| 4.2 Tuberculosis: find, treat, complete | Tuberculosis, Notification, Cohort analysis | 1 exercise |  |
+| 5.1 Weekly data, alert and epidemic thresholds | Surveillance, Thresholds, Early warning | Lab: Is this still normal? Calculate a weekly threshold; 1 exercise | yes |
+| 5.2 Epidemic curve, attack rate and deaths | Outbreak analysis, Epidemic curve, Case fatality | 1 exercise |  |
+| 6.1 Use of services, workload and hospital indicators | Service utilisation, Hospital indicators, Workload | 1 exercise |  |
+| 6.2 Medicine, staff and money next to the results | Supply chain indicators, Health workforce, Finance | 1 exercise |  |

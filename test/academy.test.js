@@ -14,7 +14,7 @@ const staff = (w) => ({ ca: w.mkUser({ tenant: 'AFRICACDC', role: 'academy_admin
 const inst = (w, tenant = 'MR', name = 'Teaching Hospital') => { const r = w.call(w.root, 'POST', '/api/academy/institutions', { name, tenant, type: 'hospital' }); st(r, 201); return r.body.institution; };
 
 test('catalogue: every published course is complete and has its full document set; answers stay out of the public data', () => {
-  const w = makeWorld(), pub = w.call(null, 'GET', '/api/academy'); st(pub, 200); assert.ok(pub.body.courses.length >= 1); assert.equal(pub.body.academies.length, 6); assert.equal(pub.body.pathways.length, 26);
+  const w = makeWorld(), pub = w.call(null, 'GET', '/api/academy'); st(pub, 200); assert.ok(pub.body.courses.length >= 1); assert.equal(pub.body.academies.length, 7); assert.equal(pub.body.pathways.length, 30);
   for (const k of pub.body.courses) {
     const full = w.starter.academy.courses[k.id]; assert.deepEqual(courseChecks(full).filter((x) => !x.ok), [], k.id + ' passes the completeness checks');
     for (const kind of ['manual_pdf', 'manual_docx', 'workbook_pdf', 'exercises_pdf', 'slides_pptx', 'assessment_pdf', 'trainer_pdf', 'quickref_pdf']) { const d = k.docs.find((x) => x.kind === kind); assert.ok(d && existsSync(new URL('../public/' + d.file, import.meta.url)), `${k.id} has ${kind}`); assert.ok(d.size > 8000, `${d.file} is not an empty file`); }
@@ -115,7 +115,7 @@ test('studio: a designer edits a draft, incomplete work cannot move on, a second
 test('studio: professions and level of a course are kept, unknown professions are ignored, and recommendations use them', () => {
   const w = makeWorld(), { de } = staff(w), id = 'omrs-401', orig = w.starter.academy.courses[id]; assert.equal(orig.difficulty, 'Expert'); const r = w.call(de, 'PUT', '/api/academy/studio/' + id, { op: 'meta', summary: orig.summary, difficulty: 'Expert', professions: ['nurse', 'pilot'] }); st(r, 200); const d = w.db.get('acontent', id).draft; assert.deepEqual(d.professions, ['nurse']); assert.equal(d.difficulty, 'Expert');
   const known = new Set(['nurse', 'midwife', 'clinical_officer', 'physician', 'chw', 'pharmacist', 'lab_tech', 'data_officer', 'public_health', 'other']); for (const k of Object.values(w.starter.academy.courses)) assert.ok(k.professions.length && k.professions.every((x) => known.has(x)), k.id);
-  const lab = w.mkUser({ tenant: 'MR', role: 'learner', email: 'lab@x.org', name: 'Lab Person', profession: 'lab_tech' }), rec = w.call(lab, 'GET', '/api/academy/me').body.recommended; assert.ok(rec.length >= 3 && rec.every((x) => x.why === 'profession')); w.call(lab, 'POST', '/api/academy/enrol', { course: C1 }); assert.ok(!w.call(lab, 'GET', '/api/academy/me').body.recommended.some((x) => x.id === 'dhis2-401'), 'no jump from level 1 to server administration');
+  const lab = w.mkUser({ tenant: 'MR', role: 'learner', email: 'lab@x.org', name: 'Lab Person', profession: 'lab_tech' }), rec = w.call(lab, 'GET', '/api/academy/me').body.recommended; assert.deepEqual(rec.map((x) => x.why), ['start', 'start', 'profession', 'profession'], 'basic skills first, then the profession'); w.call(lab, 'POST', '/api/academy/enrol', { course: C1 }); assert.ok(!w.call(lab, 'GET', '/api/academy/me').body.recommended.some((x) => x.id === 'dhis2-401'), 'no jump from level 1 to server administration');
 });
 
 test('studio: a new course can be created, imported from a file and exported; files can be restricted to trainers', () => {

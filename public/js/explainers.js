@@ -1,6 +1,7 @@
 // Concept explainer animations (rendered by player.js). Coordinates are on a 1280×540 canvas; times in seconds.
 // Each explainer is a list of timed items: boxes, arrows, moving dots, badges, notes and captions (EN/FR).
-const T = (en, fr) => ({ en, fr });
+import { frsp } from './i18n.js';
+const T = (en, fr) => ({ en, fr: frsp(fr) });
 const box = (id, x, y, icon, label, sub, t0, o = {}) => ({ type: 'box', id, x, y, w: o.w || 190, h: o.h || 108, icon, label, sub, t0, t1: o.t1, tone: o.tone || '' });
 const arrow = (from, to, t0, o = {}) => ({ type: 'arrow', from, to, t0, label: o.label, dashed: !!o.dashed, tone: o.tone || '' });
 const dot = (from, to, t0, dur, o = {}) => ({ type: 'dot', from, to, t0, dur, icon: o.icon || '', tone: o.tone || '' });

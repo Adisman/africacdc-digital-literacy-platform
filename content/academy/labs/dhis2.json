@@ -1131,56 +1131,56 @@
    "sections": [
     {
      "id": "problem",
-     "title": "1. Problem and goal",
+     "title": "Problem and goal",
      "prompt": "Which decision will become possible or better because of DHIS2? For whom? Describe the present situation in two or three sentences, and then the goal in one sentence with a date.",
      "min": 50,
      "example": "District managers in the training country receive immunisation data after six weeks on paper. They cannot react to stock-outs or low coverage. By December 2027, all four district teams see complete monthly data by day 15 of the next month and discuss it in a review meeting."
     },
     {
      "id": "scope",
-     "title": "2. Scope and phases",
+     "title": "Scope and phases",
      "prompt": "Which programmes, which facilities and which types of data belong to the first phase? What will you leave out on purpose?",
      "min": 50,
      "example": "Phase 1: monthly aggregate reports for 12 facilities in two regions, five programmes. Phase 2: malaria case-based events in one district. Left out: patient records, because the hospitals use an electronic medical record. We will connect it later."
     },
     {
      "id": "people",
-     "title": "3. Roles and team",
+     "title": "Roles and team",
      "prompt": "Name the roles of the core team, how many people you need for each role, and who pays them after the project.",
      "min": 50,
      "example": "National core team of five: coordinator, two metadata and training officers, one server administrator, one data analyst. All five are on the ministry's payroll from the second year. Each district has one HMIS officer as first support."
     },
     {
      "id": "metadata",
-     "title": "4. Metadata and governance",
+     "title": "Metadata and governance",
      "prompt": "Who may create or change metadata? How is a request made, tested and approved? How do you name data elements?",
      "min": 50,
      "example": "Requests come with a form to the metadata group, which meets monthly. Changes are built on the test system and approved by the programme and the HMIS unit. Names follow the pattern: disease, service, disaggregation. Nobody edits metadata on production directly."
     },
     {
      "id": "infra",
-     "title": "5. Infrastructure and security",
+     "title": "Infrastructure and security",
      "prompt": "Where will the server be? Who is responsible for backups, updates and access? What happens during a power cut or without internet?",
      "min": 50,
      "example": "Two virtual servers in the government data centre: production and test. Daily encrypted backup to a second site, restore test every quarter. Facilities without stable internet use the Android app offline and synchronise every evening."
     },
     {
      "id": "training",
-     "title": "6. Training and support",
+     "title": "Training and support",
      "prompt": "Who is trained, by whom, for how many days, and what happens afterwards? How do users get help?",
      "min": 50,
      "example": "Two trainers per district are trained for five days, then they train facility staff for two days. Follow-up visit after four weeks. Help desk by phone and messaging group. New staff take the self-paced course before they get an account."
     },
     {
      "id": "money",
-     "title": "7. Budget and sustainability",
+     "title": "Budget and sustainability",
      "prompt": "List the costs of the first year and of each later year. Who pays for what after external funding ends?",
      "min": 50,
      "example": "First year: devices, training, server set-up, travel. Every later year: internet, server, two refresher trainings, support staff, replacement of 20% of the devices. The ministry includes running costs in its budget line for HMIS from year two."
     },
     {
      "id": "measure",
-     "title": "8. Monitoring the implementation",
+     "title": "Monitoring the implementation",
      "prompt": "Choose four to six indicators that show whether the system works and is used. Give a target and a date for each.",
      "min": 40,
      "example": "Reporting completeness above 95% by June. Reports on time above 85% by December. Every district holds a monthly data meeting. Less than 1% of days without service. At least 60% of dashboard users log in every month."
@@ -1193,6 +1193,1436 @@
     "Personal data is protected in every step",
     "A colleague has read the plan and I have changed at least one point"
    ]
+  }
+ },
+ {
+  "id": "dhis2-visualizer-sim",
+  "academy": "dhis2",
+  "title": "Data Visualizer: one question, one chart",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "Your team asks: do the children who start with Penta 1 also receive Penta 3, and do we reach 50 a month? You choose the type of chart, the data, the period and the place, add a target line, read the chart, save it under a clear name and share it.\n\nWork in the guided mode first. Then repeat it in the check mode, without hints. The screens are a simplified copy of DHIS2, and all data is synthetic.",
+  "debrief": "You went from the question to the data, the period and the place, and only then to the look. The relative period keeps the chart useful next month. And your interpretation described what the chart shows, without guessing the reason.",
+  "spec": {
+   "sim": "d-visual"
+  },
+  "fr": {
+   "title": "Data Visualizer : une question, un graphique",
+   "intro": "Votre équipe demande : les enfants qui commencent avec Penta 1 reçoivent-ils aussi Penta 3, et atteignons-nous 50 par mois ? Vous choisissez le type de graphique, les données, la période et le lieu, ajoutez une ligne cible, lisez le graphique, l’enregistrez sous un nom clair et le partagez.\n\nTravaillez d’abord en mode guidé, puis refaites l’exercice en mode contrôle, sans aide. Les écrans sont une copie simplifiée de DHIS2, et toutes les données sont synthétiques.",
+   "debrief": "Vous êtes allé de la question aux données, à la période et au lieu, et ensuite seulement à l’aspect. La période relative garde le graphique utile le mois prochain. Et votre interprétation décrit ce que montre le graphique, sans deviner la raison."
+  }
+ },
+ {
+  "id": "dhis2-quality-sim",
+  "academy": "dhis2",
+  "title": "Data Quality: two strange values, two different answers",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "You are the HMIS officer of Kora District, and the quarterly review is next week. You search for outliers in the malaria reports, call the two facilities, correct one value and keep the other one. Both values look equally strange on the screen.\n\nWork in the guided mode first. Then repeat it in the check mode, without hints. The screens are a simplified copy of DHIS2, and all data is synthetic.",
+  "debrief": "The tool found unusual values, and only the telephone call showed which one was wrong. A value of 480 was a typing error. A value of 214 was a real outbreak after the rains. If you had deleted both, sick people would have disappeared from the statistics.",
+  "spec": {
+   "sim": "d-quality"
+  },
+  "fr": {
+   "title": "Data Quality : deux valeurs étranges, deux réponses différentes",
+   "intro": "Vous êtes le responsable SNIS du district de Kora, et la revue trimestrielle a lieu la semaine prochaine. Vous cherchez les valeurs aberrantes dans les rapports de paludisme, appelez les deux structures, corrigez une valeur et gardez l’autre. Les deux paraissent aussi étranges à l’écran.\n\nTravaillez d’abord en mode guidé, puis refaites l’exercice en mode contrôle, sans aide. Les écrans sont une copie simplifiée de DHIS2, et toutes les données sont synthétiques.",
+   "debrief": "L’outil a trouvé des valeurs inhabituelles, et seul l’appel a montré laquelle était fausse. La valeur 480 était une erreur de frappe. La valeur 214 était une vraie flambée après les pluies. En supprimant les deux, vous auriez fait disparaître des malades des statistiques."
+  }
+ },
+ {
+  "id": "dhis2-linelist-sim",
+  "academy": "dhis2",
+  "title": "Line Listing: who has not finished the vaccination?",
+  "type": "sim",
+  "minutes": 20,
+  "intro": "A chart says that 23 children in the area did not receive Penta 3. A chart cannot tell you who they are. You build a list from the tracker program with only the columns that the community health workers need, set the conditions, save it, and give it to the three workers in a safe way.\n\nWork in the guided mode first. Then repeat it in the check mode, without hints. The screens are a simplified copy of DHIS2, and all data is synthetic.",
+  "debrief": "You turned a number into children who can be visited. The list is also the most sensitive output of DHIS2. You kept it short, you shared it with named persons, and you decided how the printed copies are destroyed.",
+  "spec": {
+   "sim": "d-line"
+  },
+  "fr": {
+   "title": "Line Listing : qui n’a pas terminé la vaccination ?",
+   "intro": "Un graphique dit que 23 enfants de la zone n’ont pas reçu Penta 3. Un graphique ne peut pas dire qui ils sont. Vous construisez une liste à partir du programme tracker, seulement avec les colonnes utiles aux agents de santé communautaires, réglez les conditions, l’enregistrez et la donnez aux trois agents de façon sûre.\n\nTravaillez d’abord en mode guidé, puis refaites l’exercice en mode contrôle, sans aide. Les écrans sont une copie simplifiée de DHIS2, et toutes les données sont synthétiques.",
+   "debrief": "Vous avez transformé un chiffre en enfants à qui rendre visite. La liste est aussi la sortie la plus sensible de DHIS2. Vous l’avez gardée courte, partagée avec des personnes nommées, et vous avez décidé comment détruire les copies imprimées."
+  }
+ },
+ {
+  "id": "dhis2-targets-sheet",
+  "academy": "dhis2",
+  "title": "From the population to a monthly target",
+  "type": "sheet",
+  "minutes": 30,
+  "intro": "How many children should receive Penta 3 in your health centre every month? You calculate it from the population of the area, the birth rate and the infant deaths. Then you add up the doses month by month and compare them with the target line, as on the wall chart of an immunization room.\n\nThe area and all numbers are invented. In your own country, take the population and the rates from the district office, so that everybody uses the same ones.",
+  "debrief": "The target is an estimate, and you have seen every step of it. If the coverage of your facility is far above 100%, look first at the population and at the area. And the wall chart showed something that single months hide: in June nine doses are missing, although no single month looked bad.",
+  "spec": {
+   "cols": 5,
+   "rows": 16,
+   "fmt": {
+    "B7": "0%",
+    "B3": "0",
+    "B5": "0",
+    "B6": "0.0"
+   },
+   "cells": {
+    "A1": "Population of the area",
+    "B1": 12400,
+    "A2": "Births per 1,000 people",
+    "B2": 36,
+    "A3": "Births in the year",
+    "A4": "Infant deaths per 1,000 births",
+    "B4": 45,
+    "A5": "Surviving infants in the year",
+    "A6": "Surviving infants per month",
+    "A7": "Target coverage",
+    "B7": 0.9,
+    "A8": "Penta 3 target per month",
+    "A10": "Month",
+    "B10": "Penta 3 given",
+    "C10": "Since January",
+    "D10": "Target since January",
+    "E10": "Difference",
+    "A11": "January",
+    "B11": 30,
+    "A12": "February",
+    "B12": 33,
+    "A13": "March",
+    "B13": 28,
+    "A14": "April",
+    "B14": 27,
+    "A15": "May",
+    "B15": 34,
+    "A16": "June",
+    "B16": 31,
+    "C11": "=B11",
+    "D11": "=B8"
+   },
+   "tasks": [
+    {
+     "task": "How many births are expected in the area this year? Write the formula in **B3**.",
+     "hint": "Population × births per 1,000 ÷ 1,000: `=B1*B2/1000`.",
+     "cell": "B3",
+     "solution": "=B1*B2/1000",
+     "good": "About 446 births. This is also the denominator for deliveries and for BCG."
+    },
+    {
+     "task": "Some babies die in their first year. How many survive? Write it in **B5**.",
+     "hint": "`=B3*(1-B4/1000)`. The brackets are calculated first.",
+     "cell": "B5",
+     "solution": "=B3*(1-B4/1000)",
+     "good": "About 426 surviving infants. This is the usual denominator for Penta 3."
+    },
+    {
+     "task": "Divide them over the twelve months in **B6**.",
+     "hint": "`=B5/12`",
+     "cell": "B6",
+     "solution": "=B5/12",
+     "good": "About 35.5 children per month."
+    },
+    {
+     "task": "The target is 90% of them. Calculate the monthly target in **B8** and round it to a whole child.",
+     "hint": "`=ROUND(B6*B7,0)`. B7 already contains 90%.",
+     "cell": "B8",
+     "solution": "=ROUND(B6*B7,0)",
+     "good": "32 children per month. This number belongs on the wall."
+    },
+    {
+     "task": "Add up the doses since January in **C12 to C16**.",
+     "hint": "In C12: `=C11+B12`, that is, the sum up to last month plus this month. Then copy it down.",
+     "cell": "C12:C16",
+     "solution": "=C11+B12",
+     "good": "183 doses from January to June."
+    },
+    {
+     "task": "Add up the target since January in **D12 to D16**. The monthly target must not move when you copy.",
+     "hint": "`=D11+$B$8`. The dollar signs hold the cell B8.",
+     "cell": "D12:D16",
+     "solution": "=D11+$B$8",
+     "good": "192 doses should have been given by June."
+    },
+    {
+     "task": "Calculate the difference in **E11 to E16**.",
+     "hint": "`=C11-D11`, then copy it down. A minus means: below the target line.",
+     "cell": "E11:E16",
+     "solution": "=C11-D11",
+     "good": "−2, −1, −5, −10, −8, −9. In April the gap became larger, and since then the team has not caught up."
+    }
+   ]
+  },
+  "fr": {
+   "title": "De la population à la cible mensuelle",
+   "intro": "Combien d’enfants devraient recevoir Penta 3 chaque mois dans votre centre de santé ? Vous le calculez à partir de la population de la zone, du taux de natalité et des décès infantiles. Puis vous additionnez les doses mois après mois et les comparez à la ligne cible, comme sur la courbe murale d’une salle de vaccination.\n\nLa zone et tous les chiffres sont inventés. Dans votre pays, prenez la population et les taux auprès du bureau du district, pour que tous utilisent les mêmes.",
+   "debrief": "La cible est une estimation, et vous en avez vu chaque étape. Si la couverture de votre structure dépasse largement 100 %, regardez d’abord la population et la zone. La courbe murale a montré ce que les mois isolés cachent : en juin, il manque neuf doses, alors qu’aucun mois ne semblait mauvais.",
+   "spec": {
+    "cells": {
+     "A1": "Population de la zone",
+     "B1": 12400,
+     "A2": "Naissances pour 1 000 habitants",
+     "B2": 36,
+     "A3": "Naissances dans l’année",
+     "A4": "Décès infantiles pour 1 000 naissances",
+     "B4": 45,
+     "A5": "Nourrissons survivants dans l’année",
+     "A6": "Nourrissons survivants par mois",
+     "A7": "Couverture visée",
+     "B7": 0.9,
+     "A8": "Cible Penta 3 par mois",
+     "A10": "Mois",
+     "B10": "Penta 3 administrés",
+     "C10": "Depuis janvier",
+     "D10": "Cible depuis janvier",
+     "E10": "Différence",
+     "A11": "Janvier",
+     "B11": 30,
+     "A12": "Février",
+     "B12": 33,
+     "A13": "Mars",
+     "B13": 28,
+     "A14": "Avril",
+     "B14": 27,
+     "A15": "Mai",
+     "B15": 34,
+     "A16": "Juin",
+     "B16": 31,
+     "C11": "=B11",
+     "D11": "=B8"
+    },
+    "tasks": [
+     {
+      "task": "Combien de naissances attend-on cette année dans la zone ? Écrivez la formule en **B3**.",
+      "hint": "Population × naissances pour 1 000 ÷ 1 000 : `=B1*B2/1000`.",
+      "cell": "B3",
+      "solution": "=B1*B2/1000",
+      "good": "Environ 446 naissances. C’est aussi le dénominateur pour les accouchements et le BCG."
+     },
+     {
+      "task": "Certains bébés meurent pendant la première année. Combien survivent ? Écrivez-le en **B5**.",
+      "hint": "`=B3*(1-B4/1000)`. Les parenthèses sont calculées en premier.",
+      "cell": "B5",
+      "solution": "=B3*(1-B4/1000)",
+      "good": "Environ 426 nourrissons survivants. C’est le dénominateur habituel pour Penta 3."
+     },
+     {
+      "task": "Répartissez-les sur les douze mois en **B6**.",
+      "hint": "`=B5/12`",
+      "cell": "B6",
+      "solution": "=B5/12",
+      "good": "Environ 35,5 enfants par mois."
+     },
+     {
+      "task": "La cible est de 90 % d’entre eux. Calculez la cible mensuelle en **B8** et arrondissez à un enfant entier.",
+      "hint": "`=ARRONDI(B6*B7;0)`. B7 contient déjà 90 %.",
+      "cell": "B8",
+      "solution": "=ARRONDI(B6*B7;0)",
+      "good": "32 enfants par mois. Ce chiffre a sa place au mur."
+     },
+     {
+      "task": "Additionnez les doses depuis janvier en **C12 à C16**.",
+      "hint": "En C12 : `=C11+B12`, c’est-à-dire la somme jusqu’au mois dernier plus ce mois. Copiez ensuite vers le bas.",
+      "cell": "C12:C16",
+      "solution": "=C11+B12",
+      "good": "183 doses de janvier à juin."
+     },
+     {
+      "task": "Additionnez la cible depuis janvier en **D12 à D16**. La cible mensuelle ne doit pas bouger pendant la copie.",
+      "hint": "`=D11+$B$8`. Les signes dollar fixent la cellule B8.",
+      "cell": "D12:D16",
+      "solution": "=D11+$B$8",
+      "good": "192 doses auraient dû être administrées jusqu’en juin."
+     },
+     {
+      "task": "Calculez la différence en **E11 à E16**.",
+      "hint": "`=C11-D11`, puis copiez vers le bas. Un moins veut dire : sous la ligne cible.",
+      "cell": "E11:E16",
+      "solution": "=C11-D11",
+      "good": "−2, −1, −5, −10, −8, −9. En avril, l’écart s’est creusé, et l’équipe ne l’a pas rattrapé depuis."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dhis2-verification-sheet",
+  "academy": "dhis2",
+  "title": "Does DHIS2 say the same as the register?",
+  "type": "sheet",
+  "minutes": 25,
+  "intro": "You have counted five numbers of October again in the registers of Kora Health Centre. The table shows them next to the monthly report and next to DHIS2. You calculate the verification factor and find the numbers that need a closer look.\n\nThe verification factor is the number in the source divided by the number in DHIS2. 1.00 means that they agree. The limit of 10% in this exercise is an example. Use the limit of your own country.",
+  "debrief": "Two numbers need a visit to the source. Malaria was right on paper, 96, and became 69 in DHIS2: two digits exchanged while typing. For Penta 3 the paper was already wrong: 43 instead of 38, so somebody has to look at the way of counting. The comparison of three columns shows not only that something is wrong, but also where it happened.",
+  "spec": {
+   "cols": 7,
+   "rows": 7,
+   "fmt": {
+    "E2:E6": "0.00"
+   },
+   "cells": {
+    "A1": "Data element",
+    "B1": "Register (counted again)",
+    "C1": "Monthly report",
+    "D1": "DHIS2",
+    "E1": "Verification factor",
+    "F1": "DHIS2 minus register",
+    "G1": "Result",
+    "A2": "ANC first visits",
+    "B2": 41,
+    "C2": 41,
+    "D2": 41,
+    "A3": "Penta 3",
+    "B3": 38,
+    "C3": 43,
+    "D3": 43,
+    "A4": "Malaria confirmed",
+    "B4": 96,
+    "C4": 96,
+    "D4": 69,
+    "A5": "Deliveries",
+    "B5": 22,
+    "C5": 22,
+    "D5": 22,
+    "A6": "Outpatient visits",
+    "B6": 455,
+    "C6": 437,
+    "D6": 437,
+    "A7": "Number to check"
+   },
+   "tasks": [
+    {
+     "task": "Calculate the verification factor for the first line in **E2**, and copy it down to **E6**.",
+     "hint": "Source divided by DHIS2: `=B2/D2`.",
+     "cell": "E2:E6",
+     "solution": "=B2/D2",
+     "good": "1.00, 0.88, 1.39, 1.00, 1.04. Below 1: DHIS2 shows too many. Above 1: DHIS2 shows too few."
+    },
+    {
+     "task": "How many events are too many or too few in DHIS2? Calculate it in **F2 to F6**.",
+     "hint": "`=D2-B2`",
+     "cell": "F2:F6",
+     "solution": "=D2-B2",
+     "good": "Malaria: 27 cases are missing in DHIS2. Penta 3: five doses too many."
+    },
+    {
+     "task": "Let the table decide. If the factor is more than 0.1 away from 1, write \"check\", otherwise \"ok\" (**G2 to G6**).",
+     "hint": "`=IF(ABS(E2-1)>0.1,\"check\",\"ok\")`. ABS takes away the minus sign.",
+     "cell": "G2:G6",
+     "solution": "=IF(ABS(E2-1)>0.1,\"check\",\"ok\")",
+     "good": "Penta 3 and malaria need a check."
+    },
+    {
+     "task": "Count how many lines need a check, in **G7**.",
+     "hint": "`=COUNTIF(G2:G6,\"check\")`",
+     "cell": "G7",
+     "solution": "=COUNTIF(G2:G6,\"check\")",
+     "good": "Two of five. Now you know where to look before the data meeting."
+    }
+   ]
+  },
+  "fr": {
+   "title": "DHIS2 dit-il la même chose que le registre ?",
+   "intro": "Vous avez recompté cinq chiffres d’octobre dans les registres du centre de santé de Kora. Le tableau les montre à côté du rapport mensuel et de DHIS2. Vous calculez le facteur de vérification et trouvez les chiffres à regarder de plus près.\n\nLe facteur de vérification est le nombre dans la source divisé par le nombre dans DHIS2. 1,00 veut dire qu’ils concordent. La limite de 10 % dans cet exercice est un exemple. Utilisez la limite de votre pays.",
+   "debrief": "Deux chiffres demandent un retour à la source. Le paludisme était juste sur le papier, 96, et il est devenu 69 dans DHIS2 : deux chiffres inversés à la saisie. Pour Penta 3, le papier était déjà faux : 43 au lieu de 38 ; il faut donc regarder la façon de compter. La comparaison des trois colonnes montre non seulement qu’il y a une erreur, mais aussi où elle s’est produite.",
+   "spec": {
+    "cells": {
+     "A1": "Élément de donnée",
+     "B1": "Registre (recompté)",
+     "C1": "Rapport mensuel",
+     "D1": "DHIS2",
+     "E1": "Facteur de vérification",
+     "F1": "DHIS2 moins registre",
+     "G1": "Résultat",
+     "A2": "CPN 1",
+     "B2": 41,
+     "C2": 41,
+     "D2": 41,
+     "A3": "Penta 3",
+     "B3": 38,
+     "C3": 43,
+     "D3": 43,
+     "A4": "Paludisme confirmé",
+     "B4": 96,
+     "C4": 96,
+     "D4": 69,
+     "A5": "Accouchements",
+     "B5": 22,
+     "C5": 22,
+     "D5": 22,
+     "A6": "Consultations externes",
+     "B6": 455,
+     "C6": 437,
+     "D6": 437,
+     "A7": "Nombre à vérifier"
+    },
+    "tasks": [
+     {
+      "task": "Calculez le facteur de vérification de la première ligne en **E2**, et copiez-le jusqu’à **E6**.",
+      "hint": "Source divisée par DHIS2 : `=B2/D2`.",
+      "cell": "E2:E6",
+      "solution": "=B2/D2",
+      "good": "1,00 ; 0,88 ; 1,39 ; 1,00 ; 1,04. Moins de 1 : DHIS2 en montre trop. Plus de 1 : DHIS2 en montre trop peu."
+     },
+     {
+      "task": "Combien d’événements sont en trop ou en moins dans DHIS2 ? Calculez-le en **F2 à F6**.",
+      "hint": "`=D2-B2`",
+      "cell": "F2:F6",
+      "solution": "=D2-B2",
+      "good": "Paludisme : il manque 27 cas dans DHIS2. Penta 3 : cinq doses de trop."
+     },
+     {
+      "task": "Laissez le tableau décider. Si le facteur s’éloigne de 1 de plus de 0,1, écrivez « revoir », sinon « ok » (**G2 à G6**).",
+      "hint": "`=SI(ABS(E2-1)>0,1;\"revoir\";\"ok\")`. ABS enlève le signe moins.",
+      "cell": "G2:G6",
+      "solution": "=SI(ABS(E2-1)>0,1;\"revoir\";\"ok\")",
+      "good": "Penta 3 et le paludisme sont à revoir."
+     },
+     {
+      "task": "Comptez les lignes à revoir en **G7**.",
+      "hint": "`=NB.SI(G2:G6;\"revoir\")`",
+      "cell": "G7",
+      "solution": "=NB.SI(G2:G6;\"revoir\")",
+      "good": "Deux sur cinq. Vous savez maintenant où regarder avant la réunion sur les données."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dhis2-facility-meeting",
+  "academy": "dhis2",
+  "title": "One hour, one number: the monthly data meeting",
+  "type": "scenario",
+  "minutes": 20,
+  "intro": "You lead the monthly data meeting of Kora Health Centre. The dashboard shows that Penta 3 fell from 49 to 31 in August. In one hour the team wants to know what happened, and what it will do.\n\nTake one decision after another and read what happens. There are choices that sound efficient and still lead nowhere, and one choice that makes 16 children disappear.",
+  "debrief": "The order was: read, check, compare, ask why, decide, write it down, give feedback. Nobody was blamed, and so the real cause came out: a request for fuel that was sent too late. Use this order in your own next meeting, and choose only one number.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "It is the first Wednesday in September, 14:00. Eight colleagues of Kora Health Centre sit together for one hour. On the screen stands: **Penta 3: 49 in July, 31 in August.** How do you begin?",
+     "options": [
+      {
+       "t": "Read the title and the two numbers aloud, and ask the team: \"Is this number right?\"",
+       "to": "b",
+       "fb": "Right. Everybody now looks at the same thing, and the first question is about the data and not about a person."
+      },
+      {
+       "t": "Ask the vaccinator: \"Why did you work so badly in August?\"",
+       "to": "a2",
+       "ok": false,
+       "fb": "You look for a guilty person before you know whether the number is right. From now on everybody will be careful about what they say."
+      },
+      {
+       "t": "Show all 42 indicators, so that nothing is forgotten",
+       "to": "a3",
+       "ok": false,
+       "fb": "Forty-two numbers in an hour are forty-two short looks and no decision."
+      }
+     ]
+    },
+    "a2": {
+     "text": "The vaccinator looks at the floor. Nobody speaks. What now?",
+     "options": [
+      {
+       "t": "Say sorry, explain that you want to understand the system, and go back to the chart",
+       "to": "b",
+       "fb": "Good. An honest word brings the conversation back."
+      },
+      {
+       "t": "Insist on an answer",
+       "to": "z",
+       "ok": false,
+       "fb": "She will find an excuse, and next month the numbers will look better than reality."
+      }
+     ]
+    },
+    "a3": {
+     "text": "After 25 minutes you have reached indicator 17. Two colleagues look at their phones.",
+     "options": [
+      {
+       "t": "Stop, and choose the one number that changed most",
+       "to": "b",
+       "fb": "Good. One number that leads to an action is worth more than a complete list."
+      },
+      {
+       "t": "Go on, only faster",
+       "to": "a3",
+       "ok": false,
+       "fb": "Speed does not help. The team needs one question that it can answer."
+      }
+     ]
+    },
+    "b": {
+     "text": "How do you find out whether the 31 is right?",
+     "options": [
+      {
+       "t": "Compare it with the register and the tally sheets, and check whether the outreach days are included",
+       "to": "c",
+       "fb": "Right. It takes five minutes: the register also shows 31, and the outreach pages for two villages do not exist."
+      },
+      {
+       "t": "Believe it, because a computer calculates correctly",
+       "to": "b",
+       "ok": false,
+       "fb": "A computer adds up correctly what people typed. It does not know what was forgotten."
+      },
+      {
+       "t": "Write 47, because this is the usual value",
+       "to": "z",
+       "ok": false,
+       "fb": "Now 16 children without a vaccine have become invisible, and nobody will look for them."
+      }
+     ]
+    },
+    "c": {
+     "text": "The number is right. A colleague says: \"In August it always rains, this is normal.\" What do you do?",
+     "options": [
+      {
+       "t": "Look at August of last year: 46 doses, with the same rain",
+       "to": "d",
+       "fb": "Right. The comparison shows that the season alone does not explain the fall."
+      },
+      {
+       "t": "Agree, and go to the next subject",
+       "to": "c",
+       "ok": false,
+       "fb": "It could be true, and nobody has checked it. One look at last year answers the question."
+      },
+      {
+       "t": "Say that he is wrong",
+       "to": "c",
+       "ok": false,
+       "fb": "Numbers convince better than you do. Show last year."
+      }
+     ]
+    },
+    "d": {
+     "text": "So something was different this year. How do you look for the cause?",
+     "options": [
+      {
+       "t": "Ask the people who were there, and ask \"why\" several times",
+       "to": "e",
+       "fb": "Right. No session in Duma and Mandi. Why? No fuel. Why? The money came late. Why? The request was only sent on the 4th of August."
+      },
+      {
+       "t": "Decide that the mothers have lost interest",
+       "to": "d",
+       "ok": false,
+       "fb": "This is a guess, and it blames people who are not in the room."
+      },
+      {
+       "t": "Write to the district that more training is needed",
+       "to": "d",
+       "ok": false,
+       "fb": "Training does not fill the tank of a motorbike."
+      }
+     ]
+    },
+    "e": {
+     "text": "The cause is clear: two outreach days were cancelled, because the request for fuel was too late. 18 children were missed. What do you decide?",
+     "options": [
+      {
+       "t": "Halima and Paul find the 18 children in the register and invite them for 12 September. Mr Bako sends the fuel request on the 20th of every month",
+       "to": "f",
+       "fb": "Excellent: one action for the children of today and one for the future, each with a name and a date."
+      },
+      {
+       "t": "\"We must improve the coverage\"",
+       "to": "e",
+       "ok": false,
+       "fb": "A wish has no name and no date. Who does what tomorrow?"
+      },
+      {
+       "t": "Start five projects at the same time",
+       "to": "e",
+       "ok": false,
+       "fb": "Eight people cannot do this beside their work. Choose what helps most."
+      }
+     ]
+    },
+    "f": {
+     "text": "It is 14:50. How do you end the meeting?",
+     "options": [
+      {
+       "t": "Write the two actions on the board and in the minutes, fix the next date, thank everybody, and tell the volunteers in the villages what was decided",
+       "to": "g",
+       "fb": "Right. What is written gets done, and those who collected the data hear what it was good for."
+      },
+      {
+       "t": "Say goodbye; everybody knows what to do",
+       "to": "g",
+       "ok": false,
+       "fb": "In two weeks half of it is forgotten. The board costs one minute."
+      }
+     ]
+    },
+    "g": {
+     "text": "**On 12 September 17 of the 18 children come. At the end of the month the dashboard shows 47.** At the next meeting you begin with this success, and with the question where the last child is.",
+     "end": "good"
+    },
+    "z": {
+     "text": "**The numbers no longer show what really happens.** The team has learned to hide problems, or children have disappeared from the data. Start again and choose another way.",
+     "end": "bad"
+    }
+   }
+  },
+  "fr": {
+   "title": "Une heure, un chiffre : la réunion mensuelle sur les données",
+   "intro": "Vous animez la réunion mensuelle sur les données du centre de santé de Kora. Le tableau de bord montre que Penta 3 est passé de 49 à 31 en août. En une heure, l’équipe veut savoir ce qui s’est passé et ce qu’elle va faire.\n\nPrenez une décision après l’autre et lisez ce qui se passe. Certains choix paraissent efficaces et ne mènent nulle part, et l’un d’eux fait disparaître 16 enfants.",
+   "debrief": "L’ordre était : lire, vérifier, comparer, demander pourquoi, décider, écrire, informer en retour. Personne n’a été accusé, et la vraie cause est donc apparue : une demande de carburant envoyée trop tard. Utilisez cet ordre dans votre prochaine réunion, et ne choisissez qu’un seul chiffre.",
+   "spec": {
+    "start": "a",
+    "nodes": {
+     "a": {
+      "text": "C’est le premier mercredi de septembre, 14 h. Huit collègues du centre de santé de Kora se réunissent pour une heure. À l’écran : **Penta 3 : 49 en juillet, 31 en août.** Comment commencez-vous ?",
+      "options": [
+       {
+        "t": "Lire à voix haute le titre et les deux chiffres, et demander à l’équipe : « Ce chiffre est-il juste ? »",
+        "to": "b",
+        "fb": "Juste. Tous regardent maintenant la même chose, et la première question porte sur les données, pas sur une personne."
+       },
+       {
+        "t": "Demander à la vaccinatrice : « Pourquoi avez-vous si mal travaillé en août ? »",
+        "to": "a2",
+        "ok": false,
+        "fb": "Vous cherchez un coupable avant de savoir si le chiffre est juste. Désormais, chacun fera attention à ce qu’il dit."
+       },
+       {
+        "t": "Montrer les 42 indicateurs, pour ne rien oublier",
+        "to": "a3",
+        "ok": false,
+        "fb": "Quarante-deux chiffres en une heure, ce sont quarante-deux coups d’œil et aucune décision."
+       }
+      ]
+     },
+     "a2": {
+      "text": "La vaccinatrice regarde le sol. Personne ne parle. Et maintenant ?",
+      "options": [
+       {
+        "t": "S’excuser, expliquer que vous voulez comprendre le système, et revenir au graphique",
+        "to": "b",
+        "fb": "Bien. Un mot honnête ramène la conversation."
+       },
+       {
+        "t": "Insister pour avoir une réponse",
+        "to": "z",
+        "ok": false,
+        "fb": "Elle trouvera une excuse, et le mois prochain les chiffres seront plus beaux que la réalité."
+       }
+      ]
+     },
+     "a3": {
+      "text": "Après 25 minutes, vous êtes à l’indicateur 17. Deux collègues regardent leur téléphone.",
+      "options": [
+       {
+        "t": "S’arrêter et choisir le chiffre qui a le plus changé",
+        "to": "b",
+        "fb": "Bien. Un chiffre qui mène à une action vaut mieux qu’une liste complète."
+       },
+       {
+        "t": "Continuer, mais plus vite",
+        "to": "a3",
+        "ok": false,
+        "fb": "La vitesse n’aide pas. L’équipe a besoin d’une question à laquelle elle peut répondre."
+       }
+      ]
+     },
+     "b": {
+      "text": "Comment savoir si le 31 est juste ?",
+      "options": [
+       {
+        "t": "Le comparer au registre et aux feuilles de pointage, et vérifier si les sorties sont comprises",
+        "to": "c",
+        "fb": "Juste. Cela prend cinq minutes : le registre montre aussi 31, et les pages de sortie de deux villages n’existent pas."
+       },
+       {
+        "t": "Y croire, car un ordinateur calcule juste",
+        "to": "b",
+        "ok": false,
+        "fb": "Un ordinateur additionne juste ce que les gens ont tapé. Il ne sait pas ce qui a été oublié."
+       },
+       {
+        "t": "Écrire 47, car c’est la valeur habituelle",
+        "to": "z",
+        "ok": false,
+        "fb": "Maintenant, 16 enfants sans vaccin sont devenus invisibles, et personne ne les cherchera."
+       }
+      ]
+     },
+     "c": {
+      "text": "Le chiffre est juste. Un collègue dit : « En août, il pleut toujours, c’est normal. » Que faites-vous ?",
+      "options": [
+       {
+        "t": "Regarder août de l’année dernière : 46 doses, avec la même pluie",
+        "to": "d",
+        "fb": "Juste. La comparaison montre que la saison seule n’explique pas la baisse."
+       },
+       {
+        "t": "Être d’accord et passer au sujet suivant",
+        "to": "c",
+        "ok": false,
+        "fb": "C’est peut-être vrai, mais personne ne l’a vérifié. Un regard sur l’année dernière répond à la question."
+       },
+       {
+        "t": "Dire qu’il a tort",
+        "to": "c",
+        "ok": false,
+        "fb": "Les chiffres convainquent mieux que vous. Montrez l’année dernière."
+       }
+      ]
+     },
+     "d": {
+      "text": "Quelque chose a donc été différent cette année. Comment cherchez-vous la cause ?",
+      "options": [
+       {
+        "t": "Interroger les personnes présentes et demander plusieurs fois « pourquoi »",
+        "to": "e",
+        "fb": "Juste. Pas de séance à Duma et Mandi. Pourquoi ? Pas de carburant. Pourquoi ? L’argent est arrivé tard. Pourquoi ? La demande n’est partie que le 4 août."
+       },
+       {
+        "t": "Décider que les mères ne s’intéressent plus",
+        "to": "d",
+        "ok": false,
+        "fb": "C’est une supposition, et elle accuse des personnes absentes."
+       },
+       {
+        "t": "Écrire au district qu’il faut plus de formation",
+        "to": "d",
+        "ok": false,
+        "fb": "Une formation ne remplit pas le réservoir d’une moto."
+       }
+      ]
+     },
+     "e": {
+      "text": "La cause est claire : deux sorties ont été annulées, car la demande de carburant est partie trop tard. 18 enfants ont été manqués. Que décidez-vous ?",
+      "options": [
+       {
+        "t": "Halima et Paul cherchent les 18 enfants dans le registre et les invitent pour le 12 septembre. M. Bako envoie la demande de carburant le 20 de chaque mois",
+        "to": "f",
+        "fb": "Excellent : une action pour les enfants d’aujourd’hui et une pour l’avenir, chacune avec un nom et une date."
+       },
+       {
+        "t": "« Il faut améliorer la couverture »",
+        "to": "e",
+        "ok": false,
+        "fb": "Un souhait n’a ni nom ni date. Qui fait quoi demain ?"
+       },
+       {
+        "t": "Lancer cinq projets en même temps",
+        "to": "e",
+        "ok": false,
+        "fb": "Huit personnes ne peuvent pas faire cela à côté de leur travail. Choisissez ce qui aide le plus."
+       }
+      ]
+     },
+     "f": {
+      "text": "Il est 14 h 50. Comment terminez-vous la réunion ?",
+      "options": [
+       {
+        "t": "Écrire les deux actions au tableau et dans le compte rendu, fixer la prochaine date, remercier, et dire aux volontaires des villages ce qui a été décidé",
+        "to": "g",
+        "fb": "Juste. Ce qui est écrit se fait, et ceux qui ont collecté les données apprennent à quoi elles ont servi."
+       },
+       {
+        "t": "Dire au revoir ; chacun sait quoi faire",
+        "to": "g",
+        "ok": false,
+        "fb": "Dans deux semaines, la moitié est oubliée. Le tableau coûte une minute."
+       }
+      ]
+     },
+     "g": {
+      "text": "**Le 12 septembre, 17 des 18 enfants viennent. À la fin du mois, le tableau de bord montre 47.** À la réunion suivante, vous commencez par ce succès, et par la question : où est le dernier enfant ?",
+      "end": "good"
+     },
+     "z": {
+      "text": "**Les chiffres ne montrent plus ce qui se passe vraiment.** L’équipe a appris à cacher les problèmes, ou des enfants ont disparu des données. Recommencez et choisissez une autre voie.",
+      "end": "bad"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "dhis2-action-plan",
+  "academy": "dhis2",
+  "title": "From a number to an action plan",
+  "type": "worksheet",
+  "minutes": 35,
+  "intro": "You write the action plan for one number of your own facility, or for the invented Kora Health Centre. Each part asks one question. An example shows how short a good answer can be.\n\nChoose a number that has changed or that lies far from the target. Do not write names of patients. Your text stays in this browser until you download it.",
+  "debrief": "Read your plan once more and look for three things: a number, a name and a date. If one of them is missing, the plan is still a wish. Take it to your next meeting, and come back to it four weeks later.",
+  "spec": {
+   "sections": [
+    {
+     "id": "number",
+     "title": "The number",
+     "prompt": "Which number do you look at? Write the value, the place, the time, and the value you compare it with.",
+     "min": 15,
+     "example": "Penta 3 at Kora Health Centre: 31 doses in August 2026. In July there were 49, in August of last year 46. The monthly target is 45."
+    },
+    {
+     "id": "check",
+     "title": "Is it right?",
+     "prompt": "How did you check it? What did the register and the report show?",
+     "min": 15,
+     "example": "We counted the register again on 2 September: 31. The report and DHIS2 also show 31. The pages for the outreach sessions in Duma and Mandi do not exist."
+    },
+    {
+     "id": "why",
+     "title": "Why?",
+     "prompt": "Ask \"why\" at least three times. Write the chain down to a cause that you can change yourselves.",
+     "min": 20,
+     "example": "Why fewer doses? No outreach in two villages. Why? No fuel for the motorbike. Why? The money came only on 24 August. Why? Our request left on 4 August and not in July."
+    },
+    {
+     "id": "now",
+     "title": "Action for the people of today",
+     "prompt": "What do you do for the people who have been missed? Who, by when, with what?",
+     "min": 15,
+     "example": "Halima and Paul find the 18 children in the register and invite them for a session on 12 September at the health centre. They call or visit each family by 9 September."
+    },
+    {
+     "id": "future",
+     "title": "Action for the future",
+     "prompt": "What do you change, so that it does not happen again? Who, from when?",
+     "min": 15,
+     "example": "Mr Bako sends the request for fuel on the 20th of every month for the next month. The nurse in charge checks it on the 21st. The date stands on the wall calendar."
+    },
+    {
+     "id": "measure",
+     "title": "How will we know that it worked?",
+     "prompt": "Which number should change, to which value, and when do you look at it?",
+     "min": 15,
+     "example": "By 30 September at least 16 of the 18 children have received their dose. Penta 3 is at 45 or higher in September. We look at it in the meeting on 7 October."
+    },
+    {
+     "id": "feedback",
+     "title": "Who must hear about it?",
+     "prompt": "Whom do you tell the result, and how? Think of those who collected the data.",
+     "min": 12,
+     "example": "We tell the volunteers of Duma and Mandi at their meeting on 15 September, and the district in one sentence under the chart in DHIS2."
+    }
+   ],
+   "checklist": [
+    "The number has a place, a time and a comparison",
+    "The number was checked against the register",
+    "The cause is something that we can change ourselves",
+    "Every action has a name and a date",
+    "We have written down when we look at the number again"
+   ]
+  },
+  "fr": {
+   "title": "D’un chiffre à un plan d’action",
+   "intro": "Vous écrivez le plan d’action pour un chiffre de votre propre structure, ou pour le centre de santé inventé de Kora. Chaque partie pose une question. Un exemple montre combien une bonne réponse peut être courte.\n\nChoisissez un chiffre qui a changé ou qui est loin de la cible. N’écrivez aucun nom de patient. Votre texte reste dans ce navigateur jusqu’à ce que vous le téléchargiez.",
+   "debrief": "Relisez votre plan et cherchez trois choses : un chiffre, un nom et une date. S’il en manque une, le plan n’est encore qu’un souhait. Apportez-le à votre prochaine réunion et revenez-y après quatre semaines.",
+   "spec": {
+    "sections": [
+     {
+      "id": "number",
+      "title": "Le chiffre",
+      "prompt": "Quel chiffre regardez-vous ? Écrivez la valeur, le lieu, la période et la valeur de comparaison.",
+      "min": 15,
+      "example": "Penta 3 au centre de santé de Kora : 31 doses en août 2026. En juillet, il y en avait 49, en août de l’année dernière 46. La cible mensuelle est de 45."
+     },
+     {
+      "id": "check",
+      "title": "Est-il juste ?",
+      "prompt": "Comment l’avez-vous vérifié ? Qu’ont montré le registre et le rapport ?",
+      "min": 15,
+      "example": "Nous avons recompté le registre le 2 septembre : 31. Le rapport et DHIS2 montrent aussi 31. Les pages des sorties à Duma et Mandi n’existent pas."
+     },
+     {
+      "id": "why",
+      "title": "Pourquoi ?",
+      "prompt": "Demandez au moins trois fois « pourquoi ». Écrivez la chaîne jusqu’à une cause que vous pouvez changer vous-mêmes.",
+      "min": 20,
+      "example": "Pourquoi moins de doses ? Pas de sortie dans deux villages. Pourquoi ? Pas de carburant pour la moto. Pourquoi ? L’argent n’est arrivé que le 24 août. Pourquoi ? Notre demande est partie le 4 août et non en juillet."
+     },
+     {
+      "id": "now",
+      "title": "Action pour les personnes d’aujourd’hui",
+      "prompt": "Que faites-vous pour les personnes manquées ? Qui, pour quand, avec quoi ?",
+      "min": 15,
+      "example": "Halima et Paul cherchent les 18 enfants dans le registre et les invitent à une séance le 12 septembre au centre de santé. Ils appellent ou visitent chaque famille avant le 9 septembre."
+     },
+     {
+      "id": "future",
+      "title": "Action pour l’avenir",
+      "prompt": "Que changez-vous pour que cela ne se reproduise pas ? Qui, à partir de quand ?",
+      "min": 15,
+      "example": "M. Bako envoie la demande de carburant le 20 de chaque mois pour le mois suivant. L’infirmière responsable vérifie le 21. La date est inscrite sur le calendrier mural."
+     },
+     {
+      "id": "measure",
+      "title": "Comment saurons-nous que cela a marché ?",
+      "prompt": "Quel chiffre doit changer, vers quelle valeur, et quand le regardez-vous ?",
+      "min": 15,
+      "example": "Avant le 30 septembre, au moins 16 des 18 enfants ont reçu leur dose. Penta 3 est à 45 ou plus en septembre. Nous regardons cela à la réunion du 7 octobre."
+     },
+     {
+      "id": "feedback",
+      "title": "Qui doit l’apprendre ?",
+      "prompt": "À qui dites-vous le résultat, et comment ? Pensez à ceux qui ont collecté les données.",
+      "min": 12,
+      "example": "Nous informons les volontaires de Duma et Mandi à leur réunion du 15 septembre, et le district par une phrase sous le graphique dans DHIS2."
+     }
+    ],
+    "checklist": [
+     "Le chiffre a un lieu, une période et une comparaison",
+     "Le chiffre a été vérifié avec le registre",
+     "La cause est quelque chose que nous pouvons changer nous-mêmes",
+     "Chaque action a un nom et une date",
+     "Nous avons noté quand nous regarderons de nouveau le chiffre"
+    ]
+   }
+  }
+ },
+ {
+  "id": "dhis2-district-review",
+  "academy": "dhis2",
+  "title": "Lead a quarterly review",
+  "type": "scenario",
+  "minutes": 25,
+  "intro": "You prepare and lead the quarterly review of the training region: four districts, 12 facilities, three hours, a little money, and many opinions. You decide what to send in advance, how to begin, what to do with incomplete data, and where the money goes.\n\nEvery decision has a consequence that you see in the next step. The region, the people and the numbers are invented.",
+  "debrief": "A review is not a presentation. It is a meeting that turns numbers into decisions. You sent little and early, you began with the old actions, you named the gaps in the data, you separated access from drop-out, and you gave the money to the place with the most children who had not been reached. The page for each facility closes the circle.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "You are the HMIS officer of the training region with its four districts. The quarterly review is in one week: 14 people, three hours, one projector. What do you send to the participants now?",
+     "options": [
+      {
+       "t": "Two pages: a statement about data quality, five charts with one question each, and the list of actions from the last review",
+       "to": "b",
+       "fb": "Right. Everybody can read two pages, and everybody comes prepared."
+      },
+      {
+       "t": "The complete pivot table with 300 rows",
+       "to": "a",
+       "ok": false,
+       "fb": "Nobody will read it, and in the meeting everybody sees the numbers for the first time."
+      },
+      {
+       "t": "Nothing. The results should be a surprise",
+       "to": "a",
+       "ok": false,
+       "fb": "Facility managers who meet their own numbers for the first time in front of others can only defend themselves."
+      }
+     ]
+    },
+    "b": {
+     "text": "The review begins. What is the first item on the agenda?",
+     "options": [
+      {
+       "t": "The actions from the last review: what was done, what was not, and why",
+       "to": "c",
+       "fb": "Right. If nobody asks about the old decisions, nobody takes the new ones seriously."
+      },
+      {
+       "t": "A ranking of all facilities from the best to the worst",
+       "to": "b2",
+       "ok": false,
+       "fb": "The last ones stop listening, and the first ones have nothing to learn."
+      },
+      {
+       "t": "Speeches for 45 minutes",
+       "to": "b",
+       "ok": false,
+       "fb": "A quarter of the time is gone before the first number appears."
+      }
+     ]
+    },
+    "b2": {
+     "text": "The nurse of Lako stands at the bottom of the list. She says: \"Half of our area is an island.\" The room is silent. What now?",
+     "options": [
+      {
+       "t": "Take the ranking away, thank her for the information, and go back to the agenda",
+       "to": "c",
+       "fb": "Good. Her sentence explains more than the ranking."
+      },
+      {
+       "t": "Tell her that excuses do not help",
+       "to": "z",
+       "ok": false,
+       "fb": "From now on nobody will say what is really going on."
+      }
+     ]
+    },
+    "c": {
+     "text": "A chart shows that deliveries in Wote fell by 30% in the last month. You know that only 72% of the reports from Wote have arrived. What do you do?",
+     "options": [
+      {
+       "t": "Show the chart only up to the last complete month, and name the missing reports",
+       "to": "d",
+       "fb": "Right. The fall comes from missing reports. This is a finding as well, and it needs its own action."
+      },
+      {
+       "t": "Show the fall, and ask the midwives of Wote for an explanation",
+       "to": "c",
+       "ok": false,
+       "fb": "They would have to explain something that did not happen."
+      },
+      {
+       "t": "Leave Wote out without a word",
+       "to": "c",
+       "ok": false,
+       "fb": "Then nobody notices that a quarter of the reports is missing."
+      }
+     ]
+    },
+    "d": {
+     "text": "Next chart, immunization. Lako Health Centre has a Penta 1 coverage of 69% and a drop-out of 5%. A manager says: \"They must send more reminders to the mothers.\" What do you say?",
+     "options": [
+      {
+       "t": "\"Children who begin also finish. The others never come. Let us ask how many outreach sessions took place.\"",
+       "to": "e",
+       "fb": "Right. Low coverage with a low drop-out is a problem of access, and reminders do not reach people who were never there."
+      },
+      {
+       "t": "\"Yes, reminders are always good.\"",
+       "to": "d",
+       "ok": false,
+       "fb": "The team would work for three months on the wrong problem."
+      },
+      {
+       "t": "\"The population number is wrong, so we skip it.\"",
+       "to": "d",
+       "ok": false,
+       "fb": "The estimate may be a little wrong. But 380 children on paper and 262 with a first dose is more than an estimation error."
+      }
+     ]
+    },
+    "e": {
+     "text": "Lako planned 12 outreach sessions and held 5. The boat to the island was broken. The district has money for one thing: repair the boat and pay the sessions, or give a two-day training to all 12 facilities. What do you propose?",
+     "options": [
+      {
+       "t": "The boat and the sessions, because 131 children in Lako have not been fully vaccinated, more than in any other area",
+       "to": "f",
+       "fb": "Right. The number of children not reached shows where the money helps most."
+      },
+      {
+       "t": "The training, because then all facilities get something",
+       "to": "e",
+       "ok": false,
+       "fb": "It is fair to the facilities and not to the children. Nobody in Lako lacks knowledge. They lack a boat."
+      },
+      {
+       "t": "Divide the money into 12 equal parts",
+       "to": "e",
+       "ok": false,
+       "fb": "With a twelfth of the money nobody can repair a boat."
+      }
+     ]
+    },
+    "f": {
+     "text": "It is 11:40. The decisions are on the table. What must happen before everybody leaves?",
+     "options": [
+      {
+       "t": "Read the action table aloud: what, who, by when, with which money. Each responsible person says \"yes\". Fix the date of the next review",
+       "to": "g",
+       "fb": "Right. A decision that somebody has accepted aloud has a much better chance."
+      },
+      {
+       "t": "Say that the minutes will follow in a month",
+       "to": "f",
+       "ok": false,
+       "fb": "In a month the quarter is a third over, and the boat is still broken."
+      }
+     ]
+    },
+    "g": {
+     "text": "One week later. What do you send to the facilities?",
+     "options": [
+      {
+       "t": "One page for each facility: its own numbers, one point of praise, one question, and the decisions that concern it",
+       "to": "h",
+       "fb": "Right. This page hangs on the wall, and the volunteers read it as well."
+      },
+      {
+       "t": "The minutes with 14 pages to all",
+       "to": "h",
+       "ok": false,
+       "fb": "It is better than nothing, but a nurse with 60 patients a day needs one page."
+      }
+     ]
+    },
+    "h": {
+     "text": "**At the next review the first item is the boat: repaired on 14 November, seven sessions held, 74 more children vaccinated.** Wote has sent 96% of its reports. The meeting ends on time.",
+     "end": "good"
+    },
+    "z": {
+     "text": "**The room has learned to be silent.** The next review will be polite, short and useless. Start again and choose another way.",
+     "end": "bad"
+    }
+   }
+  }
+ },
+ {
+  "id": "dhis2-immunisation-sheet",
+  "academy": "dhis2",
+  "title": "Access or use? Five areas in four categories",
+  "type": "sheet",
+  "minutes": 30,
+  "intro": "You have exported the Penta data of five areas from DHIS2. You calculate coverage and drop-out, count the children who were not reached, and let the spreadsheet put each area into one of the four categories of the \"Reaching Every District\" approach.\n\nCategory 1: many begin and finish. Category 2: many begin, many drop out. Category 3: few begin, few drop out. Category 4: few begin, many drop out. The limits are 80% coverage and 10% drop-out here; use the limits of your own programme. All numbers are invented.",
+  "debrief": "Two lists come out of the same table. The category says what kind of help an area needs: reminders and better sessions in Mandi, outreach in Lako, both in Bira. The number of children not reached says where to begin: 131 in Lako. A ranking by percentage alone would have sent the team to little Bira first.",
+  "spec": {
+   "cols": 8,
+   "rows": 8,
+   "fmt": {
+    "E2:E6": "0%",
+    "F2:F6": "0.0%"
+   },
+   "cells": {
+    "A1": "Area",
+    "B1": "Children under 1",
+    "C1": "Penta 1",
+    "D1": "Penta 3",
+    "E1": "Coverage Penta 1",
+    "F1": "Drop-out",
+    "G1": "Not reached",
+    "H1": "Category",
+    "A2": "Kora HC",
+    "B2": 410,
+    "C2": 398,
+    "D2": 371,
+    "A3": "Mandi HP",
+    "B3": 160,
+    "C3": 151,
+    "D3": 118,
+    "A4": "Lako HC",
+    "B4": 380,
+    "C4": 262,
+    "D4": 249,
+    "A5": "Bira HP",
+    "B5": 140,
+    "C5": 88,
+    "D5": 61,
+    "A6": "Sefa HP",
+    "B6": 150,
+    "C6": 139,
+    "D6": 131
+   },
+   "tasks": [
+    {
+     "task": "Calculate the coverage of Penta 1 in **E2 to E6**.",
+     "hint": "`=C2/B2`, then copy it down.",
+     "cell": "E2:E6",
+     "solution": "=C2/B2",
+     "good": "97%, 94%, 69%, 63%, 93%. In Lako and Bira many children never begin."
+    },
+    {
+     "task": "Calculate the drop-out from Penta 1 to Penta 3 in **F2 to F6**.",
+     "hint": "`=(C2-D2)/C2`",
+     "cell": "F2:F6",
+     "solution": "=(C2-D2)/C2",
+     "good": "6.8%, 21.9%, 5.0%, 30.7%, 5.8%. In Mandi and Bira many children do not come back."
+    },
+    {
+     "task": "How many children have not received Penta 3? Write it in **G2 to G6**.",
+     "hint": "All children minus Penta 3: `=B2-D2`.",
+     "cell": "G2:G6",
+     "solution": "=B2-D2",
+     "good": "39, 42, 131, 79, 19. Lako has by far the most."
+    },
+    {
+     "task": "Let the table find the category in **H2 to H6**: coverage of at least 80% and drop-out below 10%.",
+     "hint": "`=IF(E2>=0.8,IF(F2<0.1,1,2),IF(F2<0.1,3,4))`. The first question is about coverage, the second one about drop-out.",
+     "cell": "H2:H6",
+     "solution": "=IF(E2>=0.8,IF(F2<0.1,1,2),IF(F2<0.1,3,4))",
+     "good": "Kora 1, Mandi 2, Lako 3, Bira 4, Sefa 1."
+    },
+    {
+     "task": "What is the total number of children who were not reached? Write it in **G8**.",
+     "hint": "`=SUM(G2:G6)`",
+     "cell": "G8",
+     "solution": "=SUM(G2:G6)",
+     "good": "310 children. Lako and Bira together have more than two thirds of them."
+    }
+   ]
+  },
+  "fr": {
+   "title": "Accès ou utilisation ? Cinq zones en quatre catégories",
+   "intro": "Vous avez exporté de DHIS2 les données Penta de cinq zones. Vous calculez la couverture et l’abandon, comptez les enfants non atteints et laissez le tableur classer chaque zone dans l’une des quatre catégories de l’approche « Atteindre chaque district ».\n\nCatégorie 1 : beaucoup commencent et terminent. Catégorie 2 : beaucoup commencent, beaucoup abandonnent. Catégorie 3 : peu commencent, peu abandonnent. Catégorie 4 : peu commencent, beaucoup abandonnent. Les limites sont ici 80 % de couverture et 10 % d’abandon ; utilisez celles de votre programme. Tous les chiffres sont inventés.",
+   "debrief": "Deux listes sortent du même tableau. La catégorie dit de quelle aide une zone a besoin : des rappels et de meilleures séances à Mandi, des sorties à Lako, les deux à Bira. Le nombre d’enfants non atteints dit où commencer : 131 à Lako. Un classement par pourcentage seul aurait envoyé l’équipe d’abord à la petite zone de Bira.",
+   "spec": {
+    "cells": {
+     "A1": "Zone",
+     "B1": "Enfants de moins de 1 an",
+     "C1": "Penta 1",
+     "D1": "Penta 3",
+     "E1": "Couverture Penta 1",
+     "F1": "Abandon",
+     "G1": "Non atteints",
+     "H1": "Catégorie",
+     "A2": "CS Kora",
+     "B2": 410,
+     "C2": 398,
+     "D2": 371,
+     "A3": "PS Mandi",
+     "B3": 160,
+     "C3": 151,
+     "D3": 118,
+     "A4": "CS Lako",
+     "B4": 380,
+     "C4": 262,
+     "D4": 249,
+     "A5": "PS Bira",
+     "B5": 140,
+     "C5": 88,
+     "D5": 61,
+     "A6": "PS Sefa",
+     "B6": 150,
+     "C6": 139,
+     "D6": 131
+    },
+    "tasks": [
+     {
+      "task": "Calculez la couverture Penta 1 en **E2 à E6**.",
+      "hint": "`=C2/B2`, puis copiez vers le bas.",
+      "cell": "E2:E6",
+      "solution": "=C2/B2",
+      "good": "97 %, 94 %, 69 %, 63 %, 93 %. À Lako et Bira, beaucoup d’enfants ne commencent jamais."
+     },
+     {
+      "task": "Calculez l’abandon entre Penta 1 et Penta 3 en **F2 à F6**.",
+      "hint": "`=(C2-D2)/C2`",
+      "cell": "F2:F6",
+      "solution": "=(C2-D2)/C2",
+      "good": "6,8 %, 21,9 %, 5,0 %, 30,7 %, 5,8 %. À Mandi et Bira, beaucoup d’enfants ne reviennent pas."
+     },
+     {
+      "task": "Combien d’enfants n’ont pas reçu Penta 3 ? Écrivez-le en **G2 à G6**.",
+      "hint": "Tous les enfants moins Penta 3 : `=B2-D2`.",
+      "cell": "G2:G6",
+      "solution": "=B2-D2",
+      "good": "39, 42, 131, 79, 19. Lako en a de loin le plus."
+     },
+     {
+      "task": "Laissez le tableau trouver la catégorie en **H2 à H6** : couverture d’au moins 80 % et abandon inférieur à 10 %.",
+      "hint": "`=SI(E2>=0,8;SI(F2<0,1;1;2);SI(F2<0,1;3;4))`. La première question porte sur la couverture, la seconde sur l’abandon.",
+      "cell": "H2:H6",
+      "solution": "=SI(E2>=0,8;SI(F2<0,1;1;2);SI(F2<0,1;3;4))",
+      "good": "Kora 1, Mandi 2, Lako 3, Bira 4, Sefa 1."
+     },
+     {
+      "task": "Quel est le nombre total d’enfants non atteints ? Écrivez-le en **G8**.",
+      "hint": "`=SOMME(G2:G6)`",
+      "cell": "G8",
+      "solution": "=SOMME(G2:G6)",
+      "good": "310 enfants. Lako et Bira en ont ensemble plus des deux tiers."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dhis2-threshold-sheet",
+  "academy": "dhis2",
+  "title": "Is this still normal? Calculate a weekly threshold",
+  "type": "sheet",
+  "minutes": 30,
+  "intro": "The table shows the confirmed malaria cases of one area for six weeks in five earlier years, exported from DHIS2, and the same weeks of this year. You calculate the average, a threshold, and the weeks in which the number is higher than expected.\n\nThe method used here is the average plus two standard deviations. Other countries use the third quartile or another method, and years with an epidemic are often left out. Follow the surveillance guideline of your country. All numbers are invented.",
+  "debrief": "In week 41 the number was only six cases above the threshold, and it was easy to overlook. This is the week in which an investigation helps most. In week 43 everybody sees the problem without any calculation. A threshold is an early bell, and people must hear it: decide who looks at it every Monday.",
+  "spec": {
+   "cols": 10,
+   "rows": 11,
+   "fmt": {
+    "G2:H7": "0.0",
+    "B11": "0.0"
+   },
+   "cells": {
+    "A1": "Week",
+    "B1": "2021",
+    "C1": "2022",
+    "D1": "2023",
+    "E1": "2024",
+    "F1": "2025",
+    "G1": "Average",
+    "H1": "Threshold",
+    "I1": "2026",
+    "J1": "Signal",
+    "A9": "Weeks with a signal",
+    "A10": "Population",
+    "B10": 18500,
+    "A11": "Cases per 1,000 people",
+    "A2": "W38",
+    "B2": 22,
+    "C2": 25,
+    "D2": 19,
+    "E2": 28,
+    "F2": 24,
+    "I2": 26,
+    "A3": "W39",
+    "B3": 24,
+    "C3": 27,
+    "D3": 22,
+    "E3": 30,
+    "F3": 25,
+    "I3": 29,
+    "A4": "W40",
+    "B4": 27,
+    "C4": 31,
+    "D4": 24,
+    "E4": 33,
+    "F4": 28,
+    "I4": 34,
+    "A5": "W41",
+    "B5": 30,
+    "C5": 33,
+    "D5": 27,
+    "E5": 37,
+    "F5": 31,
+    "I5": 45,
+    "A6": "W42",
+    "B6": 33,
+    "C6": 38,
+    "D6": 29,
+    "E6": 41,
+    "F6": 34,
+    "I6": 58,
+    "A7": "W43",
+    "B7": 35,
+    "C7": 41,
+    "D7": 31,
+    "E7": 44,
+    "F7": 37,
+    "I7": 71
+   },
+   "tasks": [
+    {
+     "task": "Calculate the average of the five earlier years for each week in **G2 to G7**.",
+     "hint": "`=AVERAGE(B2:F2)`. This year does not belong to it.",
+     "cell": "G2:G7",
+     "solution": "=AVERAGE(B2:F2)",
+     "good": "From 23.6 in week 38 to 37.6 in week 43. The season is rising in every year."
+    },
+    {
+     "task": "Calculate the threshold in **H2 to H7**: average plus two standard deviations.",
+     "hint": "`=G2+2*STDEV(B2:F2)`. The standard deviation says how much the years differ from each other.",
+     "cell": "H2:H7",
+     "solution": "=G2+2*STDEV(B2:F2)",
+     "good": "30.3, 31.7, 35.6, 39.0, 44.3, 47.8."
+    },
+    {
+     "task": "Write \"signal\" in **J2 to J7** if this year is above the threshold, otherwise \"normal\".",
+     "hint": "`=IF(I2>H2,\"signal\",\"normal\")`",
+     "cell": "J2:J7",
+     "solution": "=IF(I2>H2,\"signal\",\"normal\")",
+     "good": "The first signal comes in week 41, with 45 cases against 39.0."
+    },
+    {
+     "task": "Count the weeks with a signal in **B9**.",
+     "hint": "`=COUNTIF(J2:J7,\"signal\")`",
+     "cell": "B9",
+     "solution": "=COUNTIF(J2:J7,\"signal\")",
+     "good": "Three weeks, and all three in a row."
+    },
+    {
+     "task": "How many cases per 1,000 people were there in these six weeks? Write it in **B11**.",
+     "hint": "`=SUM(I2:I7)/B10*1000`",
+     "cell": "B11",
+     "solution": "=SUM(I2:I7)/B10*1000",
+     "good": "263 cases among 18,500 people: 14.2 per 1,000. With this rate you can compare the area with its neighbours."
+    }
+   ]
+  },
+  "fr": {
+   "title": "Est-ce encore normal ? Calculer un seuil hebdomadaire",
+   "intro": "Le tableau montre les cas confirmés de paludisme d’une zone pour six semaines de cinq années précédentes, exportés de DHIS2, et les mêmes semaines de cette année. Vous calculez la moyenne, un seuil et les semaines où le nombre est plus élevé que prévu.\n\nLa méthode utilisée ici est la moyenne plus deux écarts-types. D’autres pays utilisent le troisième quartile ou une autre méthode, et les années épidémiques sont souvent exclues. Suivez le guide de surveillance de votre pays. Tous les chiffres sont inventés.",
+   "debrief": "En semaine 41, le nombre ne dépassait le seuil que de six cas, et il était facile de ne pas le voir. C’est pourtant la semaine où une investigation aide le plus. En semaine 43, tout le monde voit le problème sans calcul. Un seuil est une cloche précoce, et il faut l’entendre : décidez qui la regarde chaque lundi.",
+   "spec": {
+    "cells": {
+     "A1": "Semaine",
+     "B1": "2021",
+     "C1": "2022",
+     "D1": "2023",
+     "E1": "2024",
+     "F1": "2025",
+     "G1": "Moyenne",
+     "H1": "Seuil",
+     "I1": "2026",
+     "J1": "Signal",
+     "A9": "Semaines avec signal",
+     "A10": "Population",
+     "B10": 18500,
+     "A11": "Cas pour 1 000 habitants",
+     "A2": "S38",
+     "B2": 22,
+     "C2": 25,
+     "D2": 19,
+     "E2": 28,
+     "F2": 24,
+     "I2": 26,
+     "A3": "S39",
+     "B3": 24,
+     "C3": 27,
+     "D3": 22,
+     "E3": 30,
+     "F3": 25,
+     "I3": 29,
+     "A4": "S40",
+     "B4": 27,
+     "C4": 31,
+     "D4": 24,
+     "E4": 33,
+     "F4": 28,
+     "I4": 34,
+     "A5": "S41",
+     "B5": 30,
+     "C5": 33,
+     "D5": 27,
+     "E5": 37,
+     "F5": 31,
+     "I5": 45,
+     "A6": "S42",
+     "B6": 33,
+     "C6": 38,
+     "D6": 29,
+     "E6": 41,
+     "F6": 34,
+     "I6": 58,
+     "A7": "S43",
+     "B7": 35,
+     "C7": 41,
+     "D7": 31,
+     "E7": 44,
+     "F7": 37,
+     "I7": 71
+    },
+    "tasks": [
+     {
+      "task": "Calculez la moyenne des cinq années précédentes pour chaque semaine en **G2 à G7**.",
+      "hint": "`=MOYENNE(B2:F2)`. Cette année n’en fait pas partie.",
+      "cell": "G2:G7",
+      "solution": "=MOYENNE(B2:F2)",
+      "good": "De 23,6 en semaine 38 à 37,6 en semaine 43. La saison monte chaque année."
+     },
+     {
+      "task": "Calculez le seuil en **H2 à H7** : moyenne plus deux écarts-types.",
+      "hint": "`=G2+2*ECARTYPE(B2:F2)`. L’écart-type dit à quel point les années diffèrent entre elles.",
+      "cell": "H2:H7",
+      "solution": "=G2+2*ECARTYPE(B2:F2)",
+      "good": "30,3 ; 31,7 ; 35,6 ; 39,0 ; 44,3 ; 47,8."
+     },
+     {
+      "task": "Écrivez « signal » en **J2 à J7** si cette année dépasse le seuil, sinon « normal ».",
+      "hint": "`=SI(I2>H2;\"signal\";\"normal\")`",
+      "cell": "J2:J7",
+      "solution": "=SI(I2>H2;\"signal\";\"normal\")",
+      "good": "Le premier signal arrive en semaine 41, avec 45 cas contre 39,0."
+     },
+     {
+      "task": "Comptez les semaines avec un signal en **B9**.",
+      "hint": "`=NB.SI(J2:J7;\"signal\")`",
+      "cell": "B9",
+      "solution": "=NB.SI(J2:J7;\"signal\")",
+      "good": "Trois semaines, et toutes les trois de suite."
+     },
+     {
+      "task": "Combien de cas pour 1 000 habitants y a-t-il eu pendant ces six semaines ? Écrivez-le en **B11**.",
+      "hint": "`=SOMME(I2:I7)/B10*1000`",
+      "cell": "B11",
+      "solution": "=SOMME(I2:I7)/B10*1000",
+      "good": "263 cas pour 18 500 habitants : 14,2 pour 1 000. Ce taux permet de comparer la zone avec ses voisines."
+     }
+    ]
+   }
   }
  }
 ]

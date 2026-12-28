@@ -1,19 +1,20 @@
 # Africa CDC Digital Health Academy
 
-An open-source learning platform for the African public health workforce: professional courses on the systems that run health services, practical labs with synthetic data, assessments, certificates, and the management of institutional training.
+An open-source learning platform for the African public health workforce: digital literacy basics for frontline health workers, professional courses on the systems that run health services, practical labs with synthetic data, assessments, certificates, and the management of institutional training.
 
 **Demonstration:** https://adisman.github.io/africacdc-digital-literacy-platform/ (synthetic data, stored only in your browser)
 
-| Six academies | Courses | For |
+| Seven academies | Courses | For |
 |---|---|---|
-| DHIS2 | 5 | From the first data entry to a national system |
+| Digital literacy | 6, in English and French | Frontline health workers without previous knowledge: phone, computer, internet and messages, safety and privacy, correct records, numbers and charts |
+| DHIS2 | 8 | From the first data entry to a national system, with three courses on data use: health facility (also in French), district team, health programmes |
 | OpenMRS 3 and Bahmni | 7 | Clinical users, implementers, administrators, developers |
 | OpenSRP | 3 | Community health workers, implementers, technical teams |
 | CommCare | 3 | Mobile workers, application builders, administrators |
 | OpenClinic GA | 6 | Hospital staff, hospital administrators, system administrators, implementers |
 | Advanced digital health | 5 | Interoperability, infrastructure, health data, leadership, global goods |
 
-**29 courses, 104 modules, 281 lessons, 91 practice labs, 997 assessment questions, 26 certification pathways, about 545 hours of learning.** Every course has a participant manual (PDF and Word), workbook, exercise book, slides, knowledge assessment, trainer guide, quick reference and checklist: together about 4,000 pages and 2,900 slides. The numbers are counted independently in the [completeness report](docs/COMPLETENESS_REPORT.md).
+**38 courses, 137 modules, 369 lessons, 117 practice labs, 1,269 assessment questions, 30 certification pathways, about 650 hours of learning.** Seven of the courses exist in English and in French. Every course has a participant manual (PDF and Word), workbook, exercise book, slides, knowledge assessment, trainer guide, quick reference and checklist: together about 6,000 pages and 4,300 slides in both languages. The numbers are counted independently in the [completeness report](docs/COMPLETENESS_REPORT.md).
 
 The original **frontline curriculum** stays complete, in English and French: 21 core modules with a final exam, five tracks with 26 modules (digital literacy, DHIS2, EMR, eCHIS, OpenSRP), 11 simulators with skills checks, and the supervisor's practical sign-off.
 
@@ -21,7 +22,7 @@ The original **frontline curriculum** stays complete, in English and French: 21 
 
 | For | Functions |
 |---|---|
-| Learners | Catalogue with search and filters, lessons with procedures, examples, exercises, diagrams, videos and knowledge checks, labs in the browser (SQL, FHIR and JSON, HTTP interfaces, command line, expressions, scenarios, planning, 23 simulated systems), notes and bookmarks, calendar, quizzes, final assessment, practical assignment, certificates with QR code, work without a connection |
+| Learners | Catalogue with search and filters, lessons with procedures, examples, exercises, diagrams, charts, videos and knowledge checks, labs in the browser (SQL, FHIR and JSON, HTTP interfaces, command line, expressions, spreadsheets, scenarios, planning, 35 simulated systems), notes and bookmarks, calendar, quizzes, final assessment, practical assignment, certificates with QR code, work without a connection |
 | Trainers | Cohorts, progress by learner, trainer guides, slides, answer keys, grading with a rubric, unlocking, practical sign-off |
 | Institutions | Registration, import of staff, cohorts, assigned courses with a due date, calendar, competencies, six reports as CSV |
 | Decision makers | Workforce dashboard by institution, profession and month; coverage of Member States |
@@ -56,19 +57,19 @@ Node.js 22.5 or newer is enough: the platform uses no other packages. `DEMO_DATA
 |---|---|
 | [Administrator guide](docs/ADMIN_GUIDE.md) | Roles, institutions, courses, certificates, routine |
 | [Deployment guide](docs/DEPLOYMENT.md) | Installation, settings, backup, upgrade, performance, what must come from outside |
-| [Writing courses](docs/ACADEMY_AUTHORING.md) | Studio, text format, labs, documents, translations |
+| [Writing courses](docs/ACADEMY_AUTHORING.md) | Studio, text format, charts and drawings, labs, documents, translations |
 | [QA report](docs/QA_REPORT.md) | What was tested, results, limits |
 | [Completeness report](docs/COMPLETENESS_REPORT.md) · [Curriculum coverage](docs/CURRICULUM_COVERAGE.md) | Independent count; every topic and its lesson |
 | [Register of external resources](docs/RESOURCE_REGISTER.md) | Owner, version, address, licence |
 | [Security notes](docs/SECURITY.md) · [Audit before the upgrade](docs/ACADEMY_AUDIT.md) | Controls and decisions |
 | [Adding a language](docs/ADDING_A_LANGUAGE.md) | English and French complete, Portuguese, Arabic and Amharic as drafts |
-| [Frontline curriculum](docs/CURRICULUM.md) · [Job readiness](docs/READINESS_AUDIT.md) · [Training plan](docs/TRAINING_PLAN.md) · [Landscape](docs/LANDSCAPE_ASSESSMENT.md) · [Terms of reference](docs/COMPLIANCE_MATRIX.md) | The original platform |
+| [Frontline curriculum](docs/CURRICULUM.md) · [Job readiness](docs/READINESS_AUDIT.md) · [Training plan with the basic courses for each role](docs/TRAINING_PLAN.md) · [Landscape](docs/LANDSCAPE_ASSESSMENT.md) · [Terms of reference](docs/COMPLIANCE_MATRIX.md) | The original platform |
 
 ## Structure
 
 ```
 content/            frontline curriculum (JSON, English and French)
-content/academy/    29 courses as text files, labs, pathways, resources
+content/academy/    38 courses as text files (7 also in French), labs, pathways, resources
 public/             web application, built content, documents, videos
 server/             server without external packages
 scripts/            build, documents, videos, backup, migration, reports
@@ -79,7 +80,7 @@ test/               rules, security, content, browser tests, load measurement
 
 ```bash
 npm run build                 # checks and builds all content
-npm test                      # 81 tests: rules, server, security, every lab and simulator
+npm test                      # 89 tests: rules, server, security, every lab and simulator
 npm run check:i18n            # languages
 npm run ui:test               # browser tests (needs Playwright and public/ on port 8099)
 node test/load.mjs            # load measurement
@@ -90,7 +91,7 @@ node test/load.mjs            # load measurement
 The platform works and is tested, see the [QA report](docs/QA_REPORT.md). Before real training, Africa CDC should arrange:
 
 - **Review of the content by experts** of each system and by clinicians. The courses were written from official documentation and source code of 2026; menus differ between versions, and all clinical values are examples.
-- **Native speakers** for the French, Portuguese, Arabic and Amharic texts.
+- **Native speakers** for the French, Portuguese, Arabic and Amharic texts. The seven French courses were translated by the author.
 - **An independent penetration test and a data protection assessment.**
 - **A pilot** with one institution.
 

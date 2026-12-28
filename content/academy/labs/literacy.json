@@ -1,0 +1,1233 @@
+[
+ {
+  "id": "dl-start-sim",
+  "academy": "literacy",
+  "title": "First steps with a work phone",
+  "type": "sim",
+  "minutes": 10,
+  "intro": "You get a phone for your work. In this exercise you wake it, unlock it, make the screen brighter and the text larger, choose a safe Wi-Fi, take a photo that others can read, set a reminder and lock the phone. It is a training phone on your screen, so you cannot break anything.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You found four settings that you will need every week: brightness, Wi-Fi, text size and the calendar. Do the same steps on your own phone today. The names of the menus can be a little different, but the places are nearly the same.",
+  "spec": {
+   "sim": "lit-start"
+  },
+  "fr": {
+   "title": "Premiers pas avec un téléphone de travail",
+   "intro": "Vous recevez un téléphone pour votre travail. Dans cet exercice, vous le réveillez, le déverrouillez, rendez l’écran plus clair et le texte plus grand, choisissez un Wi-Fi sûr, prenez une photo lisible, créez un rappel et verrouillez le téléphone. C’est un téléphone d’exercice sur votre écran : vous ne pouvez rien casser.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez trouvé quatre réglages utiles chaque semaine : la luminosité, le Wi-Fi, la taille du texte et l’agenda. Faites les mêmes étapes aujourd’hui sur votre propre téléphone. Les noms des menus peuvent changer un peu, mais ils se trouvent presque au même endroit."
+  }
+ },
+ {
+  "id": "dl-type-sim",
+  "academy": "literacy",
+  "title": "Write a short message and correct it",
+  "type": "sim",
+  "minutes": 10,
+  "intro": "You write to your supervisor that 40 vaccines have arrived and that you need 20 syringes. The phone wants to help. It changes one word, and it hears one number wrong. Your task is to notice both mistakes before the message leaves the phone.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You read the message before you sent it, and this is the most important habit in this lab. Automatic correction and voice typing save time, but they do not know what you mean. Read every number, name and medicine once more.",
+  "spec": {
+   "sim": "lit-type"
+  },
+  "fr": {
+   "title": "Écrire un message court et le corriger",
+   "intro": "Vous écrivez à votre superviseuse que 40 vaccins sont arrivés et qu’il vous faut 20 seringues. Le téléphone veut aider. Il change un mot et comprend mal un nombre. Votre tâche est de voir les deux erreurs avant que le message ne parte.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez relu le message avant de l’envoyer : c’est l’habitude la plus importante de cet exercice. La correction automatique et la dictée font gagner du temps, mais elles ne savent pas ce que vous voulez dire. Relisez chaque nombre, chaque nom et chaque médicament."
+  }
+ },
+ {
+  "id": "dl-phone-sim",
+  "academy": "literacy",
+  "title": "Get your work phone ready for the day",
+  "type": "sim",
+  "minutes": 10,
+  "intro": "It is Monday morning, and your work phone has several small problems at the same time. Mobile data is off, the date is wrong, the battery is low, the storage is almost full, and seven records have not been sent. Solve them in a good order, and do not lose any data.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You now have a two-minute routine for the morning: data, date, battery, storage, send. The dangerous step was the storage. When you clear the data of a health app, records that have not been sent are gone for ever. Delete your own photos and videos first, and ask for help before you touch the health app.",
+  "spec": {
+   "sim": "lit-phone"
+  },
+  "fr": {
+   "title": "Préparer son téléphone de travail pour la journée",
+   "intro": "C’est lundi matin, et votre téléphone de travail a plusieurs petits problèmes en même temps. Les données mobiles sont coupées, la date est fausse, la batterie est faible, le stockage est presque plein et sept fiches n’ont pas été envoyées. Réglez-les dans un bon ordre, sans perdre de données.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez maintenant une routine de deux minutes pour le matin : données, date, batterie, stockage, envoi. L’étape dangereuse était le stockage. Si vous effacez les données d’une application de santé, les fiches non envoyées sont perdues pour toujours. Supprimez d’abord vos propres photos et vidéos, et demandez de l’aide avant de toucher à l’application de santé."
+  }
+ },
+ {
+  "id": "dl-files-sim",
+  "academy": "literacy",
+  "title": "Files and folders: name, move, restore and save",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "The computer of the health centre is not in order. The report of October is called \"Document1\", the stock list was deleted by mistake, and no copy exists outside the computer. You make a folder, give the file a good name, move it, bring the stock list back and save everything on a USB stick.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You used the four tools that protect the work of an office: a clear name, a folder, the recycle bin and a copy in another place. Take ten minutes this week and do the same on the computer that you use. Start with the reports of this year.",
+  "spec": {
+   "sim": "lit-files"
+  },
+  "fr": {
+   "title": "Fichiers et dossiers : nommer, déplacer, restaurer et sauvegarder",
+   "intro": "L’ordinateur du centre de santé n’est pas en ordre. Le rapport d’octobre s’appelle « Document1 », la liste du stock a été supprimée par erreur, et aucune copie n’existe hors de l’ordinateur. Vous créez un dossier, donnez un bon nom au fichier, le déplacez, récupérez la liste et enregistrez le tout sur une clé USB.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez utilisé les quatre outils qui protègent le travail d’un bureau : un nom clair, un dossier, la corbeille et une copie à un autre endroit. Prenez dix minutes cette semaine et faites de même sur l’ordinateur que vous utilisez. Commencez par les rapports de cette année."
+  }
+ },
+ {
+  "id": "dl-money-sim",
+  "academy": "literacy",
+  "title": "Airtime, data bundle and mobile money without loss",
+  "type": "sim",
+  "minutes": 10,
+  "intro": "You need mobile data to send your reports, and today your training allowance should arrive on your phone. You check the balance with a short code, buy the right bundle, check the payment in the menu, answer a stranger who wants money back, and take out money at a kiosk. The money and the numbers are invented.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You looked in the menu and not in the message. This one habit stops most fraud with mobile money. The other rule is just as short: the PIN belongs to you alone. No agent, no colleague and no support service needs it.",
+  "spec": {
+   "sim": "lit-money"
+  },
+  "fr": {
+   "title": "Crédit, forfait et argent mobile sans perte",
+   "intro": "Il vous faut des données mobiles pour envoyer vos rapports, et votre indemnité de formation doit arriver aujourd’hui sur votre téléphone. Vous regardez le solde avec un code court, achetez le bon forfait, vérifiez le paiement dans le menu, répondez à un inconnu qui réclame de l’argent et retirez de l’argent au kiosque. L’argent et les numéros sont inventés.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez regardé dans le menu et non dans le message. Cette seule habitude empêche la plupart des fraudes à l’argent mobile. L’autre règle est aussi courte : le PIN n’appartient qu’à vous. Aucun agent, aucun collègue et aucun service d’assistance n’en a besoin."
+  }
+ },
+ {
+  "id": "dl-web-sim",
+  "academy": "literacy",
+  "title": "Find health information that you can trust",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "Your team wants to refresh what it knows about cholera. You search on the internet and get an official guideline, an advertisement and an old blog. You decide which one you can trust, check who wrote it and when, close a false virus warning, save the guideline without using up your bundle, and share it in the best way.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You asked three questions: Who wrote it? When? What does the writer want from me? They work for every page, also for messages that friends send you. For treatment, the guideline of your ministry of health always comes first.",
+  "spec": {
+   "sim": "lit-web"
+  },
+  "fr": {
+   "title": "Trouver des informations de santé fiables",
+   "intro": "Votre équipe veut rafraîchir ses connaissances sur le choléra. Vous cherchez sur internet et trouvez un guide officiel, une publicité et un vieux blog. Vous décidez lequel est fiable, vérifiez qui l’a écrit et quand, fermez une fausse alerte de virus, enregistrez le guide sans épuiser votre forfait et le partagez de la meilleure façon.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez posé trois questions : qui l’a écrit ? Quand ? Que veut l’auteur de moi ? Elles servent pour chaque page, et aussi pour les messages que vos amis vous envoient. Pour les traitements, le guide de votre ministère de la Santé passe toujours en premier."
+  }
+ },
+ {
+  "id": "dl-mail-sim",
+  "academy": "literacy",
+  "title": "Send the monthly report by email",
+  "type": "sim",
+  "minutes": 10,
+  "intro": "The district office waits for the malaria report of October. You write an email with the right address, a subject that people can find again, the right file and a short, polite text. Two files have similar names, and one of them contains the names of patients.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You checked four things before you sent the email: address, subject, attachment, text. It takes ten seconds. An email that has left cannot come back, and a list of patients in the wrong mailbox is a breach of confidence.",
+  "spec": {
+   "sim": "lit-mail"
+  },
+  "fr": {
+   "title": "Envoyer le rapport mensuel par e-mail",
+   "intro": "Le bureau du district attend le rapport paludisme d’octobre. Vous écrivez un e-mail avec la bonne adresse, un objet facile à retrouver, le bon fichier et un texte court et poli. Deux fichiers portent des noms semblables, et l’un d’eux contient les noms de patients.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez vérifié quatre choses avant l’envoi : l’adresse, l’objet, la pièce jointe, le texte. Cela prend dix secondes. Un e-mail parti ne revient pas, et une liste de patients dans la mauvaise boîte est une violation de la confidentialité."
+  }
+ },
+ {
+  "id": "dl-chat-sim",
+  "academy": "literacy",
+  "title": "A work group chat that protects patients",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "The group \"Kora Health Centre\" has 24 members, and not all of them work there. This morning a colleague asks about a patient, the store asks for a photo, somebody sends a frightening message about a vaccine, and you need help with a tablet. For each case you choose what to write.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You kept names, faces and results out of the group, and you still helped everybody. Look at the member list of your own group this week. People who have left the team should leave the group on the same day.",
+  "spec": {
+   "sim": "lit-chat"
+  },
+  "fr": {
+   "title": "Un groupe de discussion qui protège les patients",
+   "intro": "Le groupe « Centre de santé de Kora » a 24 membres, et tous n’y travaillent pas. Ce matin, un collègue pose une question sur une patiente, le dépôt demande une photo, quelqu’un envoie un message effrayant sur un vaccin, et vous avez besoin d’aide pour une tablette. Pour chaque cas, vous choisissez quoi écrire.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez gardé les noms, les visages et les résultats hors du groupe, et vous avez aidé tout le monde. Regardez cette semaine la liste des membres de votre propre groupe. Une personne qui quitte l’équipe devrait quitter le groupe le même jour."
+  }
+ },
+ {
+  "id": "dl-lock-sim",
+  "academy": "literacy",
+  "title": "Protect a work phone, and act when it is lost",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "First you prepare the phone for a bad day: a good PIN, a short time until the screen locks, remote lock and a second step at sign-in. Then a stranger calls and asks for your code. You leave a shared tablet safely. And on Friday the phone is gone, and you have to act quickly.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You protected the phone before the loss, and this decided the result. Do the first four steps on your own phone today. Then write the number of the person whom you must call after a loss on a piece of paper, because the number in the lost phone does not help you.",
+  "spec": {
+   "sim": "lit-lock"
+  },
+  "fr": {
+   "title": "Protéger un téléphone de travail, et réagir s’il est perdu",
+   "intro": "Vous préparez d’abord le téléphone pour un mauvais jour : un bon PIN, un délai court avant le verrouillage, le verrouillage à distance et une deuxième étape à la connexion. Puis un inconnu appelle et demande votre code. Vous laissez une tablette partagée en sécurité. Et vendredi, le téléphone a disparu : il faut agir vite.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez protégé le téléphone avant la perte, et c’est ce qui a décidé du résultat. Faites les quatre premières étapes aujourd’hui sur votre propre téléphone. Notez ensuite sur un papier le numéro de la personne à appeler après une perte, car le numéro enregistré dans le téléphone perdu ne vous aide pas."
+  }
+ },
+ {
+  "id": "dl-phish-sim",
+  "academy": "literacy",
+  "title": "Spot false messages and protect your account",
+  "type": "sim",
+  "minutes": 10,
+  "intro": "Five messages have arrived on your work phone. One threatens to block your account, one promises money, one comes from a colleague who asks for your password. You decide which messages are real, react safely to each one, and choose a strong password at the end.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You saw the usual signs: hurry, fear, a prize, a strange address, and a question for a secret. When a message makes you nervous, stop and call the person or the office on a number that you already know. Report the message, so that your colleagues are warned as well.",
+  "spec": {
+   "sim": "lit-phish"
+  },
+  "fr": {
+   "title": "Repérer les faux messages et protéger son compte",
+   "intro": "Cinq messages sont arrivés sur votre téléphone de travail. L’un menace de bloquer votre compte, un autre promet de l’argent, un troisième vient d’un collègue qui demande votre mot de passe. Vous décidez lesquels sont vrais, réagissez en sécurité à chacun et choisissez à la fin un mot de passe robuste.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez vu les signes habituels : l’urgence, la peur, un prix, une adresse étrange et la demande d’un secret. Quand un message vous rend nerveux, arrêtez-vous et appelez la personne ou le bureau à un numéro que vous connaissez déjà. Signalez le message pour que vos collègues soient aussi avertis."
+  }
+ },
+ {
+  "id": "dl-form-sim",
+  "academy": "literacy",
+  "title": "From the paper card to the digital form",
+  "type": "sim",
+  "minutes": 12,
+  "intro": "A mother brings her son Ibrahim. You enter his paper card into the form on your phone. You search first, choose the right kind of field for each answer, look again when the form warns you, save without a network and send the record in the evening. The child and the numbers are invented.\n\nWork in the guided mode first. It shows you each step. Then repeat everything in the check mode, without hints.",
+  "debrief": "You searched before you registered, and you looked at the scale again before you accepted the warning. These two moments decide the quality of a register. Remember the last step as well: \"saved\" means that the record is on this phone, and \"sent\" means that it is safe on the server.",
+  "spec": {
+   "sim": "lit-form"
+  },
+  "fr": {
+   "title": "De la fiche papier au formulaire numérique",
+   "intro": "Une mère amène son fils Ibrahim. Vous saisissez sa fiche papier dans le formulaire de votre téléphone. Vous cherchez d’abord, choisissez le bon type de champ pour chaque réponse, regardez encore une fois quand le formulaire vous avertit, enregistrez sans réseau et envoyez la fiche le soir. L’enfant et les chiffres sont inventés.\n\nTravaillez d’abord en mode guidé : il vous montre chaque étape. Refaites ensuite tout en mode contrôle, sans aide.",
+   "debrief": "Vous avez cherché avant d’enregistrer, et vous avez regardé de nouveau la balance avant d’accepter l’avertissement. Ces deux moments décident de la qualité d’un registre. Retenez aussi la dernière étape : « enregistré » veut dire que la fiche est dans ce téléphone, « envoyé » veut dire qu’elle est en sécurité sur le serveur."
+  }
+ },
+ {
+  "id": "dl-safety-rules",
+  "academy": "literacy",
+  "title": "Write the safety rules of your workplace",
+  "type": "worksheet",
+  "minutes": 30,
+  "intro": "You write one page with the digital safety rules of your health centre or team. Each part has a question and an example from the training country. Short sentences are best, because every colleague must understand the page. Do not write real PINs, passwords or names of patients.\n\nYour text stays in this browser. At the end you can download it, print it and put it on the wall of the office.",
+  "debrief": "A rule works when people know it and when it fits their day. Read your page aloud in the next staff meeting. Ask which rule is hard to follow, and change the way of working, not only the paper. Look at the page again after three months.",
+  "spec": {
+   "sections": [
+    {
+     "id": "devices",
+     "title": "Our devices",
+     "prompt": "Which phones, tablets and computers do we use for work? Who keeps each one, and where is it at night?",
+     "min": 20,
+     "example": "We have two tablets and one computer. Amina keeps tablet 1, the laboratory keeps tablet 2. At night both tablets are charged in the locked cupboard of the office. The key is with the nurse on duty."
+    },
+    {
+     "id": "access",
+     "title": "PIN, password and accounts",
+     "prompt": "What is our rule for PINs and passwords? What do we do when a colleague leaves or when a new person starts?",
+     "min": 20,
+     "example": "Every person has an own account. Nobody gives a password to anybody, also not in an emergency. PINs have six digits. When a person leaves, the nurse in charge tells the district on the same day, and the account is closed."
+    },
+    {
+     "id": "patients",
+     "title": "Information about patients",
+     "prompt": "Where may we write names, results and photos of patients, and where not?",
+     "min": 20,
+     "example": "Names and results belong only in the register and in the health app. We never send them in a group chat or by normal email. We take photos of patients only when a clinician needs them for the treatment, with written consent, and with the work device."
+    },
+    {
+     "id": "messages",
+     "title": "Messages, links and apps",
+     "prompt": "What do we do with strange messages, links and new apps? Whom do we ask?",
+     "min": 20,
+     "example": "We do not open links in messages that make us hurry. We show them to Paul, who calls the district. New apps come only from the official store or from the district team. Nobody installs games on a work tablet."
+    },
+    {
+     "id": "lost",
+     "title": "A device is lost or stolen",
+     "prompt": "Write the steps for the first hour, with the telephone number of the office that must know.",
+     "min": 25,
+     "example": "1. Lock the device from another phone. 2. Call the district IT officer (the number is on the wall). 3. Tell the nurse in charge. 4. Change the password. 5. Write down when it happened and which records had not been sent. We do not wait until the next day."
+    },
+    {
+     "id": "review",
+     "title": "How we keep the rules alive",
+     "prompt": "When do we talk about these rules, how do new colleagues learn them, and when do we check the page again?",
+     "min": 20,
+     "example": "We read the page together on the first Monday of every quarter. New colleagues get it on their first day and do the course DL 104 in their first month. In March we check whether the telephone numbers are still right."
+    }
+   ],
+   "checklist": [
+    "Every rule is a sentence that a new colleague understands",
+    "The page contains no PIN, no password and no name of a patient",
+    "The number for a lost device is written on paper",
+    "Somebody is responsible for the page",
+    "I have shown the page to at least one colleague"
+   ]
+  },
+  "fr": {
+   "title": "Écrire les règles de sécurité de votre lieu de travail",
+   "intro": "Vous écrivez une page avec les règles de sécurité numérique de votre centre de santé ou de votre équipe. Chaque partie contient une question et un exemple du pays d’exercice. Les phrases courtes sont les meilleures, car chaque collègue doit comprendre la page. N’écrivez ni vrais PIN, ni mots de passe, ni noms de patients.\n\nVotre texte reste dans ce navigateur. À la fin, vous pouvez le télécharger, l’imprimer et l’afficher au bureau.",
+   "debrief": "Une règle fonctionne quand les gens la connaissent et quand elle convient à leur journée. Lisez votre page à voix haute à la prochaine réunion. Demandez quelle règle est difficile à suivre, et changez la façon de travailler, pas seulement le papier. Relisez la page après trois mois.",
+   "spec": {
+    "sections": [
+     {
+      "id": "devices",
+      "title": "Nos appareils",
+      "prompt": "Quels téléphones, tablettes et ordinateurs utilisons-nous pour le travail ? Qui garde chacun, et où est-il la nuit ?",
+      "min": 20,
+      "example": "Nous avons deux tablettes et un ordinateur. Amina garde la tablette 1, le laboratoire garde la tablette 2. La nuit, les deux tablettes se chargent dans l’armoire fermée du bureau. L’infirmier de garde a la clé."
+     },
+     {
+      "id": "access",
+      "title": "PIN, mots de passe et comptes",
+      "prompt": "Quelle est notre règle pour les PIN et les mots de passe ? Que faisons-nous quand un collègue part ou quand une nouvelle personne arrive ?",
+      "min": 20,
+      "example": "Chaque personne a son propre compte. Personne ne donne son mot de passe, même en urgence. Les PIN ont six chiffres. Quand une personne part, l’infirmière responsable informe le district le même jour, et le compte est fermé."
+     },
+     {
+      "id": "patients",
+      "title": "Les informations sur les patients",
+      "prompt": "Où pouvons-nous écrire des noms, des résultats et des photos de patients, et où est-ce interdit ?",
+      "min": 20,
+      "example": "Les noms et les résultats restent dans le registre et dans l’application de santé. Nous ne les envoyons jamais dans un groupe de discussion ni par e-mail ordinaire. Nous photographions un patient seulement si le soignant en a besoin pour le traitement, avec un accord écrit et avec l’appareil de travail."
+     },
+     {
+      "id": "messages",
+      "title": "Messages, liens et applications",
+      "prompt": "Que faisons-nous avec les messages étranges, les liens et les nouvelles applications ? À qui demandons-nous conseil ?",
+      "min": 20,
+      "example": "Nous n’ouvrons pas les liens des messages qui nous pressent. Nous les montrons à Paul, qui appelle le district. Les nouvelles applications viennent seulement du magasin officiel ou de l’équipe du district. Personne n’installe de jeux sur une tablette de travail."
+     },
+     {
+      "id": "lost",
+      "title": "Un appareil est perdu ou volé",
+      "prompt": "Écrivez les étapes de la première heure, avec le numéro du bureau à prévenir.",
+      "min": 25,
+      "example": "1. Verrouiller l’appareil depuis un autre téléphone. 2. Appeler l’informaticien du district (le numéro est au mur). 3. Prévenir l’infirmière responsable. 4. Changer le mot de passe. 5. Noter quand c’est arrivé et quelles fiches n’étaient pas envoyées. Nous n’attendons pas le lendemain."
+     },
+     {
+      "id": "review",
+      "title": "Comment garder les règles vivantes",
+      "prompt": "Quand parlons-nous de ces règles, comment les nouveaux collègues les apprennent-ils, et quand relisons-nous la page ?",
+      "min": 20,
+      "example": "Nous lisons la page ensemble le premier lundi de chaque trimestre. Les nouveaux collègues la reçoivent le premier jour et suivent le cours DL 104 pendant leur premier mois. En mars, nous vérifions si les numéros de téléphone sont encore justes."
+     }
+    ],
+    "checklist": [
+     "Chaque règle est une phrase qu’un nouveau collègue comprend",
+     "La page ne contient ni PIN, ni mot de passe, ni nom de patient",
+     "Le numéro pour un appareil perdu est écrit sur papier",
+     "Une personne est responsable de la page",
+     "J’ai montré la page à au moins un collègue"
+    ]
+   }
+  }
+ },
+ {
+  "id": "dl-mother-asks",
+  "academy": "literacy",
+  "title": "A mother asks: what do you write about my child?",
+  "type": "scenario",
+  "minutes": 15,
+  "intro": "A tablet can build trust, or it can destroy it. In this story you visit Mrs Sira Kamara and her baby. She has questions, her neighbours are curious, and the only telephone in the house belongs to her husband.\n\nChoose what you say and do. After each choice you read what happens. You can repeat the story as often as you like.",
+  "debrief": "You did three things that build trust: you showed the screen, you said who can read the information, and you asked before you used a shared telephone. Practise the explanation in your own language, and make it shorter than one minute. Then use the same words in every house.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "You visit a house in the village. Mrs Sira Kamara has a baby of three months. You take out your tablet, and her face changes. She asks: **\"What are you writing about my child in this machine?\"** What do you do?",
+     "options": [
+      {
+       "t": "Put the tablet on your knees so that she can see it, and explain in simple words what you write and why",
+       "to": "b",
+       "fb": "Right. You answer the question, you show the screen, and you give her time. People trust what they can see."
+      },
+      {
+       "t": "Say: \"This is the rule of the ministry, I have to do it\"",
+       "to": "a2",
+       "ok": false,
+       "fb": "It is true that you have to do it, but it does not answer her question. She may give wrong answers or not open the door next time."
+      },
+      {
+       "t": "Type quickly and say: \"Nothing important\"",
+       "to": "a2",
+       "ok": false,
+       "fb": "This is not honest. Health information is important, and she has a right to know what you record."
+      }
+     ]
+    },
+    "a2": {
+     "text": "She pulls the baby closer and says nothing more. Your colleague waits outside. What now?",
+     "options": [
+      {
+       "t": "Put the tablet away for a moment, say that her question was good, and answer it calmly",
+       "to": "b",
+       "fb": "Good. A calm minute now saves you a closed door next month."
+      },
+      {
+       "t": "Write \"refused\" and go to the next house",
+       "to": "z",
+       "ok": false,
+       "fb": "She did not refuse. She asked a question, and the baby still needs the vaccine."
+      }
+     ]
+    },
+    "b": {
+     "text": "She listens and says: **\"My neighbour says that the telephone sends our photos to people in the city.\"** What do you answer?",
+     "options": [
+      {
+       "t": "\"I take no photo today. I write the name, the birth date and the vaccines. The information goes to the health centre, and only health staff can open it with their own password.\"",
+       "to": "c",
+       "fb": "You say exactly what is recorded, where it goes and who can read it. You also say what you do not do."
+      },
+      {
+       "t": "\"Your neighbour does not understand technology.\"",
+       "to": "b",
+       "ok": false,
+       "fb": "You attack her neighbour, and the worry stays. Answer the worry itself."
+      },
+      {
+       "t": "\"Do not worry, everything on the internet is safe.\"",
+       "to": "b",
+       "ok": false,
+       "fb": "Nobody can promise this, and she knows it. Say what you do to protect her information."
+      }
+     ]
+    },
+    "c": {
+     "text": "She agrees, and you begin. Two neighbours come closer and look at the tablet. On the screen is the page with her HIV test during pregnancy. What do you do?",
+     "options": [
+      {
+       "t": "Turn the tablet or lock the screen, and ask Mrs Kamara where you can talk in private",
+       "to": "d",
+       "fb": "Right. The screen is a part of the health record. Nobody else may read it, also not friends and family."
+      },
+      {
+       "t": "Go on, because neighbours know everything anyway",
+       "to": "z",
+       "ok": false,
+       "fb": "A test result that neighbours read cannot be taken back. It can change a whole life."
+      },
+      {
+       "t": "Ask the neighbours loudly not to read the HIV test",
+       "to": "z",
+       "ok": false,
+       "fb": "Now everybody knows that there is an HIV test. Never say the subject aloud."
+      }
+     ]
+    },
+    "d": {
+     "text": "You sit inside the house. The app wants to send a reminder for the next vaccine by SMS. The telephone belongs to her husband. What do you do?",
+     "options": [
+      {
+       "t": "Ask her: \"Is it all right for you when a message about the vaccine comes to this number, or do you want another way?\"",
+       "to": "e",
+       "fb": "You ask before you use a shared number. Some women have good reasons to say no, and she does not need to explain them."
+      },
+      {
+       "t": "Enter the number, because it is the only telephone in the house",
+       "to": "d",
+       "ok": false,
+       "fb": "A shared telephone means that others read the message. She must decide."
+      },
+      {
+       "t": "Leave the number empty and say nothing",
+       "to": "e",
+       "ok": false,
+       "fb": "You protect her, but she loses the reminder without knowing it. Ask her, and offer another way, such as a visit or the date on the card."
+      }
+     ]
+    },
+    "e": {
+     "text": "She chooses a visit instead of an SMS. You have finished. How do you end the conversation?",
+     "options": [
+      {
+       "t": "Read back what you wrote, ask whether it is right, write the date on her paper card, and say how she can ask questions later",
+       "to": "f",
+       "fb": "Excellent. She checks the data with you, she has the date in her hand, and she knows whom to ask."
+      },
+      {
+       "t": "Close the tablet and say goodbye",
+       "to": "f",
+       "ok": false,
+       "fb": "It works, but you miss the best moment to find a mistake: she knows her data better than anybody."
+      }
+     ]
+    },
+    "f": {
+     "text": "**Mrs Kamara smiles and says: \"Come again next month.\"** The record is right, nobody else has read it, and she knows what happens with her information.",
+     "end": "good"
+    },
+    "z": {
+     "text": "**The trust is lost.** Mrs Kamara does not come to the next vaccination, and in the village people say that the machine tells everything. Start again and choose another way.",
+     "end": "bad"
+    }
+   }
+  },
+  "fr": {
+   "title": "Une mère demande : qu’écrivez-vous sur mon enfant ?",
+   "intro": "Une tablette peut créer la confiance, ou la détruire. Dans cette histoire, vous rendez visite à Mme Sira Kamara et à son bébé. Elle a des questions, ses voisines sont curieuses, et le seul téléphone de la maison appartient à son mari.\n\nChoisissez ce que vous dites et faites. Après chaque choix, vous lisez ce qui se passe. Vous pouvez recommencer l’histoire autant de fois que vous voulez.",
+   "debrief": "Vous avez fait trois choses qui créent la confiance : vous avez montré l’écran, dit qui peut lire les informations et demandé avant d’utiliser un téléphone partagé. Exercez l’explication dans votre propre langue, en moins d’une minute. Utilisez ensuite les mêmes mots dans chaque maison.",
+   "spec": {
+    "start": "a",
+    "nodes": {
+     "a": {
+      "text": "Vous visitez une maison au village. Mme Sira Kamara a un bébé de trois mois. Vous sortez votre tablette, et son visage change. Elle demande : **« Qu’est-ce que vous écrivez sur mon enfant dans cette machine ? »** Que faites-vous ?",
+      "options": [
+       {
+        "t": "Poser la tablette sur vos genoux pour qu’elle voie l’écran, et expliquer avec des mots simples ce que vous écrivez et pourquoi",
+        "to": "b",
+        "fb": "Juste. Vous répondez à la question, vous montrez l’écran et vous lui laissez du temps. On fait confiance à ce que l’on voit."
+       },
+       {
+        "t": "Dire : « C’est la règle du ministère, je dois le faire »",
+        "to": "a2",
+        "ok": false,
+        "fb": "C’est vrai, mais cela ne répond pas à sa question. Elle risque de donner de fausses réponses ou de ne plus ouvrir la porte."
+       },
+       {
+        "t": "Taper vite et dire : « Rien d’important »",
+        "to": "a2",
+        "ok": false,
+        "fb": "Ce n’est pas honnête. Les informations de santé sont importantes, et elle a le droit de savoir ce que vous notez."
+       }
+      ]
+     },
+     "a2": {
+      "text": "Elle serre le bébé contre elle et ne dit plus rien. Votre collègue attend dehors. Et maintenant ?",
+      "options": [
+       {
+        "t": "Ranger la tablette un moment, dire que sa question était bonne et y répondre calmement",
+        "to": "b",
+        "fb": "Bien. Une minute calme maintenant vous évite une porte fermée le mois prochain."
+       },
+       {
+        "t": "Écrire « refus » et passer à la maison suivante",
+        "to": "z",
+        "ok": false,
+        "fb": "Elle n’a pas refusé. Elle a posé une question, et le bébé a toujours besoin du vaccin."
+       }
+      ]
+     },
+     "b": {
+      "text": "Elle écoute et dit : **« Ma voisine dit que le téléphone envoie nos photos à des gens de la ville. »** Que répondez-vous ?",
+      "options": [
+       {
+        "t": "« Je ne prends pas de photo aujourd’hui. J’écris le nom, la date de naissance et les vaccins. Les informations vont au centre de santé, et seul le personnel de santé peut les ouvrir avec son propre mot de passe. »",
+        "to": "c",
+        "fb": "Vous dites exactement ce qui est noté, où cela va et qui peut le lire. Vous dites aussi ce que vous ne faites pas."
+       },
+       {
+        "t": "« Votre voisine ne comprend pas la technologie. »",
+        "to": "b",
+        "ok": false,
+        "fb": "Vous attaquez sa voisine, et l’inquiétude reste. Répondez à l’inquiétude elle-même."
+       },
+       {
+        "t": "« Ne vous inquiétez pas, tout est sûr sur internet. »",
+        "to": "b",
+        "ok": false,
+        "fb": "Personne ne peut le promettre, et elle le sait. Dites ce que vous faites pour protéger ses informations."
+       }
+      ]
+     },
+     "c": {
+      "text": "Elle accepte, et vous commencez. Deux voisines s’approchent et regardent la tablette. À l’écran se trouve la page avec son test VIH de la grossesse. Que faites-vous ?",
+      "options": [
+       {
+        "t": "Tourner la tablette ou verrouiller l’écran, et demander à Mme Kamara où parler en privé",
+        "to": "d",
+        "fb": "Juste. L’écran fait partie du dossier de santé. Personne d’autre ne doit le lire, ni les amis ni la famille."
+       },
+       {
+        "t": "Continuer, car les voisines savent déjà tout",
+        "to": "z",
+        "ok": false,
+        "fb": "Un résultat lu par les voisines ne peut plus être repris. Il peut changer toute une vie."
+       },
+       {
+        "t": "Demander à voix haute aux voisines de ne pas lire le test VIH",
+        "to": "z",
+        "ok": false,
+        "fb": "Maintenant tout le monde sait qu’il y a un test VIH. Ne dites jamais le sujet à voix haute."
+       }
+      ]
+     },
+     "d": {
+      "text": "Vous êtes assises dans la maison. L’application veut envoyer un rappel par SMS pour le prochain vaccin. Le téléphone appartient au mari. Que faites-vous ?",
+      "options": [
+       {
+        "t": "Lui demander : « Êtes-vous d’accord pour recevoir un message sur le vaccin à ce numéro, ou préférez-vous une autre façon ? »",
+        "to": "e",
+        "fb": "Vous demandez avant d’utiliser un numéro partagé. Certaines femmes ont de bonnes raisons de dire non, et elles n’ont pas à les expliquer."
+       },
+       {
+        "t": "Saisir le numéro, car c’est le seul téléphone de la maison",
+        "to": "d",
+        "ok": false,
+        "fb": "Un téléphone partagé veut dire que d’autres lisent le message. C’est à elle de décider."
+       },
+       {
+        "t": "Laisser le numéro vide sans rien dire",
+        "to": "e",
+        "ok": false,
+        "fb": "Vous la protégez, mais elle perd le rappel sans le savoir. Demandez-lui et proposez une autre façon, comme une visite ou la date sur la carte."
+       }
+      ]
+     },
+     "e": {
+      "text": "Elle choisit une visite plutôt qu’un SMS. Vous avez terminé. Comment finissez-vous la conversation ?",
+      "options": [
+       {
+        "t": "Relire avec elle ce que vous avez écrit, demander si c’est juste, noter la date sur sa carte et dire comment poser des questions plus tard",
+        "to": "f",
+        "fb": "Excellent. Elle vérifie les données avec vous, elle a la date en main et elle sait à qui demander."
+       },
+       {
+        "t": "Fermer la tablette et dire au revoir",
+        "to": "f",
+        "ok": false,
+        "fb": "Cela marche, mais vous manquez le meilleur moment pour trouver une erreur : elle connaît ses données mieux que personne."
+       }
+      ]
+     },
+     "f": {
+      "text": "**Mme Kamara sourit et dit : « Revenez le mois prochain. »** La fiche est juste, personne d’autre ne l’a lue, et elle sait ce que deviennent ses informations.",
+      "end": "good"
+     },
+     "z": {
+      "text": "**La confiance est perdue.** Mme Kamara ne vient pas à la vaccination suivante, et au village on dit que la machine raconte tout. Recommencez et choisissez une autre voie.",
+      "end": "bad"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "dl-downtime",
+  "academy": "literacy",
+  "title": "The app does not work, and forty mothers are waiting",
+  "type": "scenario",
+  "minutes": 15,
+  "intro": "Sooner or later every digital system stops: no network, no power, or a server that does not answer. Then your way of working decides whether patients and data are safe.\n\nIn this story the vaccination session begins, and the health app does not open. Take one decision after another. After each choice you read what happens, and you can start again at any time.",
+  "debrief": "The order was: simple causes for a few minutes, then paper with the same fields, then entry on the same day with the real date, then a count. Look for the paper forms in your own health centre today. If you cannot find them in one minute, prepare a folder now.",
+  "spec": {
+   "start": "a",
+   "nodes": {
+    "a": {
+     "text": "It is 08:05. Forty women with children wait for the vaccination session. You open the tablet, and the health app shows: **\"Cannot connect. Try again later.\"** What do you do first?",
+     "options": [
+      {
+       "t": "Look at the simple causes for two minutes: battery, flight mode, network, date and time",
+       "to": "b",
+       "fb": "Right. Two minutes are enough for the simple causes, and they solve many cases."
+      },
+      {
+       "t": "Delete the app and install it again",
+       "to": "z",
+       "ok": false,
+       "fb": "On the tablet were 12 records from yesterday that had not been sent. When you delete the app, they are gone for ever."
+      },
+      {
+       "t": "Send the women home and ask them to come next week",
+       "to": "a2",
+       "ok": false,
+       "fb": "Some of them walked for two hours. Many will not come back. Care never waits for a computer."
+      }
+     ]
+    },
+    "a2": {
+     "text": "The first women stand up. The nurse in charge looks at you. What now?",
+     "options": [
+      {
+       "t": "Ask the women to stay, and prepare to work on paper",
+       "to": "c",
+       "fb": "Good. The session goes on, and the data will follow."
+      },
+      {
+       "t": "Tell them that the server in the capital is to blame",
+       "to": "a2",
+       "ok": false,
+       "fb": "This helps nobody in the room. Find a way to vaccinate now."
+      }
+     ]
+    },
+    "b": {
+     "text": "The battery is full, the date is right, flight mode is off. A colleague has the same message on her phone. The problem is not your tablet. What next?",
+     "options": [
+      {
+       "t": "Start the session with the paper forms, and call the support number once",
+       "to": "c",
+       "fb": "Right. When two devices show the same message, the cause is usually the network or the server. Paper starts at once, and support knows about the problem."
+      },
+      {
+       "t": "Keep trying until it works",
+       "to": "b",
+       "ok": false,
+       "fb": "The queue grows, and nothing changes. Set a limit: after five minutes, paper."
+      }
+     ]
+    },
+    "c": {
+     "text": "You take out the paper forms. What do you write on them so that nothing is missing later?",
+     "options": [
+      {
+       "t": "The same fields as in the app: identity number or name with birth date, date of the visit, vaccine, batch number, and your initials",
+       "to": "d",
+       "fb": "Right. The person who types it in the evening must not guess anything."
+      },
+      {
+       "t": "Only a mark on a tally sheet for each vaccine",
+       "to": "d2",
+       "ok": false,
+       "fb": "The total will be right, but nobody can say which child received which vaccine."
+      },
+      {
+       "t": "Nothing. You will remember it",
+       "to": "d2",
+       "ok": false,
+       "fb": "After forty children nobody remembers batch numbers and birth dates."
+      }
+     ]
+    },
+    "d2": {
+     "text": "After ten children you notice that names and dates are missing. What do you do?",
+     "options": [
+      {
+       "t": "Stop for a moment, take the complete paper form, and copy the first ten from the mothers' cards while they still wait",
+       "to": "d",
+       "fb": "Good. The mothers are still here, so the gap can be closed now."
+      },
+      {
+       "t": "Invent the missing data in the evening",
+       "to": "z",
+       "ok": false,
+       "fb": "Invented data is worse than missing data. A child could miss a dose because of it."
+      }
+     ]
+    },
+    "d": {
+     "text": "At 14:30 the app works again. There are 38 paper forms on the table. How do you go on?",
+     "options": [
+      {
+       "t": "First send the 12 old records, then enter the forms today with the real date of the visit, and mark each form as entered",
+       "to": "e",
+       "fb": "Right. The mark on the form prevents that a child is entered twice."
+      },
+      {
+       "t": "Enter them with the date and time of now, because this is faster",
+       "to": "d",
+       "ok": false,
+       "fb": "The date of a vaccine decides when the next one is due. Enter the day on which the child was vaccinated."
+      },
+      {
+       "t": "Put the forms in a drawer until the end of the month",
+       "to": "e2",
+       "ok": false,
+       "fb": "At the end of the month there are three sessions in the drawer, and one form is missing."
+      }
+     ]
+    },
+    "e2": {
+     "text": "The next morning a mother comes back with a feverish child. The vaccine of yesterday is not in the app. What do you do?",
+     "options": [
+      {
+       "t": "Look at the paper form, treat the child, and enter all the forms today",
+       "to": "e",
+       "fb": "Good. Now you see why the same day is the best day."
+      },
+      {
+       "t": "Tell her that there is no record of a vaccine",
+       "to": "e2",
+       "ok": false,
+       "fb": "The record exists, on paper in your drawer. Look there first."
+      }
+     ]
+    },
+    "e": {
+     "text": "All forms are entered. What is the last step of the day?",
+     "options": [
+      {
+       "t": "Count: 38 forms, 38 records in the app, sent. Then file the paper safely and write the time of the failure in the logbook",
+       "to": "f",
+       "fb": "Excellent. The count proves that nothing is lost, and the logbook helps the support team."
+      },
+      {
+       "t": "Throw the paper forms into the waste basket",
+       "to": "z",
+       "ok": false,
+       "fb": "The forms carry names and health information. Keep them locked as long as your rule says, and then destroy them safely."
+      }
+     ]
+    },
+    "f": {
+     "text": "**Forty mothers were served, 38 children were vaccinated, and every record is right.** The app was down for six hours, and nobody lost anything.",
+     "end": "good"
+    },
+    "z": {
+     "text": "**Data is lost or false, or private papers lie around.** The team will need weeks to repair it. Start again and choose another way.",
+     "end": "bad"
+    }
+   }
+  },
+  "fr": {
+   "title": "L’application ne marche pas, et quarante mères attendent",
+   "intro": "Tôt ou tard, chaque système numérique s’arrête : pas de réseau, pas de courant, ou un serveur qui ne répond pas. Votre façon de travailler décide alors si les patients et les données sont en sécurité.\n\nDans cette histoire, la séance de vaccination commence et l’application de santé ne s’ouvre pas. Prenez une décision après l’autre. Après chaque choix, vous lisez ce qui se passe, et vous pouvez recommencer à tout moment.",
+   "debrief": "L’ordre était : les causes simples pendant quelques minutes, puis le papier avec les mêmes champs, puis la saisie le jour même avec la vraie date, puis un compte. Cherchez aujourd’hui les fiches papier de votre centre de santé. Si vous ne les trouvez pas en une minute, préparez un classeur maintenant.",
+   "spec": {
+    "start": "a",
+    "nodes": {
+     "a": {
+      "text": "Il est 8 h 05. Quarante femmes avec leurs enfants attendent la séance de vaccination. Vous ouvrez la tablette, et l’application de santé affiche : **« Connexion impossible. Réessayez plus tard. »** Que faites-vous d’abord ?",
+      "options": [
+       {
+        "t": "Regarder les causes simples pendant deux minutes : batterie, mode avion, réseau, date et heure",
+        "to": "b",
+        "fb": "Juste. Deux minutes suffisent pour les causes simples, et elles règlent beaucoup de cas."
+       },
+       {
+        "t": "Supprimer l’application et l’installer de nouveau",
+        "to": "z",
+        "ok": false,
+        "fb": "La tablette contenait 12 fiches d’hier non envoyées. Si vous supprimez l’application, elles sont perdues pour toujours."
+       },
+       {
+        "t": "Renvoyer les femmes et leur demander de revenir la semaine prochaine",
+        "to": "a2",
+        "ok": false,
+        "fb": "Certaines ont marché deux heures. Beaucoup ne reviendront pas. Les soins n’attendent jamais un ordinateur."
+       }
+      ]
+     },
+     "a2": {
+      "text": "Les premières femmes se lèvent. L’infirmière responsable vous regarde. Et maintenant ?",
+      "options": [
+       {
+        "t": "Demander aux femmes de rester et se préparer à travailler sur papier",
+        "to": "c",
+        "fb": "Bien. La séance continue, et les données suivront."
+       },
+       {
+        "t": "Leur dire que c’est la faute du serveur de la capitale",
+        "to": "a2",
+        "ok": false,
+        "fb": "Cela n’aide personne dans la salle. Trouvez une façon de vacciner maintenant."
+       }
+      ]
+     },
+     "b": {
+      "text": "La batterie est pleine, la date est juste, le mode avion est désactivé. Une collègue a le même message sur son téléphone. Le problème ne vient pas de votre tablette. Que faire ensuite ?",
+      "options": [
+       {
+        "t": "Commencer la séance avec les fiches papier et appeler une fois le numéro d’assistance",
+        "to": "c",
+        "fb": "Juste. Quand deux appareils affichent le même message, la cause est le plus souvent le réseau ou le serveur. Le papier démarre tout de suite, et l’assistance est au courant."
+       },
+       {
+        "t": "Réessayer jusqu’à ce que cela marche",
+        "to": "b",
+        "ok": false,
+        "fb": "La file s’allonge et rien ne change. Fixez une limite : après cinq minutes, le papier."
+       }
+      ]
+     },
+     "c": {
+      "text": "Vous sortez les fiches papier. Qu’écrivez-vous pour que rien ne manque plus tard ?",
+      "options": [
+       {
+        "t": "Les mêmes champs que dans l’application : numéro d’identité ou nom avec date de naissance, date de la visite, vaccin, numéro de lot et vos initiales",
+        "to": "d",
+        "fb": "Juste. La personne qui saisit le soir ne doit rien deviner."
+       },
+       {
+        "t": "Seulement un trait sur la feuille de pointage pour chaque vaccin",
+        "to": "d2",
+        "ok": false,
+        "fb": "Le total sera juste, mais personne ne pourra dire quel enfant a reçu quel vaccin."
+       },
+       {
+        "t": "Rien. Vous vous en souviendrez",
+        "to": "d2",
+        "ok": false,
+        "fb": "Après quarante enfants, personne ne se souvient des numéros de lot et des dates de naissance."
+       }
+      ]
+     },
+     "d2": {
+      "text": "Après dix enfants, vous remarquez que des noms et des dates manquent. Que faites-vous ?",
+      "options": [
+       {
+        "t": "Vous arrêter un moment, prendre la fiche complète et recopier les dix premiers depuis les cartes des mères pendant qu’elles attendent encore",
+        "to": "d",
+        "fb": "Bien. Les mères sont encore là : le trou peut être comblé maintenant."
+       },
+       {
+        "t": "Inventer les données manquantes le soir",
+        "to": "z",
+        "ok": false,
+        "fb": "Une donnée inventée est pire qu’une donnée manquante. Un enfant pourrait manquer une dose à cause d’elle."
+       }
+      ]
+     },
+     "d": {
+      "text": "À 14 h 30, l’application marche de nouveau. Il y a 38 fiches papier sur la table. Comment continuez-vous ?",
+      "options": [
+       {
+        "t": "Envoyer d’abord les 12 anciennes fiches, puis saisir aujourd’hui les fiches papier avec la vraie date de la visite, et marquer chaque fiche saisie",
+        "to": "e",
+        "fb": "Juste. La marque sur la fiche évite de saisir un enfant deux fois."
+       },
+       {
+        "t": "Les saisir avec la date et l’heure de maintenant, car c’est plus rapide",
+        "to": "d",
+        "ok": false,
+        "fb": "La date d’un vaccin décide de la date du suivant. Saisissez le jour où l’enfant a été vacciné."
+       },
+       {
+        "t": "Mettre les fiches dans un tiroir jusqu’à la fin du mois",
+        "to": "e2",
+        "ok": false,
+        "fb": "À la fin du mois, il y a trois séances dans le tiroir, et une fiche manque."
+       }
+      ]
+     },
+     "e2": {
+      "text": "Le lendemain matin, une mère revient avec un enfant fiévreux. Le vaccin d’hier n’est pas dans l’application. Que faites-vous ?",
+      "options": [
+       {
+        "t": "Regarder la fiche papier, soigner l’enfant et saisir toutes les fiches aujourd’hui",
+        "to": "e",
+        "fb": "Bien. Vous voyez maintenant pourquoi le jour même est le meilleur jour."
+       },
+       {
+        "t": "Lui dire qu’il n’y a aucune trace d’un vaccin",
+        "to": "e2",
+        "ok": false,
+        "fb": "La trace existe, sur papier, dans votre tiroir. Regardez d’abord là."
+       }
+      ]
+     },
+     "e": {
+      "text": "Toutes les fiches sont saisies. Quelle est la dernière étape de la journée ?",
+      "options": [
+       {
+        "t": "Compter : 38 fiches papier, 38 fiches dans l’application, envoyées. Puis ranger le papier en sécurité et noter l’heure de la panne dans le cahier",
+        "to": "f",
+        "fb": "Excellent. Le compte prouve que rien n’est perdu, et le cahier aide l’équipe d’assistance."
+       },
+       {
+        "t": "Jeter les fiches papier à la corbeille",
+        "to": "z",
+        "ok": false,
+        "fb": "Les fiches portent des noms et des informations de santé. Gardez-les sous clé aussi longtemps que votre règle le demande, puis détruisez-les en sécurité."
+       }
+      ]
+     },
+     "f": {
+      "text": "**Quarante mères ont été reçues, 38 enfants ont été vaccinés, et chaque fiche est juste.** L’application est restée en panne six heures, et personne n’a rien perdu.",
+      "end": "good"
+     },
+     "z": {
+      "text": "**Des données sont perdues ou fausses, ou des papiers privés traînent.** L’équipe aura besoin de semaines pour réparer. Recommencez et choisissez une autre voie.",
+      "end": "bad"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "dl-sheet-first",
+  "academy": "literacy",
+  "title": "Your first formulas: totals and averages",
+  "type": "sheet",
+  "minutes": 20,
+  "intro": "The table shows the outpatient visits of Kora Health Centre in six months. The totals are missing. You write one formula, copy it down, and let the spreadsheet calculate the sum, the average and the highest value. All numbers are invented.\n\nClick a cell, type a formula that begins with `=` in the line above the table, and press Enter. While you type, you can click a cell to put its name into the formula.",
+  "debrief": "You typed a formula only once and copied it for the other months. When a number in the table changes, every result changes with it. This is the reason why you should never type a total by hand into a spreadsheet.",
+  "spec": {
+   "cols": 4,
+   "rows": 10,
+   "cells": {
+    "A1": "Month",
+    "B1": "Under 5 years",
+    "C1": "5 years and over",
+    "D1": "All visits",
+    "A2": "January",
+    "B2": 120,
+    "C2": 210,
+    "A3": "February",
+    "B3": 134,
+    "C3": 198,
+    "A4": "March",
+    "B4": 151,
+    "C4": 223,
+    "A5": "April",
+    "B5": 98,
+    "C5": 187,
+    "A6": "May",
+    "B6": 142,
+    "C6": 231,
+    "A7": "June",
+    "B7": 165,
+    "C7": 246,
+    "A8": "Total",
+    "A9": "Average per month",
+    "A10": "Highest month"
+   },
+   "tasks": [
+    {
+     "task": "Add the two age groups of January in cell **D2**.",
+     "hint": "Click D2, type `=B2+C2` and press Enter.",
+     "cell": "D2",
+     "solution": "=B2+C2",
+     "good": "330 visits. The sign = tells the spreadsheet: calculate this."
+    },
+    {
+     "task": "Copy the formula down to June (**D2 to D7**).",
+     "hint": "Click D2, then use the button \"Copy down\". The names of the cells move along.",
+     "cell": "D2:D7",
+     "solution": "=B2+C2",
+     "good": "In D3 the formula is now =B3+C3. The spreadsheet moved the names of the cells for you."
+    },
+    {
+     "task": "Calculate the total of each column in **B8, C8 and D8**.",
+     "hint": "In B8 write `=SUM(B2:B7)`. The colon means \"from … to\". Then do the same in C8 and D8.",
+     "cell": "B8:D8",
+     "solution": "=SUM(B2:B7)",
+     "good": "810 and 1,295 make 2,105. Two ways lead to the same total, and this is a good check."
+    },
+    {
+     "task": "What is the average number of visits per month? Write the formula in **D9**.",
+     "hint": "`=AVERAGE(D2:D7)`. Take only the months, not the total.",
+     "cell": "D9",
+     "solution": "=AVERAGE(D2:D7)",
+     "good": "About 351 visits in a normal month. If the total had been included, the average would be far too high."
+    },
+    {
+     "task": "Which value is the highest? Write the formula in **D10**.",
+     "hint": "`=MAX(D2:D7)`. For the lowest value, the function is MIN.",
+     "cell": "D10",
+     "solution": "=MAX(D2:D7)",
+     "good": "411 visits, in June. Now you know how much staff and medicine a busy month needs."
+    }
+   ]
+  },
+  "fr": {
+   "title": "Vos premières formules : totaux et moyennes",
+   "intro": "Le tableau montre les visites ambulatoires du centre de santé de Kora pendant six mois. Les totaux manquent. Vous écrivez une formule, vous la copiez vers le bas, et vous laissez le tableur calculer la somme, la moyenne et la valeur la plus élevée. Tous les chiffres sont inventés.\n\nCliquez sur une cellule, tapez dans la ligne au-dessus du tableau une formule qui commence par `=`, puis appuyez sur Entrée. Pendant la saisie, un clic sur une cellule met son nom dans la formule.",
+   "debrief": "Vous avez tapé la formule une seule fois et l’avez copiée pour les autres mois. Quand un chiffre du tableau change, chaque résultat change avec lui. C’est pourquoi il ne faut jamais taper un total à la main dans un tableur.",
+   "spec": {
+    "cells": {
+     "A1": "Mois",
+     "B1": "Moins de 5 ans",
+     "C1": "5 ans et plus",
+     "D1": "Toutes les visites",
+     "A2": "Janvier",
+     "B2": 120,
+     "C2": 210,
+     "A3": "Février",
+     "B3": 134,
+     "C3": 198,
+     "A4": "Mars",
+     "B4": 151,
+     "C4": 223,
+     "A5": "Avril",
+     "B5": 98,
+     "C5": 187,
+     "A6": "Mai",
+     "B6": 142,
+     "C6": 231,
+     "A7": "Juin",
+     "B7": 165,
+     "C7": 246,
+     "A8": "Total",
+     "A9": "Moyenne par mois",
+     "A10": "Mois le plus élevé"
+    },
+    "tasks": [
+     {
+      "task": "Additionnez les deux groupes d’âge de janvier dans la cellule **D2**.",
+      "hint": "Cliquez sur D2, tapez `=B2+C2` et appuyez sur Entrée.",
+      "cell": "D2",
+      "solution": "=B2+C2",
+      "good": "330 visites. Le signe = dit au tableur : calcule."
+     },
+     {
+      "task": "Copiez la formule jusqu’à juin (**D2 à D7**).",
+      "hint": "Cliquez sur D2, puis utilisez le bouton « Copier vers le bas ». Les noms des cellules avancent avec la formule.",
+      "cell": "D2:D7",
+      "solution": "=B2+C2",
+      "good": "En D3, la formule est maintenant =B3+C3. Le tableur a avancé les noms des cellules pour vous."
+     },
+     {
+      "task": "Calculez le total de chaque colonne en **B8, C8 et D8**.",
+      "hint": "En B8, écrivez `=SOMME(B2:B7)`. Les deux-points veulent dire « de … à ». Faites ensuite de même en C8 et D8.",
+      "cell": "B8:D8",
+      "solution": "=SOMME(B2:B7)",
+      "good": "810 et 1 295 font 2 105. Deux chemins mènent au même total : c’est un bon contrôle."
+     },
+     {
+      "task": "Quel est le nombre moyen de visites par mois ? Écrivez la formule en **D9**.",
+      "hint": "`=MOYENNE(D2:D7)`. Prenez seulement les mois, pas le total.",
+      "cell": "D9",
+      "solution": "=MOYENNE(D2:D7)",
+      "good": "Environ 351 visites dans un mois normal. Avec le total dans la formule, la moyenne serait beaucoup trop haute."
+     },
+     {
+      "task": "Quelle est la valeur la plus élevée ? Écrivez la formule en **D10**.",
+      "hint": "`=MAX(D2:D7)`. Pour la valeur la plus basse, la fonction est MIN.",
+      "cell": "D10",
+      "solution": "=MAX(D2:D7)",
+      "good": "411 visites, en juin. Vous savez maintenant combien de personnel et de médicaments demande un mois chargé."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dl-sheet-coverage",
+  "academy": "literacy",
+  "title": "Coverage and drop-out for four villages",
+  "type": "sheet",
+  "minutes": 25,
+  "intro": "A community health worker has counted the children under one year in four villages and the vaccines they received. You calculate the coverage and the drop-out rate, show them as percentages, and find the village that needs help first. All numbers are invented.\n\nClick a cell, type a formula that begins with `=`, and press Enter. The button with the % sign changes only the look of a cell, not its value.",
+  "debrief": "Two villages need attention, and for different reasons. In Mandi many children start and do not finish, so somebody must find out why they do not come back. In Sefa several children never start, so somebody must find them. The average of all villages looked good and showed neither problem.",
+  "spec": {
+   "cols": 6,
+   "rows": 6,
+   "cells": {
+    "A1": "Village",
+    "B1": "Children",
+    "C1": "Penta 1",
+    "D1": "Penta 3",
+    "E1": "Coverage Penta 3",
+    "F1": "Drop-out",
+    "A2": "Kora",
+    "B2": 120,
+    "C2": 112,
+    "D2": 104,
+    "A3": "Mandi",
+    "B3": 45,
+    "C3": 40,
+    "D3": 29,
+    "A4": "Duma",
+    "B4": 60,
+    "C4": 57,
+    "D4": 55,
+    "A5": "Sefa",
+    "B5": 38,
+    "C5": 30,
+    "D5": 28,
+    "A6": "All villages"
+   },
+   "fmt": {
+    "F2:F5": "0%",
+    "E6": "0%"
+   },
+   "tasks": [
+    {
+     "task": "Coverage is the number of children with Penta 3 divided by all children. Write the formula for Kora in **E2**.",
+     "hint": "`=D2/B2`. The part stands first, the whole stands second.",
+     "cell": "E2",
+     "solution": "=D2/B2",
+     "good": "0.87. As a percentage this is 87%."
+    },
+    {
+     "task": "Show **E2** as a percentage.",
+     "hint": "Click E2 and then the button with the % sign. Do not multiply by 100.",
+     "cell": "E2",
+     "solution": "=D2/B2",
+     "format": "%",
+     "good": "87%. The value in the cell is still 0.87, and only the look has changed."
+    },
+    {
+     "task": "Copy the formula down for the other villages (**E2 to E5**).",
+     "hint": "Click E2 and use \"Copy down\".",
+     "cell": "E2:E5",
+     "solution": "=D2/B2",
+     "good": "Mandi has 64%, Duma 92%, Sefa 74%."
+    },
+    {
+     "task": "The drop-out rate shows how many of the children who started did not finish. Write it in **F2** and copy it down to **F5**.",
+     "hint": "`=(C2-D2)/C2`. Divide by those who started, not by all children. The brackets are important.",
+     "cell": "F2:F5",
+     "solution": "=(C2-D2)/C2",
+     "good": "Mandi loses 28% of the children on the way. The other villages lose less than 8%."
+    },
+    {
+     "task": "Now add up the children and the doses of all villages in **B6, C6 and D6**.",
+     "hint": "`=SUM(B2:B5)` in B6, and the same for C6 and D6.",
+     "cell": "B6:D6",
+     "solution": "=SUM(B2:B5)",
+     "good": "263 children, 239 first doses, 216 third doses."
+    },
+    {
+     "task": "What is the coverage of all villages together? Write it in **E6**.",
+     "hint": "`=D6/B6`. Do not take the average of the four percentages, because the villages do not have the same size.",
+     "cell": "E6",
+     "solution": "=D6/B6",
+     "good": "82%. The average of the four percentages would be 79%, and this would be wrong, because small villages would count as much as large ones."
+    }
+   ]
+  },
+  "fr": {
+   "title": "Couverture et abandon pour quatre villages",
+   "intro": "Un agent de santé communautaire a compté les enfants de moins d’un an de quatre villages et les vaccins reçus. Vous calculez la couverture et le taux d’abandon, vous les affichez en pourcentage et vous trouvez le village qui a besoin d’aide en premier. Tous les chiffres sont inventés.\n\nCliquez sur une cellule, tapez une formule qui commence par `=` et appuyez sur Entrée. Le bouton avec le signe % change seulement l’affichage de la cellule, pas sa valeur.",
+   "debrief": "Deux villages demandent de l’attention, pour des raisons différentes. À Mandi, beaucoup d’enfants commencent et ne terminent pas : il faut savoir pourquoi ils ne reviennent pas. À Sefa, plusieurs enfants ne commencent jamais : il faut les trouver. La moyenne de tous les villages semblait bonne et ne montrait aucun des deux problèmes.",
+   "spec": {
+    "cells": {
+     "A1": "Village",
+     "B1": "Enfants",
+     "C1": "Penta 1",
+     "D1": "Penta 3",
+     "E1": "Couverture Penta 3",
+     "F1": "Abandon",
+     "A2": "Kora",
+     "B2": 120,
+     "C2": 112,
+     "D2": 104,
+     "A3": "Mandi",
+     "B3": 45,
+     "C3": 40,
+     "D3": 29,
+     "A4": "Duma",
+     "B4": 60,
+     "C4": 57,
+     "D4": 55,
+     "A5": "Sefa",
+     "B5": 38,
+     "C5": 30,
+     "D5": 28,
+     "A6": "Tous les villages"
+    },
+    "tasks": [
+     {
+      "task": "La couverture est le nombre d’enfants avec Penta 3 divisé par tous les enfants. Écrivez la formule pour Kora en **E2**.",
+      "hint": "`=D2/B2`. La partie vient en premier, le tout vient en second.",
+      "cell": "E2",
+      "solution": "=D2/B2",
+      "good": "0,87. En pourcentage, cela fait 87 %."
+     },
+     {
+      "task": "Affichez **E2** en pourcentage.",
+      "hint": "Cliquez sur E2, puis sur le bouton avec le signe %. Ne multipliez pas par 100.",
+      "cell": "E2",
+      "solution": "=D2/B2",
+      "format": "%",
+      "good": "87 %. La valeur de la cellule est toujours 0,87 : seul l’affichage a changé."
+     },
+     {
+      "task": "Copiez la formule vers le bas pour les autres villages (**E2 à E5**).",
+      "hint": "Cliquez sur E2 et utilisez « Copier vers le bas ».",
+      "cell": "E2:E5",
+      "solution": "=D2/B2",
+      "good": "Mandi a 64 %, Duma 92 %, Sefa 74 %."
+     },
+     {
+      "task": "Le taux d’abandon montre combien d’enfants ont commencé sans terminer. Écrivez-le en **F2** et copiez-le jusqu’à **F5**.",
+      "hint": "`=(C2-D2)/C2`. Divisez par ceux qui ont commencé, pas par tous les enfants. Les parenthèses sont importantes.",
+      "cell": "F2:F5",
+      "solution": "=(C2-D2)/C2",
+      "good": "Mandi perd 28 % des enfants en route. Les autres villages en perdent moins de 8 %."
+     },
+     {
+      "task": "Additionnez maintenant les enfants et les doses de tous les villages en **B6, C6 et D6**.",
+      "hint": "`=SOMME(B2:B5)` en B6, et de même pour C6 et D6.",
+      "cell": "B6:D6",
+      "solution": "=SOMME(B2:B5)",
+      "good": "263 enfants, 239 premières doses, 216 troisièmes doses."
+     },
+     {
+      "task": "Quelle est la couverture de tous les villages ensemble ? Écrivez-la en **E6**.",
+      "hint": "`=D6/B6`. Ne prenez pas la moyenne des quatre pourcentages, car les villages n’ont pas la même taille.",
+      "cell": "E6",
+      "solution": "=D6/B6",
+      "good": "82 %. La moyenne des quatre pourcentages donnerait 79 %, et ce serait faux, car les petits villages compteraient autant que les grands."
+     }
+    ]
+   }
+  }
+ }
+]

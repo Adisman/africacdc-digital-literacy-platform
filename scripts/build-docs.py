@@ -26,6 +26,28 @@ SIM = json.loads((ROOT / 'content/academy/media/sims.json').read_text()) if (ROO
 VID = json.loads((ROOT / 'content/academy/media/videos.json').read_text()) if (ROOT / 'content/academy/media/videos.json').exists() else {}
 MOMENT = {1: 'start of the task', 2: 'during the task', 3: 'after the last step'}
 
+# Courses in a second language: the builder writes its fixed phrases in English, and tr() replaces them in the finished
+# text with the rules of scripts/docs-<language>.json. LG is the language of the document that is being built.
+LG = 'en'
+names = lambda kind, lang: json.loads(f.read_text()) if (f := ROOT / f'content/academy/media/{kind}.{lang}.json').exists() else {}
+NAMES = {'fr': (names('sims', 'fr'), names('videos', 'fr'))}
+RULES = {x: [(re.compile(a, re.S), b) for a, b in json.loads((ROOT / f'scripts/docs-{x}.json').read_text())] for x in ('fr',)}
+MARK = {'en': '', **{x: hashlib.sha256((ROOT / f'scripts/docs-{x}.json').read_bytes()).hexdigest()[:8] for x in RULES}}  # a changed phrase rebuilds the documents of its language only
+def fill(m, b): return re.sub(r'\$(\d)', lambda g: re.sub(r'^(\d+)\.(\d+)$', r'\1,\2', m.group(int(g.group(1))) or ''), b)
+def tr(x):
+    """One piece of text in the language of the document; a text without a rule (the course content) stays as it is."""
+    if LG == 'en' or not x.strip(): return x
+    a, t, z = x[:len(x) - len(x.lstrip())], x.strip(), x[len(x.rstrip()):]
+    for rule, b in RULES[LG]:
+        if m := rule.match(t): return a + fill(m, b) + z
+    parts = t.split(' · ')
+    if len(parts) > 1: return a + ' · '.join(tr(y) for y in parts) + z
+    return x
+def tr_html(x): return re.sub(r'(?<=>)([^<>]+)(?=<)', lambda m: tr(m.group(1)), x)
+def name_of(kind, i): return (NAMES[LG][kind].get(i) if LG in NAMES else None) or (SIM, VID)[kind].get(i, i)
+def simpic(sim, i): f = MEDIA / f'{sim}-{i}.{LG}.jpg'; return f if LG != 'en' and f.exists() else MEDIA / f'{sim}-{i}.jpg'
+def aca(k): a = ACA[k['academy']]; return (a.get(LG) or {}).get('title') or a['title']
+
 CSS = """
 @page { size: A4; margin: 22mm 18mm 20mm 18mm; @top-left { content: string(doc); font: 8.5pt 'Liberation Sans', Arial; color: #595959 } @top-right { content: string(chap); font: 8.5pt 'Liberation Sans', Arial; color: #595959 }
   @bottom-left { content: 'Digital Health Academy'; font: 8.5pt 'Liberation Sans', Arial; color: #595959 } @bottom-right { content: 'Page ' counter(page) ' of ' counter(pages); font: 8.5pt 'Liberation Sans', Arial; color: #595959 } }
@@ -42,15 +64,15 @@ blockquote { margin: 6pt 0; padding: 1pt 10pt; border-left: 3pt solid #C9A227 }
 .steps ol { list-style: none; padding: 0; counter-reset: s } .steps ol > li { counter-increment: s; position: relative; padding: 3pt 0 3pt 24pt } .steps ol > li::before { content: counter(s); position: absolute; left: 0; top: 3pt; width: 15pt; height: 15pt; border-radius: 50%; background: #1B7A3D; color: #fff; font-weight: 700; font-size: 8.5pt; text-align: center; line-height: 15pt } .steps li ol { counter-reset: s } .steps ul { padding-left: 15pt }
 .fig { margin: 10pt 0; text-align: center; break-inside: avoid } .fig img { max-width: 100%; max-height: 118mm } .fig.shot img { border: .8pt solid #B9CFC0; border-radius: 5pt; max-height: 96mm } .cap { font-size: 9pt; color: #444; margin-top: 3pt }
 .muted { color: #595959 } .small { font-size: 9pt } .q { margin: 8pt 0 11pt; break-inside: avoid } .q p { margin: 0 0 3pt } .q .o { padding-left: 14pt; margin: 2pt 0 } .q .o span { display: inline-block; width: 9pt; height: 9pt; border: .9pt solid #444; border-radius: 50%; margin-right: 6pt; vertical-align: -1pt } .q .o span.sq { border-radius: 2pt } .lines div { border-bottom: .6pt solid #9FB5A6; height: 19pt } .ok { color: #1B7A3D; font-weight: 700 } .two { columns: 2; column-gap: 9mm } .tick li { list-style: none; margin-left: -14pt; padding-left: 16pt; position: relative; break-inside: avoid; margin-bottom: 5pt } .tick li::before { content: ''; position: absolute; left: 0; top: 2pt; width: 9pt; height: 9pt; border: .9pt solid #444 }
+.grid td { text-align: right } .grid td:nth-child(2), .grid tr:nth-child(2) td { text-align: left } .grid th { text-align: center; width: auto } .grid th:first-child { width: 8mm }
 """
 
 
 def words(x): return len(re.sub('<[^>]+>', ' ', x or '').split())
-def md_text(x): return re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', x or ''))).strip()
+def md_text(x): return re.sub(r'[ \t\r\n]+', ' ', html.unescape(re.sub('<[^>]+>', ' ', x or ''))).strip()
 def cover(k, kind, note=''):
-    a = ACA[k['academy']]
     return f"""<div class="cover"><div class="logo"><img src="{(ROOT / 'public/icons/logo.png').as_uri()}"></div><div class="kind">{E(kind)}</div><div class="title">{E(k['title'])}</div><div class="sum">{E(k['summary'])}</div>
-<div class="foot"><b>{E(k['code'])}</b> · {E(a['title'])} · {E(k.get('levelname') or '')}<br>{E(k.get('version') or '')} · Content checked: {E(k.get('reviewed') or '')}<br>{E(note or 'Issued by the Digital Health Academy. Original training material under the Apache License 2.0. This is not an official publication or certification of the software owner.')}</div></div><span class="docname">{E(k['code'])} · {E(kind)}</span>"""
+<div class="foot"><b>{E(k['code'])}</b> · {E(aca(k))} · {E(k.get('levelname') or '')}<br>{E(k.get('version') or '')} · Content checked: {E(k.get('reviewed') or '')}<br>{E(note or 'Issued by the Digital Health Academy. Original training material under the Apache License 2.0. This is not an official publication or certification of the software owner.')}</div></div><span class="docname">{E(k['code'])} · {E(kind)}</span>"""
 
 
 def mdi(x): return re.sub(r'`([^`]+)`', r'<code>\1</code>', re.sub(r'(^|[\s("])\*([^\s*][^*\n]*?)\*(?=[\s).,;:!?"]|$)', r'\1<i>\2</i>', re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', E(x, quote=False))))
@@ -60,14 +82,15 @@ def sentences(x, n): # whole sentences up to about n characters
         if o and len(o) + len(y) > n: break
         o += (' ' if o else '') + y
     return o
-def quoted(t): t = t.strip(); return t if t[:1] in '"“' else f'“{t}”'
+def quoted(t): t = t.strip(); return t if t[:1] in '"“«' else f'«\u00a0{t}\u00a0»' if LG == 'fr' else f'“{t}”'
 def page(body):
     body = re.sub(r'(<table[^>]*>)(<tr>(?:<th[^>]*>(?:(?!</th>).)*</th>)+</tr>)', r'\1<thead>\2</thead>', body, flags=re.S)  # a real header row repeats on the next page and never stands alone
+    if LG != 'en': return f'<!doctype html><html lang="{LG}"><head><meta charset="utf-8"><style>{CSS.replace(ACADEMY, tr(ACADEMY)).replace(chr(39) + " of " + chr(39), chr(39) + " sur " + chr(39))}</style></head><body>{tr_html(body)}</body></html>'
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>'
 
 
 def facts(k):
-    rows = [('Academy', E(ACA[k['academy']]['title'])), ('Level', E(f"{k.get('levelname') or k['level']} · {k['difficulty']}")), ('Time needed', f"about {round(k['minutes'] / 60)} hours, including the practical assignment"), ('For', E(k['audience'])), ('Before you start', '<br>'.join(E(x) for x in k['prereq'])), ('Software version', E(k['version'])), ('Last checked', E(k['reviewed']))]
+    rows = [('Academy', E(aca(k))), ('Level', E(f"{k.get('levelname') or k['level']} · {k['difficulty']}")), ('Time needed', f"about {round(k['minutes'] / 60)} hours, including the practical assignment"), ('For', E(k['audience'])), ('Before you start', '<br>'.join(E(x) for x in k['prereq'])), ('Software version', E(k['version'])), ('Last checked', E(k['reviewed']))]
     return '<table class="facts">' + ''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in rows) + '</table>'
 
 
@@ -91,11 +114,11 @@ def lines(n): return '<div class="lines">' + '<div></div>' * n + '</div>'
 def figure(k, b, A): return f'<div class="fig"><img src="{(A / k["id"] / (b["img"] + ".svg")).as_uri()}"><div class="cap">{E(b["caption"])}</div></div>' + (f'<ul class="small">' + ''.join(f'<li><b>{E(n)}</b>: {E(t)}</li>' for n, t in notes(b)) + '</ul>' if notes(b) else '')
 def notes(b): return [(m.group(1), m.group(2)) for m in (re.match(r'^\* (.+?): (.+)$', l) for l in b['spec'].split('\n')) if m]
 def shots(sim, which=(1, 3)):
-    S = [(i, MEDIA / f'{sim}-{i}.jpg') for i in which]; name = SIM.get(sim, sim)
+    S = [(i, simpic(sim, i)) for i in which]; name = name_of(0, sim)
     return ''.join(f'<div class="fig shot"><img src="{s.as_uri()}"><div class="cap">Simulated training screen: {E(name)} ({MOMENT[i]}). It is a simplified copy, not the real product.</div></div>' for i, s in S if s.exists())
-def lab_picture(l): f = LABPIC / f'{l["id"]}.jpg'; return f if l['type'] != 'sim' and f.exists() else None
+def lab_picture(l): f = LABPIC / f'{l["id"]}.{LG}.jpg'; f = f if LG != 'en' and f.exists() else LABPIC / f'{l["id"]}.jpg'; return f if l['type'] != 'sim' and f.exists() else None
 def lab_caption(l): return f'The lab "{l["title"]}" on the platform. Simulated environment with synthetic data.'
-def video_line(i): return f'This lesson has an animated video on the platform: {VID.get(i, i)}. It can also be downloaded for use without internet.'
+def video_line(i): return f'This lesson has an animated video on the platform: {name_of(1, i)}. It can also be downloaded for use without internet.'
 def resource(key):
     r = RESRC[key]; return f'<li><b>{E(r["title"])}</b>. {E(r["org"])}. {E(r["version"])}. <a href="{E(r["url"])}">{E(r["url"])}</a> <span class="muted">({E(r["licence"])})</span></li>'
 
@@ -104,6 +127,7 @@ def lab_html(l, solutions=False, spaces=False):
     o = [f'<div class="small muted">{"Simulated environment with synthetic data" if l["type"] != "local" else "For your own computer"} · about {l["minutes"]} minutes</div>', l['introH']]
     if l['type'] == 'sim': o.append(shots(l['spec']['sim'], (1, 2, 3)))
     if lab_picture(l): o.append(f'<div class="fig shot"><img src="{lab_picture(l).as_uri()}"><div class="cap">{E(lab_caption(l))}</div></div>')
+    if l.get('gridH'): o.append(f'<div class="keep"><p class="small"><b>The table at the start</b></p>{l["gridH"]}</div>')
     for i, t in enumerate(l['tasksH'], 1):
         o.append(f'<div class="box keep"><h4>Task {i}</h4>{t["task"]}' + (f'<p class="small"><b>Hint.</b> {re.sub("^<p>|</p>$", "", t["hint"])}</p>' if t['hint'] else '') + (f'<p class="small"><b>One solution</b></p><pre>{E(t["solution"])}</pre>' if solutions and t['solution'] else lines(3) if spaces else '') + '</div>')
     for s in l['sectionsH']: o.append(f'<div class="box"><h4>{E(s["title"])}</h4>{s["prompt"]}' + (lines(7) if spaces else '') + (f'<div class="small"><b>Example</b>{s["example"]}</div>' if s['example'] and not spaces else '') + '</div>')
@@ -128,7 +152,7 @@ def lesson_html(k, l, A, LABS):
         elif t == 'summary': o.append('<div class="box gold keep"><h3>Key points</h3><ul>' + ''.join(f'<li>{x}</li>' for x in b['itemsH']) + '</ul></div>')
         elif t == 'callout': o.append(f'<div class="box {dict(warning="red", version="blue", tip="gold").get(b["kind"], "")} keep"><b>{dict(note="Note", tip="Tip", warning="Take care", version="Version note")[b["kind"]]}.</b> {b["html"]}</div>')
         elif t == 'diagram': o.append(figure(k, b, A))
-        elif t == 'sim': o.append(f'<div class="box"><b>Practise on the platform.</b> This lesson includes a system simulation: {E(SIM.get(b["id"], b["id"]))}.</div>' + shots(b['id']))
+        elif t == 'sim': o.append(f'<div class="box"><b>Practise on the platform.</b> This lesson includes a system simulation: {E(name_of(0, b["id"]))}.</div>' + shots(b['id']))
         elif t == 'video': o.append(f'<div class="box small"><b>Video.</b> {E(video_line(b["id"]))}</div>')
         elif t == 'lab' and b['id'] in LABS: o.append(f'<div class="box"><b>Practice lab.</b> {E(LABS[b["id"]]["title"])}. The instructions are in the section "Practice labs".</div>')
     return ''.join(o)
@@ -172,9 +196,9 @@ def manual(k, A, LABS):
 
 
 def answer(q):
-    if q['type'] == 'tf': return 'True' if q['a'] else 'False'
+    if q['type'] == 'tf': return tr('True' if q['a'] else 'False')
     if q['type'] == 'match': return '; '.join(f'{E(a)} → {E(b)}' for a, b in q['pairs'])
-    if q['type'] == 'short': return E(' or '.join(q['accept'][:2]))
+    if q['type'] == 'short': return E((' ou ' if LG == 'fr' else ' or ').join(q['accept'][:2]))
     return '; '.join(q['okh'])
 def rubric(a): return '<h3>How the work is graded</h3><table><tr><th>Criterion</th><th>Points</th><th>What good work shows</th></tr>' + ''.join(f'<tr><td><b>{E(r["crit"])}</b></td><td>{r["pts"]:g}</td><td>{E(r["desc"])}</td></tr>' for r in a['rubric']) + '</table>'
 
@@ -238,7 +262,7 @@ def trainer(k, A, LABS):
     for i, m in enumerate(k['modules'], 1):
         B.append(f'<tr style="break-after:avoid"><th colspan="4">Module {i}: {E(m["title"])}</th></tr>')
         for j, l in enumerate(m['lessons'], 1):
-            a = next((b for b in l['blocks'] if b['t'] in ('sim', 'lab')), None) or next((b for b in l['blocks'] if b['t'] == 'exercise'), None); act = '' if not a else ('Simulation: ' + SIM.get(a['id'], a['id']) if a['t'] == 'sim' else 'Lab: ' + LABS[a['id']]['title'] if a['t'] == 'lab' and a['id'] in LABS else 'Exercise: ' + a.get('title', '')); B.append(f'<tr><td>{i}.{j} {E(l["title"])}</td><td>{l["minutes"]}</td><td>{l["objH"][0] if l["objH"] else ""}</td><td>{E(act)}</td></tr>')
+            a = next((b for b in l['blocks'] if b['t'] in ('sim', 'lab')), None) or next((b for b in l['blocks'] if b['t'] == 'exercise'), None); act = '' if not a else ('Simulation: ' + name_of(0, a['id']) if a['t'] == 'sim' else 'Lab: ' + LABS[a['id']]['title'] if a['t'] == 'lab' and a['id'] in LABS else 'Exercise: ' + a.get('title', '')); B.append(f'<tr><td>{i}.{j} {E(l["title"])}</td><td>{l["minutes"]}</td><td>{l["objH"][0] if l["objH"] else ""}</td><td>{E(act)}</td></tr>')
     B.append('</table>')
     for i, m in enumerate(k['modules'], 1):
         h1(f'Module {i}: {m["title"]}'); B.append(m['introH'])
@@ -266,7 +290,7 @@ def quickref(k):
         B.append(f'<h2>{i}. {E(m["title"])}</h2>')
         for l in m['lessons']:
             sm = next((b for b in l['blocks'] if b['t'] == 'summary'), None); st = [b for b in l['blocks'] if b['t'] == 'steps']; tb = next((x for b in l['blocks'] if b['t'] == 'md' for x in re.findall(r'<table.*?</table>', b['html'], re.S)), ''); pre = [x for b in l['blocks'] if b['t'] in ('md', 'steps') for x in re.findall(r'<pre.*?</pre>', b['html'], re.S)]
-            B.append(f'<div class="box"><h4>{E(l["title"])}</h4>' + ('<ul>' + ''.join(f'<li>{x}</li>' for x in sm['itemsH']) + '</ul>' if sm else '') + ''.join(f'<p class="small"><b>{E(b["title"])}:</b></p><div class="small steps">{b["html"]}</div>' for b in st[:1]) + (tb if len(tb) < 1600 else '') + ''.join(x for x in pre[:1] if len(x) < 700) + '</div>')
+            B.append(f'<div class="box"><h4>{E(l["title"])}</h4>' + ('<ul>' + ''.join(f'<li>{x}</li>' for x in sm['itemsH']) + '</ul>' if sm else '') + ''.join(f'<p class="small"><b>{E(b["title"])}{chr(160) if LG == "fr" else ""}:</b></p><div class="small steps">{b["html"]}</div>' for b in st[:1]) + (tb if len(tb) < 1600 else '') + ''.join(x for x in pre[:1] if len(x) < 700) + '</div>')
     B.append('<h2>Terms</h2><table>' + ''.join(f'<tr><th style="width:42mm">{E(a)}</th><td>{E(b)}</td></tr>' for a, b in k['glossary']) + '</table>')
     return page(cover(k, 'Quick reference guide') + ''.join(B))
 
@@ -316,7 +340,7 @@ class H2D(HTMLParser):
             return
         if not d.strip() and self.p is None: return
         if self.p is None: self.para()
-        r = self.p.add_run(d if self.pre else re.sub(r'\s+', ' ', d)); r.bold = 'b' in self.fmt or None; r.italic = 'i' in self.fmt or None
+        r = self.p.add_run(d if self.pre else re.sub(r'[ \t\r\n]+', ' ', d)); r.bold = 'b' in self.fmt or None; r.italic = 'i' in self.fmt or None
         if 'code' in self.fmt: r.style = 'Code Char'
 
 
@@ -331,17 +355,17 @@ class Docx:
         from docx.shared import Pt, RGBColor, Mm
         self.qn, self.Ox, self.Pt, self.Mm, self.RGB, self.AL = qn, OxmlElement, Pt, Mm, RGBColor, WD_ALIGN_PARAGRAPH
         k = self.k; d = Document(); s = d.sections[0]; s.page_width, s.page_height = Mm(210), Mm(297); s.left_margin = s.right_margin = Mm(22); s.top_margin = Mm(22); s.bottom_margin = Mm(20); s.different_first_page_header_footer = True
-        d.core_properties.title = f"{k['code']} {k['title']}: participant manual"; d.core_properties.author = ACADEMY; d.core_properties.subject = k['summary'][:250]; d.core_properties.language = 'en-GB'
+        d.core_properties.title = tr(f"{k['code']} {k['title']}: participant manual"); d.core_properties.author = tr(ACADEMY); d.core_properties.subject = k['summary'][:250]; d.core_properties.language = 'fr-FR' if LG == 'fr' else 'en-GB'
         g, dk = RGBColor(0x1B, 0x7A, 0x3D), RGBColor(0x0F, 0x4D, 0x26); st = d.styles; st['Normal'].font.name = 'Arial'; st['Normal'].font.size = Pt(11); st['Normal'].paragraph_format.space_after = Pt(7); st['Normal'].paragraph_format.line_spacing = 1.15; st['Normal'].element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
         for n, z, b in [('Heading 1', 20, 18), ('Heading 2', 15, 16), ('Heading 3', 12.5, 12), ('Heading 4', 11.5, 8)]: h = st[n]; h.font.name = 'Arial'; h.font.size = Pt(z); h.font.bold = True; h.font.italic = False; h.font.color.rgb = dk; h.paragraph_format.space_before = Pt(b); h.paragraph_format.space_after = Pt(5); h.paragraph_format.keep_with_next = True; rf = h.element.get_or_add_rPr().get_or_add_rFonts(); [rf.attrib.pop(qn('w:' + x), None) for x in ('asciiTheme', 'hAnsiTheme', 'eastAsiaTheme', 'cstheme')]; rf.set(qn('w:ascii'), 'Arial'); rf.set(qn('w:hAnsi'), 'Arial')
         st['Heading 1'].paragraph_format.page_break_before = True
         c = st.add_style('Code', WD_STYLE_TYPE.PARAGRAPH); c.base_style = st['Normal']; c.font.name = 'Courier New'; c.font.size = Pt(9); c.paragraph_format.line_spacing = 1.0; c.paragraph_format.left_indent = Mm(3); self.shade(c.element.get_or_add_pPr(), 'F3F6F4'); cc = st.add_style('Code Char', WD_STYLE_TYPE.CHARACTER); cc.font.name = 'Courier New'; cc.font.size = Pt(9.5); cap = st['Caption']; cap.font.name = 'Arial'; cap.font.size = Pt(9); cap.font.bold = False; cap.font.italic = False; cap.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
         # cover
         p = d.add_paragraph(); p.add_run().add_picture(str(ROOT / 'public/icons/logo.png'), width=Mm(58)); p.paragraph_format.space_after = Pt(110); p = d.add_paragraph(); r = p.add_run('Participant manual'); r.bold = True; r.font.size = Pt(15); r.font.color.rgb = RGBColor(0x8A, 0x6D, 0x0E); p = d.add_paragraph(style='Title'); r = p.add_run(k['title']); t = st['Title']; t.font.name = 'Arial'; t.font.size = Pt(32); t.font.bold = True; t.font.color.rgb = dk; rf = t.element.get_or_add_rPr().get_or_add_rFonts(); [rf.attrib.pop(qn('w:' + x), None) for x in ('asciiTheme', 'hAnsiTheme', 'eastAsiaTheme', 'cstheme')]; rf.set(qn('w:ascii'), 'Arial'); rf.set(qn('w:hAnsi'), 'Arial'); b = t.element.pPr.find(qn('w:pBdr')); t.element.pPr.remove(b) if b is not None else None
-        d.add_paragraph(k['summary']).runs[0].font.size = Pt(13); p = d.add_paragraph(f"{k['code']} · {ACA[k['academy']]['title']} · {k.get('levelname') or ''}\n{k['version']} · Content checked: {k['reviewed']}"); p.paragraph_format.space_before = Pt(120); d.add_paragraph('Issued by the Digital Health Academy. Original training material under the Apache License 2.0. This is not an official publication or certification of the software owner.').runs[0].font.size = Pt(9)
+        d.add_paragraph(k['summary']).runs[0].font.size = Pt(13); p = d.add_paragraph(f"{k['code']} · {aca(k)} · {k.get('levelname') or ''}\n{k['version']} · Content checked: {k['reviewed']}"); p.paragraph_format.space_before = Pt(120); d.add_paragraph('Issued by the Digital Health Academy. Original training material under the Apache License 2.0. This is not an official publication or certification of the software owner.').runs[0].font.size = Pt(9)
         # header, footer, contents
         hp = s.header.paragraphs[0]; hp.text = f"{k['code']} · Participant manual"; hp.runs[0].font.size = Pt(9); fp = s.footer.paragraphs[0]; fp.add_run('Digital Health Academy · Page ').font.size = Pt(9); self.field(fp, 'PAGE'); self.H(d, 'Contents', 1); self.toc(d)
-        self.H(d, 'About this course', 1); self.h(d, k['descriptionH'] + k['introH']); self.table(d, [[['Academy', 1], [ACA[k['academy']]['title'], 0]], [['Level', 1], [f"{k.get('levelname')} · {k['difficulty']}", 0]], [['Time needed', 1], [f"about {round(k['minutes'] / 60)} hours, including the practical assignment", 0]], [['For', 1], [k['audience'], 0]], [['Before you start', 1], ['; '.join(k['prereq']), 0]], [['Software version', 1], [k['version'], 0]]], head=False)
+        self.H(d, 'About this course', 1); self.h(d, k['descriptionH'] + k['introH']); self.table(d, [[['Academy', 1], [aca(k), 0]], [['Level', 1], [f"{k.get('levelname')} · {k['difficulty']}", 0]], [['Time needed', 1], [f"about {round(k['minutes'] / 60)} hours, including the practical assignment", 0]], [['For', 1], [k['audience'], 0]], [['Before you start', 1], ['; '.join(k['prereq']), 0]], [['Software version', 1], [k['version'], 0]]], head=False)
         self.H(d, 'What you will be able to do', 3); [d.add_paragraph(x, style='List Bullet') for x in k['outcomes']]; self.H(d, 'Competencies', 3); [d.add_paragraph(x, style='List Bullet') for x in k['competencies']]; self.H(d, 'To complete the course', 3); self.h(d, criteria(k, self.L))
         for i, m in enumerate(k['modules'], 1):
             self.H(d, f'Module {i}: {m["title"]}', 1); self.h(d, m['introH'])
@@ -352,8 +376,9 @@ class Docx:
             self.H(d, 'Practice labs', 1); d.add_paragraph('Do these labs on the platform, where each step is checked. Simulated environments contain synthetic data only.')
             for l in L:
                 self.H(d, l['title'], 2); self.h(d, l['introH'])
-                if l['type'] == 'sim': [self.img(d, f, f'Simulated training screen: {SIM.get(l["spec"]["sim"], l["title"])} ({MOMENT[i]}). It is a simplified copy, not the real product.') for i in (1, 2, 3) for f in [MEDIA / f'{l["spec"]["sim"]}-{i}.jpg'] if f.exists()]
+                if l['type'] == 'sim': [self.img(d, f, f'Simulated training screen: {name_of(0, l["spec"]["sim"])} ({MOMENT[i]}). It is a simplified copy, not the real product.') for i in (1, 2, 3) for f in [simpic(l["spec"]["sim"], i)] if f.exists()]
                 elif lab_picture(l): self.img(d, lab_picture(l), lab_caption(l))
+                if l.get('gridH'): self.H(d, 'The table at the start', 4); self.h(d, l['gridH'])
                 for n, t in enumerate(l['tasksH'], 1): self.H(d, f'Task {n}', 4); self.h(d, t['task'])
                 for x in l['sectionsH']: self.H(d, x['title'], 4); self.h(d, x['prompt'])
                 if l.get('localH'): self.h(d, l['localH'])
@@ -366,7 +391,15 @@ class Docx:
         for c in k.get('checklists') or []: self.H(d, c['title'], 1); [d.add_paragraph('☐ ' + x) for x in c['items']]
         self.H(d, 'Glossary', 1); self.table(d, [[[a, 1], [b, 0]] for a, b in k['glossary']], head=False); self.H(d, 'References and further reading', 1)
         for x in dict.fromkeys(x for _, l in all_lessons(k) for b in l['blocks'] if b['t'] == 'read' for x in b['keys']): r = RESRC[x]; d.add_paragraph(f"{r['title']}. {r['org']}. {r['version']}. {r['url']} ({r['licence']})", style='List Bullet')
+        self.translate(d) if LG != 'en' else None
         d.save(path)
+    def translate(self, d): # the fixed phrases, picture descriptions and the language of the spelling check
+        s = d.sections[0]
+        for part in (d.element, s.header._element, s.footer._element):
+            for t in part.iter(self.qn('w:t')):
+                if t.text and (y := tr(t.text)) != t.text: t.text = y; t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+            for e in part.iter('{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr'): e.set('descr', tr(e.get('descr') or ''))
+        for e in d.styles.element.iter(self.qn('w:lang')): e.set(self.qn('w:val'), 'fr-FR')
     def H(self, d, t, n): return d.add_heading(t, n)
     def h(self, t, x): c = H2D(self, self.doc_of(t), t); c.feed(x); c.close()
     def doc_of(self, t): return t if hasattr(t, 'styles') else t.part.document
@@ -396,7 +429,7 @@ class Docx:
         for ri, r in enumerate(rows):
             row = tb.add_row(); tp = row._tr.get_or_add_trPr(); cs = self.Ox('w:cantSplit'); tp.append(cs)
             if head and ri == 0: th = self.Ox('w:tblHeader'); tp.append(th)
-            for i, (x, hd) in enumerate(r): c = row.cells[i]; c.width = self.Mm(W[i]); p = c.paragraphs[0]; p.paragraph_format.space_after = self.Pt(0); p.paragraph_format.line_spacing = 1.05; p.paragraph_format.keep_with_next = bool(head and ri == 0); ru = p.add_run(re.sub(r'\s+', ' ', x).strip()); ru.font.size = self.Pt(9.5); ru.bold = True if hd else None; self.shade(c._tc.get_or_add_tcPr(), 'EEF5EF') if hd else None
+            for i, (x, hd) in enumerate(r): c = row.cells[i]; c.width = self.Mm(W[i]); p = c.paragraphs[0]; p.paragraph_format.space_after = self.Pt(0); p.paragraph_format.line_spacing = 1.05; p.paragraph_format.keep_with_next = bool(head and ri == 0); ru = p.add_run(re.sub(r'[ \t\r\n]+', ' ', x).strip()); ru.font.size = self.Pt(9.5); ru.bold = True if hd else None; self.shade(c._tc.get_or_add_tcPr(), 'EEF5EF') if hd else None
         self.gap(t)
     def box(self, d, title, x, fill): # a one-cell table keeps the box editable in Word
         tb = d.add_table(rows=1, cols=1); tb.style = 'Table Grid'; self.grid(tb, dict(FBEDF1='DDB1BF', EEF2FB='B5C3E3', FFFBEA='E0CB83', FFFFFF='C9A227').get(fill, 'A9C9B0'), 110); tb.rows[0]._tr.get_or_add_trPr().append(self.Ox('w:cantSplit')); c = tb.rows[0].cells[0]; self.shade(c._tc.get_or_add_tcPr(), fill); p = c.paragraphs[0]; r = p.add_run(title); r.bold = True; r.font.color.rgb = self.RGB(0x0F, 0x4D, 0x26); r.font.size = self.Pt(12); p.paragraph_format.space_after = self.Pt(4); p.paragraph_format.keep_with_next = True; self.h_cell(d, c, x); c.paragraphs[-1].paragraph_format.space_after = self.Pt(0); self.gap(d)
@@ -426,8 +459,8 @@ class Docx:
             elif t == 'diagram': self.img(d, self.A / self.k['id'] / (b['img'] + '.png'), b['caption']); [d.add_paragraph(style='List Bullet').add_run(f'{n}: {x}') for n, x in notes(b)]
             elif t == 'sim':
                 for i, w in ((1, 'start of the task'), (3, 'after the last step')):
-                    f = MEDIA / f'{b["id"]}-{i}.jpg'
-                    if f.exists(): self.img(d, f, f'Simulated training screen: {SIM.get(b["id"], b["id"])} ({w}). It is a simplified copy, not the real product.')
+                    f = simpic(b['id'], i)
+                    if f.exists(): self.img(d, f, f'Simulated training screen: {name_of(0, b["id"])} ({w}). It is a simplified copy, not the real product.')
             elif t == 'video': d.add_paragraph().add_run('Video. ' + video_line(b['id'])).italic = True
             elif t == 'lab' and b['id'] in self.L: d.add_paragraph().add_run(f'Practice lab: {self.L[b["id"]]["title"]}. See the section "Practice labs".').italic = True
     def q(self, d, q, n):
@@ -444,11 +477,12 @@ def pdf(src, path):
     import logging
     from weasyprint import HTML
     logging.getLogger('weasyprint').setLevel(logging.ERROR); logging.getLogger('fontTools').setLevel(logging.ERROR)
-    d = HTML(string=src, base_url=str(ROOT)).render(); d.metadata.title = re.sub('<[^>]+>', '', re.search(r'class="docname">(.*?)</span>', src).group(1)) if 'docname' in src else ''; d.metadata.authors = [ACADEMY]; d.write_pdf(str(path), optimize_images=True, jpeg_quality=80, dpi=150); return len(d.pages)
+    d = HTML(string=src, base_url=str(ROOT)).render(); d.metadata.title = re.sub('<[^>]+>', '', re.search(r'class="docname">(.*?)</span>', src).group(1)) if 'docname' in src else ''; d.metadata.authors = [tr(ACADEMY)]; d.write_pdf(str(path), optimize_images=True, jpeg_quality=80, dpi=150); return len(d.pages)
 
 
-def build(cid, A, LABS, force):
-    k = json.loads((A / cid / 'course.json').read_text()); o = OUT / cid; o.mkdir(parents=True, exist_ok=True); r = RES / cid; r.mkdir(parents=True, exist_ok=True); used = [LABS[x['id']] for x in labs_of(k, LABS)]; h = hashlib.sha256((GEN + json.dumps(printed(k), sort_keys=True) + json.dumps(used, sort_keys=True)).encode()).hexdigest()[:16]; mf = o / 'manifest.json'; old = json.loads(mf.read_text()) if mf.exists() else {}
+def build(cid, A, ALL, force):
+    global LG
+    k = json.loads((A / cid / 'course.json').read_text()); LG = k.get('language') or 'en'; LABS = ALL.get(LG, ALL['en']); o = OUT / cid; o.mkdir(parents=True, exist_ok=True); r = RES / cid; r.mkdir(parents=True, exist_ok=True); used = [LABS[x['id']] for x in labs_of(k, LABS)]; h = hashlib.sha256((GEN + MARK[LG] + json.dumps(printed(k), sort_keys=True) + json.dumps(used, sort_keys=True)).encode()).hexdigest()[:16]; mf = o / 'manifest.json'; old = json.loads(mf.read_text()) if mf.exists() else {}
     if not force and old.get('hash') == h and all((o / x['file']).exists() for x in old['docs']): return 'unchanged'
     docs = []; b = cid; add = lambda kind, f, title, pages=None: docs.append(dict(kind=kind, file=f, title=title, size=(o / f).stat().st_size, pages=pages))
     n = pdf(manual(k, A, LABS), o / f'{b}-participant-manual.pdf'); add('manual_pdf', f'{b}-participant-manual.pdf', 'Participant manual (PDF)', n)
@@ -458,13 +492,14 @@ def build(cid, A, LABS, force):
     mf.write_text(json.dumps(dict(course=cid, hash=h, slides=old.get('slides'), docs=docs + keep), ensure_ascii=False, indent=1)); return f'{len(docs)} documents, manual {docs[0]["pages"]} pages'
 
 
-def lab_sheets(LABS):
+def lab_sheets(ALL):
+    global LG
     o = OUT / 'labs'; o.mkdir(parents=True, exist_ok=True); n = 0; idx = {}
-    for l in LABS.values():
-        f = o / f'{l["id"]}.pdf'; h = hashlib.sha256((GEN + json.dumps(l, sort_keys=True)).encode()).hexdigest()[:12]; mark = o / 'index.json'; old = json.loads(mark.read_text()) if mark.exists() else {}
-        if old.get(l['id']) != h or not f.exists(): k = dict(title=l['title'], summary=sentences(md_text(l['introH']), 240), code='Lab', academy=l['academy'], levelname='Practice lab', version='Simulated environment with synthetic data' if l['type'] != 'local' else 'For your own computer', reviewed='December 2026'); pdf(page(cover(k, 'Lab instructions') + f'<h1 class="first">{E(l["title"])}</h1>' + lab_html(l, spaces=l['type'] in ('worksheet', 'scenario'))), f); n += 1
-        idx[l['id']] = h; (o / 'index.json').write_text(json.dumps({**old, **idx}))
-    return n
+    for LG, l in [(x, l) for x in ALL for l in ALL[x].values() if x == 'en' or l.get('translated')]:
+        name = l['id'] if LG == 'en' else f'{l["id"]}.{LG}'; f = o / f'{name}.pdf'; h = hashlib.sha256((GEN + MARK[LG] + json.dumps(l, sort_keys=True)).encode()).hexdigest()[:12]; mark = o / 'index.json'; old = json.loads(mark.read_text()) if mark.exists() else {}
+        if old.get(name) != h or not f.exists(): k = dict(title=l['title'], summary=sentences(md_text(l['introH']), 240), code='Lab', academy=l['academy'], levelname='Practice lab', version='Simulated environment with synthetic data' if l['type'] != 'local' else 'For your own computer', reviewed='December 2026' if LG == 'en' else 'Décembre 2026'); pdf(page(cover(k, 'Lab instructions') + f'<h1 class="first">{E(l["title"])}</h1>' + lab_html(l, spaces=l['type'] in ('worksheet', 'scenario'))), f); n += 1
+        idx[name] = h; (o / 'index.json').write_text(json.dumps({**old, **idx}))
+    LG = 'en'; return n
 
 
 def guides(A, LABS):
@@ -489,8 +524,8 @@ def guides(A, LABS):
 
 
 if __name__ == '__main__':
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]; force = '--force' in sys.argv; A = Path(a[0]); only = a[1:] if '--only' in sys.argv else []; LABS = {l['id']: l for l in json.loads((A / 'labs.json').read_text())}
+    a = [x for x in sys.argv[1:] if not x.startswith('--')]; force = '--force' in sys.argv; A = Path(a[0]); only = a[1:] if '--only' in sys.argv else []; ALL = {x: {l['id']: l for l in json.loads(f.read_text())} for x, f in [('en', A / 'labs.json')] + [(f.name[5:-5], f) for f in sorted(A.glob('labs.*.json'))]}
     for d in sorted(p.name for p in A.iterdir() if (p / 'course.json').exists()):
         if only and d not in only: continue
-        print(f'{d}: {build(d, A, LABS, force)}', flush=True)
-    if not only: print(f'lab sheets: {lab_sheets(LABS)} new; guides: {guides(A, LABS)}')
+        print(f'{d}: {build(d, A, ALL, force)}', flush=True)
+    if not only: LG = 'en'; print(f"lab sheets: {lab_sheets(ALL)} new; guides: {guides(A, ALL['en'])}")
