@@ -1,6 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
-COPY package.json ./
+COPY package.json LICENSE NOTICE ./
 COPY server ./server
 COPY public ./public
 COPY content ./content

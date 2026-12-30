@@ -1,0 +1,6 @@
+/* Paper: the frame of the page disappears, lessons and job aids print on A4, a certificate fills one landscape page. */
+.noprint,.skip,.strip-top,.lang-note,header.top,nav,footer,.scrim,.toasts,.btn,.iconbtn,.vp-bar{display:none!important}
+.layout{display:block;min-height:0}main,main:has(.land){padding:0;max-width:none}.card,.key,.q,tr{break-inside:avoid}h1,h2,h3{break-after:avoid}a{text-decoration:none!important}
+@page{size:A4;margin:14mm}@page cert{size:A4 landscape;margin:12mm}
+.cert-wrap{page:cert;max-width:none}.cert{border:0;height:184mm;display:flex;flex-direction:column;align-items:flex-start;padding:4mm 6mm 2mm 20mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cert::before{width:7mm}.cert-top,.cert .foot{width:100%}.cert-top img{height:25mm}.cert-top .tagline img{height:12mm}.cert-top .tagline.one img{height:6mm}.cert .tier{font-size:14pt}.cert h2{font-size:29pt}.cert .nm{font-size:25pt}.cert p{font-size:12.5pt}.cert .foot{margin-top:auto;font-size:11pt;padding-bottom:3mm}.cert .foot p{font-size:10pt}.cert .foot img{height:19mm}
+.lesson-nav,.lesson-side,.lesson-end{display:none!important}.player,.cgrid{display:block}.card.dark,.blk.proc>ol>li::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}

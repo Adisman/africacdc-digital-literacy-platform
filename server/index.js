@@ -10,13 +10,13 @@ import { SqliteStore } from './store-sqlite.js';
 import { hashPassword, verifyPassword, DUMMY_HASH, passwordProblems, sign, unsign, newTotpSecret, totpCheck, otpauth, RateLimiter, WindowCounter } from './auth.js';
 import { makeEnv } from '../public/js/env.js';
 import { handle, audit, createUser, canManage, verifyAudit } from '../public/js/core.js';
-import { seedBase, seedDemo, seedAcademy } from '../public/js/seed.js';
+import { seedBase, seedDemo, seedAcademy, seedHmis } from '../public/js/seed.js';
 import { migrate, SCHEMA_VERSION, STAFF_ROLES, CONTENT_ROLES } from '../public/js/academy-core.js';
 import { zip } from '../public/js/zip.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.geojson': 'application/geo+json', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.csv': 'text/csv; charset=utf-8', '.sql': 'text/plain; charset=utf-8', '.zip': 'application/zip', '.md': 'text/markdown; charset=utf-8', '.yml': 'text/plain; charset=utf-8' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.geojson': 'application/geo+json', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.csv': 'text/csv; charset=utf-8', '.sql': 'text/plain; charset=utf-8', '.zip': 'application/zip', '.md': 'text/markdown; charset=utf-8', '.yml': 'text/plain; charset=utf-8' };
 // Never served as static files: they contain quiz and exam answers. Learners get them through the API without the answers.
 const PRIVATE = /^\/data\/(exam-pool\.json|modules\/|academy\/courses\/)/i;
 const COMPRESS = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest', '.geojson', '.wasm', '.csv', '.sql', '.md']);
@@ -56,7 +56,7 @@ export function createApp(cfg) {
   db.batch(() => {
     seedBase(db, env, cfg.adminEmail && cfg.adminPassword ? { admin: { email: cfg.adminEmail, password: cfg.adminPassword, name: 'Africa CDC Administrator', mustChange: true } } : {});
     if (cfg.demo) { if (cfg.production && process.env.ALLOW_DEMO_IN_PRODUCTION !== '1') throw new Error('DEMO_DATA=1 refused in production (demo accounts share a public password).'); if (!db.some('users', u => u.demo)) seedDemo(db, env, starter); }
-    migrate(db, env); if (cfg.demo) seedAcademy(db, env, starter.academy.catalog);
+    migrate(db, env); if (cfg.demo) { seedAcademy(db, env, starter.academy.catalog); seedHmis(db, env, starter.academy.catalog); }
   });
   // Limits. A whole class often shares one internet address, so the limits per address are high and only FAILED sign-ins count; the strict limits are per account.
   const loginIp = new RateLimiter(cfg.loginFails, 15 * 60000), loginFail = new RateLimiter(5, 15 * 60000), apiIp = new WindowCounter(cfg.perAddress, 60000), apiUser = new WindowCounter(cfg.perUser, 60000), mfaFail = new RateLimiter(6, 15 * 60000);

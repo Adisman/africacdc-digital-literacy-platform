@@ -9,7 +9,7 @@
 //
 // All drawings are original and generic: no logos, no product design, no real screens.
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const D = '#0F4D26', G = '#1B7A3D', T = '#EEF5EF', M = '#A9C9B0', Y = '#C9A227', R = '#8A1538', K = '#26323A', S = '#546E7A', L = '#CFD8DC', P = '#F5F7F8', SKIN = '#8D5524', W = '#FFFFFF', B = '#2B6CB0';
+const D = '#1A5632', G = '#2C7A37', T = '#EEF2EE', M = '#B9C7BD', Y = '#B4A269', R = '#9F2241', K = '#26323A', S = '#546E7A', L = '#CFD8DC', P = '#F5F7F8', SKIN = '#8D5524', W = '#FFFFFF', B = '#2B6CB0';
 const r = (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r ?? 4}" fill="${f}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 2}"` : ''}${o.op ? ` fill-opacity="${o.op}"` : ''}/>`;
 const c = (x, y, q, f, o = {}) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 2}"` : ''}/>`;
 const p = (d, o = {}) => `<path d="${d}" fill="${o.f || 'none'}" stroke="${o.s || (o.f ? 'none' : K)}" stroke-width="${o.w || 2}" stroke-linecap="round" stroke-linejoin="round"${o.d ? ` stroke-dasharray="${o.d}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;

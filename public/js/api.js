@@ -2,9 +2,8 @@
 // Demo mode (GitHub Pages / no server) → runs the SAME core.js in the browser on a local store.
 import { MemStore } from './store.js';
 import { makeEnv } from './env.js';
-import { seedBase, seedDemo, seedAcademy } from './seed.js';
+import { lightStarter, newDemo, addAcademy } from './seed.js';
 import { handle } from './core.js';
-import { migrate } from './academy-core.js';
 import { zip } from './zip.js';
 
 const json = async (p) => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
@@ -16,32 +15,42 @@ const idbDel = async (k) => { try { const d = await idb(); d.transaction('kv', '
 const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
+/** Requests that need no lesson of the frontline modules (see test/start.test.js). */
+export const LIGHT = /^\/api\/(health|curriculum|me|verify\/[^/]+|academy(\/.*)?)$/;
+const ENV = { secret: 'DEMO-ONLY-NOT-A-SECRET', mode: 'demo' };
+/** New synthetic people, made in a second thread. */
+const inWorker = (cur, catalog) => new Promise((ok, bad) => { const w = new Worker(new URL('./seed-worker.js', import.meta.url), { type: 'module' }), end = (f, x) => { w.terminate(); f(x); }; w.onmessage = (e) => (e.data.data ? end(ok, e.data.data) : end(bad, new Error(e.data.error))); w.onerror = () => end(bad, new Error('no worker')); w.postMessage({ cur, catalog, env: ENV }); });
+
 export const api = {
-  mode: 'demo', starter: null, forcedOffline: false, listeners: new Set(),
+  /** people: a promise while the synthetic people of a first visit are being made, otherwise null. */
+  mode: 'demo', starter: null, people: null, forcedOffline: false, listeners: new Set(),
   get offline() { return this.forcedOffline || (this.mode === 'server' && navigator.onLine === false); },
   on(fn) { this.listeners.add(fn); }, emit() { this.listeners.forEach((f) => f()); },
 
   async init() {
-    try { const r = await fetch('api/health', { cache: 'no-cache', signal: AbortSignal.timeout(2500) }); const j = await r.json(); if (r.ok && j.ok && j.mode === 'server') this.mode = 'server'; } catch {}
+    // GitHub Pages can hold no server, so the question is asked everywhere else
+    if (!/\.github\.io$/.test(location.hostname)) try { const r = await fetch('api/health', { cache: 'no-cache', signal: AbortSignal.timeout(2500) }); const j = await r.json(); if (r.ok && j.ok && j.mode === 'server') this.mode = 'server'; } catch {}
     if (this.mode === 'server') { this.starter = null; window.addEventListener('online', () => this.flush()); return this.mode; }
-    const [cur, pool, catalog, labs] = await Promise.all([json('data/curriculum.json'), json('data/exam-pool.json'), json('data/academy/catalog.json'), json('data/academy/labs.json')]);
-    const modules = Object.fromEntries((await Promise.all([...cur.modules, ...(cur.trackModules || [])].map((m) => json(`data/modules/${m.id}.json`)))).map((m) => [m.id, m]));
-    this.starter = { cur, modules, pool, academy: { catalog, labs, courses: {} } }; this.env = makeEnv({ secret: 'DEMO-ONLY-NOT-A-SECRET', mode: 'demo' });
+    const [cur, catalog] = await Promise.all([json('data/curriculum.json'), json('data/academy/catalog.json')]);
+    this.starter = lightStarter(cur, catalog); this.env = makeEnv(ENV);
     const snap = await idbGet(KEY), old = snap ? null : await idbGet(OLD);
-    const open = (data) => { // data: what this browser has stored; without it a new demonstration is made
-      const db = this.db = new MemStore(data && data === snap ? () => this._dirty() : null);
-      if (data) db.load(data); else { seedBase(db, this.env); seedDemo(db, this.env, this.starter); }
-      migrate(db, this.env); seedAcademy(db, this.env, catalog);
-      if (!db.onChange) { db.onChange = () => this._dirty(); this._save(); }
-    };
-    try { open(snap || old); } catch (e) { console.warn('The stored demonstration data could not be used, a new demonstration starts.', e.message); open(null); }
+    const use = (db) => { this.db = db; if (!db.onChange) { db.onChange = () => this._dirty(); this._save(); } };
+    if (snap || old) try { const db = new MemStore(snap ? () => this._dirty() : null); db.load(snap || old); use(addAcademy(db, this.env, catalog)); return this.mode; } catch (e) { console.warn('The stored demonstration data could not be used, a new demonstration starts.', e.message); }
+    // first visit: the page for visitors needs no people, so it can be drawn while they are made
+    this.db = new MemStore(); this.people = inWorker(cur, catalog).then((d) => { const db = new MemStore(); db.load(d); use(db); }, () => use(newDemo(new MemStore(), this.env, lightStarter(cur, catalog)))).then(() => { this.people = null; });
     return this.mode;
+  },
+  /** Demo only: lessons, activities and questions of the frontline modules. They are fetched in the background after the first page,
+   *  or by the first request that needs them. */
+  frontline() {
+    if (this.mode !== 'demo' || !this.starter) return Promise.resolve(); const st = this.starter;
+    return this._front || (this._front = Promise.all([json('data/exam-pool.json'), ...Object.keys(st.modules).map((id) => json(`data/modules/${id}.json`))]).then(([pool, ...M]) => { st.pool = pool; st.modules = Object.fromEntries(M.map((m) => [m.id, m])); }).catch((e) => { this._front = null; throw e; }));
   },
   /** Demo only: full course files are fetched the first time a request needs them (the server loads them all at start). */
   async _courses(p, body, user) {
     if (!p.startsWith('/api/academy') && p !== '/api/sync') return; const a = this.starter.academy, all = a.catalog.courses.map((c) => c.id), mine = user ? this.db.all('aenrol').filter((e) => e.user === user.id).map((e) => e.course) : []; let ids = [];
     if (p === '/api/sync') ids = ((body && body.events) || []).filter((e) => e.type === 'academy_progress').map((e) => e.payload.course);
-    else if (/^\/api\/academy\/(workforce|institutions|cohort|report|studio|grading|assign\/)/.test(p)) ids = all;
+    else if (/^\/api\/academy\/(workforce|institutions(?!\/request)|cohort|report|studio|grading|assign\/)/.test(p)) ids = all;
     else { const m = /^\/api\/academy\/(?:courses|key)\/([^/]+)/.exec(p); if (m) ids.push(m[1]); if (body && body.course) ids.push(body.course); if (body && body.attemptId) { const x = this.db.get('aattempt', body.attemptId); if (x) ids.push(x.course); } if (/^\/api\/academy(\/(me|history|pathways|calendar).*)?$/.test(p)) ids.push(...mine); }
     await Promise.all([...new Set(ids)].filter((id) => !a.courses[id] && all.includes(id)).map(async (id) => { a.courses[id] = await json(`data/academy/courses/${id}.json`); }));
   },
@@ -51,7 +60,7 @@ export const api = {
 
   // ── session ──
   demoUser() { const id = sessionStorage.getItem('dlp-demo-user'); const u = id && this.db.get('users', id); return u && !u.disabled ? u : null; },
-  demoPersonas() { const by = (e) => this.db.all('users').find((u) => u.email === e + '@demo.africacdc.example'); return ['learner', 'exam', 'trainer.mr', 'coordinator', 'facility.mr', 'designer', 'course.manager', 'academy', 'admin.mr', 'admin.cf', 'super'].map(by).filter(Boolean); },
+  demoPersonas() { const by = (e) => this.db.all('users').find((u) => u.email === e + '@demo.africacdc.example'); return ['learner', 'hmis', 'exam', 'trainer.mr', 'coordinator', 'facility.mr', 'designer', 'course.manager', 'academy', 'admin.mr', 'admin.cf', 'super'].map(by).filter(Boolean); },
   demoLogin(id) { sessionStorage.setItem('dlp-demo-user', id); },
   demoLogout() { sessionStorage.removeItem('dlp-demo-user'); },
 
@@ -61,7 +70,7 @@ export const api = {
     const queueable = method === 'POST' && (p === '/api/progress' || p === '/api/quiz/submit' || (p === '/api/academy/progress' && !(body && body.lab)));
     if (this.offline && !opts.local) { if (queueable) return this.enqueue(p, body); return { status: 0, body: { error: 'offline' } }; }
     if (this.mode === 'demo') {
-      const user = this.demoUser(); try { await this._courses(p, body, user); } catch { return { status: 0, body: { error: 'network' } }; } const r = handle({ db: this.db, env: this.env, starter: this.starter, user }, { method, path: p, query, body: body || {} });
+      if (this.people && p !== '/api/academy') await this.people; const user = this.demoUser(); try { if (!LIGHT.test(p)) await this.frontline(); await this._courses(p, body, user); } catch { return { status: 0, body: { error: 'network' } }; } const r = handle({ db: this.db, env: this.env, starter: this.starter, user }, { method, path: p, query, body: body || {} });
       if (r.body && r.body.kind === 'zip' && !opts.raw) { r.body = { ...r.body, blob: new Blob([zip(r.body.files)], { type: 'application/zip' }) }; delete r.body.files; }
       if (r.body && r.body.kind === 'file' && r.body.b64) { const s = atob(r.body.b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); r.body = { ...r.body, blob: new Blob([u], { type: r.body.contentType }) }; }
       return r;

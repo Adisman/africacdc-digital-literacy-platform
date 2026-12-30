@@ -1,7 +1,7 @@
 // Animated training videos: tool screencasts generated from the simulators, and concept explainer animations.
 // Everything is drawn on a fixed 1280×720 stage that is scaled to fit. renderAt(t) draws the exact frame for time t,
 // so the same code plays in the browser (offline, EN/FR, captions) and renders the MP4 files (scripts/render-videos.mjs).
-import { html, raw, str, toast } from './ui.js';
+import { html, str, toast } from './ui.js';
 import { t, L, colon } from './i18n.js';
 import { SIMS, ASIMS, simById } from './sims.js';
 import { EXPLAINERS, explainerById } from './explainers.js';
@@ -101,7 +101,7 @@ function explainerVideo(e) {
         if (it.type === 'dot') return `<div class="vx-dot ${it.tone}" data-i="${i}">${it.icon || ''}</div>`;
         return '';
       }).join('');
-      el.innerHTML = skeleton(v, e.title, brandOf(e), `<div class="vs-body ex"><div class="vx-canvas" style="top:${OY}px"><svg class="vx-svg" width="${W}" height="540" viewBox="0 0 ${W} 540"><defs><marker id="vx-head" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M0,1 L18,9 L0,17 z" fill="#1B7A3D"/></marker></defs>${svg}</svg>${divs}</div></div>`);
+      el.innerHTML = skeleton(v, e.title, brandOf(e), `<div class="vs-body ex"><div class="vx-canvas" style="top:${OY}px"><svg class="vx-svg" width="${W}" height="540" viewBox="0 0 ${W} 540"><defs><marker id="vx-head" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M0,1 L18,9 L0,17 z" fill="#348F41"/></marker></defs>${svg}</svg>${divs}</div></div>`);
       stage = el.querySelector('.vstage'); capEl = stage.querySelector('.vs-cap span'); card = stage.querySelector('.vs-card');
       const arrows = [...stage.querySelectorAll('.vx-arrow')]; let ai = 0;
       els = items.map((it, i) => (it.type === 'arrow' ? arrows[ai++] : stage.querySelector(`.vx-canvas > [data-i="${i}"]`)));
@@ -130,7 +130,7 @@ export function makeVideo(id) { const v = videoById(id); if (!v) return null; re
 // ───────── player UI ─────────
 const PLAYERS = new WeakMap(); let manifest = null;
 const loadManifest = () => manifest || (manifest = fetch('media/videos/manifest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
-export const videoHost = (id) => raw(`<div class="vp-host" dir="ltr" data-video="${id}"></div>`);
+export { videoHost } from './hosts.js';
 const SPEEDS = [1, 1.25, 1.5, 0.75];
 function mountPlayer(host) {
   const id = host.dataset.video, meta = videoById(id), vid = makeVideo(id); if (!vid) { host.innerHTML = '<p class="err">Unknown video</p>'; return; }

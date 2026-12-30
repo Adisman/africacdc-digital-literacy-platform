@@ -1,6 +1,6 @@
 # Completeness report
 
-Made on 28 December 2026 by `scripts/report-completeness.py`. The script does not use the platform. It reads the course sources and opens every finished document with its own code, and then compares its count with the numbers that the platform shows.
+Made on 30 December 2026 by `scripts/report-completeness.py`. The script does not use the platform. It reads the course sources and opens every finished document with its own code, and then compares its count with the numbers that the platform shows.
 
 **Result: 0 gaps.** Nothing is missing, and both counts agree.
 

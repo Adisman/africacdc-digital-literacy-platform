@@ -16,6 +16,8 @@ For Africa CDC administrators, academy administrators, course managers, national
 | Academy administrator | Everything in the academy: content, institutions, people, cohorts, reports | All countries |
 | Africa CDC administrator | Everything, including Member States, audit and backups | All countries |
 
+The first page of the demonstration offers nine sign-ins. They are examples, not the list of rights: *Data / HMIS officer* is a learner with this profession and the DHIS2 courses on data use. The institutional training coordinator is not in that list, but the role exists on every server (section 3).
+
 Nobody can grade their own work, approve the course version they edited last, or create a role above their own. Administrators, coordinators and course managers need two-step verification.
 
 ## 2. First steps on a new server

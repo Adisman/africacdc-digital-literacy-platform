@@ -5,7 +5,8 @@
 import { FIGURES, drawFigure, figureProblems, figureTable } from './figures.js';
 import { drawPicture, pictureProblems, parsePicture } from './pictures.js';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const C = { dark: '#0F4D26', green: '#1B7A3D', gold: '#C9A227', maroon: '#8A1538', tint: '#EEF5EF', mid: '#A9C9B0', line: '#7FA98B', ink: '#1A1A1A', cream: '#FFFBEA' };
+// primary colours of the Africa CDC style guide and tints of them; green is a step between the two greens of the guide, dark enough for white text
+const C = { dark: '#1A5632', green: '#2C7A37', gold: '#B4A269', maroon: '#9F2241', tint: '#EEF2EE', mid: '#B9C7BD', line: '#7F9A87', ink: '#2F3336', cream: '#F6F3EA' };
 const CW = 7; // average character width at 13px Arial
 const cutAt = (w, max) => { for (let i = max; i > 3; i--) if (/[_\-/.]/.test(w[i - 1]) || (/[a-z0-9]/.test(w[i - 1]) && /[A-Z]/.test(w[i] || ''))) return i; return max; }; // break long names such as QuestionnaireResponse between their parts
 // a non-breaking space (French « » ? ! : ;) keeps its words on one line, unless the pair is wider than the box
@@ -20,7 +21,7 @@ export function parseDiagram(kind, spec) {
 }
 /** The note of a box. A note for "Location" also belongs to the boxes "Location: Mandi" and "Location: Kora". */
 export const noteOf = (notes, name) => notes[name] || notes[String(name).split(':')[0].trim()];
-const node = (name, x, y, w, h, notes, i, { fill = C.tint, stroke = C.green, color = C.dark, weight = 700, r = 10, statik } = {}) => {
+const node = (name, x, y, w, h, notes, i, { fill = C.tint, stroke = C.green, color = C.dark, weight = 700, r = 0, statik } = {}) => {
   const lines = wrap(name, w - 16), has = noteOf(notes, name);
   const attrs = !statik && has ? ` class="dgn has" data-act="dg" data-k="${esc(name)}" tabindex="0" role="button" aria-label="${esc(name)}"` : ' class="dgn"';
   return `<g${attrs}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${txt(lines, x + w / 2, y + h / 2, { fill: color, weight })}${!statik && has ? `<circle cx="${x + w - 9}" cy="${y + 9}" r="5" fill="${C.gold}"/>` : ''}</g>`;
@@ -75,10 +76,10 @@ function flow(d, o) {
 }
 function layers(d, o) {
   const W = 760, LW = 150, rows = d.body.map((l) => { const k = l.indexOf(':'); return k < 0 ? [l.trim(), []] : [l.slice(0, k).trim(), l.slice(k + 1).split('|').map((x) => x.trim()).filter(Boolean)]; }); let y = 10, s = '';
-  const shades = [[C.dark, '#fff'], [C.green, '#fff'], ['#4C8F63', '#fff'], [C.gold, C.dark], [C.maroon, '#fff'], ['#355e44', '#fff']];
+  const shades = [[C.dark, '#fff'], [C.green, '#fff'], ['#53575A', '#fff'], [C.gold, '#1D1D1B'], [C.maroon, '#fff'], ['#6E5E2D', '#fff']];
   rows.forEach(([t, items], i) => {
     const iw = items.length ? (W - LW - 20 - (items.length - 1) * 10) / items.length : 0, lines = Math.max(wrap(t, LW - 18).length, ...items.map((x) => wrap(x, iw - 14).length), 1), h = lines * 16 + 30; const [f, c] = shades[i % shades.length];
-    s += `<rect x="10" y="${y}" width="${W}" height="${h}" rx="10" fill="#fff" stroke="${C.mid}" stroke-width="1.5"/>`; s += node(t, 10, y, LW, h, d.notes, i, { fill: f, stroke: f, color: c, statik: o.statik });
+    s += `<rect x="10" y="${y}" width="${W}" height="${h}" rx="0" fill="#fff" stroke="${C.mid}" stroke-width="1.5"/>`; s += node(t, 10, y, LW, h, d.notes, i, { fill: f, stroke: f, color: c, statik: o.statik });
     items.forEach((x, k) => { s += node(x, 10 + LW + 10 + k * (iw + 10), y + 7, iw, h - 14, d.notes, k, { fill: C.tint, stroke: C.mid, weight: 600, r: 8, statik: o.statik }); });
     y += h; if (i < rows.length - 1) { s += `<path d="M${W / 2 + 10} ${y + 1} v14" stroke="${C.line}" stroke-width="2"/><path d="M${W / 2 + 4} ${y + 9} l6 8 l6 -8 z" fill="${C.line}"/>`; y += 18; }
   });

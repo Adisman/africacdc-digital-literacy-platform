@@ -3,7 +3,7 @@
 //  • check    — skills check: no hints, errors counted, a harmful (critical) action fails the check; result is recorded.
 //  • demo     — scripted playback used by the video player (see timeline/stateAt) and by "Show me".
 // The headless part (newRun/act/timeline) has no DOM access so unit tests can run every simulation end to end.
-import { html, raw, str, $, toast } from './ui.js';
+import { html, str, $, toast } from './ui.js';
 import { t, L } from './i18n.js';
 import { SIMS, simById } from './sims.js';
 
@@ -81,8 +81,7 @@ export function bindSim({ ACT, INPUT, CHG, hooks, api }) {
   document.addEventListener('dlp:rendered', () => document.querySelectorAll('.sim-host').forEach((h) => { if (!h.dataset.painted) paint(h); }));
 }
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
-/** Placeholder for a simulator; mounted after the page renders. mode: guided | check. */
-export const simHost = (id, mode = 'guided', { compact = false } = {}) => raw(`<div class="sim-host${compact ? ' compact' : ''}" dir="ltr" data-sim="${id}" data-mode="${mode}" data-key="${id}:${mode}"></div>`);
+export { simHost } from './hosts.js';
 export function findTarget(root, k, v) {
   if (!root) return null; const ek = CSS.escape(k);
   if (v !== undefined && v !== null) { const ev = CSS.escape(String(v)); const el = root.querySelector(`[data-k="${ek}"][data-v="${ev}"]`) || root.querySelector(`input[type=radio][data-k="${ek}"][value="${ev}"]`); if (el) return el; }

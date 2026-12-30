@@ -9,16 +9,15 @@ import { mdToHtml, mdInline } from './academy-parse.js';
 import { checkJson, checkExpr, runCheck, newTerm, termRun, newScenario, choose, scenarioScore, scenarioPassed, sameRows, sheetState, sheetText, wordCount } from './labs-core.js';
 import { sendApi, newApi, parseHeaders, apiHost } from './labs-api.js';
 import { newSheet, checkSheet, fillDown, display, expand, refOf, colName, typed, show as showNum } from './sheet-core.js';
-import { simHost } from './sim.js';
+import { simHost, labHost, LAB_ICON } from './hosts.js';
 
 const md = (s) => raw(mdToHtml(s));
 let LABS = null; const ST = {}; // lab id -> state (kept while the page is open)
-export const LAB_ICON = { sim: '🖱️', sql: '🗄️', json: '🧩', api: '🔌', terminal: '⌨️', expr: '🧮', scenario: '🧭', worksheet: '📝', sheet: '🔢', local: '💻' };
 export async function loadLabs() { if (!LABS) { const r = await fetch('data/academy/labs.json', { cache: 'no-cache' }); LABS = await r.json(); } return LABS; }
 export const labById = (id) => (LABS || []).find((l) => l.id === id) || null;
 // A lab may hold a second language: { "fr": { title, intro, debrief, spec } }. Everything that is not repeated there comes from the original.
 const LOC = {}; export const locLab = (lab, l) => { if (!lab || !l || !lab[l]) return lab; const k = `${lab.id}:${l}`; return LOC[k] || (LOC[k] = { ...lab, ...lab[l], spec: { ...lab.spec, ...(lab[l].spec || {}) } }); };
-export const labHost = (id, l = lang()) => raw(`<div class="lab-host" dir="ltr" data-lab="${esc(id)}" data-l="${esc(l)}"></div>`);
+export { labHost, LAB_ICON };
 const stateOf = (lab) => ST[lab.id] || (ST[lab.id] = { i: 0, done: false, hint: false, sol: false, used: 0, msg: null });
 // A control is replaced when its lab is drawn again, so its host is remembered at the first look.
 const host = (el) => el.__host || (el.__host = el.closest('.lab-host')); const labAt = (h) => locLab(labById(h.dataset.lab), h.dataset.l), labOf = (el) => labAt(host(el));
@@ -145,7 +144,7 @@ function vSheet(lab, st) { st.ws = st.ws || lsGet(wkey(lab)) || { v: {}, c: {} }
 INPUT['lab-ws'] = (el) => { const lab = labOf(el), st = stateOf(lab), s = lab.spec.sections.find((x) => x.id === el.dataset.id); st.ws.v[s.id] = el.value; lsSet(wkey(lab), st.ws); const n = wordCount(el.value), need = s.min || 15, o = host(el).querySelector(`[data-n="${s.id}"]`); if (o) o.textContent = (n >= need ? '✔ ' : '') + t('lab.words', { n, m: need }); };
 CHG['lab-ck'] = (el) => { const lab = labOf(el), st = stateOf(lab); st.ws.c[el.dataset.i] = el.checked; lsSet(wkey(lab), st.ws); };
 ACT['lab-ws-done'] = (el) => { const lab = labOf(el), st = stateOf(lab), z = sheetState(lab, st.ws), h = host(el); if (!z.done) { st.msg = { ok: false, text: t('lab.sheet_missing'), list: [...z.missing.map((m) => lab.spec.sections.find((s) => s.id === m).title), ...(z.ticks < lab.spec.checklist.length ? [t('lab.sheet_ticks', { a: z.ticks, b: lab.spec.checklist.length })] : [])] }; return refresh(el); } st.msg = { ok: true, text: t('lab.sheet_ok') }; finish(lab, st, 100).then(() => paint(h)); };
-ACT['lab-ws-dl'] = (el) => { const lab = labOf(el), st = stateOf(lab), text = sheetText(lab, st.ws, S.user ? S.user.name : ''); const doc = `<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(lab.title)}</title><style>body{font-family:Arial;font-size:11pt}h1,h2{color:#0F4D26}</style></head><body>${mdToHtml(text.replace(/^# (.*)$/m, '### $1').replace(/^## /gm, '#### '))}</body></html>`; download(`${lab.id}.doc`, '\ufeff' + doc, 'application/msword'); };
+ACT['lab-ws-dl'] = (el) => { const lab = labOf(el), st = stateOf(lab), text = sheetText(lab, st.ws, S.user ? S.user.name : ''); const doc = `<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(lab.title)}</title><style>body{font-family:Arial;font-size:11pt}h1,h2{color:#1A5632}</style></head><body>${mdToHtml(text.replace(/^# (.*)$/m, '### $1').replace(/^## /gm, '#### '))}</body></html>`; download(`${lab.id}.doc`, '\ufeff' + doc, 'application/msword'); };
 
 // ───────── local environment and simulator ─────────
 function vLocal(lab, st) { return html`${md(lab.spec.md)}<div class="card tint"><label class="row" style="margin:0"><input type="checkbox" data-chg="lab-local" ${st.done ? 'checked' : ''} style="width:20px;height:20px"> ${t('lab.local_done')}</label><p class="small muted" style="margin:.4em 0 0">${t('lab.local_note')}</p></div>`; }

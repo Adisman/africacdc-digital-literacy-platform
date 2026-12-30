@@ -6,8 +6,8 @@ export const frsp = (s) => (typeof s === 'string' ? s.replace(/ (?=[?!:;»%])/g,
 let dict = {}, fallback = {}, meta = { en: { name: 'English', dir: 'ltr' } }, cur = 'en';
 const load = async (c) => { const r = await fetch(`locales/${c}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error('locale ' + c); return r.json(); };
 export async function initI18n(lang) {
-  try { meta = await (await fetch('locales/index.json', { cache: 'no-cache' })).json(); } catch {}
-  fallback = await load('en'); return setLang(lang);
+  const [m, en] = await Promise.all([fetch('locales/index.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => meta), load('en')]);
+  meta = m; fallback = en; return setLang(lang);
 }
 export async function setLang(lang) {
   if (!meta[lang]) lang = 'en'; cur = lang; dict = lang === 'en' ? fallback : await load(lang).catch(() => ({})); if (lang === 'fr') for (const k in dict) dict[k] = frsp(dict[k]);

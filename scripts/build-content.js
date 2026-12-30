@@ -97,7 +97,7 @@ if (errs.length) { console.error('CONTENT ERRORS:\n' + errs.join('\n')); process
 
 // ── write ──
 const withMedia = (m) => (MEDIA[m.id] ? { ...m, videos: MEDIA[m.id].videos, sims: MEDIA[m.id].sims } : m);
-const metaOf = ({ id, n, level, tier, track, minutes, ceu, title, summary, outcomes, lab, videos, sims }) => ({ id, n, ...(level ? { level } : {}), ...(tier ? { tier, track } : {}), minutes, ceu, title, summary, outcomes, ...(lab ? { lab: true } : {}), ...(videos && videos.length ? { videos } : {}), ...(sims && sims.length ? { sims } : {}) });
+const metaOf = ({ id, n, level, tier, track, minutes, ceu, title, summary, outcomes, lessons, lab, videos, sims }) => ({ id, n, ...(level ? { level } : {}), ...(tier ? { tier, track } : {}), minutes, ceu, title, summary, outcomes, lessonCount: lessons.length, ...(lab ? { lab: true } : {}), ...(videos && videos.length ? { videos } : {}), ...(sims && sims.length ? { sims } : {}) });
 const tracks = TRACKS.map((tr) => ({ ...tr, minutes: tr.modules.reduce((a, id) => a + byId[id].minutes, 0), ceu: Math.round(tr.modules.reduce((a, id) => a + byId[id].ceu, 0) * 100) / 100, practical: PRACTICAL[tr.id], skills: [...new Set(tr.modules.flatMap((id) => (MEDIA[id] || { sims: [] }).sims))] }));
 writeFileSync(new URL('curriculum.json', out), JSON.stringify({ levels: LEVELS, modules: MODULES.map(metaOf), exam: EXAM, policy: POLICY, totalCeu: grand, tracks, trackModules: TRACK_MODULES.map(withMedia).map(metaOf), paths: PATHS, programme: PROGRAMME, readiness: READINESS }));
 const keep = new Set([...MODULES, ...TRACK_MODULES].map((m) => `${m.id}.json`));

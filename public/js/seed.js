@@ -1,5 +1,6 @@
 // Seed data. seedBase(): the 55 tenant spaces + continental space (+ super admin on request).
 // seedDemo(): clearly-labelled SYNTHETIC people and learning activity so dashboards are populated.
+import { migrate } from './academy-core.js';
 import { COUNTRIES, PILOTS } from './countries.js';
 import { CONTINENTAL, issueCert, FACILITY_TYPES, PROFESSIONS, AGE_BANDS, DAY, audit, xapi } from './core.js';
 import { mulberry32 } from './core.js';
@@ -86,6 +87,23 @@ export function seedDemo(db, env, starter, { scale = 1 } = {}) {
   return out;
 }
 
+/** Demo account of a Data / HMIS officer, half-way through the data use pathway. It is added on its own, also to demonstration
+ *  data that a browser stored before the account existed (called after seedAcademy, does nothing the second time). */
+export function seedHmis(db, env, catalog) {
+  const em = 'hmis@demo.africacdc.example'; if (db.all('users').some((u) => u.email === em) || !db.get('meta', 'academy_demo')) return;
+  const near = db.all('users').find((u) => u.email === 'learner@demo.africacdc.example'); if (!near) return; const now = env.now(), rnd = mulberry32(20261230), by = Object.fromEntries(catalog.courses.map((c) => [c.id, c]));
+  const u = { id: env.uid('u'), tenant: near.tenant, facility: near.facility, institution: near.institution || null, role: 'learner', name: 'Oumar Demo (data officer)', email: em, phone: '', sex: 'M', ageBand: '35-44', profession: 'data_officer', lang: 'en', pw: env.hashPassword('Demo#2026'), mustChange: false, createdAt: now - 120 * DAY, disabled: false, demo: true }; db.put('users', u);
+  const plan = [['dhis2-101', 1, 96], ['dhis2-110', 1, 52], ['dhis2-210', 0.45, 9]].filter(([id]) => by[id]);
+  for (const [id, part, ago] of plan) {
+    const c = by[id], L = c.modules.flatMap((m) => m.lessons), k = Math.floor(L.length * part), done = part === 1; let t0 = now - ago * DAY; const step = () => { t0 = Math.min(now - 3600000, t0 + (0.3 + rnd() * (done ? 2 : 0.8)) * DAY); return Math.round(t0); };
+    const e = { id: `${u.id}:${id}`, user: u.id, tenant: u.tenant, institution: u.institution, course: id, lessons: {}, checks: {}, quizzes: {}, exam: { best: null, passed: false, fails: 0 }, labs: {}, last: null, status: 'in_progress', startedAt: Math.round(t0), lastAt: Math.round(t0), completedAt: null, by: null };
+    const at = (kind, module, score) => db.put('aattempt', { id: env.uid('q'), user: u.id, tenant: u.tenant, institution: u.institution, course: id, kind, module, seed: 'demo', items: [], state: 'graded', score, passed: true, points: 0, total: 0, startedAt: Math.round(t0) - 900000, submittedAt: Math.round(t0) });
+    let n = 0; for (const m of c.modules) { for (const l of m.lessons) { if (n >= k) break; n++; e.lessons[l.id] = step(); e.last = { lesson: l.id, at: Math.round(t0) }; } if (m.quiz && m.lessons.every((l) => e.lessons[l.id])) { const s = Math.round(78 + rnd() * 20); step(); e.quizzes[m.id] = { best: s, attempts: 1, passed: true, at: Math.round(t0) }; at('quiz', m.id, s); } }
+    if (done) { (c.labs || []).forEach((lab) => { e.labs[lab] = { done: true, tries: 1, score: Math.round(80 + rnd() * 18), at: step() }; }); step(); const s = Math.round(82 + rnd() * 14); at('exam', null, s); Object.assign(e.exam, { best: s, passed: true, at: Math.round(t0) }); e.status = 'completed'; e.completedAt = Math.round(t0); const title = { en: `${c.code} ${c.title}` }; db.put('ceu', { id: `${u.id}:academy:${id}`, user: u.id, tenant: u.tenant, ref: 'academy:' + id, kind: 'academy', title, ceu: c.ceu, at: e.completedAt, status: 'approved' }); issueCert({ db, env: { ...env, now: () => e.completedAt }, user: u }, u, { scope: `academy:${id}`, type: 'academy_course', title, ceu: c.ceu }); }
+    e.lastAt = Math.round(t0); db.put('aenrol', e);
+  }
+}
+
 /** Demo data for the Digital Health Academy: staff accounts, institutions, cohorts, assignments, calendar, progress,
  *  results and certificates. SYNTHETIC. Uses only the catalogue summary, so no full course file is needed. */
 export function seedAcademy(db, env, catalog) {
@@ -115,3 +133,11 @@ export function seedAcademy(db, env, catalog) {
   const me = db.all('users').find((u) => u.email === em('learner')); if (me && by['dhis2-101']) { const c = by['dhis2-101'], L = c.modules.flatMap((m) => m.lessons); me.institution = I[0].id; db.put('users', me); const e = { id: `${me.id}:dhis2-101`, user: me.id, tenant: me.tenant, institution: I[0].id, course: 'dhis2-101', lessons: Object.fromEntries(L.slice(0, 2).map((l, i) => [l.id, now - (4 - i) * DAY])), checks: {}, quizzes: {}, exam: { best: null, passed: false, fails: 0 }, labs: {}, last: { lesson: L[1].id, at: now - 3 * DAY }, status: 'in_progress', startedAt: now - 5 * DAY, lastAt: now - 3 * DAY, completedAt: null, by: null }; db.put('aenrol', e); }
   db.put('meta', { id: 'academy_demo', at: now }); audit({ db, env, user: null }, 'system.academy_demo_seed', 'demo', { institutions: I.length });
 }
+
+/** What the demonstration needs for its first page and its synthetic data: descriptions instead of whole modules, and the short
+ *  list of labs. The lessons themselves are fetched later (api.js). */
+export const lightStarter = (cur, catalog) => ({ cur, modules: Object.fromEntries([...cur.modules, ...(cur.trackModules || [])].map((m) => [m.id, { ...m, lessons: Array.from({ length: m.lessonCount }, () => ({})) }])), pool: [], academy: { catalog, labs: catalog.labs, courses: {} } });
+/** A complete new demonstration: countries, synthetic people, academy. */
+export function newDemo(db, env, starter) { seedBase(db, env); seedDemo(db, env, starter); return addAcademy(db, env, starter.academy.catalog); }
+/** The academy part, also for demonstration data that a browser stored earlier. */
+export function addAcademy(db, env, catalog) { migrate(db, env); seedAcademy(db, env, catalog); seedHmis(db, env, catalog); return db; }

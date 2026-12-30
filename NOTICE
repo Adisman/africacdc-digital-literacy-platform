@@ -1,0 +1,23 @@
+Africa CDC Digital Health Academy
+
+The source code and the original course content are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+NOT covered by this licence
+---------------------------
+The files in public/brand and the pictures in public/icons show official marks of the Africa Centres for Disease Control
+and Prevention (Africa CDC) and of the African Union: the logo in English, French, Portuguese and Arabic, the tagline, the
+sign-off "An entity of the African Union", the seal and the two background textures. They were taken from the Africa CDC
+Communication Style Guide, belong to the African Union and may be used only under the rules of that guide.
+Whoever uses the platform for another organisation must replace these files.
+
+According to the guide, the logo on a material stands for the endorsement of its contents by the African Union. The original
+files and the approval come from the Directorate of Information and Communication of the African Union Commission (ICD):
+DIC@africa-union.org. See docs/BRANDING.md.
+
+Included work of others
+-----------------------
+public/js/icon-set.js contains icons of the Carbon Design System, copyright IBM Corp., Apache License, Version 2.0,
+https://github.com/carbon-design-system/carbon. The icons were made smaller and renamed.
+
+DHIS2, OpenMRS, Bahmni, OpenSRP, CommCare, OpenClinic GA and all other product names belong to their owners. The owners did
+not take part in this project.

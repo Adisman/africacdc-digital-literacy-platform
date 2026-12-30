@@ -1,22 +1,24 @@
 # Final quality assurance report
 
-Version 2.1.0, 28 December 2026. This report says what was tested, how, with which result, and what was **not** tested.
+Version 2.2.0, 30 December 2026. This report says what was tested, how, with which result, and what was **not** tested.
 
 ## 1. Result
 
 | Test | Command | Result |
 |---|---|---|
-| Rules, server, content, labs, security | `npm test` | 89 of 89 passed |
+| Rules, server, content, labs, security, start of the application | `npm test` | 94 of 94 passed |
+| Africa CDC look, first page with the moving courses, sign-in roles, light start | `test/ui/brand-flows.mjs` | 54 of 54 passed |
 | Original platform in a real browser | `test/ui/flows.mjs` | 61 of 61 passed |
 | Academy in a real browser | `test/ui/academy-flows.mjs` | 103 of 103 passed |
 | Every practice lab solved through the screen | `test/ui/labs-flows.mjs` | 117 of 117 solved; the 25 labs with a French version also in French |
 | Every page and dialog, all roles | `test/ui/crawl.mjs` | 1,048 pages and 17 dialogs, 0 problems, in each of the five languages (Arabic from right to left) |
 | Real server: first sign-in, two-step verification, new password | `test/ui/server-flow.mjs` | 9 of 9 passed |
-| Texts of the interface | `npm run check:i18n` | 1,325 texts, no wrong or missing key |
+| Texts of the interface | `npm run check:i18n` | 1,326 texts, no wrong or missing key |
 | Completeness, counted without the platform | `scripts/report-completeness.py` | 0 gaps, same numbers as the platform |
-| Accessibility rules WCAG 2.1 A and AA | axe-core 4.14 on 74 pages and dialogs of version 2.0.0, and on 224 pages with the new courses (English and French) | no violation left, except one notice without effect: labels in diagrams that are broken into two lines |
+| Accessibility rules WCAG 2.1 A and AA | axe-core on 134 views of the new design: computer and phone, English and Arabic. Earlier: 74 pages and dialogs of version 2.0.0, 224 pages with the new courses | no violation left, except one notice without effect: labels in diagrams that are broken into two lines. Two hints beyond the rules are open: some headings skip a level, some table columns with buttons have no title |
 | Slides | Check of the file format of all 45 files | 45 of 45 valid |
-| Load | `test/load.mjs` | 5,000 learners, 200 active: 516 requests per second, slowest answer 0.04 seconds, no failure |
+| Load | `test/load.mjs` | 5,000 learners, 200 active: 516 requests per second, slowest answer 0.07 seconds, no failure |
+| First visit on a slow phone (1.6 Mbit/s, delay 0.15 seconds, processor four times slower) | measured in Chromium | first page after 3.7 seconds, in version 2.1.0 after 10.3 seconds. Second visit 2.3 seconds |
 
 The browser tests use Chromium. The tests of the server and the content also run in GitHub Actions after every push.
 
@@ -41,7 +43,7 @@ The browser tests use Chromium. The tests of the server and the content also run
 | 15 | Mobile responsiveness | ✅ | Every page at 390 pixels without sideways scrolling. Not tested on real devices |
 | 16 | User permissions | ✅ | All 96 routes called as every role, limits between institutions and countries |
 | 17 | Database migrations | ✅ | Version 1 data upgraded with automatic backup; backup and restore drill. Demonstration data that a browser kept from version 1 is taken over too. A server of version 2.0.0 was replaced by 2.1.0: progress, notes, credits and open sessions stayed |
-| 18 | Major features end to end | ✅ | 315 checks in the browser |
+| 18 | Major features end to end | ✅ | 369 checks in the browser |
 | 19 | Deployment documentation | ✅ | [DEPLOYMENT.md](DEPLOYMENT.md) |
 | 20 | Completeness independently reported | ✅ | Own script with own counting |
 
@@ -55,6 +57,19 @@ The browser tests use Chromium. The tests of the server and the content also run
 - Every course names the software version it was written for and the date of the last check.
 
 ## 4. What was found and corrected
+
+### Version 2.2.0 (new design)
+
+| Finding | Found by |
+|---|---|
+| A first visit on a slow phone took more than 10 seconds, because all simulators, labs and lessons were loaded before the first page. Now the first page loads only its own parts, the rest follows in the background, and the synthetic people are made in a second thread | Measurement with a slowed connection and processor |
+| Certificates were printed on two pages. Now they fill exactly one A4 page | Printing as PDF |
+| The imitated systems in the simulators took over parts of the new design. They now have their own style file | Looking at the screens |
+| French and Portuguese texts made the header and the course list wider than a small phone | Measuring in five languages at 320 to 390 pixels |
+| Arrow buttons lost their name for screen readers when the arrows became drawn icons | Crawler |
+| Labels on the darkest countries of the map had too little contrast | Looking at the dashboards |
+| On screens below 1,080 pixels the tagline was missing, although the style guide wants it together with the logo | Comparison with the guide |
+| Registering an institution in the demonstration loaded all course files first | A browser test that failed once |
 
 ### Version 2.1.0
 
@@ -93,12 +108,14 @@ The browser tests use Chromium. The tests of the server and the content also run
 | Topic | State |
 |---|---|
 | Correctness of the content | Checked by the author against sources, **not by experts of each system or by clinicians**. All clinical limits, targets and thresholds in the data courses are examples; the national guideline comes first |
-| Real devices, slow networks, other browsers | Not tested. Only Chromium with small windows |
+| Real devices, other browsers | Not tested. Only Chromium with small windows and a slowed connection |
 | Screen readers | Only automatic rules, no test with people |
 | Security by independent people | No penetration test |
 | Load over a real network | Only on one machine |
 | Containers | The Docker files were checked for syntax, and the server was started from exactly the files that the container holds. The container itself was not started, because the test machine has no Docker service |
 | Translations | French by the author; Portuguese, Arabic and Amharic are drafts. No native speaker has checked them. Course texts are in English; seven courses (all six of digital literacy and DHIS2 110) are also in French |
+| Look of manuals, slides and downloadable videos | Not renewed in version 2.2.0. They keep the earlier green and gold, see [BRANDING.md](BRANDING.md), section 6 |
+| Use of the marks of Africa CDC and the African Union | Taken from the PDF of the style guide. The original files and the approval must come from ICD, see [BRANDING.md](BRANDING.md), section 2 |
 | Links to other websites | Collected during the work. Not checked again automatically |
 | Simulators | Simplified copies of the systems. Names and order of screens can differ from a national installation |
 | Learning effect | No pilot yet. The duration of the courses is an estimate. The basic courses were not yet tried with health workers who have little experience with a phone or computer |

@@ -6,7 +6,7 @@ let fails = 0; const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + ms
 const b = await chromium.launch(); const errs = [];
 const mk = async (w = 1280, h = 900) => { const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); return { ctx, p }; };
 const as = async (p, who) => { await p.goto(base); await p.waitForFunction(() => window.__ready); const id = await p.evaluate(async (w) => { const { api } = await import('./js/api.js'); return api.demoPersonas().find((x) => x.email.startsWith(w + '@')).id; }, who); await p.evaluate((i) => sessionStorage.setItem('dlp-demo-user', i), id); await p.reload(); await p.waitForFunction(() => window.__ready); };
-const hash = async (p, r) => { await p.evaluate((r) => { location.hash = '#' + r; }, r); await p.waitForFunction(() => !document.querySelector('.skeleton')); await p.waitForTimeout(250); };
+const hash = async (p, r) => { await p.evaluate((x) => { if (location.hash === '#' + x) return; document.documentElement.dataset.busy = '1'; location.hash = '#' + x; }, r); await p.waitForFunction(() => !document.documentElement.dataset.busy && !document.querySelector('.skeleton')); await p.waitForTimeout(250); };
 
 // 1 ── learner completes module 1 (lessons → activity → quiz) and earns CEU
 { const { ctx, p } = await mk(); await as(p, 'learner'); await hash(p, '/course/m1');
@@ -78,10 +78,10 @@ const hash = async (p, r) => { await p.evaluate((r) => { location.hash = '#' + r
   await p.goto(base); await p.waitForFunction(() => window.__ready); await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.waitForSelector('#drole');
   ok(!(await p.$('.persona')), 'demo login is a role dropdown, not a list of personas');
   const opts = await p.$$eval('#drole option', (o) => o.map((x) => x.textContent));
-  ok(opts.length === 10 && opts.some((o) => /Trainer \/ facilitator/.test(o)) && opts.filter((o) => /administrator/i.test(o)).length === 4, 'dropdown offers learner, trainer/facilitator and admin roles: ' + opts.join(' | '));
-  ok(!COUNTRY.test(await p.$eval('.land-login', (e) => e.innerText)), 'login screen names no country (EN)');
+  ok(opts.length === 9 && opts.some((o) => /Trainer \/ facilitator/.test(o)) && opts.includes('Data / HMIS officer') && !opts.some((o) => /coordinator|exam ready/i.test(o)) && opts.filter((o) => /administrator/i.test(o)).length === 4, 'dropdown offers learner, data officer, trainer/facilitator and admin roles: ' + opts.join(' | '));
+  ok(!COUNTRY.test(await p.evaluate(() => document.body.innerText)), 'first page names no country (EN)');
   await p.selectOption('#drole', 'trainer'); ok(/cohort/i.test(await p.$eval('#drole-desc', (e) => e.textContent)), 'role description follows the selection');
-  await p.selectOption('select[data-chg="lang"]', 'fr'); await p.waitForTimeout(300); ok(!COUNTRY.test(await p.$eval('.land-login', (e) => e.innerText)), 'login screen names no country (FR)');
+  await p.selectOption('select[data-chg="lang"]', 'fr'); await p.waitForTimeout(300); ok(!COUNTRY.test(await p.evaluate(() => document.body.innerText)), 'first page names no country (FR)');
   await p.selectOption('select[data-chg="lang"]', 'en'); await p.waitForSelector('#drole');
   await p.selectOption('#drole', 'learner'); await p.click('form[data-form="demo-enter"] button'); await p.waitForSelector('#main h1');
   ok(await p.evaluate(async () => (await (await import('./js/api.js')).api.call('GET', '/api/me')).body.user.role === 'learner'), 'dropdown signs in as the chosen role');

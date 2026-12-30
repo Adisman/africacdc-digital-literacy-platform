@@ -6,13 +6,13 @@
 import { html, raw, str, md } from './ui.js';
 import { t, L } from './i18n.js';
 import { S } from './state.js';
+import { ACADEMY_OF } from './hosts.js';
 import { SIMS, simById, simHost, newRun, act, findTarget } from './sim.js';
 import { VIDEOS, videoById, videosFor, videoHost, videoLength, TOOL_NAME } from './player.js';
 
 const T = (en, fr) => ({ en, fr });
 const TOOL_ORDER = ['dhis2', 'emr', 'echis', 'opensrp', 'literacy'];
-/** Academy with the full courses for each tool track. */
-export const ACADEMY_OF = { dhis2: 'dhis2', emr: 'openmrs', echis: 'commcare', opensrp: 'opensrp', literacy: 'literacy' };
+export { ACADEMY_OF };
 const trackOf = (id) => (S.cur.tracks || []).find((x) => x.id === id);
 const skillOf = (sim) => { const sk = (S.summary && S.summary.skills) || {}; return sk[sim] || null; };
 
