@@ -58,7 +58,7 @@ footer{background:#fff;border-top:1px solid var(--line);font-size:.875rem;color:
 .stage{display:grid;grid-template-columns:minmax(400px,34%) minmax(0,1fr);min-height:min(calc(100vh - 150px),880px)}
 .stage-in{background:var(--dark) url(../brand/tex-green.webp) 20% 40%/cover;color:#fff;padding:34px 44px 34px 40px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}[dir=rtl] .stage-in{padding:34px 40px 34px 44px}
 .stage-in::after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:12px;background:var(--bar3)}
-.stage h1{color:#fff;font-size:clamp(2.3rem,3.5vw,3.5rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 .4em}
+.stage h1{color:#fff;font-size:clamp(2.3rem,3.5vw,3.5rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .4em}
 .stage .lead{font-size:1.08rem;line-height:1.5;max-width:46ch;margin:0 0 24px}
 .land-login .card{border:0;padding:20px 22px 22px;color:var(--ink)}.land-login label{margin-top:0;font-size:1rem}.land-login h2{margin-bottom:.5em}.land-login .desc{margin:10px 0 14px;min-height:2.7em;font-size:.92rem;line-height:1.42}.land-login .btn{width:100%;font-size:1.02rem;min-height:50px}.land-login select.f{font-weight:700;color:var(--dark);min-height:50px;font-size:1.02rem;border:2px solid var(--dark)}.land-login input+label,.land-login p+label{margin-top:12px}
 
@@ -88,7 +88,7 @@ main a.weft.aca.on>span:last-child,main a.weft.aca:hover>span:last-child{backgro
 
 /* sections below the stage */
 .band{padding:56px 40px}.band>*{max-width:1360px;margin-inline:auto}.band.sand{background:var(--sand)}
-.band h2{font-size:clamp(1.7rem,2.5vw,2.3rem);letter-spacing:-.022em;line-height:1.08;margin:0 0 .3em}.band h2::after{content:"";display:block;width:72px;height:6px;background:var(--maroon);margin-top:14px}.band .intro{max-width:62ch;font-size:1.05rem;margin:14px 0 0}
+.band h2{font-size:clamp(1.7rem,2.5vw,2.3rem);letter-spacing:-.015em;line-height:1.08;margin:0 0 .3em}.band h2::after{content:"";display:block;width:72px;height:6px;background:var(--maroon);margin-top:14px}.band .intro{max-width:62ch;font-size:1.05rem;margin:14px 0 0}
 .find-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,480px);gap:20px 48px;align-items:end;margin-bottom:34px}
 .land-search{display:flex}.land-search input[type=search]{flex:1;min-height:54px;border:2px solid var(--dark);border-inline-end:0;font-size:1.02rem;min-width:0}.land-search .btn{min-height:54px;padding-inline:22px}
 /* list of all courses in the manner of the contents page of the guide */
