@@ -6,9 +6,10 @@
 import { html, raw, str, md } from './ui.js';
 import { t, L } from './i18n.js';
 import { S } from './state.js';
-import { ACADEMY_OF } from './hosts.js';
+import { ACADEMY_OF, TOOL_NAME } from './hosts.js';
+import { mark, headMark } from './marks.js';
 import { SIMS, simById, simHost, newRun, act, findTarget } from './sim.js';
-import { VIDEOS, videoById, videosFor, videoHost, videoLength, TOOL_NAME } from './player.js';
+import { VIDEOS, videoById, videosFor, videoHost, videoLength } from './player.js';
 
 const T = (en, fr) => ({ en, fr });
 const TOOL_ORDER = ['dhis2', 'emr', 'echis', 'opensrp', 'literacy'];
@@ -66,8 +67,8 @@ const INFO = {
       [T('I forgot my password.', 'J’ai oublié mon mot de passe.'), T('Use the reset procedure or the helpdesk. Never borrow a colleague\'s account.', 'Utilisez la procédure de réinitialisation ou le support. N’empruntez jamais le compte d’un collègue.')]] },
 };
 
-const toolCard = (id) => { const tr = trackOf(id) || {}, sims = SIMS.filter((s) => s.tool === id), vids = videosFor(id).length + (id !== 'literacy' ? 0 : 0); const tasks = (S.cur.readiness || []).filter((r) => r.tool === id).length;
-  return html`<a class="card mod tlink" href="#/tools/${id}"><div class="row" style="flex-wrap:nowrap"><div class="ticon" aria-hidden="true">${tr.icon || '🧰'}</div><div><b>${L(TOOL_NAME[id])}</b><div class="small muted">${L(INFO[id].who)}</div></div></div><p class="small">${L(INFO[id].what)}</p><div class="row" style="gap:6px"><span class="chip">🎬 ${t('tools.n_videos', { n: vids })}</span><span class="chip">🕹 ${t('tools.n_sims', { n: sims.length })}</span><span class="chip gold">✅ ${t('tools.n_tasks', { n: tasks })}</span></div></a>`; };
+const toolCard = (id) => { const sims = SIMS.filter((s) => s.tool === id), vids = videosFor(id).length + (id !== 'literacy' ? 0 : 0); const tasks = (S.cur.readiness || []).filter((r) => r.tool === id).length;
+  return html`<article class="card mod marked opens">${mark(id, L(TOOL_NAME[id]))}<h2><a href="#/tools/${id}">${L(TOOL_NAME[id])}</a></h2><p class="small muted">${L(INFO[id].who)}</p><p class="small">${L(INFO[id].what)}</p><div class="row" style="gap:6px"><span class="chip">🎬 ${t('tools.n_videos', { n: vids })}</span><span class="chip">🕹 ${t('tools.n_sims', { n: sims.length })}</span><span class="chip gold">✅ ${t('tools.n_tasks', { n: tasks })}</span></div></article>`; };
 
 export async function toolsIndex() {
   return html`<h1>🧰 ${t('tools.title')}</h1><p class="muted">${t('tools.intro')}</p>
@@ -84,8 +85,8 @@ export async function tool(id) {
   const tasks = (S.cur.readiness || []).filter((r) => r.tool === id), pr = tr.practical || [], prDone = practicalOf(id);
   const allMods = Object.fromEntries((S.cur.trackModules || []).map((m) => [m.id, m]));
   return html`<p class="small"><a href="#/tools">← ${t('nav.tools')}</a></p>
-  <div class="card dark"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="ticon big" aria-hidden="true">${tr.icon}</div><div><h1 style="color:#fff;margin:0 0 6px">${L(TOOL_NAME[id])}</h1><p>${L(info.what)}</p><p class="small">👥 ${L(info.who)}</p></div></div>
-    <div class="row" style="gap:6px"><a class="btn gold sm" href="#/track/${id}">📚 ${t('tools.course')}</a>${sims[0] ? html`<a class="btn sm" style="background:transparent;border:2px solid #fff" href="#/practice/${sims[0].id}">🎯 ${t('tools.try')}</a>` : ''}</div>${ACADEMY_OF[id] ? html`<p class="small" style="margin:10px 0 0"><a style="color:#fff" href="#/academy/${ACADEMY_OF[id]}">🎓 ${t('track.deeper')} →</a></p>` : ''}</div>
+  <section class="card dark page-head"><div><h1>${L(TOOL_NAME[id])}</h1><p>${L(info.what)}</p><p class="small">👥 ${L(info.who)}</p>
+    <div class="row" style="gap:6px"><a class="btn gold sm" href="#/track/${id}">📚 ${t('tools.course')}</a>${sims[0] ? html`<a class="btn sm" style="background:transparent;border:2px solid #fff" href="#/practice/${sims[0].id}">🎯 ${t('tools.try')}</a>` : ''}</div>${ACADEMY_OF[id] ? html`<p class="small" style="margin:10px 0 0"><a style="color:#fff" href="#/academy/${ACADEMY_OF[id]}">🎓 ${t('track.deeper')} →</a></p>` : ''}</div>${headMark(id, L(TOOL_NAME[id]))}</section>
   <div class="grid g2" style="margin-top:14px"><div class="card"><h3>🌍 ${t('tools.uses')}</h3><ul class="small">${info.uses.map((u) => html`<li>${L(u)}</li>`)}</ul></div>
     <div class="card"><h3>✅ ${t('tools.day_one')}</h3><p class="small muted">${t('tools.day_one_note')}</p><ul class="small reslist">${tasks.map((r) => html`<li><b>${L(r.task)}</b><br>${coverage(r, allMods)}</li>`)}</ul></div></div>
   ${info.tours.map((tour, i) => html`<div class="card" style="margin-top:14px"><h3>🔎 ${t('tools.tour')} ${info.tours.length > 1 ? i + 1 : ''}</h3><p class="small muted">${t('tools.tour_note')}</p>${raw(`<div class="tour-host" data-tool="${id}" data-i="${i}"></div>`)}</div>`)}

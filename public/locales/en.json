@@ -1327,5 +1327,9 @@
 "auth.as_hmis": "Data / HMIS officer",
 "auth.desc_hmis": "Check, analyse and present health data with DHIS2, and learn to run the national reporting system.",
 "common.table": "Table, can be moved sideways",
-"common.retry": "Try again"
+"common.retry": "Try again",
+"tool.site": "{name}: official website, opens in a new tab",
+"land.list": "Show all courses as a list",
+"land.list_hide": "Hide the list",
+"land.marks": "The names and logos of the software tools belong to their owners. The academy is independent of them."
 }

@@ -60,7 +60,7 @@ Node.js 22.5 or newer is enough: the platform uses no other packages. `DEMO_DATA
 | [Administrator guide](docs/ADMIN_GUIDE.md) | Roles, institutions, courses, certificates, routine |
 | [Deployment guide](docs/DEPLOYMENT.md) | Installation, settings, backup, upgrade, performance, what must come from outside |
 | [Writing courses](docs/ACADEMY_AUTHORING.md) | Studio, text format, charts and drawings, labs, documents, translations |
-| [Branding](docs/BRANDING.md) | Rules of the style guide, logos, colours, first page, what Africa CDC should still confirm |
+| [Branding](docs/BRANDING.md) | Rules of the style guide, logos of Africa CDC and of the tools, colours, first page, what should still be confirmed |
 | [QA report](docs/QA_REPORT.md) | What was tested, results, limits |
 | [Completeness report](docs/COMPLETENESS_REPORT.md) · [Curriculum coverage](docs/CURRICULUM_COVERAGE.md) | Independent count; every topic and its lesson |
 | [Register of external resources](docs/RESOURCE_REGISTER.md) | Owner, version, address, licence |
@@ -74,7 +74,7 @@ Node.js 22.5 or newer is enough: the platform uses no other packages. `DEMO_DATA
 content/            frontline curriculum (JSON, English and French)
 content/academy/    38 courses as text files (7 also in French), labs, pathways, resources
 public/             web application, built content, documents, videos
-public/brand/       official marks of Africa CDC and the African Union (see NOTICE)
+public/brand/       official marks of Africa CDC and the African Union, logos of the tools (see NOTICE)
 server/             server without external packages
 scripts/            build, documents, videos, backup, migration, reports
 test/               rules, security, content, browser tests, load measurement
@@ -84,7 +84,7 @@ test/               rules, security, content, browser tests, load measurement
 
 ```bash
 npm run build                 # checks and builds all content
-npm test                      # 94 tests: rules, server, security, start, every lab and simulator
+npm test                      # 97 tests: rules, server, security, start, every lab and simulator
 npm run check:i18n            # languages
 npm run ui:test               # browser tests (needs Playwright and public/ on port 8099)
 node test/load.mjs            # load measurement
@@ -101,7 +101,7 @@ The platform works and is tested, see the [QA report](docs/QA_REPORT.md). Before
 
 ## Licence
 
-Apache-2.0 for the platform and its original content. The licence does **not** cover the logos, tagline, seal and backgrounds of Africa CDC and the African Union in `public/brand` and `public/icons`: see [NOTICE](NOTICE). The line icons are from the Carbon Design System (Apache-2.0). External resources keep their own licences. DHIS2, OpenMRS, Bahmni, OpenSRP, CommCare, OpenClinic GA and other names belong to their owners, who did not take part in this project.
+Apache-2.0 for the platform and its original content. The licence does **not** cover the logos, tagline, seal and backgrounds of Africa CDC and the African Union in `public/brand` and `public/icons`, and not the logos of the tools in `public/brand/tools`: see [NOTICE](NOTICE). The line icons are from the Carbon Design System (Apache-2.0). External resources keep their own licences. DHIS2, OpenMRS, Bahmni, OpenSRP, CommCare, OpenClinic GA and other names belong to their owners, who did not take part in this project.
 
 ## Publishing on another address
 

@@ -86,7 +86,7 @@ const hash = async (p, r) => { await p.evaluate((x) => { if (location.hash === '
   await p.selectOption('#drole', 'learner'); await p.click('form[data-form="demo-enter"] button'); await p.waitForSelector('#main h1');
   ok(await p.evaluate(async () => (await (await import('./js/api.js')).api.call('GET', '/api/me')).body.user.role === 'learner'), 'dropdown signs in as the chosen role');
   await p.evaluate(async () => { const { setLang } = await import('./js/i18n.js'); await setLang('en'); });
-  await hash(p, '/tools'); ok((await p.$$('a.tlink')).length === 5 && (await p.$$('.vcard')).length === 18, 'tools page: 5 tools and 18 videos');
+  await hash(p, '/tools'); ok((await p.$$('.card.opens')).length === 5 && (await p.$$('.vcard')).length === 18, 'tools page: 5 tools and 18 videos');
   await hash(p, '/tools/emr'); await p.waitForSelector('.tour-spot'); ok((await p.$$('.tour-spot')).length === 4, 'EMR showcase: interactive screen tour with 4 hotspots');
   await p.click('.tour-spot'); ok(!!(await p.$('.tour-list li.on')), 'tapping a hotspot highlights its explanation');
   ok((await p.$$('details.faq')).length === 5 && (await p.$$eval('.card ol.small li', (l) => l.length)) >= 7, 'troubleshooting FAQ and the 7-item supervisor checklist are shown');

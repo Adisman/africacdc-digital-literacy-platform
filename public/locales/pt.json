@@ -504,5 +504,9 @@
 "common.table": "Tabela, pode ser movida para os lados",
 "err.lost_t": "Não foi possível carregar esta página",
 "err.lost": "A ligação à Internet está fraca ou foi interrompida. Tente novamente dentro de momentos.",
-"common.retry": "Tentar novamente"
+"common.retry": "Tentar novamente",
+"tool.site": "{name}: sítio oficial, abre num novo separador",
+"land.list": "Mostrar todos os cursos em lista",
+"land.list_hide": "Ocultar a lista",
+"land.marks": "Os nomes e logótipos das ferramentas pertencem aos respetivos proprietários. A academia é independente deles."
 }

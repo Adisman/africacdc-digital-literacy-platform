@@ -6,7 +6,8 @@ import { api } from './api.js';
 import { S, ACT, FORM, INPUT, CHG, go, hooks } from './state.js';
 import { ring } from './charts.js';
 import { toSvg } from './qr.js';
-import { simHost, videoHost, ACADEMY_OF, names } from './hosts.js';
+import { simHost, videoHost, ACADEMY_OF, TOOL_NAME, names } from './hosts.js';
+import { mark, headMark } from './marks.js';
 import { logo, tagline, signoff } from './brand.js';
 
 const errText = (c) => t('err.' + c) !== 'err.' + c ? t('err.' + c) : t('err.generic');
@@ -19,7 +20,7 @@ const allMods = () => [...S.cur.modules, ...(S.cur.trackModules || [])];
 const modCode = (m) => (m.track ? m.id.toUpperCase() : String(m.n));
 export function trackCard(tr, p = { done: 0, total: tr.modules.length, next: tr.modules[0] }) {
   const pc = p.total ? (p.done / p.total) * 100 : 0, label = t('track.progress', { d: p.done, n: p.total });
-  return html`<div class="card mod trk ${p.done === p.total ? 'done' : ''}"><div class="row" style="flex-wrap:nowrap"><div class="ticon" aria-hidden="true">${tr.icon}</div><div><b>${L(tr.title)}</b><div class="small muted">${t('track.modules', { n: tr.modules.length })} · ${t('track.hours', { h: Math.round(tr.minutes / 60) })} · ${tr.ceu} CEU</div></div></div>
+  return html`<div class="card mod trk marked ${p.done === p.total ? 'done' : ''}">${mark(tr.id, L(TOOL_NAME[tr.id] || tr.title))}<h3><a href="#/track/${tr.id}">${L(tr.title)}</a></h3><p class="small muted meta"><span>${t('track.modules', { n: tr.modules.length })}</span><span>${t('track.hours', { h: Math.round(tr.minutes / 60) })}</span><span>${tr.ceu} CEU</span></p>
   <p class="small">${L(tr.blurb)}</p><div class="bar" role="img" aria-label="${label}"><i style="width:${pc}%"></i></div>
   <div class="row between" style="margin-top:8px"><span class="small muted">${label}</span><a class="btn sm" href="#/track/${tr.id}">${t('track.open')}</a></div></div>`;
 }
@@ -56,7 +57,7 @@ export async function learn(tab = 'tracks') {
   const tabs = [['tracks', `🧭 ${t('learn.tracks')}`], ['starter', t('learn.starter')], ['library', `${t('learn.library')} (${library.length})`]];
   return html`<h1>${t('nav.learn')}</h1>
   <div class="tabs" role="tablist">${tabs.map(([k, l]) => html`<button role="tab" aria-selected="${String(tab === k)}" data-act="tab" data-tab="${k}">${l}</button>`)}</div>
-  ${tab === 'tracks' ? html`<p class="muted">${t('learn.tracks_intro')} <a href="#/programme">${t('prog.title')} →</a></p><div class="grid g3">${(cur.tracks || []).map((tr) => trackCard(tr, prog.find((x) => x.id === tr.id)))}</div>`
+  ${tab === 'tracks' ? html`<p class="muted">${t('learn.tracks_intro')} <a href="#/programme">${t('prog.title')} →</a></p><h2 class="sr">${t('learn.tracks')}</h2><div class="grid g3">${(cur.tracks || []).map((tr) => trackCard(tr, prog.find((x) => x.id === tr.id)))}</div>`
     : tab === 'starter' ? [1, 2, 3, 4].map((n) => html`<h2>${L(levelOf(n).title)}</h2><p class="muted small">${L(levelOf(n).blurb)}</p><div class="grid g3">${starter.filter((m) => m.level === n).map((m) => html`<div class="card mod ${m.status === 'completed' ? 'done' : ''}"><div class="row"><div class="num">${m.n}</div><div><b>${L(m.title)}</b><div class="small muted">${m.minutes} min · ${m.ceu} CEU</div></div></div><p class="small">${L(m.summary)}</p><div class="row between">${statusChip(m.status)}<a class="btn sm" href="#/course/${m.id}">${m.status === 'completed' ? t('learn.review') : m.status === 'in_progress' ? t('home.continue') : t('home.start')}</a></div></div>`)}</div>`)
     : html`${library.length ? html`<div class="grid g3">${library.map((c) => html`<div class="card mod"><b>${L(c.title)}</b><div class="small muted">${c.minutes} min · ${c.ceu} CEU</div><p class="small">${L(c.summary)}</p><div class="row between"><span class="chip ${c.visibility === 'continental' ? 'gold' : ''}">${c.visibility === 'continental' ? '🌍 ' + t('learn.continental') : c.owner}</span><a class="btn sm" href="#/course/${c.id}">${c.status === 'completed' ? t('learn.review') : t('home.start')}</a></div></div>`)}</div>` : html`<div class="card"><p>${t('learn.library_empty')}</p></div>`}`}`;
 }
@@ -254,13 +255,13 @@ export async function track(id) {
   const paths = (S.cur.paths || []).filter((p) => p.modules.some((x) => tr.modules.includes(x)));
   const card = (m) => html`<div class="card mod ${m.status === 'completed' ? 'done' : ''}"><div class="row" style="flex-wrap:nowrap"><div class="num" style="font-size:.85rem">${modCode(m)}</div><div><b>${L(m.title)}</b><div class="small muted">${m.minutes} min · ${m.ceu} CEU${m.lab ? html` · 🧪 ${t('lab.badge')}` : ''}</div></div></div><p class="small">${L(m.summary)}</p><div class="row between">${statusChip(m.status)}<a class="btn sm" href="#/course/${m.id}">${m.status === 'completed' ? t('learn.review') : m.status === 'in_progress' ? t('home.continue') : t('home.start')}</a></div></div>`;
   return html`<p class="small"><a href="#/learn">← ${t('nav.learn')}</a></p>
-  <div class="card dark"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="ticon big" aria-hidden="true">${tr.icon}</div><div><h1 style="color:#fff;margin:0 0 6px">${L(tr.title)}</h1><p>${L(tr.blurb)}</p><p class="small">${t('track.audience')}${colon()} ${L(tr.audience)}</p></div></div>
+  <section class="card dark page-head"><div><h1>${L(tr.title)}</h1><p>${L(tr.blurb)}</p><p class="small">${t('track.audience')}${colon()} ${L(tr.audience)}</p>
     <div class="row" style="gap:6px"><span class="chip gold">${t('track.modules', { n: tr.modules.length })}</span><span class="chip">${t('track.hours', { h: Math.round(tr.minutes / 60) })}</span><span class="chip">${tr.ceu} CEU</span></div>
     <div class="bar gold" style="margin-top:12px" role="img" aria-label="${t('track.progress', { d: done, n: ms.length })}"><i style="width:${ms.length ? (done / ms.length) * 100 : 0}%"></i></div><p class="small">${t('track.progress', { d: done, n: ms.length })}</p>
     ${(tr.skills || []).length ? html`<p class="small">🕹 ${t('track.skills', { d: (tr.skills || []).filter((sim) => (((S.summary && S.summary.skills) || {})[sim] || {}).passed).length, n: tr.skills.length })} · <a style="color:#fff" href="#/tools/${tr.id}">${t('track.see_tools')}</a></p>` : ''}
     ${cert ? html`<a class="btn gold" href="#/cert/${cert.id}">🎓 ${t('track.cert_earned')}</a>` : html`<p class="small">🎓 ${t('track.cert_hint', { n: ms.length, ceu: tr.ceu })}</p>`}
     <p class="small">📋 ${((S.summary && S.summary.practicals) || []).some((p) => p.track === id && p.passed) ? t('track.practical_done') : t('track.practical_todo')}</p>
-    ${ACADEMY_OF[id] ? html`<p class="small"><a style="color:#fff" href="#/academy/${ACADEMY_OF[id]}">🎓 ${t('track.deeper')} →</a></p>` : ''}</div>
+    ${ACADEMY_OF[id] ? html`<p class="small"><a style="color:#fff" href="#/academy/${ACADEMY_OF[id]}">🎓 ${t('track.deeper')} →</a></p>` : ''}</div>${headMark(id, L(TOOL_NAME[id] || tr.title))}</section>
   ${TIERS.map((tier) => { const list = ms.filter((m) => m.tier === tier); return list.length ? html`<h2 style="margin-top:20px">${t('tier.' + tier)}</h2><div class="grid g3">${list.map(card)}</div>` : ''; })}
   <div class="grid g2" style="margin-top:20px"><div class="card"><h3>${t('track.resources')}</h3><p class="small muted">${t('track.res_note')}</p><ul class="reslist">${tr.resources.map((x) => html`<li><span aria-hidden="true">${RES_ICON[x.kind] || '🔗'}</span> <a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.title} ↗</a><br><span class="small muted">${L(x.note)}</span></li>`)}</ul></div>
   <div class="card"><h3>🗓 ${t('track.agenda')}</h3><ol class="small">${tr.agenda.map((d) => html`<li>${L(d)}</li>`)}</ol><p class="small muted">${t('track.agenda_note')}</p></div></div>

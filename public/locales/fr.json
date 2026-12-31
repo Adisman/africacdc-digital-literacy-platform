@@ -1327,5 +1327,9 @@
 "auth.as_hmis": "Responsable des données / SNIS",
 "auth.desc_hmis": "Vérifiez, analysez et présentez les données de santé avec DHIS2, et apprenez à gérer le système national de rapportage.",
 "common.table": "Tableau, peut être déplacé latéralement",
-"common.retry": "Réessayer"
+"common.retry": "Réessayer",
+"tool.site": "{name} : site officiel, s’ouvre dans un nouvel onglet",
+"land.list": "Afficher tous les cours en liste",
+"land.list_hide": "Masquer la liste",
+"land.marks": "Les noms et logos des logiciels appartiennent à leurs propriétaires. L’académie est indépendante de ceux-ci."
 }

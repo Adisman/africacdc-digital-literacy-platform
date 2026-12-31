@@ -23,7 +23,7 @@ test('the first page asks for all its files together, and for none of the large 
 test('the copy for work without a connection holds every program, style and mark', () => {
   const SHELL = shellOf(readFileSync(new URL('sw.js', PUB), 'utf8'));
   for (const f of SHELL) assert.ok(existsSync(new URL(f === './' ? 'index.html' : f, PUB)) && statSync(new URL(f === './' ? 'index.html' : f, PUB)).size, f + ' exists');
-  const want = [...readdirSync(new URL('js/', PUB)).filter((f) => f !== 'render.js').map((f) => 'js/' + f), ...readdirSync(new URL('css/', PUB)).map((f) => 'css/' + f), ...readdirSync(new URL('brand/', PUB)).map((f) => 'brand/' + f), ...readdirSync(new URL('locales/', PUB)).map((f) => 'locales/' + f)];
+  const want = [...readdirSync(new URL('js/', PUB)).filter((f) => f !== 'render.js').map((f) => 'js/' + f), ...readdirSync(new URL('css/', PUB)).map((f) => 'css/' + f), ...readdirSync(new URL('brand/', PUB), { recursive: true }).filter((f) => /\.\w+$/.test(f)).map((f) => 'brand/' + f.replaceAll('\\', '/')), ...readdirSync(new URL('locales/', PUB)).map((f) => 'locales/' + f)];
   assert.deepEqual(want.filter((f) => !SHELL.includes(f)), []);
 });
 

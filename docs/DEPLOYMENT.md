@@ -13,6 +13,8 @@ Two ways to run the platform:
 
 The workflow `pages.yml` builds and publishes the folder `public/` after every push to `main`. Once per repository: *Settings → Pages → Source: GitHub Actions*. The site has about 220 MB, most of it documents and videos. GitHub allows 1 GB.
 
+Program, styles, texts and course data are published in a folder of their own for each version, for example `v2.3.0-1a2b3c4/`. So no browser mixes files of an old and a new version, and a file that was loaded once is never asked for again. The server does the same by itself in production. On another web space run `node server/version-folder.js public 1a2b3c4` before copying `public/`.
+
 ## 2. Server
 
 ### What you need

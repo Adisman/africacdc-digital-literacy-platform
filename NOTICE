@@ -10,6 +10,12 @@ sign-off "An entity of the African Union", the seal and the two background textu
 Communication Style Guide, belong to the African Union and may be used only under the rules of that guide.
 Whoever uses the platform for another organisation must replace these files.
 
+The files in public/brand/tools are the official logos of DHIS2, OpenMRS, Bahmni, OpenSRP, CommCare and OpenClinic GA, as their
+projects published them. Here they were only trimmed, made smaller and, where the file had no light ground, put on white. They
+belong to their owners (the marks of OpenMRS and Bahmni to OpenMRS Inc.) and may be used only under the rules of these owners.
+A logo says which tool a course is about. It does not mean that the owner took part in this project, checked the course or
+recommends it. Sources and rules: docs/BRANDING.md, section 5.
+
 According to the guide, the logo on a material stands for the endorsement of its contents by the African Union. The original
 files and the approval come from the Directorate of Information and Communication of the African Union Commission (ICD):
 DIC@africa-union.org. See docs/BRANDING.md.

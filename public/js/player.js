@@ -3,13 +3,13 @@
 // so the same code plays in the browser (offline, EN/FR, captions) and renders the MP4 files (scripts/render-videos.mjs).
 import { html, str, toast } from './ui.js';
 import { t, L, colon } from './i18n.js';
+import { TOOL_NAME } from './hosts.js';
 import { SIMS, ASIMS, simById } from './sims.js';
 import { EXPLAINERS, explainerById } from './explainers.js';
 import { AEXPLAINERS, aexplainerById } from './aexplainers.js';
 import { timeline, stateAt, newRun, act, findTarget, TIMING } from './sim.js';
 
 export const W = 1280, H = 720;
-export const TOOL_NAME = { literacy: { en: 'Digital basics', fr: 'Bases du numérique' }, dhis2: { en: 'DHIS2', fr: 'DHIS2' }, emr: { en: 'EMR/EHR', fr: 'DME/DSE' }, echis: { en: 'eCHIS', fr: 'eCHIS' }, opensrp: { en: 'OpenSRP 2', fr: 'OpenSRP 2' }, academy: { en: 'Digital Health Academy', fr: 'Académie de santé numérique' } };
 export const VIDEOS = [
   ...SIMS.map((s) => ({ id: 'v-' + s.id, kind: 'sim', ref: s.id, tool: s.tool, title: s.title, icon: s.icon })),
   ...EXPLAINERS.map((e) => ({ id: e.id, kind: 'explainer', ref: e.id, tool: e.tool, title: e.title, icon: e.icon })),

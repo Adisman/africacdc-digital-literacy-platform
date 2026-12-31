@@ -1,24 +1,25 @@
 # Final quality assurance report
 
-Version 2.2.0, 30 December 2026. This report says what was tested, how, with which result, and what was **not** tested.
+Version 2.3.0, 31 December 2026. This report says what was tested, how, with which result, and what was **not** tested.
 
 ## 1. Result
 
 | Test | Command | Result |
 |---|---|---|
-| Rules, server, content, labs, security, start of the application | `npm test` | 94 of 94 passed |
-| Africa CDC look, first page with the moving courses, sign-in roles, light start | `test/ui/brand-flows.mjs` | 54 of 54 passed |
+| Rules, server, content, labs, security, start of the application | `npm test` | 97 of 97 passed |
+| Africa CDC look, first page with the moving courses, logos of the tools, sign-in roles, light start | `test/ui/brand-flows.mjs` | 77 of 77 passed |
 | Original platform in a real browser | `test/ui/flows.mjs` | 61 of 61 passed |
 | Academy in a real browser | `test/ui/academy-flows.mjs` | 103 of 103 passed |
 | Every practice lab solved through the screen | `test/ui/labs-flows.mjs` | 117 of 117 solved; the 25 labs with a French version also in French |
 | Every page and dialog, all roles | `test/ui/crawl.mjs` | 1,048 pages and 17 dialogs, 0 problems, in each of the five languages (Arabic from right to left) |
 | Real server: first sign-in, two-step verification, new password | `test/ui/server-flow.mjs` | 9 of 9 passed |
-| Texts of the interface | `npm run check:i18n` | 1,326 texts, no wrong or missing key |
+| Texts of the interface | `npm run check:i18n` | 1,333 texts, no wrong or missing key |
 | Completeness, counted without the platform | `scripts/report-completeness.py` | 0 gaps, same numbers as the platform |
 | Accessibility rules WCAG 2.1 A and AA | axe-core on 134 views of the new design: computer and phone, English and Arabic. Earlier: 74 pages and dialogs of version 2.0.0, 224 pages with the new courses | no violation left, except one notice without effect: labels in diagrams that are broken into two lines. Two hints beyond the rules are open: some headings skip a level, some table columns with buttons have no title |
 | Slides | Check of the file format of all 45 files | 45 of 45 valid |
+| Weak connection: lost files, no connection, update while a page is open | Own server that drops connections, in Chromium | 12 of 12 passed: courses open after two failures, all courses open without a connection after the first visit, no mixture of versions |
 | Load | `test/load.mjs` | 5,000 learners, 200 active: 516 requests per second, slowest answer 0.07 seconds, no failure |
-| First visit on a slow phone (1.6 Mbit/s, delay 0.15 seconds, processor four times slower) | measured in Chromium | first page after 3.7 seconds, in version 2.1.0 after 10.3 seconds. Second visit 2.3 seconds |
+| First visit on a slow phone (1.6 Mbit/s, delay 0.15 seconds, processor four times slower) | measured in Chromium | first page after 3.1 seconds, in version 2.1.0 after 10.3 seconds. Second visit 1.5 seconds |
 
 The browser tests use Chromium. The tests of the server and the content also run in GitHub Actions after every push.
 
@@ -43,7 +44,7 @@ The browser tests use Chromium. The tests of the server and the content also run
 | 15 | Mobile responsiveness | ✅ | Every page at 390 pixels without sideways scrolling. Not tested on real devices |
 | 16 | User permissions | ✅ | All 96 routes called as every role, limits between institutions and countries |
 | 17 | Database migrations | ✅ | Version 1 data upgraded with automatic backup; backup and restore drill. Demonstration data that a browser kept from version 1 is taken over too. A server of version 2.0.0 was replaced by 2.1.0: progress, notes, credits and open sessions stayed |
-| 18 | Major features end to end | ✅ | 369 checks in the browser |
+| 18 | Major features end to end | ✅ | 392 checks in the browser |
 | 19 | Deployment documentation | ✅ | [DEPLOYMENT.md](DEPLOYMENT.md) |
 | 20 | Completeness independently reported | ✅ | Own script with own counting |
 
@@ -57,6 +58,17 @@ The browser tests use Chromium. The tests of the server and the content also run
 - Every course names the software version it was written for and the date of the last check.
 
 ## 4. What was found and corrected
+
+### Versions 2.2.1 and 2.3.0 (weak connections, logos of the tools)
+
+| Finding | Found by |
+|---|---|
+| A course answered with "404, this page does not exist" when the connection was lost for a moment. Now the file is asked for again, the page says that the connection is weak, and a button tries again. After the first visit all courses are stored on the device | A user |
+| For up to ten minutes after an update, a browser could mix files of the old and the new version. Now each version has a folder of its own | Looking at the published site |
+| The logo of OpenClinic GA stood on black, because its file marks the ground with a colour | Looking at the page |
+| The eight lines of courses were higher than the screen of a small laptop | Measuring at six sizes |
+| Between two courses no course was highlighted for a moment | A browser test that failed once |
+| Screen readers read another name for a logo than the text beside it | axe-core |
 
 ### Version 2.2.0 (new design)
 
@@ -114,7 +126,8 @@ The browser tests use Chromium. The tests of the server and the content also run
 | Load over a real network | Only on one machine |
 | Containers | The Docker files were checked for syntax, and the server was started from exactly the files that the container holds. The container itself was not started, because the test machine has no Docker service |
 | Translations | French by the author; Portuguese, Arabic and Amharic are drafts. No native speaker has checked them. Course texts are in English; seven courses (all six of digital literacy and DHIS2 110) are also in French |
-| Look of manuals, slides and downloadable videos | Not renewed in version 2.2.0. They keep the earlier green and gold, see [BRANDING.md](BRANDING.md), section 6 |
+| Look of manuals, slides and downloadable videos | Not renewed since version 2.1.0. They keep the earlier green and gold, see [BRANDING.md](BRANDING.md), section 6 |
+| Use of the logos of the tools | Used as links to the websites of the tools, under the published rules of their owners. Two questions are open, see [BRANDING.md](BRANDING.md), section 5 |
 | Use of the marks of Africa CDC and the African Union | Taken from the PDF of the style guide. The original files and the approval must come from ICD, see [BRANDING.md](BRANDING.md), section 2 |
 | Links to other websites | Collected during the work. Not checked again automatically |
 | Simulators | Simplified copies of the systems. Names and order of screens can differ from a national installation |
