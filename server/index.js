@@ -13,6 +13,7 @@ import { handle, audit, createUser, canManage, verifyAudit } from '../public/js/
 import { seedBase, seedDemo, seedAcademy, seedHmis } from '../public/js/seed.js';
 import { migrate, SCHEMA_VERSION, STAFF_ROLES, CONTENT_ROLES } from '../public/js/academy-core.js';
 import { zip } from '../public/js/zip.js';
+import { tagOf, stampHtml, stampSw } from './version-folder.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
@@ -33,7 +34,7 @@ export function loadConfig(e = process.env) {
   const production = e.NODE_ENV === 'production';
   const cfg = { port: +(e.PORT || 8080), host: e.HOST || '0.0.0.0', dataDir: resolve(e.DATA_DIR || join(ROOT, 'data-store')), production,
     secret: e.SESSION_SECRET || '', encKey: e.DB_ENCRYPTION_KEY || '', adminEmail: e.ADMIN_EMAIL || '', adminPassword: e.ADMIN_PASSWORD || '', demo: e.DEMO_DATA === '1',
-    baseUrl: e.BASE_URL || '', trustProxy: Math.max(0, parseInt(e.TRUST_PROXY || '0', 10) || 0), perAddress: +(e.REQUESTS_PER_MINUTE_PER_ADDRESS || 6000), perUser: +(e.REQUESTS_PER_MINUTE_PER_USER || 600), loginFails: +(e.LOGIN_FAILURES_PER_ADDRESS || 100), mfaRoles: (e.MFA_REQUIRED_ROLES === undefined ? 'super_admin,academy_admin,ms_admin,facility_admin,coordinator,course_manager' : e.MFA_REQUIRED_ROLES).split(',').filter(Boolean), allowLocalKeys: e.ALLOW_LOCAL_KEYS === '1', quiet: e.QUIET === '1', restrictedDir: e.RESTRICTED_DIR ? resolve(e.RESTRICTED_DIR) : '' };
+    baseUrl: e.BASE_URL || '', trustProxy: Math.max(0, parseInt(e.TRUST_PROXY || '0', 10) || 0), perAddress: +(e.REQUESTS_PER_MINUTE_PER_ADDRESS || 6000), perUser: +(e.REQUESTS_PER_MINUTE_PER_USER || 600), loginFails: +(e.LOGIN_FAILURES_PER_ADDRESS || 100), mfaRoles: (e.MFA_REQUIRED_ROLES === undefined ? 'super_admin,academy_admin,ms_admin,facility_admin,coordinator,course_manager' : e.MFA_REQUIRED_ROLES).split(',').filter(Boolean), allowLocalKeys: e.ALLOW_LOCAL_KEYS === '1', quiet: e.QUIET === '1', restrictedDir: e.RESTRICTED_DIR ? resolve(e.RESTRICTED_DIR) : '', versionFolder: production };
   return cfg;
 }
 function resolveKeys(cfg) {
@@ -46,6 +47,7 @@ function resolveKeys(cfg) {
 }
 
 export function createApp(cfg) {
+  const TAG = cfg.versionFolder ? tagOf(PUBLIC) : ''; // address of this version, see version-folder.js
   resolveKeys(cfg); if (!/^[0-9a-f]{64}$/i.test(cfg.encKey)) throw new Error('DB_ENCRYPTION_KEY must be 64 hex characters');
   const starter = loadStarter(), db = new SqliteStore(join(cfg.dataDir, 'dlp.sqlite'), { key: Buffer.from(cfg.encKey, 'hex') });
   try { chmodSync(join(cfg.dataDir, 'dlp.sqlite'), 0o600); } catch {} // readable by the service account only
@@ -152,15 +154,15 @@ export function createApp(cfg) {
 
   const gz = new Map();
   function serveStatic(req, res, url) {
-    let p = decodeURIComponent(url.pathname); if (p.endsWith('/')) p += 'index.html'; const file = resolve(PUBLIC, '.' + p);
+    let p = decodeURIComponent(url.pathname); if (p.endsWith('/')) p += 'index.html'; const own = !!TAG && p.startsWith(`/${TAG}/`); if (own) p = p.slice(TAG.length + 1); const file = resolve(PUBLIC, '.' + p);
     const https = isHttps(req); let target = file;
     const bad = !file.startsWith(PUBLIC + sep) && file !== PUBLIC || p.split('/').some((s) => s.startsWith('.'));
     if (bad || PRIVATE.test('/' + relative(PUBLIC, file).split(sep).join('/'))) { res.writeHead(404, H(https)); return res.end('Not found'); }
     if (!existsSync(target) || !statSync(target).isFile()) { if (extname(p)) { res.writeHead(404, { 'Content-Type': 'text/plain', ...H(https) }); return res.end('Not found'); } target = join(PUBLIC, 'index.html'); }
-    const st = statSync(target), ext = extname(target).toLowerCase(), etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
-    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream', ETag: etag, 'Cache-Control': ['.html', '.webmanifest'].includes(ext) || target.endsWith('sw.js') ? 'no-cache' : 'public, max-age=3600', ...H(https) };
+    const st = statSync(target), ext = extname(target).toLowerCase(), etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}${TAG ? '-' + TAG : ''}"`;
+    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream', ETag: etag, 'Cache-Control': own ? 'public, max-age=31536000, immutable' : ['.html', '.webmanifest'].includes(ext) || target.endsWith('sw.js') ? 'no-cache' : 'public, max-age=3600', ...H(https) };
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
-    let data = readFileSync(target);
+    let data = readFileSync(target); if (TAG && target === join(PUBLIC, 'index.html')) data = Buffer.from(stampHtml(data.toString('utf8'), TAG)); else if (TAG && target === join(PUBLIC, 'sw.js')) data = Buffer.from(stampSw(data.toString('utf8'), TAG));
     if (COMPRESS.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) { let c = gz.get(target); if (!c || c.etag !== etag) { c = { etag, buf: gzipSync(data, { level: 6 }) }; gz.set(target, c); } data = c.buf; headers['Content-Encoding'] = 'gzip'; headers.Vary = 'Accept-Encoding'; }
     res.writeHead(200, headers); res.end(req.method === 'HEAD' ? undefined : data);
   }

@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { makeWorld, loadStarter } from './helpers.js';
 
 // the browser modules fetch locale files: serve them from disk so French can be exercised under Node
-globalThis.fetch = async (u) => { try { return { ok: true, json: async () => JSON.parse(readFileSync(new URL('../public/' + String(u).replace(/^\.?\//, ''), import.meta.url))) }; } catch { return { ok: false, json: async () => ({}) }; } };
+globalThis.fetch = async (u) => { try { return { ok: true, json: async () => JSON.parse(readFileSync(/^file:/.test(u) ? new URL(u) : new URL('../public/' + String(u).replace(/^\.?\//, ''), import.meta.url))) }; } catch { return { ok: false, json: async () => ({}) }; } };
 globalThis.document = globalThis.document || { documentElement: {} }; // i18n sets <html lang>; a stub is enough here
 const { initI18n, setLang } = await import('../public/js/i18n.js');
 const { SIMS, simById } = await import('../public/js/sims.js');

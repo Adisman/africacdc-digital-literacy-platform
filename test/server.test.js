@@ -113,3 +113,13 @@ test('production refuses to start without secrets / with demo data', () => {
   assert.throws(() => createApp(loadConfig({ ...ok, DATA_DIR: mkdtempSync(join(tmpdir(), 'p2-')), DEMO_DATA: '1' })), /DEMO_DATA/);
   const x = createApp(loadConfig({ ...ok, DATA_DIR: mkdtempSync(join(tmpdir(), 'p3-')), ADMIN_EMAIL: 'a@b.org', ADMIN_PASSWORD: 'Initial-Passw0rd!' })); assert.equal(x.db.all('users').filter((u) => u.role === 'super_admin').length, 1); x.db.close();
 });
+
+test('production: every version has its own address; answers stay closed there too', async () => {
+  const dir2 = mkdtempSync(join(tmpdir(), 'dlp-v-')), b = createApp(loadConfig({ NODE_ENV: 'production', SESSION_SECRET: 'a'.repeat(64), DB_ENCRYPTION_KEY: 'b'.repeat(64), DATA_DIR: dir2, QUIET: '1', PORT: '0', HOST: '127.0.0.1' })); await new Promise((r) => b.server.listen(0, '127.0.0.1', r)); const at = `http://127.0.0.1:${b.server.address().port}`;
+  try {
+    const page = await fetch(at + '/'), html = await page.text(), tag = (/src="(v[\w.]+-[0-9a-f]{10})\/js\/app\.js"/.exec(html) || [])[1]; assert.ok(tag, 'the page names the folder of the version'); assert.equal(page.headers.get('cache-control'), 'no-cache');
+    const js = await fetch(`${at}/${tag}/js/app.js`); assert.equal(js.status, 200); assert.match(js.headers.get('cache-control'), /immutable/); assert.match(js.headers.get('content-type'), /javascript/); await js.arrayBuffer();
+    const sw = await (await fetch(at + '/sw.js')).text(); assert.ok(sw.includes(`const BASE = '${tag}/';`)); assert.equal((await fetch(`${at}/${tag}/data/academy/catalog.json`)).status, 200);
+    for (const p of ['data/exam-pool.json', 'data/modules/m1.json', 'data/academy/courses/dhis2-101.json', 'data//exam-pool.json', 'DATA/exam-pool.json', 'data/%65xam-pool.json']) assert.equal((await fetch(`${at}/${tag}/${p}`)).status, 404, p); assert.equal((await fetch(`${at}/v0.0.1-0000000000/js/app.js`)).status, 404);
+  } finally { b.server.closeAllConnections && b.server.closeAllConnections(); await new Promise((r) => b.server.close(r)); b.db.close && b.db.close(); rmSync(dir2, { recursive: true, force: true }); }
+});

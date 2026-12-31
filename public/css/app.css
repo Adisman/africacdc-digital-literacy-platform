@@ -162,3 +162,5 @@ a.tlink,.vcard{color:inherit;text-decoration:none;display:block}a.tlink:hover,.v
 
 @media(max-width:640px){h1{font-size:1.65rem}h2{font-size:1.25rem}.card{padding:16px}.vthumb{margin:-16px -16px 12px}.stat{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+/* a page that did not arrive over the connection */
+.lost{max-width:560px}.lost>.ic{width:40px;height:40px;color:var(--maroon)}

@@ -501,5 +501,8 @@
 "land.pathways_t": "{n} percursos reúnem cursos, avaliações e trabalho prático num único certificado da academia.",
 "auth.as_hmis": "Responsável de dados / SIS",
 "auth.desc_hmis": "Verifique, analise e apresente dados de saúde com o DHIS2 e aprenda a gerir o sistema nacional de notificação.",
-"common.table": "Tabela, pode ser movida para os lados"
+"common.table": "Tabela, pode ser movida para os lados",
+"err.lost_t": "Não foi possível carregar esta página",
+"err.lost": "A ligação à Internet está fraca ou foi interrompida. Tente novamente dentro de momentos.",
+"common.retry": "Tentar novamente"
 }

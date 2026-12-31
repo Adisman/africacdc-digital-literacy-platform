@@ -10,10 +10,11 @@ import { checkJson, checkExpr, runCheck, newTerm, termRun, newScenario, choose, 
 import { sendApi, newApi, parseHeaders, apiHost } from './labs-api.js';
 import { newSheet, checkSheet, fillDown, display, expand, refOf, colName, typed, show as showNum } from './sheet-core.js';
 import { simHost, labHost, LAB_ICON } from './hosts.js';
+import { getJson } from './base.js';
 
 const md = (s) => raw(mdToHtml(s));
 let LABS = null; const ST = {}; // lab id -> state (kept while the page is open)
-export async function loadLabs() { if (!LABS) { const r = await fetch('data/academy/labs.json', { cache: 'no-cache' }); LABS = await r.json(); } return LABS; }
+export async function loadLabs() { if (!LABS) { LABS = await getJson('data/academy/labs.json'); } return LABS; }
 export const labById = (id) => (LABS || []).find((l) => l.id === id) || null;
 // A lab may hold a second language: { "fr": { title, intro, debrief, spec } }. Everything that is not repeated there comes from the original.
 const LOC = {}; export const locLab = (lab, l) => { if (!lab || !l || !lab[l]) return lab; const k = `${lab.id}:${l}`; return LOC[k] || (LOC[k] = { ...lab, ...lab[l], spec: { ...lab.spec, ...(lab[l].spec || {}) } }); };

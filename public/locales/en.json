@@ -1279,6 +1279,8 @@
 "err.title_and_academy_required": "Give a title and an academy.",
 "err.too_many_requests": "Too many requests. Try again later.",
 "err.reason_required": "Please give a reason.",
+"err.lost_t": "This page could not be loaded",
+"err.lost": "The internet connection is weak or was interrupted. Try again in a moment.",
 "ceu.kind_academy": "Academy course",
 "aca.courses_n_1": "1 course",
 "aca.lessons_n_1": "1 lesson",
@@ -1324,5 +1326,6 @@
 "land.pathways_t": "{n} pathways join courses, assessments and practical work into one academy certificate.",
 "auth.as_hmis": "Data / HMIS officer",
 "auth.desc_hmis": "Check, analyse and present health data with DHIS2, and learn to run the national reporting system.",
-"common.table": "Table, can be moved sideways"
+"common.table": "Table, can be moved sideways",
+"common.retry": "Try again"
 }

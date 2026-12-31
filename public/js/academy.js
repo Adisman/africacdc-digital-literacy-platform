@@ -82,7 +82,7 @@ const notFound = () => html`<div class="card"><h1>404</h1><p>${t('aca.not_found'
 
 // ───────── course page ─────────
 const CO = {}; // id -> last loaded /courses/:id body
-export async function load(id, fresh) { if (!CO[id] || fresh || CO[id].for !== (S.user ? S.user.id : '')) { const r = await api.call('GET', '/api/academy/courses/' + id); if (r.status !== 200) return null; CO[id] = { ...r.body, for: S.user ? S.user.id : '' }; } return CO[id]; }
+export async function load(id, fresh) { if (!CO[id] || fresh || CO[id].for !== (S.user ? S.user.id : '')) { const r = await api.call('GET', '/api/academy/courses/' + id); if (!r.status) throw Object.assign(new Error(r.body.error), { net: true }); if (r.status !== 200) return null; CO[id] = { ...r.body, for: S.user ? S.user.id : '' }; } return CO[id]; }
 const crumb = (c, extra) => html`<p class="crumb"><a href="#/academy">${t('nav.academy')}</a> / <a href="#/academy/${c.academy}">${plain(CAT.aca[c.academy] || {}, 'short')}</a>${extra ? html` / <a href="#/acourse/${c.id}">${c.code}</a> / ${extra}` : ''}</p>`;
 const lessonsOf = (c) => c.modules.flatMap((m) => m.lessons.map((l) => ({ ...l, m })));
 export async function course(id) {

@@ -15,6 +15,8 @@ jobs:
         with: { node-version: 22 }
       - run: node scripts/build-content.js && node scripts/build-academy.js --quiet && node scripts/check-i18n.js
       - run: touch public/.nojekyll
+      # every version gets a folder of its own, so that no browser mixes old and new files
+      - run: node server/version-folder.js public "$GITHUB_SHA"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }

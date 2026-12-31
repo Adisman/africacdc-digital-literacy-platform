@@ -1,7 +1,7 @@
 // Runtime environment injected into core (clock, randomness, secrets, password hashing).
 import { hmac } from './sha256.js';
 /** Version of the platform (footer, health check). A test compares it with package.json. */
-export const VERSION = '2.2.0';
+export const VERSION = '2.2.1';
 const hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
 const PW = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export function makeEnv(o = {}) {

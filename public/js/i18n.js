@@ -1,12 +1,13 @@
 // Language framework: JSON locale files; English is the fallback. Add a language by dropping
 // public/locales/<code>.json and an entry in public/locales/index.json (dir: "rtl" for Arabic etc.; "partial": true while
 // texts are missing: they then appear in English and the screen says so). Course content has its own language, see academy.js.
+import { getJson } from './base.js';
 /** French sets a space before ? ! : ; % and inside « ». It must not end a line, so it becomes a non-breaking space. */
 export const frsp = (s) => (typeof s === 'string' ? s.replace(/ (?=[?!:;»%])/g, '\u00a0').replace(/« /g, '«\u00a0') : s);
 let dict = {}, fallback = {}, meta = { en: { name: 'English', dir: 'ltr' } }, cur = 'en';
-const load = async (c) => { const r = await fetch(`locales/${c}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error('locale ' + c); return r.json(); };
+const load = (c) => getJson(`locales/${c}.json`);
 export async function initI18n(lang) {
-  const [m, en] = await Promise.all([fetch('locales/index.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => meta), load('en')]);
+  const [m, en] = await Promise.all([getJson('locales/index.json').catch(() => meta), load('en')]);
   meta = m; fallback = en; return setLang(lang);
 }
 export async function setLang(lang) {

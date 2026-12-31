@@ -10,6 +10,7 @@ import { landing } from './landing.js';
 import { icon, watchIcons } from './icons.js';
 import { logo, tagline, signoff } from './brand.js';
 import { HOSTS } from './hosts.js';
+import { asset, FIXED } from './base.js';
 
 // The first page and the academy pages are loaded at once. All other parts follow when a page needs them, or in the background
 // as soon as the first page is on the screen.
@@ -62,7 +63,7 @@ const allowed = (p) => { const r = S.user.role; if (/^\/(dash|users|facilities|c
 const root = document.documentElement;
 /** Draws the page of the address. The old page stays until the new one is ready; only if that takes a moment, "Loading" is shown. */
 async function render() {
-  const p = route(), my = ++S.rt, app = $app(), blend = !S.keep && !!$('#main'), mine = () => my === S.rt; root.dataset.busy = '1'; let user = S.user, bare = false, view = null;
+  S.since = performance.now(); const p = route(), my = ++S.rt, app = $app(), blend = !S.keep && !!$('#main'), mine = () => my === S.rt; root.dataset.busy = '1'; let user = S.user, bare = false, view = null;
   const vm = /^\/verify\/(.*)$/.exec(p), page = vm ? learner((x) => x.verify(decodeURIComponent(vm[1]))) : (() => { for (const [re, fn] of ROUTES) { const m = re.exec(p); if (m) return () => fn(m); } return null; })();
   if (vm) { S.route = p; if (L0.phase === 'login') user = null; }
   // visitors can browse the academy; everything else shows the first page with the sign-in panel
@@ -71,10 +72,16 @@ async function render() {
   else if (p === '/' || p === '' || !allowed(p)) return go(homeFor(S.user.role));
   else S.route = p;
   const late = setTimeout(() => { if (mine()) app.innerHTML = shell(user, html`<div class="skeleton" aria-busy="true">${t('common.loading')}</div>`, bare).__raw; }, 180);
-  try { view = await (view || page || (() => null))(); } catch (e) { console.error(e); view = user || vm || PUBLIC.test(p) ? html`<div class="card"><p class="err">${errText('generic')}</p></div>` : html`<div class="login">${loginCard()}</div>`; }
+  try { view = await (view || page || (() => null))(); } catch (e) { if (await renewed(e)) return; const net = lostNet(e); if (!net) console.error(e); view = net ? lost() : user || vm || PUBLIC.test(p) ? html`<div class="card"><p class="err">${errText('generic')}</p></div>` : html`<div class="login">${loginCard()}</div>`; }
   clearTimeout(late); if (!mine()) return; if (!view) view = html`<div class="card"><h1>404</h1><p>${t('aca.not_found')}</p><a class="btn" href="#${user ? homeFor(user.role) : '/'}">${t('nav.home')}</a></div>`;
   return put(shell(user, view, bare).__raw, blend, mine);
 }
+/** The page could not be loaded because of the connection: say so, and offer to try again. It also tries by itself when the connection is back. */
+const lostNet = (e) => e.net === true || api.trouble > S.since || /dynamically imported module|module script failed|importing a module/i.test(e.message);
+const lost = () => html`<div class="card lost">${icon('offline')}<h1>${t('err.lost_t')}</h1><p>${t('err.lost')}</p><button class="btn" data-act="retry">${t('common.retry')}</button></div>`;
+ACT.retry = () => hooks.render(); window.addEventListener('online', () => { if ($('.lost')) hooks.render(); });
+/** A page that was open while a new version was published may miss a part of its own version. Then the new version is loaded. */
+async function renewed(e) { if (!FIXED || !/module/i.test(e.message)) return false; try { const s = await (await fetch('./', { cache: 'no-store' })).text(), m = /"(v[\w.]+-[0-9a-f]+)\/js\/app\.js"/.exec(s); if (!m || asset('').includes('/' + m[1] + '/')) return false; location.reload(); return true; } catch { return false; } }
 /** Puts the finished page on the screen. A change of page is blended where the browser can do it: the cover of a course grows
  *  from its tile into the head of the course page. The side menu keeps its position. */
 function put(markup, blend, mine) {
@@ -124,7 +131,7 @@ api.on(() => { const s = $('.sync'); if (s) s.outerHTML = str(syncPill()); });
 const redraw = async (sel) => { await hooks.render(); const e = $(sel); if (e) e.focus({ preventScroll: true }); };
 CHG.lang = async (el) => { await setLang(el.value); document.title = t('app.name'); if (S.user && api.mode === 'server') api.call('PATCH', '/api/me', { lang: el.value }); await redraw('select[data-chg="lang"]'); };
 ACT['demo-reset'] = () => { if (confirm(t('demo.reset_confirm'))) api.resetDemo(); };
-ACT.logout = async () => { if (api.mode === 'server') await api.call('POST', '/api/logout', {}); else api.demoLogout(); Object.assign(S, { user: null, tenant: null, facility: null, institution: null, summary: null }); aca.dropCatalog(); L0.phase = 'login'; L0.login = { step: 'creds' }; to('#/'); };
+ACT.logout = async () => { if (api.mode === 'server') await api.call('POST', '/api/logout', {}); else api.demoLogout(); api.forcedOffline = false; Object.assign(S, { user: null, tenant: null, facility: null, institution: null, summary: null }); aca.dropCatalog(); L0.phase = 'login'; L0.login = { step: 'creds' }; to('#/'); };
 
 // ───────── login ─────────
 const qrBox = (text) => raw(`<div class="qrbox" style="width:200px;max-width:100%;margin:8px auto" role="img" aria-label="QR">${toSvg(text, { margin: 2, cls: 'qr' })}</div>`);
@@ -191,14 +198,21 @@ ACT.print = () => window.print();
 document.addEventListener('dlp:rendered', () => { if (running || !document.querySelector(HOSTS)) return; PART.practice().then(() => document.dispatchEvent(new CustomEvent('dlp:rendered'))).catch((e) => { console.error(e); toast(errText('network'), 'bad'); }); });
 
 // ───────── boot ─────────
-/** After the first page: the other parts and the frontline modules, then the copy for work without a connection. */
+// Whoever points at a course or touches it will probably open it: its file is fetched at that moment, so the page opens sooner.
+for (const ev of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a[href^="#/acourse/"],a[href^="#/study/"]'); if (a) api.fetchCourse(a.getAttribute('href').split('/')[2]).catch(() => {}); }, { passive: true });
+/** After the first page, quietly in the background: the other parts of the program, all courses and the frontline modules, then the
+ *  copy for work without a connection. Not in advance where the connection is very weak or the visitor saves data. */
 async function follow() {
-  if (!(navigator.connection && navigator.connection.saveData)) await Promise.allSettled([api.frontline(), PART.learner(), PART.practice(), ...(S.user && S.user.role === 'learner' ? [] : [PART.admin(), PART.staff()])]);
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const net = navigator.connection || {}, thrifty = net.saveData || /2g/.test(net.effectiveType || '');
+  if (!thrifty) { await Promise.allSettled([PART.learner(), PART.practice(), ...(S.user && S.user.role === 'learner' ? [] : [PART.admin(), PART.staff()])]); await api.fetchAll(); await api.frontline().catch(() => {}); }
+  if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) return;
+  try { await navigator.serviceWorker.register('sw.js'); if (!thrifty) await api.keepAll(); } catch { /* the platform also works without the stored copy */ }
 }
+const weak = () => { const b = $('.opening'); if (!b) return; b.innerHTML = '<img src="' + asset('brand/seal.svg') + '" alt="" width="84" height="84"><p>The connection is weak. / La connexion est faible.</p><button type="button" class="btn">Try again / Réessayer</button>'; b.querySelector('button').onclick = () => location.reload(); };
 (async function boot() {
+  try { sessionStorage.removeItem('dlp-open'); } catch { /* no storage */ }
   const saved = (() => { try { return localStorage.getItem('dlp-lang'); } catch { return null; } })();
-  try { await Promise.all([initI18n(saved || (navigator.language || 'en').slice(0, 2)).then(() => { document.title = t('app.name'); }), api.init()]); } catch (e) { $app().innerHTML = `<p style="padding:24px">Could not load platform data. ${e.message}</p>`; return; }
+  try { await Promise.all([initI18n(saved || (navigator.language || 'en').slice(0, 2)).then(() => { document.title = t('app.name'); }), api.init()]); } catch (e) { console.error(e); return weak(); }
   if (api.mode === 'server') { const c = await api.call('GET', '/api/curriculum'); S.cur = c.body; } else S.cur = api.starter.cur;
   const mine = await (api.mode === 'server' ? api.call('GET', '/api/me') : api.demoUser() ? hooks.refreshMe() : { status: 401 });
   if (api.mode === 'server' && mine.status === 200) Object.assign(S, { user: mine.body.user, tenant: mine.body.tenant, facility: mine.body.facility, institution: mine.body.institution, summary: mine.body.summary });

@@ -1279,6 +1279,8 @@
 "err.title_and_academy_required": "Indiquez un titre et une académie.",
 "err.too_many_requests": "Trop de demandes. Réessayez plus tard.",
 "err.reason_required": "Veuillez indiquer un motif.",
+"err.lost_t": "Cette page n’a pas pu être chargée",
+"err.lost": "La connexion Internet est faible ou a été interrompue. Réessayez dans un instant.",
 "ceu.kind_academy": "Cours de l’académie",
 "aca.courses_n_1": "1 cours",
 "aca.lessons_n_1": "1 leçon",
@@ -1324,5 +1326,6 @@
 "land.pathways_t": "{n} parcours réunissent cours, évaluations et travaux pratiques en un seul certificat de l’académie.",
 "auth.as_hmis": "Responsable des données / SNIS",
 "auth.desc_hmis": "Vérifiez, analysez et présentez les données de santé avec DHIS2, et apprenez à gérer le système national de rapportage.",
-"common.table": "Tableau, peut être déplacé latéralement"
+"common.table": "Tableau, peut être déplacé latéralement",
+"common.retry": "Réessayer"
 }
