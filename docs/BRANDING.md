@@ -7,8 +7,8 @@ The interface follows the *Africa CDC Communication Style Guide* of the Director
 | Rule | Page | In the platform |
 |---|---|---|
 | Primary colours: AU Corporate Green `#1A5632`, AU Green `#348F41`, AU Red `#9F2241`, AU Gold `#B4A269`, white. Text in grey `#53575A` | 7, 21 | Defined once at the top of `public/css/app.css`. Green carries the page, gold the menu bar, red the headings and the main button |
-| Arial for all text on the web | 21, 22 | Arial everywhere. Amharic uses the font of the device, because Arial has no Ethiopic letters |
-| Logo in the language of the text, at least 100 pixels wide, never distorted, with free space around it | 10, 13, 15 | Top left on white, vector artwork in English, French, Portuguese and Arabic. Amharic has no official version and shows the English one |
+| Arial for all text on the web | 21, 22 | Arial everywhere. |
+| Logo in the language of the text, at least 100 pixels wide, never distorted, with free space around it | 10, 13, 15 | Top left on white, vector artwork in English, French, Portuguese and Arabic. |
 | Logo and tagline always together; the tagline stands on the right and is never typed again | 14, 18, 19 | Official artwork of the tagline, top right. On screens below 1,080 pixels it stands at the foot of the page, on the right |
 | Sign-off "An entity of the African Union", bottom left | 11 | Foot of every page |
 | Seal only where the space is small | 12 | Icon of the app and of the browser tab |

@@ -65,7 +65,7 @@ Node.js 22.5 or newer is enough: the platform uses no other packages. `DEMO_DATA
 | [Completeness report](docs/COMPLETENESS_REPORT.md) · [Curriculum coverage](docs/CURRICULUM_COVERAGE.md) | Independent count; every topic and its lesson |
 | [Register of external resources](docs/RESOURCE_REGISTER.md) | Owner, version, address, licence |
 | [Security notes](docs/SECURITY.md) · [Audit before the upgrade](docs/ACADEMY_AUDIT.md) | Controls and decisions |
-| [Adding a language](docs/ADDING_A_LANGUAGE.md) | English and French complete, Portuguese, Arabic and Amharic as drafts |
+| [Adding a language](docs/ADDING_A_LANGUAGE.md) | English and French complete, Portuguese and Arabic as drafts |
 | [Frontline curriculum](docs/CURRICULUM.md) · [Job readiness](docs/READINESS_AUDIT.md) · [Training plan with the basic courses for each role](docs/TRAINING_PLAN.md) · [Landscape](docs/LANDSCAPE_ASSESSMENT.md) · [Terms of reference](docs/COMPLIANCE_MATRIX.md) | The original platform |
 
 ## Structure
@@ -95,7 +95,7 @@ node test/load.mjs            # load measurement
 The platform works and is tested, see the [QA report](docs/QA_REPORT.md). Before real training, Africa CDC should arrange:
 
 - **Review of the content by experts** of each system and by clinicians. The courses were written from official documentation and source code of 2026; menus differ between versions, and all clinical values are examples.
-- **Native speakers** for the French, Portuguese, Arabic and Amharic texts. The seven French courses were translated by the author.
+- **Native speakers** for the French, Portuguese and Arabic texts. The seven French courses were translated by the author.
 - **An independent penetration test and a data protection assessment.**
 - **A pilot** with one institution.
 

@@ -1,17 +1,17 @@
 # Final quality assurance report
 
-Version 2.3.0, 31 December 2026. This report says what was tested, how, with which result, and what was **not** tested.
+Version 2.3.1, 1 January 2027. This report says what was tested, how, with which result, and what was **not** tested.
 
 ## 1. Result
 
 | Test | Command | Result |
 |---|---|---|
 | Rules, server, content, labs, security, start of the application | `npm test` | 97 of 97 passed |
-| Africa CDC look, first page with the moving courses, logos of the tools, sign-in roles, light start | `test/ui/brand-flows.mjs` | 77 of 77 passed |
+| Africa CDC look, first page with the moving courses, logos of the tools, sign-in roles, light start | `test/ui/brand-flows.mjs` | 78 of 78 passed |
 | Original platform in a real browser | `test/ui/flows.mjs` | 61 of 61 passed |
 | Academy in a real browser | `test/ui/academy-flows.mjs` | 103 of 103 passed |
 | Every practice lab solved through the screen | `test/ui/labs-flows.mjs` | 117 of 117 solved; the 25 labs with a French version also in French |
-| Every page and dialog, all roles | `test/ui/crawl.mjs` | 1,048 pages and 17 dialogs, 0 problems, in each of the five languages (Arabic from right to left) |
+| Every page and dialog, all roles | `test/ui/crawl.mjs` | 1,048 pages and 17 dialogs, 0 problems, in each of the four languages (Arabic from right to left), checked with version 2.3.0 |
 | Real server: first sign-in, two-step verification, new password | `test/ui/server-flow.mjs` | 9 of 9 passed |
 | Texts of the interface | `npm run check:i18n` | 1,333 texts, no wrong or missing key |
 | Completeness, counted without the platform | `scripts/report-completeness.py` | 0 gaps, same numbers as the platform |
@@ -44,7 +44,7 @@ The browser tests use Chromium. The tests of the server and the content also run
 | 15 | Mobile responsiveness | ✅ | Every page at 390 pixels without sideways scrolling. Not tested on real devices |
 | 16 | User permissions | ✅ | All 96 routes called as every role, limits between institutions and countries |
 | 17 | Database migrations | ✅ | Version 1 data upgraded with automatic backup; backup and restore drill. Demonstration data that a browser kept from version 1 is taken over too. A server of version 2.0.0 was replaced by 2.1.0: progress, notes, credits and open sessions stayed |
-| 18 | Major features end to end | ✅ | 392 checks in the browser |
+| 18 | Major features end to end | ✅ | 393 checks in the browser |
 | 19 | Deployment documentation | ✅ | [DEPLOYMENT.md](DEPLOYMENT.md) |
 | 20 | Completeness independently reported | ✅ | Own script with own counting |
 
@@ -125,7 +125,7 @@ The browser tests use Chromium. The tests of the server and the content also run
 | Security by independent people | No penetration test |
 | Load over a real network | Only on one machine |
 | Containers | The Docker files were checked for syntax, and the server was started from exactly the files that the container holds. The container itself was not started, because the test machine has no Docker service |
-| Translations | French by the author; Portuguese, Arabic and Amharic are drafts. No native speaker has checked them. Course texts are in English; seven courses (all six of digital literacy and DHIS2 110) are also in French |
+| Translations | French by the author; Portuguese and Arabic are drafts. No native speaker has checked them. Course texts are in English; seven courses (all six of digital literacy and DHIS2 110) are also in French |
 | Look of manuals, slides and downloadable videos | Not renewed since version 2.1.0. They keep the earlier green and gold, see [BRANDING.md](BRANDING.md), section 6 |
 | Use of the logos of the tools | Used as links to the websites of the tools, under the published rules of their owners. Two questions are open, see [BRANDING.md](BRANDING.md), section 5 |
 | Use of the marks of Africa CDC and the African Union | Taken from the PDF of the style guide. The original files and the approval must come from ICD, see [BRANDING.md](BRANDING.md), section 2 |

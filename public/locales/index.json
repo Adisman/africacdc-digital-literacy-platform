@@ -2,6 +2,5 @@
   "en": { "name": "English", "dir": "ltr" },
   "fr": { "name": "Français", "dir": "ltr" },
   "pt": { "name": "Português", "dir": "ltr", "partial": true },
-  "ar": { "name": "العربية", "dir": "rtl", "partial": true },
-  "am": { "name": "አማርኛ", "dir": "ltr", "partial": true }
+  "ar": { "name": "العربية", "dir": "rtl", "partial": true }
 }

@@ -306,7 +306,7 @@ function summary(ctx, u) {
   return { modules, completed: done, examStatus: ex ? ex.status : 'new', examFails: ex ? ex.fails : 0, examLocked: !!(ex && ex.fails >= MAX_ATTEMPTS), examEligible: done === modules.length, ceuTotal: total, ceuRecent: recent, renewalTarget: starter.cur.policy.renewalCeu, tracks, skills, practicals, certs: db.ofUser('certs', u.id).map(x => ({ id: x.id, type: x.type, scope: x.scope, title: x.title, issuedAt: x.issuedAt, expiresAt: x.expiresAt, revoked: x.revoked })) };
 }
 R('GET', '/api/me', (c) => { needRole(c); const t = c.db.get('tenants', c.user.tenant), f = c.user.facility ? c.db.get('facilities', c.user.facility) : null; const inst = c.user.institution ? c.db.get('institutions', c.user.institution) : null; return ok({ user: pubUser(c.user), tenant: t, facility: f, institution: inst, summary: summary(c, c.user) }); });
-R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en', 'fr', 'pt', 'ar', 'am'].includes(r.body.lang)) u.lang = r.body.lang; if (r.body.name) u.name = clean(r.body.name, 80) || u.name; c.db.put('users', u); return ok({ user: pubUser(u) }); });
+R('PATCH', '/api/me', (c, r) => { needRole(c); const u = { ...c.user }; if (['en', 'fr', 'pt', 'ar'].includes(r.body.lang)) u.lang = r.body.lang; if (r.body.name) u.name = clean(r.body.name, 80) || u.name; c.db.put('users', u); return ok({ user: pubUser(u) }); });
 
 // ---- catalog & content ----
 R('GET', '/api/courses', (c) => {
@@ -425,7 +425,7 @@ export function createUser(c, b) {
   if (b.facility) { const f = c.db.get('facilities', b.facility); if (!f || f.tenant !== b.tenant) fail(400, 'invalid_facility'); }
   if (b.institution) { const x = c.db.get('institutions', b.institution); if (!x || x.tenant !== b.tenant) fail(400, 'invalid_institution'); }
   if (b.role === 'coordinator' && !b.institution) fail(400, 'institution_required');
-  const temp = b.password || c.env.newPassword(); const u = { id: c.env.uid('u'), tenant: b.tenant, facility: b.facility || null, institution: b.institution || null, role: b.role, name: clean(b.name, 80) || email.split('@')[0], email, phone: clean(b.phone, 30), sex: SEXES.includes(b.sex) ? b.sex : 'X', ageBand: AGE_BANDS.includes(b.ageBand) ? b.ageBand : null, profession: PROFESSIONS.includes(b.profession) ? b.profession : 'other', lang: ['en', 'fr', 'pt', 'ar', 'am'].includes(b.lang) ? b.lang : 'en', pw: c.env.hashPassword(temp), mustChange: !b.password, createdAt: c.env.now(), disabled: false };
+  const temp = b.password || c.env.newPassword(); const u = { id: c.env.uid('u'), tenant: b.tenant, facility: b.facility || null, institution: b.institution || null, role: b.role, name: clean(b.name, 80) || email.split('@')[0], email, phone: clean(b.phone, 30), sex: SEXES.includes(b.sex) ? b.sex : 'X', ageBand: AGE_BANDS.includes(b.ageBand) ? b.ageBand : null, profession: PROFESSIONS.includes(b.profession) ? b.profession : 'other', lang: ['en', 'fr', 'pt', 'ar'].includes(b.lang) ? b.lang : 'en', pw: c.env.hashPassword(temp), mustChange: !b.password, createdAt: c.env.now(), disabled: false };
   c.db.put('users', u); return { user: u, tempPassword: b.password ? undefined : temp };
 }
 R('GET', '/api/admin/users', (c, r) => {

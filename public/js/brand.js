@@ -1,6 +1,6 @@
 // Official marks of Africa CDC and the African Union in the language of the interface. The files in public/brand are the vector
 // artwork of the Africa CDC Communication Style Guide; they are not covered by the licence of the source code (see NOTICE).
-// Amharic has no official version, so it shows the English one.
+// A language without an official version shows the English one.
 import { html } from './ui.js';
 import { t, lang } from './i18n.js';
 import { asset } from './base.js';
